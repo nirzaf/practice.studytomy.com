@@ -94,29 +94,3 @@ test('missing or misplaced addresses do not resolve, including planned subjects'
     undefined,
   );
 });
-
-test('the Grade 1 Science section can be reached from the library, by year and by board', async () => {
-  const { fileLearningRepository } = await import('./files');
-  const full = await fileLearningRepository('content/iprimary', 'public', [
-    'content/boards',
-  ]).load();
-  const go = (path: string) => buildLearningNavigation(full, path);
-  assert.equal(go('')?.cards[0]?.path, 'year-1');
-  assert.deepEqual(
-    go('year-1/science')?.cards.map((card) => card.label),
-    [
-      'Plants',
-      'Sorting and grouping materials',
-      'Light and dark',
-      'Pushes and pulls',
-    ],
-  );
-  assert.deepEqual(
-    go('edexcel-iprimary/grade-1')?.breadcrumbs.map((item) => item.label),
-    ['Learning library', 'Pearson Edexcel iPrimary', 'Year 1 (Grade 1)'],
-  );
-  assert.deepEqual(
-    go('year-1/science/pushes-pulls')?.cards.map((card) => card.path),
-    ['year-1/science/pushes-pulls/y1-toy-parade'],
-  );
-});

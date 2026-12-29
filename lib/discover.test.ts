@@ -15,9 +15,10 @@ import { fileLearningRepository } from './iprimary/files';
 
 let rows: Activity[] = [];
 beforeAll(async () => {
-  const catalogue = await fileLearningRepository('content/iprimary', 'public', [
-    'content/boards',
-  ]).load();
+  const catalogue = await fileLearningRepository(
+    'content/iprimary',
+    'public',
+  ).load();
   rows = activities(describeTopics(catalogue));
 });
 

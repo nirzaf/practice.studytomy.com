@@ -1,4 +1,3 @@
-import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileLearningRepository } from '../lib/iprimary/files';
 import { validateScienceCatalogue } from '../lib/iprimary/science-validator';
@@ -6,11 +5,9 @@ import { validateScienceCatalogue } from '../lib/iprimary/science-validator';
 const strictScience = process.argv.includes('--strict-science');
 
 try {
-  const boardsDir = resolve('content/boards');
   const catalogue = await fileLearningRepository(
     resolve('content/iprimary'),
     resolve('public'),
-    existsSync(boardsDir) ? [boardsDir] : [],
   ).load();
   const scienceIssues = validateScienceCatalogue(catalogue, {
     strictCoverage: strictScience,
