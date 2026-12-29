@@ -292,3 +292,28 @@ test('anonymous assessment never inherits Practice hints or speech', async ({
   await expect(page.locator('.tg-dock')).toHaveCount(0);
   await expect(page.getByRole('button', { name: /hint/i })).toHaveCount(0);
 });
+
+test('a guided second hint stays in sync when Tomy reopens', async ({
+  page,
+}) => {
+  await page.goto('/practice/L17?mode=guided');
+  const lab = page.getByTestId('practice-lab');
+  await expect(lab).toHaveAttribute('data-hydrated', 'true');
+  await page.clock.runFor(1_500);
+  await skipHello(page);
+  await tomy(page).click();
+  await bubble(page).getByRole('button', { name: 'Another clue' }).click();
+  await expect(bubble(page)).toContainText('Clue 2 of 2');
+  const second = (await bubble(page).locator('.tg-text').innerText()).trim();
+  await expect(lab.getByText(second, { exact: true })).toBeVisible();
+  await bubble(page)
+    .getByRole('button', { name: /Tomy’s message$/ })
+    .click();
+  await tomy(page).click();
+  await expect(bubble(page)).toContainText('Clue 2 of 2');
+  await expect(bubble(page)).toContainText(second);
+  await expect(
+    bubble(page).getByRole('button', { name: 'Another clue' }),
+  ).toHaveCount(0);
+  await expect(lab.getByText('Worked Solution')).toHaveCount(0);
+});

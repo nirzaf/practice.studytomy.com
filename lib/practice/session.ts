@@ -104,12 +104,20 @@ export function updatePracticeDraft(
   };
 }
 
+/** The first guided clue is visible before the learner asks for help. */
+export function visibleHintCount(session: PracticeSession, questionId: string) {
+  return Math.max(
+    session.mode === 'guided' ? 1 : 0,
+    session.hintsUsed[questionId] ?? 0,
+  );
+}
+
 export function requestPracticeHint(
   session: PracticeSession,
   questionId: string,
 ): PracticeSession {
   if (session.state === 'completed') return session;
-  const prev = session.hintsUsed[questionId] ?? 0;
+  const prev = visibleHintCount(session, questionId);
   const nextCount = Math.min(2, prev + 1);
   return {
     ...session,
@@ -229,10 +237,7 @@ export function submitPracticeAnswer(
   }
 
   const attemptId = options.attemptId ?? crypto.randomUUID();
-  const hintsCount =
-    session.mode === 'guided'
-      ? Math.max(1, session.hintsUsed[question.id] ?? 0)
-      : (session.hintsUsed[question.id] ?? 0);
+  const hintsCount = visibleHintCount(session, question.id);
   const solutionViewed = session.revealedQuestionIds.includes(question.id);
   const exploredModel =
     session.exploredQuestionIds?.includes(question.id) ?? false;

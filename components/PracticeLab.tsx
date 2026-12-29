@@ -33,6 +33,7 @@ import {
   advancePracticeSession,
   createPracticeSession,
   requestPracticeHint,
+  visibleHintCount,
   revealPracticeSolution,
   submitPracticeAnswer,
   setPracticeExplorationMode,
@@ -129,11 +130,7 @@ export function PracticeLab({
       ? session.questions[session.currentIndex]
       : undefined;
   const guideHints =
-    session && guideQuestion
-      ? session.mode === 'guided'
-        ? Math.max(1, session.hintsUsed[guideQuestion.id] ?? 1)
-        : (session.hintsUsed[guideQuestion.id] ?? 0)
-      : 0;
+    session && guideQuestion ? visibleHintCount(session, guideQuestion.id) : 0;
   const guideSolved =
     session?.state === 'feedback' && lastFeedback?.outcome === 'correct';
   const guideWrong =
@@ -360,9 +357,7 @@ export function PracticeLab({
     ? (session.drafts[currentQuestion.id] ?? '')
     : '';
   const hintsRevealed = currentQuestion
-    ? session.mode === 'guided'
-      ? Math.max(1, session.hintsUsed[currentQuestion.id] ?? 1)
-      : (session.hintsUsed[currentQuestion.id] ?? 0)
+    ? visibleHintCount(session, currentQuestion.id)
     : 0;
   const isSolutionRevealed = currentQuestion
     ? session.revealedQuestionIds.includes(currentQuestion.id)

@@ -153,6 +153,16 @@ test('createPracticeSession generates 12 round-robin items (4/atom ordinary, 2/a
   assert.equal(invalid.attempt, null);
   assert.equal(invalid.session.state, 'answering');
 
+  // Guided mode starts with its first hint visible, even in a restored
+  // session that has no stored count for this question.
+  const guided = createPracticeSession(l01, 7, 'guided');
+  const id = guided.questions[0].id;
+  const another = requestPracticeHint(guided, id);
+  assert.equal(another.hintsUsed[id], 2);
+  assert.equal(requestPracticeHint(another, id).hintsUsed[id], 2);
+  assert.deepEqual(another.revealedQuestionIds, []);
+  assert.deepEqual(another.submittedQuestionIds, []);
+
   // Hint and reveal stick in session state
   let cur = requestPracticeHint(s01, s01.questions[0].id);
   assert.equal(cur.hintsUsed[s01.questions[0].id], 1);
