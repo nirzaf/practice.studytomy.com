@@ -93,7 +93,7 @@ jobs:
       - name: Package the VPS release
         if: env.DEPLOYS == 'true'
         run: tar -czf practice-release.tgz dist hostinger.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: env.DEPLOYS == 'true'
         with:
           name: practice-${{ github.sha }}
@@ -104,7 +104,7 @@ jobs:
         run: ./node_modules/.bin/cf build
       - name: Validate Cloudflare deployment output
         run: ./node_modules/.bin/cf deploy --prebuilt --dry-run
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: env.DEPLOYS == 'true'
         with:
           name: worker-${{ github.sha }}
@@ -142,7 +142,7 @@ jobs:
         env:
           OPENAI_API_KEY: ci-test-placeholder
           TTS_PREWARM_KEY: ci-test-placeholder
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: playwright-traces-${{ matrix.shard }}-${{ github.run_attempt }}
@@ -184,7 +184,7 @@ jobs:
       - name: Install dependencies
         if: steps.tip.outputs.current == 'true'
         run: bun install --frozen-lockfile
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         if: steps.tip.outputs.current == 'true'
         with:
           name: worker-${{ github.sha }}
@@ -234,7 +234,7 @@ jobs:
           else
             echo "current=true" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         if: steps.tip.outputs.current == 'true'
         with:
           name: practice-${{ github.sha }}
@@ -261,7 +261,7 @@ jobs:
           url=https://practice.studytomy.com
           # The server can answer with the old revision for a moment while it
           # restarts, so wait up to a minute for the new one.
-          for attempt in $(seq 12); do
+          for _ in $(seq 12); do
             served=$(curl -fsS --max-time 20 "$url/healthz?sha=$GITHUB_SHA" || true)
             [[ "$served" == "$GITHUB_SHA" ]] && break
             sleep 5
