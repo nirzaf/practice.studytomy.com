@@ -12,11 +12,12 @@ permissions:
 
 env:
   CF_SEND_TELEMETRY: 'false'
-  # Only pushes to main deploy. Each check job cancels the same job of an
-  # older run on the same branch, so a superseded commit stops early. The two
-  # deploy jobs never cancel each other and skip a commit that is no longer
-  # the tip of main, without failing the run.
-  DEPLOYS: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+  # Main deploys: pushes publish the site and the Worker, and Run workflow on
+  # main republishes the site. Each check job cancels the same job of an older
+  # run on the same branch, so a superseded commit stops early. The deploy
+  # jobs never cancel each other and skip a commit that is no longer the tip
+  # of main, without failing the run.
+  DEPLOYS: ${{ github.ref == 'refs/heads/main' }}
 
 jobs:
   records:
@@ -211,7 +212,7 @@ jobs:
 
   deploy:
     needs: [records, checks, build, e2e]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     environment:
       name: hostinger
       url: https://practice.studytomy.com
