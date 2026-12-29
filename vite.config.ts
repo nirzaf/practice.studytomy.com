@@ -4,14 +4,24 @@ import react from '@vitejs/plugin-react';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import { defineConfig } from 'vite';
 
+const hostinger = process.env.DEPLOY_TARGET === 'hostinger';
+
 export default defineConfig({
+  ...(hostinger ? { ssr: { noExternal: true } } : {}),
   plugins: [
-    cloudflare({ viteEnvironment: { name: 'ssr' } }),
+    !hostinger && cloudflare({ viteEnvironment: { name: 'ssr' } }),
     tanstackStart(),
     react(),
   ],
   resolve: {
     alias: {
+      ...(hostinger
+        ? {
+            '../../server/tts.server': fileURLToPath(
+              new URL('./src/server/tts-hostinger.server.ts', import.meta.url),
+            ),
+          }
+        : {}),
       '@': fileURLToPath(new URL('.', import.meta.url)),
     },
   },

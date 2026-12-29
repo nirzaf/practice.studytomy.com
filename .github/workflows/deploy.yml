@@ -1,6 +1,7 @@
-name: Cloudflare CI/CD
+name: Practice CI/CD
 
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
   push:
@@ -10,11 +11,11 @@ permissions:
   contents: read
 
 concurrency:
-  group: cloudflare-${{ github.event.pull_request.number || github.ref }}
+  group: practice-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  verify-and-deploy:
+  verify:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -58,7 +59,7 @@ jobs:
         run: bun run format:check
 
       - name: Check workflow formatting
-        run: bunx --no-install prettier --check .github/workflows/cloudflare-deploy.yml
+        run: bunx --no-install prettier --check .github/workflows/deploy.yml compose.hostinger.yaml
 
       - name: Install Playwright Chromium
         run: bunx --no-install playwright install --with-deps chromium
@@ -68,6 +69,21 @@ jobs:
         env:
           OPENAI_API_KEY: ci-test-placeholder
           TTS_PREWARM_KEY: ci-test-placeholder
+
+      - name: Verify Hostinger site build
+        run: bun run build:hostinger
+
+      - name: Package the VPS release
+        if: github.ref == 'refs/heads/main'
+        run: tar -czf practice-release.tgz dist hostinger.mjs
+
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: practice-${{ github.sha }}
+          path: practice-release.tgz
+          retention-days: 7
+          compression-level: 0
 
       - name: Build Cloudflare output
         run: ./node_modules/.bin/cf build
@@ -90,9 +106,50 @@ jobs:
             exit 1
           fi
 
-      - name: Deploy to Cloudflare
+      - name: Deploy narration Worker to workers.dev
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: ./node_modules/.bin/cf deploy --prebuilt
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    environment:
+      name: hostinger
+      url: https://practice.studytomy.com
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: practice-${{ github.sha }}
+      - name: Publish the verified build to Hostinger
+        env:
+          DEPLOY_KEY: ${{ secrets.VPS_DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [[ "$latest" != "$GITHUB_SHA" ]]; then
+            echo "::error::A newer commit is on main. Skipping outdated release."
+            exit 1
+          fi
+          umask 077
+          keys=$(mktemp -d)
+          trap 'rm -rf "$keys"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$keys/id"
+          printf '%s\n' "$KNOWN_HOSTS" > "$keys/hosts"
+          digest=$(sha256sum practice-release.tgz | cut -d' ' -f1)
+          ssh -T -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=20 \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$keys/hosts" \
+            -i "$keys/id" root@187.53.140.112 "publish $GITHUB_SHA $digest" < practice-release.tgz
+      - name: Verify the public release
+        run: |
+          url=https://practice.studytomy.com
+          test "$(curl -fsS --retry 5 --max-time 20 "$url/healthz?sha=$GITHUB_SHA")" = "$GITHUB_SHA"
+          curl -fsS --retry 3 --max-time 20 "$url/" -o homepage.html
+          grep -q 'Studytomy' homepage.html

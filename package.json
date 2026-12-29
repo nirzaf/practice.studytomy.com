@@ -11,6 +11,7 @@
     "dev": "vite --host 0.0.0.0",
     "prebuild": "bun run curriculum:generate && bun run curriculum:check",
     "build": "vite build",
+    "build:hostinger": "DEPLOY_TARGET=hostinger bun run build",
     "curriculum:generate": "bun run scripts/build-curriculum-index.ts",
     "curriculum:check": "bun run scripts/validate-curriculum.ts && bun run learning:check",
     "learning:check": "bun run scripts/validate-iprimary-content.ts",

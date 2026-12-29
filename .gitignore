@@ -1,5 +1,7 @@
 node_modules/
 .output/
+/dist/
+/practice-release.tgz
 .tanstack/
 .vite/
 .playwright-cli/

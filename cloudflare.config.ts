@@ -3,7 +3,8 @@ import { bindings, defineConfig } from 'cf/config';
 export default defineConfig({
   worker: {
     name: 'ai-studio-applet',
-    domains: ['practice.studytomy.com'],
+    // Practice runs on the VPS. Keep the narration Worker on workers.dev only.
+    domains: [],
     workersDev: true,
     previewUrls: true,
     compatibilityDate: '2026-12-06',

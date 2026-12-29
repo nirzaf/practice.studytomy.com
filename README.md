@@ -46,17 +46,47 @@ bun run build
 bun run test:e2e
 ```
 
-## Cloudflare CI/CD
+## Hostinger production
 
-The `cloudflare-deploy.yml` GitHub Actions workflow runs on pull requests to
+The public site runs on Hostinger VPS 2304714 in a separate Bun container.
+Cloudflare proxies the A record for practice.studytomy.com to 187.53.140.112.
+The shared Caddy configuration includes the block in `practice.Caddyfile`.
+Keep the origin key on the server. The Cloudflare origin certificate expires
+on 25 December 2041.
+
+GitHub Actions runs [Practice CI/CD](.github/workflows/deploy.yml) on pull
+requests and pushes to main. After checks and narration deployment pass on
+main, the deploy job publishes the built site and checks the exact commit at
+[the production health endpoint](https://practice.studytomy.com/healthz).
+Use **Run workflow** on main to republish the current site manually.
+
+The main-only GitHub environment `hostinger` stores `VPS_DEPLOY_KEY` and
+`VPS_KNOWN_HOSTS`. The corresponding authorized key uses
+`restrict,command="/usr/bin/python3 -I /opt/studytomy-practice/receive.py"`.
+The receiver accepts a checksummed archive of `dist` and `hostinger.mjs`
+and recreates only the Practice container. Failed origin checks automatically
+restore the previous release. For a manual rollback, revert the change on
+main and let CI publish the revert.
+
+The VPS keeps releases under `/opt/studytomy-practice/releases` and mounts
+`current` read-only. The receiver, Compose file and Caddy configuration are
+administrator-managed. Review and install changes to these files separately.
+The automated release never replaces them.
+
+## Cloudflare narration and CI
+
+The `deploy.yml` GitHub Actions workflow runs on pull requests to
 `main` and on pushes to `main`. It runs the project checks and browser suite,
-builds and dry-runs Cloudflare output, then deploys that same build on `main`.
+verifies the VPS build and deploys the narration Worker on `main`.
+Manual runs publish the VPS site only after verification.
+Keep the Worker available at `ai-studio-applet.quadrate-lk.workers.dev`
+for the VPS relay at `/api/tts`. Do not attach the public hostname to the Worker.
 Pull requests do not receive Cloudflare credentials.
 
 The workflow reads these GitHub Actions repository secrets:
 
 - `CLOUDFLARE_API_TOKEN` — a least-privilege token with the Cloudflare Worker
-  deployment permissions required by this account and its custom domain.
+  deployment permissions required by this account.
 - `CLOUDFLARE_ACCOUNT_ID` — the account containing the `ai-studio-applet`
   Worker.
 
