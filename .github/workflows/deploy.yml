@@ -258,6 +258,13 @@ jobs:
         if: steps.tip.outputs.current == 'true'
         run: |
           url=https://practice.studytomy.com
-          test "$(curl -fsS --retry 5 --retry-all-errors --max-time 20 "$url/healthz?sha=$GITHUB_SHA")" = "$GITHUB_SHA"
+          # The server can answer with the old revision for a moment while it
+          # restarts, so wait up to a minute for the new one.
+          for attempt in $(seq 12); do
+            served=$(curl -fsS --max-time 20 "$url/healthz?sha=$GITHUB_SHA" || true)
+            [[ "$served" == "$GITHUB_SHA" ]] && break
+            sleep 5
+          done
+          test "$served" = "$GITHUB_SHA"
           curl -fsS --retry 3 --retry-all-errors --max-time 20 "$url/" -o homepage.html
           grep -q 'Studytomy' homepage.html
