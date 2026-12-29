@@ -1,0 +1,49 @@
+name: practice-records
+services:
+  postgres:
+    image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: practice
+      POSTGRES_PASSWORD_FILE: /run/secrets/admin
+    secrets: [admin, writer]
+    volumes:
+      - data:/var/lib/postgresql
+      - ./init.sql:/docker-entrypoint-initdb.d/01.sql:ro
+    networks: [private]
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-d", "practice", "-U", "postgres"]
+      interval: 5s
+      retries: 15
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      private:
+      web:
+        aliases: [practice-records-api]
+    secrets: [writer]
+    read_only: true
+    tmpfs: [/tmp:size=64m]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 768m
+    cpus: 2
+    user: "65534:65534"
+networks:
+  private:
+    internal: true
+  web:
+    external: true
+    name: studytomy_default
+volumes:
+  data:
+secrets:
+  admin:
+    file: ../credentials/admin
+  writer:
+    file: ../credentials/writer

@@ -6,6 +6,7 @@ import {
   type ScienceStrand,
 } from '../iprimary/schema';
 import { isContentId } from '../iprimary/validation';
+import { progressChanged } from './changes';
 import type { StudentProgressState } from '../curriculum/types';
 import {
   exportProgressJson,
@@ -207,6 +208,7 @@ export function createCrossBoardMasteryStore(
     try {
       const storage = getStorage();
       storage?.setItem(MASTERY_STORAGE_KEY, JSON.stringify(next));
+      progressChanged();
     } catch {
       // keep memory state
     }
@@ -238,6 +240,7 @@ export function createCrossBoardMasteryStore(
       memory = empty;
       try {
         getStorage()?.removeItem(MASTERY_STORAGE_KEY);
+        progressChanged();
       } catch {
         // ignore
       }

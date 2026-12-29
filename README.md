@@ -73,6 +73,37 @@ The VPS keeps releases under `/opt/studytomy-practice/releases` and mounts
 administrator-managed. Review and install changes to these files separately.
 The automated release never replaces them.
 
+## Practice records
+
+On the VPS, **My progress → Enable online saving** creates a browser profile.
+The browser continues to support local use. PostgreSQL stores the current
+projection of lessons, attempts, objectives, sessions, assessments, preferences,
+library activity, checks, continuation and mastery. DuckDB computes the online
+summary in memory from the current profile's measures. The server never needs
+learner names, answer text, question prompts or an account password.
+
+This is an optional reporting copy. Keep JSON exports for recovery. Deleting
+the browser cookie loses access to the profile. Use **Turn off and delete
+online records** first to remove the online copy. Activity resets propagate
+when the next save succeeds.
+
+The isolated Compose project lives at `/opt/studytomy-practice/records`.
+Database files use the `practice-records_data` volume. PostgreSQL has no
+published port. The API uses a restricted writer credential. The
+administrator credential is mounted only in PostgreSQL. Keep both files
+outside the source tree under the server's root-only `credentials` directory.
+The SQL bootstrap runs on first creation. Apply future migrations separately
+to the existing database. Never remove the volume to apply a migration.
+
+CI tests the records service on a disposable database. Deploy service changes
+separately as an administrator by copying the reviewed `records/` files and
+running the following in the server's records directory.
+
+```sh
+docker compose up -d --build --wait
+docker compose exec -T api python -m unittest test_records
+```
+
 ## Cloudflare narration and CI
 
 The `deploy.yml` GitHub Actions workflow runs on pull requests to

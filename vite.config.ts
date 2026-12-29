@@ -7,6 +7,9 @@ import { defineConfig } from 'vite';
 const hostinger = process.env.DEPLOY_TARGET === 'hostinger';
 
 export default defineConfig({
+  define: {
+    'import.meta.env.VITE_PRACTICE_RECORDS': JSON.stringify(hostinger),
+  },
   ...(hostinger ? { ssr: { noExternal: true } } : {}),
   plugins: [
     !hostinger && cloudflare({ viteEnvironment: { name: 'ssr' } }),

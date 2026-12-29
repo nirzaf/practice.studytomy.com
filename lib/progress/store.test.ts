@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'bun:test';
+import { collectRecords } from './records';
 
 import type { AttemptRecord } from '../curriculum/types';
 import {
@@ -88,6 +89,42 @@ function sampleAttempt(id: string, sessionId = 's1'): AttemptRecord {
     firstSubmission: true,
   };
 }
+
+test('server records include outcomes and library checks but exclude typed responses and questions', () => {
+  const storage = new MemoryStorage();
+  const attempt = {
+    ...sampleAttempt('one'),
+    rawResponse: 'private learner text',
+  };
+  recordAttempt(loadProgress(storage).state, attempt, storage);
+  storage.setItem(
+    'studytomy.iprimary.progress.v1.lesson.light',
+    JSON.stringify({
+      schemaVersion: 1,
+      lessonId: 'light',
+      contentVersion: 1,
+      assessmentVersion: 1,
+      state: 'completed',
+      checks: { shadow: { wrong: 1, last: 'correct' } },
+      drafts: { text: 'private learner text' },
+    }),
+  );
+  const rows = collectRecords(storage);
+  assert.equal(
+    rows.find((row) => row.kind === 'attempt')?.data.outcome,
+    'correct',
+  );
+  assert.equal(rows.find((row) => row.kind === 'check')?.data.wrong, 1);
+  assert.doesNotMatch(
+    JSON.stringify(rows),
+    /private learner text|Prompt|rawResponse|drafts|expected/,
+  );
+  resetProgress(storage);
+  assert.equal(
+    collectRecords(storage).some((row) => row.kind === 'attempt'),
+    false,
+  );
+});
 
 test('store handles idempotent recording, epoch reset isolation, quota fallback, and JSON import/export', () => {
   const storage = new MemoryStorage();

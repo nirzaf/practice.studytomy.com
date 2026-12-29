@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
+import { RecordSettings } from './RecordSettings';
 import { Link } from '@tanstack/react-router';
 import {
   AlertTriangle,
@@ -240,6 +241,7 @@ export function ProgressDashboard() {
         </div>
       </div>
 
+      <RecordSettings />
       <section
         aria-label="Filter progress by board, grade, subject, and strand"
         className="rounded-2xl border border-slate-200 bg-white p-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"

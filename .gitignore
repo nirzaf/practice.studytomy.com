@@ -2,6 +2,8 @@ node_modules/
 .output/
 /dist/
 /practice-release.tgz
+/credentials/
+__pycache__/
 .tanstack/
 .vite/
 .playwright-cli/

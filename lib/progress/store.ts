@@ -7,6 +7,7 @@ import type {
   StudentProgressState,
 } from '../curriculum/types';
 import { canonicalJson } from '../practice/seed';
+import { progressChanged } from './changes';
 import { deriveAllObjectives } from './mastery';
 import {
   createEmptyProgressState,
@@ -224,6 +225,7 @@ export function saveSnapshot(
     }
     storage.setItem(EPOCH_KEY, state.resetEpoch);
     storage.setItem(key, serialized);
+    progressChanged();
     const used = measureNamespaceBytes(storage);
     return {
       storageMode: used >= STORAGE_WARN_BYTES ? 'near-limit' : 'persisted',
@@ -273,6 +275,7 @@ export function recordAttempt(
           attemptJournalKey(state.resetEpoch, attempt.id),
           JSON.stringify(attempt),
         );
+        progressChanged();
       }
     } catch {
       // Continue with memory update and report unsaved mode below
@@ -429,6 +432,7 @@ export function resetProgress(
     // Write new epoch pointer FIRST before removing old keys
     storage.setItem(EPOCH_KEY, fresh.resetEpoch);
     storage.setItem(snapshotKey(fresh.resetEpoch), JSON.stringify(fresh));
+    progressChanged();
     const keysToRemove: string[] = [];
     const newSnap = snapshotKey(fresh.resetEpoch);
     for (let i = 0; i < storage.length; i += 1) {

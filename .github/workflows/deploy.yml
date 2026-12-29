@@ -15,6 +15,22 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  records:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Test PostgreSQL isolation and DuckDB summaries
+        working-directory: records
+        run: |
+          mkdir -m 700 ../credentials
+          openssl rand -hex 32 > ../credentials/admin
+          openssl rand -hex 32 > ../credentials/writer
+          chmod 644 ../credentials/{admin,writer}
+          docker network create studytomy_default
+          docker compose up -d --build --wait
+          docker compose exec -T api python -m unittest test_records
+
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -114,7 +130,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
   deploy:
-    needs: verify
+    needs: [verify, records]
     if: github.ref == 'refs/heads/main'
     environment:
       name: hostinger

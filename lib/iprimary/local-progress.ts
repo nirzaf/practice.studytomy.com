@@ -7,6 +7,7 @@ import type {
   QuestionProgress,
 } from './catalogue';
 import { isContentId } from './validation';
+import { progressChanged } from '../progress/changes';
 
 const prefix = 'studytomy.iprimary.progress.v1.';
 const continuationKey = `${prefix}latest`;
@@ -198,6 +199,7 @@ export function createLocalLearningProgress(
       const port = getStorage();
       if (!port) throw new Error('browser storage unavailable');
       port.setItem(key, data);
+      progressChanged();
       volatile.delete(key);
     } catch {
       volatile.add(key);

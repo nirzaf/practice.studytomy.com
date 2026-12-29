@@ -14,6 +14,7 @@ import {
 
 import { organizationJsonLd, websiteJsonLd } from '@/lib/seo/jsonld';
 import { SITE_ORIGIN } from '@/lib/seo/metadata';
+import { RecordSync } from '@/components/RecordSettings';
 
 const pageTitle = 'Studytomy | Year 5 Maths & Primary Learning Library';
 const pageDescription =
@@ -109,6 +110,7 @@ function RootDocument() {
             <Outlet />
           </main>
         </div>
+        <RecordSync />
         <Scripts />
       </body>
     </html>
