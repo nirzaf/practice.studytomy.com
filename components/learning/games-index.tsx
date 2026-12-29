@@ -12,7 +12,7 @@ export function GamesIndex({ pages }: { pages: readonly GamePage[] }) {
   for (const page of pages)
     groups.set(page.group, [...(groups.get(page.group) ?? []), page]);
   return (
-    <div className="play-page" data-learning-ready="true">
+    <div className="play-page">
       <p className="eyebrow">Free learning games</p>
       <h1 tabIndex={-1}>Science and maths games</h1>
       <p>

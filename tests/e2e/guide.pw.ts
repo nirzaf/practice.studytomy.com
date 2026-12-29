@@ -108,6 +108,19 @@ test('a stuck learner gets a nudge, then the game’s own clues one at a time', 
   await bubble(page).getByRole('button', { name: 'Another clue' }).click();
   await expect(bubble(page)).toContainText(level.hints[1]);
   await expect(viewer.getByText(level.hints[1])).toBeVisible();
+  await bubble(page).getByRole('button', { name: 'Another clue' }).click();
+  await expect(bubble(page)).toContainText(level.hints[2]);
+  await bubble(page)
+    .getByRole('button', { name: /Tomy’s message$/ })
+    .click();
+  await page
+    .getByRole('button', { name: 'Tomy, your helper: ask for help' })
+    .click();
+  await expect(bubble(page)).toContainText('Clue 3 of 3');
+  await expect(bubble(page)).toContainText(level.hints[2]);
+  await expect(
+    bubble(page).getByRole('button', { name: 'Another clue' }),
+  ).toHaveCount(0);
 
   const scan = await new AxeBuilder({ page })
     .include('.tg-dock')
@@ -251,4 +264,31 @@ test('without WebGL Tomy is drawn flat, and reduced motion keeps it still', asyn
     'data-flying',
     'false',
   );
+});
+
+test('anonymous coaching offers a separate manipulative and a real fractions practice', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await tomy(page).click();
+  await bubble(page).getByText('Show me how cuts work').click();
+  await bubble(page).getByLabel('Pieces per third').press('ArrowRight');
+  await expect(bubble(page)).toContainText('4/6');
+  await bubble(page).getByText('Practise equivalent fractions').click();
+  await expect(page.getByTestId('practice-lab')).toBeVisible();
+  await expect(page).toHaveURL(/\/practice\/L17$/);
+});
+
+test('anonymous assessment never inherits Practice hints or speech', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await tomy(page).click();
+  await expect(bubble(page)).toBeVisible();
+  await page.goto('/assessment/U01');
+  await expect(
+    page.getByRole('button', { name: /Submit Assessment/i }).first(),
+  ).toBeVisible();
+  await expect(page.locator('.tg-dock')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /hint/i })).toHaveCount(0);
 });

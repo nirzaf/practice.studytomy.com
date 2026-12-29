@@ -1,0 +1,63 @@
+# Tomy 1.0.0
+
+Practice owns this private TypeScript source package. Its initial character, recording names, sound effects, poses, coach, settings and position rules come from Practice revision `eb7c4e58e15b67de1e7eafe0d056b0d61a392c22`. The independent Studytomy Portal build uses a reviewed source distribution with a SHA-256 receipt. Nothing is fetched from another app at runtime.
+
+## Using the package
+
+- `@studytomy/tomy` exposes the framework-free coach, preferences, poses, geometry, context, interaction types, expression selector and topic map. It is safe to import at server render time.
+- `@studytomy/tomy/react` exposes React 19 hooks and figures. The host supplies an accessible button, the panel, CSS and local recording lookup. Use TS-aware bundlers. In this source checkout the aliases point directly to these files. The existing guide and library paths are compatibility exports.
+- Register a finite set of callbacks for the current screen. Recreate them with the task or session and call `revoke()` if retaining a registry past a render. No storage, network access, evaluation of commands or automatic dispatch is performed by the registry. A capability is a UI restriction. Each host and its server remain responsible for authorisation.
+- Use only the literal topics in `practiceLink`. Apply `referrerPolicy="no-referrer"` on cross-site links. Pass no account data. Mute, hide, quiet mode and tab position use the existing settings. The narrator's rate, follow mode and neural opt-in stay in memory.
+- Mark additional critical interactive regions with `data-tomy-avoid`. The unpinned resting figure tries to find clear space at the viewport edges. A learner can drag, use the arrow keys or reset with Home. Panels can be dismissed with Escape. A manually pinned position, dense layout or expanded dialog can overlap page content. Check each new host at small widths.
+
+```ts
+const help = register(
+  {
+    platform: 'practice',
+    page: 'question',
+    role: 'visitor',
+    assessment: false,
+  },
+  [{ capability: 'hint', label: 'Next clue', run: revealNextPermittedClue }],
+);
+const clue = help.actions[0];
+// Only from the learner's button handler
+if (clue) help.select(clue);
+```
+
+## Practice adapter
+
+GuideProvider registers the visible task and suspends assistance on assessment routes. GuideDock uses the shared pose and audio runtimes. The coach waits 25 seconds before nudging, respects dragging and typing, and can offer another hint after two misses. It never submits. On the Practice Lab the session owns the hint count and feedback. Only a supported, graded equivalent-fraction response can trigger an additive or one-sided scaling suggestion. Showing steps requires feedback state, a submission and the same question's explicit reveal. Manipulating Tomy's separate example cannot change the answer. First-try results can suggest a higher difficulty. A suggestion is neither a mastery decision nor an award.
+
+Daily challenge advice, lesson links and game links reuse native routes. Browser progress and signed-in online saving remain under the existing Practice controls. Tomy neither signs anyone in nor opts anyone into synchronisation. No new service, account or analytics event is required.
+
+## Speech
+
+Prefer the existing British English recordings. Device speech requires a browser voice marked local and English. Missing playback leaves readable text. For unrecorded text the optional neural pack runs entirely on the origin in a disposable worker. Stop, page hide, media playback and activity teardown interrupt playback. Web Audio drives the mouth. Word following uses boundary events where available and approximate timings for rendered audio.
+
+### Optional pack
+
+Leave the flag unset for ordinary builds. If distributing, first review the selected model, voice, ONNX runtime, phonemizer and embedded eSpeak data licences, attribution, corresponding source and platform file size limits. The staging helper copies available runtime licence files only. Supply the remaining notices with the release. No weights, worker dependencies or model binaries are bundled by default.
+
+Use a separate tools directory with `bun add --exact onnxruntime-web@1.31.1 phonemizer@1.2.1` and a Python environment containing NumPy and `kokoro-onnx==0.7.0`. Use the reviewed [Kokoro ONNX v1 files](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) stored outside Git.
+
+```sh
+python scripts/tomy-voice/prepare.py /tools/node_modules /models/kokoro-v1.0.int8.onnx /models/voices-v1.0.bin /staging/tomy
+```
+
+Stage the resulting tomy-* files at the same-origin site root, with JavaScript and WebAssembly MIME types. This is an optional separate static asset step for each release. Never point the client at a remote synthesis service. Confirm the origin serves the full model, supports module workers and permits local WASM under the existing content security policy. Keep the feature off on incompatible deployments. Use a new version of the paths when changing assets. The worker verifies the model and selected voice against the staged manifest before use. Cache Storage holds only static bytes. Generation begins only after enabling the build flag, selecting the local voice and requesting unrecorded speech.
+
+Use `VITE_TOMY_NEURAL=1` at Practice build time or `NEXT_PUBLIC_TOMY_NEURAL=1` for either Next.js build. Turn the flag off and rebuild to roll back the feature. Keep previous static assets for open tabs. Clear the origin's tomy-voice-v1 cache on a test device for a cold load. Never clear unrelated learner storage.
+
+## Maintaining the source pin
+
+Bump the package version for a new distribution, review the version in the Portal sync script, then run these from the Portal root.
+
+```sh
+node scripts/sync-tomy.mjs /path/to/practice.studytomy.com/packages/tomy
+node scripts/sync-tomy.mjs
+```
+
+Review the files and receipt together. Remove retired files explicitly after checking consumers. The sync is a build-time copy, with no sibling checkout needed in CI. Roll back by restoring the matching source pin and adapter revision in each independent build.
+
+Run `bun run check`, `bun run build` and `PLAYWRIGHT_SERVER=preview bunx --no-install playwright test tests/e2e/guide.pw.ts tests/e2e/tomy-audio.pw.ts tests/e2e/tomy-move.pw.ts` from Practice. Use a separate browser test output path when retaining any local test-results files.

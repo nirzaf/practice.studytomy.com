@@ -29,6 +29,10 @@ import { useTomyPosition } from './tomy-position';
 import { useTomyVoice } from './tomy-voice';
 import type { GuideDockProps } from './guide-provider';
 import { TomyFigure } from './tomy-figure';
+import { NarrationTools, SpokenText } from '@/packages/tomy/narration';
+import { NextIdeas } from './guide-next';
+import { useClearance, useIdleTime } from '@/packages/tomy/clearance';
+import { register, expression, moods } from '@/packages/tomy/core';
 import './guide.css';
 
 const FLIGHT_MS = 700;
@@ -120,6 +124,11 @@ export default function GuideDock({
   const moveId = useId();
   const position = useTomyPosition(avatar, prefs.hidden);
   const pinned = !!position.pinned;
+  useClearance(
+    avatar,
+    pinned || prefs.hidden || !!message || position.dragging,
+  );
+  const idleMs = useIdleTime();
   const [reaction, setReaction] = useState<Reaction | null>(null);
   const lastTrick = useRef<Trick | undefined>(undefined);
   useEffect(() => {
@@ -202,6 +211,7 @@ export default function GuideDock({
     if (
       speaking ||
       !message ||
+      message.asked ||
       (message.kind !== 'praise' && message.kind !== 'greet')
     )
       return;
@@ -218,8 +228,19 @@ export default function GuideDock({
       if (event.key === 'Escape') onClose();
     };
     document.addEventListener('keydown', escape);
-    return () => document.removeEventListener('keydown', escape);
-  }, [message, onClose]);
+    const outside = (event: Event) => {
+      if (
+        event.target instanceof Node &&
+        !dockRef.current?.contains(event.target)
+      )
+        onClose();
+    };
+    document.addEventListener('focusin', outside);
+    return () => {
+      document.removeEventListener('keydown', escape);
+      document.removeEventListener('focusin', outside);
+    };
+  }, [message, onClose, dockRef]);
 
   if (prefs.hidden)
     return (
@@ -239,28 +260,48 @@ export default function GuideDock({
     position.pinned && position.pinned.dock.left < window.innerWidth / 2
       ? 1
       : (flight?.dir ?? -1);
-  const mood: GuideMood = position.dragging
-    ? 'move'
-    : cheering
-      ? 'celebrate'
-      : moving
-        ? 'move'
-        : message?.kind === 'greet'
-          ? 'wave'
-          : message?.kind === 'praise'
-            ? 'celebrate'
-            : message
-              ? message.anchored
-                ? 'point'
-                : 'talk'
-              : prefs.quiet
-                ? 'rest'
-                : 'idle';
+  const hintAction = {
+    capability: 'hint' as const,
+    label: message?.clueLabel ?? 'Hint',
+    disabled: !task || task.solved || !message?.offerClue,
+    run: onClue,
+  };
+  const guide = register(
+    {
+      platform: 'practice',
+      role: 'visitor',
+      assessment: false,
+      page: task?.support?.daily ? 'daily' : (task?.kind ?? 'landing'),
+      hintsLeft: task ? task.clues.length - task.cluesShown : 0,
+    },
+    [hintAction],
+  );
+  const state = expression({
+    talking: speaking && !voice.paused,
+    loading: voice.loading,
+    cheer: cheering,
+    help: message?.kind === 'clue',
+    mistake: !!message && task?.afterMistake,
+    question: message?.kind === 'offer-clue',
+    open: !!message,
+    idleMs,
+    quiet: prefs.quiet,
+  });
+  const mood: GuideMood =
+    position.dragging || moving
+      ? 'move'
+      : message?.kind === 'greet'
+        ? 'wave'
+        : message?.kind === 'praise'
+          ? 'celebrate'
+          : moods[state];
   const spoken = lines.join('. ');
 
   return (
     <div
       className="tg-dock"
+      data-clarity-mask="true"
+      data-expression={state}
       data-speaking={speaking}
       ref={dockRef}
       data-flying={!!flight && !pinned}
@@ -298,8 +339,9 @@ export default function GuideDock({
           mood={mood}
           dir={dir}
           still={reduced}
+          active={!reduced}
           mouth={voice.mouth}
-          speaking={speaking}
+          speaking={speaking && !voice.paused}
           reaction={reaction}
         />
         {reaction && !reduced && (
@@ -352,13 +394,23 @@ export default function GuideDock({
                 </button>
               )}
             </p>
-            <p className="tg-text">{message.text}</p>
+            <p className="tg-text">
+              <SpokenText
+                text={message.text}
+                voice={voice}
+                skip={message.title?.split(/\s+/).length ?? 0}
+              />
+            </p>
+            {(message.asked || speaking) && <NarrationTools voice={voice} />}
+            {message.asked && (
+              <NextIdeas key={message.id} support={task?.support} />
+            )}
             <div className="tg-actions">
               {message.offerClue && (
                 <button
                   type="button"
                   className="tg-button tg-primary"
-                  onClick={onClue}
+                  onClick={() => guide.select(hintAction)}
                 >
                   <Lightbulb size={18} aria-hidden="true" />
                   {message.clueLabel}

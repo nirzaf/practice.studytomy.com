@@ -541,3 +541,65 @@
     animation: none !important;
   }
 }
+
+.tg-next {
+  font-size: 0.94rem;
+  line-height: 1.45;
+  color: var(--tg-ink);
+}
+.tg-next a,
+.tg-next summary {
+  display: block;
+  cursor: pointer;
+  padding: 0.65rem 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 650;
+}
+.tg-next summary::before {
+  content: '+ ';
+  color: #a64408;
+}
+.tg-next details[open] > summary::before {
+  content: '− ';
+}
+.tg-next input {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  accent-color: var(--tg-ink);
+}
+.tg-plank {
+  display: grid;
+  grid-template-columns: 1fr 3rem;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+.tg-plank span {
+  border: 1px solid var(--tg-ink);
+  display: flex;
+}
+.tg-plank i {
+  height: 22px;
+  flex: 1;
+  border-right: 1px solid var(--tg-ink);
+}
+
+.tg-reading summary,
+.tg-reading label,
+.tg-bubble > button {
+  padding: 9px 4px;
+  cursor: pointer;
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.tg-reading label {
+  min-height: 44px;
+}
+.tg-reading select,
+.tg-reading input {
+  margin-right: 6px;
+  accent-color: #01304c;
+}

@@ -1,3 +1,4 @@
+import { useRouterState } from '@tanstack/react-router';
 import {
   Suspense,
   createContext,
@@ -41,6 +42,7 @@ import {
 
 /** What an activity tells the guide about the task on screen. */
 export interface GuideTask {
+  readonly support?: import('@/lib/guide/advice').Support;
   /** Changes whenever the learner moves to a new task. */
   readonly key: string;
   readonly kind: ActivityKind;
@@ -137,6 +139,8 @@ function isTyping(target: EventTarget | null) {
 }
 
 export function GuideProvider({ children }: { children: ReactNode }) {
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  const restricted = /^\/assessment(?:\/|$)/i.test(path);
   const tasks = useRef(new Map<string, GuideTask>());
   const [task, setTask] = useState<GuideTask | null>(null);
   const [message, setMessage] = useState<GuideMessage | null>(null);
@@ -202,7 +206,7 @@ export function GuideProvider({ children }: { children: ReactNode }) {
       const left = current.clues.length - current.cluesShown;
       if (prompt === 'praise') {
         setCheers((n) => n + 1);
-        if (!prefsRef.current.quiet)
+        if (!prefsRef.current.quiet && !prefsRef.current.hidden)
           say('praise', praiseLine(current.audience, current.key));
         return;
       }
@@ -227,6 +231,10 @@ export function GuideProvider({ children }: { children: ReactNode }) {
     return () => window.clearTimeout(timer);
   }, []);
 
+  useEffect(() => {
+    setMessage(null);
+  }, [path]);
+
   // Each change to the task goes through the rules.
   useEffect(() => {
     const result = coach(coachState.current, {
@@ -236,7 +244,7 @@ export function GuideProvider({ children }: { children: ReactNode }) {
     });
     coachState.current = result.state;
     const shown = messageRef.current;
-    if (shown && shown.taskKey && shown.taskKey !== task?.key) setMessage(null);
+    if (shown && shown.taskKey !== (task?.key ?? null)) setMessage(null);
     if (result.prompt && task) speakFor(result.prompt, task);
   }, [task, speakFor]);
 
@@ -316,7 +324,7 @@ export function GuideProvider({ children }: { children: ReactNode }) {
   }, []);
 
   // Checks once a second whether a learner might be stuck.
-  const active = !!task && !prefs.hidden;
+  const active = !restricted && !!task && !prefs.hidden;
   useEffect(() => {
     if (!active) return;
     const timer = window.setInterval(() => {
@@ -368,6 +376,18 @@ export function GuideProvider({ children }: { children: ReactNode }) {
           : nudgeLine(current),
         { offerClue: true, asked: true },
       );
+    // On a return visit replay the learner’s own last clue. Never spend
+    // another hint, advance a task or reveal a worked solution on a tap.
+    const last = current.clues[current.cluesShown - 1];
+    if (last)
+      return say('clue', last, {
+        title: clueTitle(
+          current.audience,
+          current.cluesShown,
+          current.clues.length,
+        ),
+        asked: true,
+      });
     say(
       'no-clues',
       noCluesLine(current.audience, current.action, current.kind),
@@ -379,7 +399,14 @@ export function GuideProvider({ children }: { children: ReactNode }) {
 
   const onClue = useCallback(() => {
     const current = taskRef.current;
-    if (!current || current.cluesShown >= current.clues.length) return;
+    if (
+      !current ||
+      current.solved ||
+      current.key !== messageRef.current?.taskKey ||
+      !messageRef.current.offerClue ||
+      current.cluesShown >= current.clues.length
+    )
+      return;
     const number = current.cluesShown + 1;
     const text = current.clues[current.cluesShown];
     current.showClue();
@@ -401,7 +428,7 @@ export function GuideProvider({ children }: { children: ReactNode }) {
   return (
     <ApiContext.Provider value={api}>
       {children}
-      {mounted && (
+      {mounted && !restricted && (
         <Suspense fallback={null}>
           <GuideDock
             task={task}

@@ -57,9 +57,16 @@ function Daily() {
             audience: 'older' as const,
             action: 'Hint',
             solved: !!selected && selected === q.answerId,
-            wrongStreak: 0,
+            wrongStreak: selected && selected !== q.answerId ? 1 : 0,
+            support: {
+              daily: true,
+              note:
+                selected && selected !== q.answerId
+                  ? 'Compare the explanation with your choice. Which detail changed your mind?'
+                  : 'Take one question at a time. Try recalling the main idea before opening the hint.',
+            },
             afterMistake: false,
-            clues: q.hint ? [q.hint] : [],
+            clues: !selected && q.hint ? [q.hint] : [],
             cluesShown: hint ? 1 : 0,
             showClue: () => help(true),
             anchor: panel,
@@ -67,8 +74,7 @@ function Daily() {
         : null,
     [q, ready, day, step, selected, hint],
   );
-  // A chosen answer ends the question, so Tomy stays out of the way.
-  useGuideTask(selected && selected !== q?.answerId ? null : guideTask);
+  useGuideTask(guideTask);
   return (
     <div className="play-page max-w-3xl">
       <div className="play-panel" ref={panel}>

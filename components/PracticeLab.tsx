@@ -1,5 +1,6 @@
 'use client';
 
+import { advice } from '@/lib/guide/advice';
 import { tally } from '@/lib/progress/insights';
 import type { SavedRow } from '@/lib/progress/account';
 import { Completion } from './Completion';
@@ -139,23 +140,56 @@ export function PracticeLab({
     guideQuestion && wrong.id === guideQuestion.id ? wrong.count : 0;
   const guideTask = useMemo(
     () =>
-      session && guideQuestion
+      session && session.state === 'completed'
         ? {
-            key: `${session.id}:${guideQuestion.id}`,
+            key: session.id + ':end',
             kind: 'question' as const,
             audience: 'older' as const,
-            action: 'Check Answer',
-            solved: guideSolved,
-            wrongStreak: guideWrong,
-            afterMistake: guideWrong > 0 && !guideSolved,
-            // The session records two hints at most.
-            clues: guideQuestion.hints.slice(0, 2),
-            cluesShown: Math.min(guideHints, 2),
-            showClue: () => askHint.current(),
-            anchor: questionRef,
+            action: 'Review',
+            solved: true,
+            wrongStreak: 0,
+            afterMistake: false,
+            clues: [],
+            cluesShown: 0,
+            showClue: () => {},
+            support: advice(
+              session,
+              tally(session, progressState.attempts),
+              null,
+              0,
+            ),
           }
-        : null,
-    [session, guideQuestion, guideSolved, guideWrong, guideHints],
+        : session && guideQuestion
+          ? {
+              key: `${session.id}:${guideQuestion.id}`,
+              kind: 'question' as const,
+              audience: 'older' as const,
+              action: 'Check Answer',
+              solved: guideSolved,
+              wrongStreak: guideWrong,
+              afterMistake: guideWrong > 0 && !guideSolved,
+              // The session records two hints at most.
+              clues: guideQuestion.hints.slice(0, 2),
+              cluesShown: Math.min(guideHints, 2),
+              showClue: () => askHint.current(),
+              anchor: questionRef,
+              support: advice(
+                session,
+                tally(session, progressState.attempts),
+                lastFeedback,
+                guideSolved ? 0 : guideWrong,
+              ),
+            }
+          : null,
+    [
+      session,
+      guideQuestion,
+      guideSolved,
+      guideWrong,
+      guideHints,
+      lastFeedback,
+      progressState.attempts,
+    ],
   );
   useGuideTask(guideTask);
   const sessionRef = useRef(session);
@@ -589,6 +623,7 @@ export function PracticeLab({
       ) : (
         currentQuestion && (
           <div
+            data-tomy-avoid=""
             ref={questionRef}
             className="rounded-2xl border border-slate-200 bg-white p-6 space-y-5 shadow-xs"
           >

@@ -65,3 +65,26 @@ test('when a recording is unavailable the hint remains readable and can be retri
     timeout: 10_000,
   });
 });
+
+test('Tomy can pause, resume, follow words and change speed without a model download', async ({
+  page,
+}) => {
+  const assets: string[] = [];
+  page.on('request', (r) => {
+    if (/\.onnx|tomy-worker|tomy-style|tomy-wasm/.test(r.url()))
+      assets.push(r.url());
+  });
+  await page.goto('/');
+  const dock = page.locator('.tg-dock');
+  await dock.locator('.tg-avatar').click();
+  await dock.getByRole('button', { name: 'Pause', exact: true }).click();
+  await dock.getByRole('button', { name: 'Resume', exact: true }).click();
+  await dock.getByText('Voice settings').click();
+  await dock.getByLabel('Narration speed').selectOption('0.75');
+  await dock.getByLabel(/Follow words/).check();
+  await dock.getByRole('button', { name: 'Read to me' }).click();
+  await expect(dock.locator('mark')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dock).toHaveAttribute('data-speaking', 'false');
+  expect(assets).toEqual([]);
+});

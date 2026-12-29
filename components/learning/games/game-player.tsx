@@ -215,6 +215,20 @@ function LoadedPlayer({
             cluesShown: session.hints,
             showClue: () => dispatch({ type: 'hint' }),
             anchor: controlsRef,
+            support:
+              game.id === 'plank-bridge'
+                ? { lesson: 'L17', game: 'bridge' as const }
+                : game.id === 'circuit-town'
+                  ? {
+                      game: 'circuits' as const,
+                      note: 'Trace the path back to the battery. Can you spot a gap?',
+                    }
+                  : {
+                      note:
+                        session.outcome === 'solved'
+                          ? 'Try the next level and predict the result before testing.'
+                          : undefined,
+                    },
           }
         : null,
     [
