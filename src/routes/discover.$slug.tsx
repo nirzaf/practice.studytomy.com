@@ -92,10 +92,16 @@ function DiscoveryPage() {
   return (
     <div className="play-page">
       <nav aria-label="Breadcrumb">
-        <a href="/">Explore</a> /{' '}
+        <a className="underline underline-offset-4" href="/">
+          Explore
+        </a>{' '}
+        /{' '}
         {parent && (
           <>
-            <a href={parent.path}>{parent.name}</a> /{' '}
+            <a className="underline underline-offset-4" href={parent.path}>
+              {parent.name}
+            </a>{' '}
+            /{' '}
           </>
         )}
         <span aria-current="page">{title}</span>
@@ -170,6 +176,7 @@ function DiscoveryPage() {
         </div>
       ) : (
         <section>
+          <h2 className="sr-only">Activities in this collection</h2>
           <Cards items={items} />
         </section>
       )}
