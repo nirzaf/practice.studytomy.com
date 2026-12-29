@@ -115,7 +115,7 @@ def lms_user():
     return user
 
 
-def given_name(user):
+def display_name(user):
     """Optional display data only. Never use the profile for authorization."""
     connection = HTTPConnection("portal", 80, timeout=2)
     try:
@@ -128,9 +128,10 @@ def given_name(user):
             return None
         profile = json.loads(response.read(65536))
         if isinstance(profile, dict) and profile.get("user_uuid") == user:
-            name = profile.get("first_name")
-            if isinstance(name, str) and "@" not in name:
-                return name.strip() or None
+            for field in ("first_name", "username"):
+                name = profile.get(field)
+                if isinstance(name, str) and name.strip() and "@" not in name:
+                    return name.strip()
     except (OSError, HTTPException, ValueError):
         return None
     finally:
@@ -180,7 +181,7 @@ def records():
         validate(rows)
     display = {}
     if request.method == "GET" and request.args.get("v") == "2":
-        display["givenName"] = given_name(user)
+        display["displayName"] = display_name(user)
     with psycopg.connect(host=os.getenv("PRACTICE_DB_HOST","postgres"), dbname="practice", user="practice_writer",
                          password=PASSWORD, connect_timeout=4,
                          options="-c statement_timeout=8000 -c lock_timeout=3000") as db:

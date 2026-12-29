@@ -5,7 +5,7 @@ export const login = 'https://lms.studytomy.com/login?next=%2Fpractice-return';
 export type SavedRow = ProgressRow & { updatedAt: string };
 export type Profile = {
   account?: string;
-  givenName?: string | null;
+  displayName?: string | null;
   revision: number;
   enabled: boolean;
   rows: SavedRow[];
@@ -258,7 +258,7 @@ export function sync(action: Action = 'read', rows: ProgressRow[] = []) {
       if (action === 'import' && offer()?.rows.length) remove(transferKey);
       const saving = action === 'enable' || active;
       remember(key, { account: saved.account, device, saving });
-      publish({ ...saved, givenName: profile.givenName, enabled: saving });
+      publish({ ...saved, displayName: profile.displayName, enabled: saving });
       if (action === 'enable') {
         tab.clear();
         location.reload();

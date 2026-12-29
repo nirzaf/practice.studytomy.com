@@ -146,7 +146,7 @@ export function PlayNav() {
           {p.account ? (
             <details>
               <summary>
-                ★ {p.xp} XP · <bdi>{p.givenName?.trim() || 'Account'}</bdi>
+                ★ {p.xp} XP · <bdi>{p.displayName?.trim() || 'Account'}</bdi>
               </summary>
               <div>
                 <a href="/progress">My dashboard</a>

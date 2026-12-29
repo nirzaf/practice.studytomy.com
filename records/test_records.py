@@ -10,7 +10,7 @@ from app import app, ORIGIN, LMS
 class RecordTests(unittest.TestCase):
     @patch("app.psycopg.connect")
     @patch("app.HTTPConnection")
-    def test_given_name(self, connection, connect):
+    def test_display_name(self, connection, connect):
         client = app.test_client()
         client.set_cookie("LH_access", "x" * 24, domain=LMS)
         headers = {"Origin": ORIGIN, "X-Practice": str(uuid.uuid4())}
@@ -18,19 +18,22 @@ class RecordTests(unittest.TestCase):
         response = connection.return_value.getresponse.return_value
         response.status = 200
         identity = b'{"user_uuid":"one","is_api_token":false}'
-        for owner, name, expected in [
-            ("one", "  Ana María ", "Ana María"),
-            ("two", "Someone", None),
-            ("one", " ", None),
-            ("one", "person@example.org", None),
-            ("one", None, None),
+        for owner, name, username, expected in [
+            ("one", "  Ana María ", "learner", "Ana María"),
+            ("one", "", "learner", "learner"),
+            ("one", " ", " learner ", "learner"),
+            ("two", "Someone", "other", None),
+            ("one", " ", "", None),
+            ("one", "person@example.org", "person@example.org", None),
+            ("one", None, "learner", None),
         ]:
-            profile = json.dumps(dict(user_uuid=owner, first_name=name)).encode()
-            response.read.side_effect = [identity, profile if name else TimeoutError()]
+            profile = json.dumps(dict(user_uuid=owner, first_name=name, username=username)).encode()
+            response.read.side_effect = [identity, profile if name is not None else TimeoutError()]
             result = client.get("/api/practice/records?v=2", base_url="https://" + LMS, headers=headers)
             self.assertEqual(result.status_code, 200)
-            self.assertEqual(result.json["givenName"], expected)
+            self.assertEqual(result.json["displayName"], expected)
             self.assertNotIn("user_uuid", result.json)
+            self.assertNotIn("username", result.json)
             self.assertIn("no-store", result.headers["Cache-Control"])
 
     def test_lms_required_and_isolated(self):
@@ -91,7 +94,7 @@ class RecordTests(unittest.TestCase):
         client=app.test_client()
         headers={"Origin":ORIGIN,"X-Practice":str(uuid.uuid4())}
         kw=dict(base_url="https://"+LMS,headers=headers)
-        with patch("app.lms_user", return_value="test_"+str(uuid.uuid4())), patch("app.given_name", return_value="Ana"):
+        with patch("app.lms_user", return_value="test_"+str(uuid.uuid4())), patch("app.display_name", return_value="Ana"):
             headers["X-Practice-Account"]=client.get(path,**kw).json["account"]
             def put(revision,rows,enable=False):
                 return client.put(path,json=dict(revision=revision,enable=enable,rows=rows),**kw)
