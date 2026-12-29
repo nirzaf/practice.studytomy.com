@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { test } from 'bun:test';
 import { curriculumManifest, validateCurriculumManifest } from './manifest';
 import { unitLoaders } from './registry';
 import { validateLessonDefinition, validatePrerequisiteDag } from './validate';

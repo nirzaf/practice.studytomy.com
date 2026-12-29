@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import { test } from 'bun:test';
 
 import { createAudioEngine, parseRetryAfterMs } from './audio-engine';
 import type { LearnerPreferences, LessonDefinition } from './curriculum/types';

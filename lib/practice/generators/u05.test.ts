@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { test } from 'bun:test';
 import { registerGenerators } from '../registry';
 import { validateQuestion } from '../validate';
 import { validateLessonDefinition } from '../../curriculum/validate';
@@ -24,7 +24,6 @@ registerGenerators(ALL_GENS);
 
 test(
   'U05-U08 generators pass fixtures and 100 deterministic seeds across demands',
-  { timeout: 30_000 },
   () => {
     for (const gen of ALL_GENS) {
       assert.ok(gen.fixtures.length >= 2);
@@ -48,6 +47,7 @@ test(
       }
     }
   },
+  { timeout: 30_000 },
 );
 
 test('U05-U08 lessons validate structurally with registered generators', () => {

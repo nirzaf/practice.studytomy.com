@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { test } from 'bun:test';
 import { makeCatalogue } from './catalogue';
 import { buildLearningNavigation, resolveLessonAddress } from './navigation';
 import { validateScienceCatalogue } from './science-validator';

@@ -20,7 +20,7 @@ Source files are under `content/lesson-media/<lesson-id>/`. Each storyboard refe
 
 ```sh
 bunx --no-install playwright install chromium
-node scripts/render-sample-lessons.mjs
+bun scripts/render-sample-lessons.mjs
 ```
 
 Pass one or more lesson IDs to render only those lessons. The tool takes voice timings from the rendered audio, pads each scene to a video frame boundary, writes the four assets under `public/learning/`, and updates timestamps in the lesson JSON. The sample media should be reviewed for narration and captions before production use. The plant-adaptations release uses the local macOS Daniel UK demonstration voice. Re-rendering with another voice, including the default Flite voice, regenerates timings for all media from the same script. Do not reuse narration cue timings with a different recording.
