@@ -193,3 +193,22 @@ ol.ls-game-list {
   place-items: center;
   margin: 0;
 }
+.ls-game-3d-canvas {
+  inline-size: 100%;
+  aspect-ratio: 480 / 260;
+  border-radius: var(--ls-radius, 12px);
+  overflow: hidden;
+  background: #e6f0f2;
+  touch-action: none;
+  cursor: grab;
+}
+.ls-game-3d-canvas:active {
+  cursor: grabbing;
+}
+.ls-game-3d-canvas:focus-visible {
+  outline: 3px solid var(--ls-ink);
+  outline-offset: 2px;
+}
+.ls-game-3d[data-ready='false'] .ls-game-3d-canvas {
+  opacity: 0.4;
+}
