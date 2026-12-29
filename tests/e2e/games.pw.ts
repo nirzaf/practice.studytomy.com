@@ -117,15 +117,17 @@ async function arrange(
   for (const control of game.controls(level, level.start)) {
     const value = setup[control.key];
     if (control.kind === 'range') {
-      await viewer
-        .getByRole('slider', { name: control.label })
-        .fill(String(value));
+      const slider = viewer.getByRole('slider', { name: control.label });
+      await slider.fill(String(value));
+      await expect(slider).toHaveValue(String(value));
     } else {
       const option = control.options.find((item) => item.value === value);
-      await viewer
+      if (!option) throw new Error(`No option for ${control.label}: ${value}`);
+      const button = viewer
         .getByRole('group', { name: control.label, exact: true })
-        .getByRole('button', { name: option?.label, exact: true })
-        .click();
+        .getByRole('button', { name: option.label, exact: true });
+      await button.click();
+      await expect(button).toHaveAttribute('aria-pressed', 'true');
     }
   }
 }
@@ -137,6 +139,9 @@ for (const [id, path, width] of lessons) {
   }) => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
+    // Focusing each level heading starts a smooth scroll. Keep the controls
+    // still while Playwright moves from the heading to the answers below it.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width, height: 960 });
     const viewer = await open(page, path);
     const accessible = async () => {
