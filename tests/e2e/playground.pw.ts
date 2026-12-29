@@ -98,11 +98,13 @@ test('search understands years, spelling slips and filters that can be removed',
   await expect(page.locator('.activity').first()).toBeVisible();
 
   await page.goto('/?q=plants&year=Year%201');
+  await expect(box).toBeEnabled();
   const chip = page.getByRole('button', { name: 'Remove filter Year: Year 1' });
   await expect(chip).toBeVisible();
   await expect(
     page.locator('.activity').filter({ hasText: 'Year 4' }),
   ).toHaveCount(0);
+  await expect(chip).toBeEnabled();
   await chip.click();
   await expect(chip).toHaveCount(0);
   await expect(page).not.toHaveURL(/year=/);

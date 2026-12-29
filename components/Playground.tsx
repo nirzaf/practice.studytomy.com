@@ -402,6 +402,7 @@ export function Playground({
                     aria-label={
                       'Remove filter ' + fieldLabels[k] + ': ' + filters[k]
                     }
+                    disabled={!ready}
                     onClick={() => change({ ...filters, [k]: undefined })}
                   >
                     {fieldLabels[k]}: {filters[k]}{' '}
@@ -418,6 +419,7 @@ export function Playground({
                   Did you mean{' '}
                   <button
                     className="play-link"
+                    disabled={!ready}
                     onClick={() => change({ ...filters, q: fixed })}
                   >
                     {fixed}
@@ -541,7 +543,7 @@ export function Playground({
                 <h3>Courses</h3>
                 <div className="play-actions">
                   <a href="/learn">Learning library</a>
-                  <a href="/curriculum">Year 5 Maths curriculum</a>
+                  <a href="/curriculum">Year 5 Maths Learning Studio</a>
                 </div>
               </nav>
             </div>
