@@ -22,6 +22,8 @@
     "typecheck": "bun --bun tsc --noEmit",
     "test": "bun test",
     "test:e2e": "playwright test",
+    "test:e2e:built": "bun run build && PLAYWRIGHT_SERVER=preview playwright test",
+    "check": "bun run curriculum:generate && bun run curriculum:check && bun test && bun run typecheck && bun run lint && bun run format:check",
     "lint": "bun --bun eslint .",
     "format:check": "bun --bun prettier --check \"{components,hooks,lib,scripts,tests,src}/**/*.{ts,tsx,css}\" \"*.{ts,tsx,js,mjs,cjs,json,md,yml,yaml}\" \"docs/**/*.md\" .prettierrc.json",
     "clean": "rm -rf .output .tanstack .vite",
