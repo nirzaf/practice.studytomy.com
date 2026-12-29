@@ -273,8 +273,8 @@ export const skykeepers: GameDefinition = {
           'Think of your own shadow early in the morning and at midday. When is it longest?',
       },
       { target: 34.6 },
-      { angle: 60, height: 30 },
-      { angle: 30, height: 20 },
+      { angle: 60, height: '30' },
+      { angle: 30, height: '20' },
     ),
     sundial(
       {
@@ -383,8 +383,8 @@ export const skykeepers: GameDefinition = {
         support: 'Is the midday Sun high or low in the sky?',
       },
       { target: 11.5 },
-      { angle: 30, height: 10 },
-      { angle: 60, height: 20 },
+      { angle: 30, height: '10' },
+      { angle: 60, height: '20' },
     ),
   ],
   bonus: models(

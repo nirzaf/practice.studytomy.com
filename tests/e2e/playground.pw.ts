@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { GAME_IDS } from '../../lib/games/ids';
 test('public discovery combines filters and plays a game with no login', async ({
   page,
 }) => {
@@ -14,7 +15,9 @@ test('public discovery combines filters and plays a game with no login', async (
   await box.press('Escape');
   await expect(page.locator('.activity').first()).toBeVisible();
   await page.goto('/discover/type-game');
-  await expect(page.getByRole('link', { name: 'Play now' })).toHaveCount(18);
+  await expect(page.getByRole('link', { name: 'Play now' })).toHaveCount(
+    GAME_IDS.length,
+  );
   await page.getByRole('link', { name: 'Play now' }).first().click();
   await expect(
     page.getByRole('button', { name: 'Play', exact: true }),

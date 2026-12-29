@@ -63,6 +63,24 @@ for (const game of all) {
         Object.keys(level.start).sort(),
         `${level.id} controls`,
       );
+      // The browser can only press options that exist, value for value.
+      for (const control of controls)
+        for (const setup of [level.start, level.solution]) {
+          const value = setup[control.key];
+          if (control.kind === 'choice')
+            assert.ok(
+              control.options.some((option) => option.value === value),
+              `${level.id} ${control.key}: ${String(value)}`,
+            );
+          else
+            assert.ok(
+              typeof value === 'number' &&
+                value >= control.min &&
+                value <= control.max &&
+                (value - control.min) % control.step === 0,
+              `${level.id} ${control.key}: ${String(value)}`,
+            );
+        }
       assert.deepEqual(game.evaluate(level, level.solution), { ok: true });
       assert.equal(game.evaluate(level, level.start).ok, false, level.id);
       const setups = everySetup(game, level);
