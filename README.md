@@ -93,6 +93,19 @@ TTS_PREWARM_KEY="<operator-secret>" \
 bun run tts:prewarm --execute --max-cues 887 --concurrency 3
 ```
 
+### Tomy's voice
+
+Tomy plays short, same-origin MP3s in Kokoro's British English `bf_emma` voice at 0.90× speed. The browser fetches only the lines being spoken. A hint with new numbers or an unavailable recording can use a local English device voice. Mute turns off automatic speech in this browser. **Read to me** still plays the current message.
+
+To update Tomy's recordings, install `uv` and `ffmpeg`. Keep `kokoro-v1.0.int8.onnx` and `voices-v1.0.bin` from the [Kokoro ONNX model release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) together outside the repository.
+
+```sh
+bun run tomy:record /path/to/model-files
+bun test lib/guide
+```
+
+The script records missing lines from `scripts/tomy-lines.ts` and updates `lib/guide/clips.generated.ts`. Include the index and matching files in `public/audio/tomy/` with dialogue changes. If only the pronunciation changes, remove the affected MP3 before regenerating it. Building and running the site requires no voice model.
+
 ## Build and Verify
 
 ```sh

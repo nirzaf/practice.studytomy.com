@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { trickPose, type Reaction } from '@/lib/guide/reaction';
 import { easePose, poseAt, type GuideMood } from '@/lib/guide/pose';
 import { createTomyRenderer } from './tomy-gl';
 import { TomySvg } from './tomy-svg';
@@ -16,17 +17,23 @@ export function TomyFigure({
   mood,
   dir,
   still,
+  mouth,
+  speaking,
+  reaction,
 }: {
   mood: GuideMood;
   dir: -1 | 1;
   still: boolean;
+  mouth: () => number | null;
+  speaking: boolean;
+  reaction: Reaction | null;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [flat, setFlat] = useState(false);
   const [ready, setReady] = useState(false);
-  const wanted = useRef({ mood, dir, still });
+  const wanted = useRef({ mood, dir, still, mouth, speaking, reaction });
   const redraw = useRef<() => void>(() => {});
-  wanted.current = { mood, dir, still };
+  wanted.current = { mood, dir, still, mouth, speaking, reaction };
 
   useEffect(() => {
     const element = canvas.current;
@@ -42,17 +49,27 @@ export function TomyFigure({
     let lastDraw = 0;
     let slow = 0;
     const draw = (now: number) => {
-      const { mood, dir, still } = wanted.current;
+      const { mood, dir, still, mouth, speaking, reaction } = wanted.current;
       const target = poseAt(mood, now / 1_000, { dir, still });
       pose = still ? target : easePose(pose, target, (now - last) / 1_000);
-      renderer.draw(pose);
+      // Match the recording's actual loudness, including pauses between words.
+      if (!still) {
+        const level = speaking ? mouth() : 0;
+        if (level !== null && (speaking || mood !== 'celebrate'))
+          pose = { ...pose, mouth: level };
+      }
+      renderer.draw(!still && reaction ? trickPose(pose, reaction, now) : pose);
       lastDraw = now;
     };
     const loop = (now: number) => {
       frame = 0;
       const gap = now - last;
       if (wanted.current.still) return;
-      if (!CALM.includes(wanted.current.mood) || now - lastDraw > 30) {
+      if (
+        wanted.current.reaction ||
+        !CALM.includes(wanted.current.mood) ||
+        now - lastDraw > 30
+      ) {
         draw(now);
         // Count long gaps between frames; many in a row means a slow device.
         slow = gap > SLOW_FRAME_MS ? slow + 1 : Math.max(0, slow - 1);

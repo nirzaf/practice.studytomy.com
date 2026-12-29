@@ -71,14 +71,14 @@ export function noCluesLine(
     : `You’ve seen all my clues for this one. Try a new idea, then ${then}.`;
 }
 
-const praise: Readonly<Record<Audience, readonly string[]>> = {
+export const praiseLines: Readonly<Record<Audience, readonly string[]>> = {
   young: ['Yay! You did it!', 'Well done!', 'Super job!'],
   older: ['You worked it out!', 'Great thinking!', 'Brilliant testing!'],
 };
 
 /** Picks a stable line for a task, so the same level praises the same way. */
 export function praiseLine(audience: Audience, key: string) {
-  const lines = praise[audience];
+  const lines = praiseLines[audience];
   let hash = 0;
   for (const char of key) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
   return lines[hash % lines.length];

@@ -1,8 +1,32 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import { Bell, BellOff, Eye, Lightbulb, Volume2, X } from 'lucide-react';
+import {
+  useEffect,
+  useEffectEvent,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
+import {
+  Bell,
+  BellOff,
+  Eye,
+  Lightbulb,
+  RotateCcw,
+  Square,
+  Volume2,
+  VolumeX,
+  X,
+} from 'lucide-react';
 import { GUIDE_NAME, buttonLabels } from '@/lib/guide/copy';
 import type { GuideMood } from '@/lib/guide/pose';
-import { useLocalSpeech } from '../learning/local-speech';
+import {
+  pickTrick,
+  TRICK_MS,
+  type Reaction,
+  type Trick,
+} from '@/lib/guide/reaction';
+import { useTomyPosition } from './tomy-position';
+import { useTomyVoice } from './tomy-voice';
 import type { GuideDockProps } from './guide-provider';
 import { TomyFigure } from './tomy-figure';
 import './guide.css';
@@ -93,8 +117,23 @@ export default function GuideDock({
   const reduced = useReducedMotion();
   const avatar = useRef<HTMLButtonElement>(null);
   const bubbleId = useId();
-  const speech = useLocalSpeech();
-  const { stop } = speech;
+  const moveId = useId();
+  const position = useTomyPosition(avatar, prefs.hidden);
+  const pinned = !!position.pinned;
+  const [reaction, setReaction] = useState<Reaction | null>(null);
+  const lastTrick = useRef<Trick | undefined>(undefined);
+  useEffect(() => {
+    if (!reaction) return;
+    const timer = window.setTimeout(() => setReaction(null), TRICK_MS);
+    return () => window.clearTimeout(timer);
+  }, [reaction]);
+  const voice = useTomyVoice(!prefs.muted && !prefs.hidden);
+  const { speaking, stop } = voice;
+  const lines = message
+    ? message.title
+      ? [message.title, message.text]
+      : [message.text]
+    : [];
   const [flight, setFlight] = useState<Flight | null>(null);
   const [moving, setMoving] = useState(false);
   const [cheering, setCheering] = useState(false);
@@ -111,13 +150,14 @@ export default function GuideDock({
   }, [cheers]);
 
   // Flies up beside the activity to point at it, then comes home.
-  const anchor = message?.anchored ? task?.anchor?.current : null;
+  const anchor = !pinned && message?.anchored ? task?.anchor?.current : null;
   const bubble = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const button = avatar.current;
     const dock = dockRef.current;
     if (!anchor || !button || !dock || reduced) {
       setFlight(null);
+      setMoving(false);
       return;
     }
     const target = flightTarget(anchor, dock, button, bubble.current);
@@ -140,9 +180,37 @@ export default function GuideDock({
     };
   }, [flight]);
 
+  // Auto-read each new message once, even if the device voice list changes.
+  const readMessage = useEffectEvent(() => {
+    if (message && !prefs.muted && !prefs.hidden && !document.hidden)
+      voice.sayUnprompted(lines, message.asked);
+  });
   useEffect(() => {
-    if (!message) stop();
-  }, [message, stop]);
+    readMessage();
+    const hide = () => {
+      if (document.hidden) stop();
+    };
+    document.addEventListener('visibilitychange', hide);
+    return () => {
+      document.removeEventListener('visibilitychange', hide);
+      stop();
+    };
+  }, [message?.id, prefs.muted, prefs.hidden, stop]);
+
+  // Keep greetings and cheers open during a replay.
+  useEffect(() => {
+    if (
+      speaking ||
+      !message ||
+      (message.kind !== 'praise' && message.kind !== 'greet')
+    )
+      return;
+    const timer = window.setTimeout(
+      onClose,
+      message.kind === 'praise' ? 4_000 : 9_000,
+    );
+    return () => window.clearTimeout(timer);
+  }, [message, speaking, onClose]);
 
   useEffect(() => {
     if (!message) return;
@@ -167,35 +235,42 @@ export default function GuideDock({
       </div>
     );
 
-  const dir: -1 | 1 = flight?.dir ?? -1;
-  const mood: GuideMood = cheering
-    ? 'celebrate'
-    : moving
-      ? 'move'
-      : message?.kind === 'greet'
-        ? 'wave'
-        : message?.kind === 'praise'
-          ? 'celebrate'
-          : message
-            ? message.anchored
-              ? 'point'
-              : 'talk'
-            : prefs.quiet
-              ? 'rest'
-              : 'idle';
-  const spoken = message
-    ? [message.title, message.text].filter(Boolean).join('. ')
-    : '';
+  const dir: -1 | 1 =
+    position.pinned && position.pinned.dock.left < window.innerWidth / 2
+      ? 1
+      : (flight?.dir ?? -1);
+  const mood: GuideMood = position.dragging
+    ? 'move'
+    : cheering
+      ? 'celebrate'
+      : moving
+        ? 'move'
+        : message?.kind === 'greet'
+          ? 'wave'
+          : message?.kind === 'praise'
+            ? 'celebrate'
+            : message
+              ? message.anchored
+                ? 'point'
+                : 'talk'
+              : prefs.quiet
+                ? 'rest'
+                : 'idle';
+  const spoken = lines.join('. ');
 
   return (
     <div
       className="tg-dock"
+      data-speaking={speaking}
       ref={dockRef}
-      data-flying={!!flight}
+      data-flying={!!flight && !pinned}
+      data-pinned={pinned}
+      data-dragging={position.dragging}
       style={
-        flight
+        position.pinned?.dock ??
+        (flight
           ? { transform: `translate(${flight.x}px, ${flight.y}px)` }
-          : undefined
+          : undefined)
       }
     >
       <button
@@ -205,11 +280,42 @@ export default function GuideDock({
         aria-label={`${GUIDE_NAME}, your helper: ask for help`}
         aria-expanded={!!message}
         aria-controls={bubbleId}
-        onClick={onTap}
+        aria-describedby={moveId}
+        title="Tap for a trick and help, or drag to move Tomy"
+        data-trick={!reduced ? reaction?.trick : undefined}
+        style={{ animationDuration: TRICK_MS + 'ms' }}
+        {...position.controls}
+        onClick={(event) => {
+          if (event.detail && position.wasDragged()) return;
+          const trick = pickTrick(lastTrick.current);
+          lastTrick.current = trick;
+          if (!reduced) setReaction({ trick, start: performance.now() });
+          voice.react(trick);
+          onTap();
+        }}
       >
-        <TomyFigure mood={mood} dir={dir} still={reduced} />
+        <TomyFigure
+          mood={mood}
+          dir={dir}
+          still={reduced}
+          mouth={voice.mouth}
+          speaking={speaking}
+          reaction={reaction}
+        />
+        {reaction && !reduced && (
+          <span className="tg-sparks" aria-hidden="true" key={reaction.trick}>
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
+        )}
       </button>
+      <span className="sr-only" id={moveId}>
+        Drag or use the arrow keys to move Tomy. Press Home to reset.
+      </span>
       <div
+        style={position.pinned?.bubble}
         ref={bubble}
         id={bubbleId}
         className="tg-bubble"
@@ -221,6 +327,30 @@ export default function GuideDock({
             <p className="tg-name">
               {GUIDE_NAME}
               {message.title && <span>{message.title}</span>}
+              <button
+                type="button"
+                className="tg-link tg-voice"
+                aria-label={prefs.muted ? 'Unmute Tomy' : 'Mute Tomy'}
+                onClick={() => onPrefs({ ...prefs, muted: !prefs.muted })}
+              >
+                {prefs.muted ? (
+                  <VolumeX size={18} aria-hidden="true" />
+                ) : (
+                  <Volume2 size={18} aria-hidden="true" />
+                )}
+                {prefs.muted ? 'Unmute' : 'Mute'}
+              </button>
+              {pinned && (
+                <button
+                  type="button"
+                  className="tg-link tg-reset"
+                  onClick={position.reset}
+                  aria-label="Reset position"
+                  title="Reset position"
+                >
+                  <RotateCcw size={17} aria-hidden="true" />
+                </button>
+              )}
             </p>
             <p className="tg-text">{message.text}</p>
             <div className="tg-actions">
@@ -234,23 +364,20 @@ export default function GuideDock({
                   {message.clueLabel}
                 </button>
               )}
-              {speech.available && (
+              {voice.available(lines) && (
                 <button
                   type="button"
-                  className="tg-button"
-                  onClick={() =>
-                    speech.speaking
-                      ? stop()
-                      : speech.speak(
-                          spoken,
-                          0.95,
-                          () => {},
-                          () => {},
-                        )
+                  className={
+                    message.offerClue ? 'tg-button' : 'tg-button tg-primary'
                   }
+                  onClick={() => (speaking ? stop() : voice.say(lines))}
                 >
-                  <Volume2 size={18} aria-hidden="true" />
-                  {speech.speaking ? 'Stop' : labels.read}
+                  {speaking ? (
+                    <Square size={14} fill="currentColor" aria-hidden="true" />
+                  ) : (
+                    <Volume2 size={18} aria-hidden="true" />
+                  )}
+                  {speaking ? 'Stop' : labels.read}
                 </button>
               )}
               <button

@@ -336,17 +336,6 @@ export function GuideProvider({ children }: { children: ReactNode }) {
     return () => window.clearInterval(timer);
   }, [active, speakFor]);
 
-  // Short messages close themselves.
-  useEffect(() => {
-    if (!message || (message.kind !== 'praise' && message.kind !== 'greet'))
-      return;
-    const timer = window.setTimeout(
-      () => setMessage((now) => (now?.id === message.id ? null : now)),
-      message.kind === 'praise' ? 4_000 : 9_000,
-    );
-    return () => window.clearTimeout(timer);
-  }, [message]);
-
   const onClose = useCallback(() => {
     const shown = messageRef.current;
     // Closing a nudge or an offer means "not now"; a hello or a cheer doesn't.

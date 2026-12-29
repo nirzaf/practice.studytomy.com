@@ -176,14 +176,22 @@ test('the guide settings survive bad storage', () => {
   assert.deepEqual(decodePrefs('{"quiet":true,"hidden":"yes"}'), {
     quiet: true,
     hidden: false,
+    muted: false,
   });
   const memory = new Map<string, string>();
   const storage = {
     getItem: (key: string) => memory.get(key) ?? null,
     setItem: (key: string, value: string) => void memory.set(key, value),
   };
-  assert.equal(storePrefs(storage, { quiet: false, hidden: true }), true);
-  assert.deepEqual(loadPrefs(storage), { quiet: false, hidden: true });
+  assert.equal(
+    storePrefs(storage, { quiet: false, hidden: true, muted: true }),
+    true,
+  );
+  assert.deepEqual(loadPrefs(storage), {
+    quiet: false,
+    hidden: true,
+    muted: true,
+  });
   const broken = {
     getItem: () => {
       throw new Error('blocked');

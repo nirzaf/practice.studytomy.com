@@ -17,6 +17,7 @@
     "learning:check": "bun run scripts/validate-iprimary-content.ts && bun scripts/build-daily.ts --check",
     "practice:coverage": "bun run scripts/build-practice-interaction-matrix.ts",
     "games:specs": "bun run scripts/build-game-specs.ts && bunx --no-install prettier --write docs/games",
+    "tomy:record": "uv run --script scripts/record-tomy.py",
     "tts:prewarm": "bun run scripts/prewarm-tts.ts",
     "typecheck": "bun --bun tsc --noEmit",
     "test": "bun test",

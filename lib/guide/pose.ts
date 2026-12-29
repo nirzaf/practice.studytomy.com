@@ -16,6 +16,7 @@ export interface Pose {
   readonly armL: number;
   readonly armR: number;
   readonly blink: number;
+  readonly wink: number;
   readonly mouth: number;
   readonly lookX: number;
   readonly lookY: number;
@@ -30,6 +31,7 @@ export const restingPose: Pose = {
   armL: 0.42,
   armR: 0.42,
   blink: 1,
+  wink: 0,
   mouth: 0,
   lookX: 0,
   lookY: 0,
@@ -66,7 +68,7 @@ export function poseAt(
   const breathe = Math.sin(t * 2.2);
   const base: Pose = {
     ...restingPose,
-    yaw: 0.22 * sway,
+    yaw: 0.14 * sway,
     bob: 0.035 * breathe,
     armL: 0.42 + 0.06 * breathe,
     armR: 0.42 - 0.06 * breathe,
@@ -97,7 +99,7 @@ export function poseAt(
     case 'point':
       return {
         ...base,
-        yaw: 0.55 * dir,
+        yaw: 0.38 * dir,
         armL: dir < 0 ? 1.55 + 0.08 * Math.sin(t * 6) : 0.5,
         armR: dir > 0 ? 1.55 + 0.08 * Math.sin(t * 6) : 0.5,
         mouth: speaking(t),
@@ -107,7 +109,7 @@ export function poseAt(
     case 'move':
       return {
         ...base,
-        yaw: 0.7 * dir,
+        yaw: 0.45 * dir,
         lean: -0.22 * dir,
         bob: 0.06 + 0.05 * Math.abs(Math.sin(t * 9)),
         squash: 1 + 0.05 * Math.sin(t * 18),
@@ -121,7 +123,7 @@ export function poseAt(
         ...base,
         yaw: 0.35 * Math.sin(t * 3),
         bob: 0.12 * hop,
-        squash: 1 + 0.08 * (hop - 0.5),
+        squash: 1 + 0.055 * (hop - 0.75),
         armL: 2.05 + 0.25 * Math.sin(t * 12),
         armR: 2.05 + 0.25 * Math.sin(t * 12 + 1.5),
         mouth: 0.8,
@@ -154,7 +156,7 @@ function stillPose(mood: GuideMood, dir: -1 | 1): Pose {
     case 'move':
       return {
         ...restingPose,
-        yaw: 0.55 * dir,
+        yaw: 0.38 * dir,
         armL: dir < 0 ? 1.55 : 0.5,
         armR: dir > 0 ? 1.55 : 0.5,
         mouth: 0.35,

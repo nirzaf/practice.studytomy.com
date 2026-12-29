@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { chooseLocalEnglishVoice } from '@/lib/iprimary/viewer';
 
+/** Sent when a page starts reading aloud, so Tomy can stop talking. */
+export const READING_EVENT = 'studytomy:reading';
+
 export function useLocalSpeech() {
   const [voice, setVoice] = useState<SpeechSynthesisVoice>();
   const [speaking, setSpeaking] = useState(false);
@@ -40,6 +43,7 @@ export function useLocalSpeech() {
       return;
     }
     stop();
+    window.dispatchEvent(new Event(READING_EVENT));
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.voice = voice;
     utterance.lang = voice.lang;

@@ -1,0 +1,99 @@
+/**
+ * Every fixed line Tomy can say, for recording and for the tests. Practice
+ * Lab hints that change with the question's numbers are left out: Tomy
+ * reads those with the device's own voice.
+ *
+ * Run on its own, it prints what scripts/record-tomy.py should record.
+ */
+import { pathToFileURL } from 'node:url';
+import { games } from '../lib/games';
+import {
+  audienceForGame,
+  clueTitle,
+  greetLine,
+  idleHelpLine,
+  noCluesLine,
+  nudgeLine,
+  offerClueLine,
+  praiseLines,
+  type ActivityKind,
+  type Audience,
+} from '../lib/guide/copy';
+import { clipName, spokenForm } from '../lib/guide/voice';
+import {
+  ensureAllGenerators,
+  getRegisteredGenerators,
+} from '../lib/practice/registry';
+import { learningRepository } from '../src/server/learning-catalogue.server';
+
+const AUDIENCES: readonly Audience[] = ['young', 'older'];
+const DEMANDS = ['fluency', 'application', 'reasoning'] as const;
+const SAMPLES = 12;
+
+/** Hints that are fixed, or that come up often. */
+async function fixedPracticeHints() {
+  await ensureAllGenerators();
+  const lines: string[] = [];
+  for (const generator of getRegisteredGenerators()) {
+    const seen = new Map<string, number>();
+    for (let index = 0; index < SAMPLES; index += 1) {
+      const { hints } = generator.generate({
+        seed: 1,
+        index,
+        mode: 'guided',
+        difficulty: 'standard',
+        demand: DEMANDS[index % DEMANDS.length],
+        contentVersion: 'tomy',
+      });
+      for (const hint of hints) seen.set(hint, (seen.get(hint) ?? 0) + 1);
+    }
+    for (const [hint, count] of seen)
+      if (count >= SAMPLES / 4) lines.push(hint);
+  }
+  return lines;
+}
+
+export async function tomyLines(): Promise<readonly string[]> {
+  const lines = new Set<string>([idleHelpLine]);
+  const add = (audience: Audience, kind: ActivityKind, action: string) => {
+    for (const afterMistake of [false, true])
+      lines.add(nudgeLine({ audience, kind, action, afterMistake }));
+    lines.add(noCluesLine(audience, action, kind));
+  };
+  for (const audience of AUDIENCES) {
+    lines.add(greetLine(audience));
+    for (const stuck of [false, true])
+      lines.add(offerClueLine(audience, stuck));
+    for (const line of praiseLines[audience]) lines.add(line);
+  }
+  for (const audience of AUDIENCES) add(audience, 'question', '');
+  for (const total of [1, 2, 3])
+    for (let number = 1; number <= total; number += 1)
+      for (const audience of AUDIENCES)
+        lines.add(clueTitle(audience, number, total));
+  for (const game of Object.values(games)) {
+    add(audienceForGame(game.id), 'game', game.testLabel);
+    for (const level of game.levels)
+      for (const hint of level.hints) lines.add(hint);
+  }
+  const catalogue = await learningRepository.load();
+  for (const { lesson, gradeLevel } of catalogue.allLessons())
+    if (gradeLevel !== 1)
+      for (const block of lesson.blocks)
+        if (block.kind === 'practice')
+          for (const question of block.questions)
+            if (question.kind === 'multiple_choice' && question.hint)
+              lines.add(question.hint);
+  for (const hint of await fixedPracticeHints()) lines.add(hint);
+  return [...lines];
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  console.log(
+    JSON.stringify(
+      (await tomyLines()).map((line) => ({
+        clip: clipName(line),
+        say: spokenForm(line),
+      })),
+    ),
+  );
