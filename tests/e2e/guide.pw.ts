@@ -4,10 +4,10 @@ import { games } from '../../lib/games';
 import { GUIDE_TIMING } from '../../lib/guide/coach';
 import type { GameDefinition, Level, Setup } from '../../lib/games/types';
 
-const circuits =
-  'year-4/science/electricity-circuits/y4-edexcel-electricity-circuits';
-const bridge = 'year-4/maths/fractions/y4-compare-fractions';
-const parade = 'year-1/science/pushes-pulls/y1-toy-parade';
+// Each game has its own page at /games/<id>.
+const circuits = 'circuit-town';
+const bridge = 'plank-bridge';
+const parade = 'toy-parade';
 
 /** Long enough for Tomy to decide a learner is stuck. */
 const stuck = GUIDE_TIMING.nudgeAfterMs + 2_000;
@@ -16,8 +16,8 @@ const tomy = (page: Page) =>
   page.getByRole('button', { name: 'Tomy, your helper: ask for help' });
 const bubble = (page: Page) => page.locator('.tg-bubble');
 
-async function play(page: Page, path: string) {
-  await page.goto(`/learn/${path}`);
+async function play(page: Page, gameId: string) {
+  await page.goto(`/games/${gameId}`);
   await expect(page.locator('[data-learning-ready]')).toBeVisible();
   const viewer = page.getByRole('region', { name: 'Lesson viewer' });
   await viewer.getByRole('button', { name: 'Play', exact: true }).click();
