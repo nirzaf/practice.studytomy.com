@@ -1,0 +1,155 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Locator, type Page } from '@playwright/test';
+import { games } from '../../lib/games';
+import { levelById } from '../../lib/games/engine';
+import type { GameId } from '../../lib/games/ids';
+import type { GameDefinition, Level, Setup } from '../../lib/games/types';
+
+const lessons: readonly (readonly [GameId, string, number])[] = [
+  ['plank-bridge', 'year-4/maths/fractions/y4-compare-fractions', 320],
+  ['droplet-journey', 'year-4/science/states-of-matter/y4-water-states', 390],
+  ['beam-keeper', 'year-5/maths/angles/y5-measuring-angles', 768],
+  [
+    'greenhouse-rescue',
+    'year-5/science/plant-adaptations/y5-plant-adaptations',
+    1024,
+  ],
+  ['sliding-lab', 'year-5/science/forces/y5-friction', 1440],
+];
+
+async function open(page: Page, path: string): Promise<Locator> {
+  await page.goto(`/learn/${path}`);
+  await expect(page.locator('[data-learning-ready]')).toBeVisible();
+  const viewer = page.getByRole('region', { name: 'Lesson viewer' });
+  await viewer.getByRole('button', { name: 'Play', exact: true }).click();
+  await viewer.getByRole('button', { name: 'Start the game' }).click();
+  return viewer;
+}
+
+async function arrange(
+  viewer: Locator,
+  game: GameDefinition,
+  level: Level,
+  setup: Setup,
+) {
+  for (const control of game.controls(level, level.start)) {
+    const value = setup[control.key];
+    if (control.kind === 'range') {
+      await viewer
+        .getByRole('slider', { name: control.label })
+        .fill(String(value));
+    } else {
+      const option = control.options.find((item) => item.value === value);
+      await viewer
+        .getByRole('group', { name: control.label, exact: true })
+        .getByRole('button', { name: option?.label, exact: true })
+        .click();
+    }
+  }
+}
+
+for (const [id, path, width] of lessons) {
+  const game = games[id];
+  test(`${game.title} can be played to the end, with a bonus, at ${width}px`, async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.setViewportSize({ width, height: 960 });
+    const viewer = await open(page, path);
+    const accessible = async () => {
+      const scan = await new AxeBuilder({ page })
+        .include('.ls-game')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      expect(scan.violations).toEqual([]);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(width);
+    };
+    for (const [index, level] of game.levels.entries()) {
+      const heading = viewer.getByRole('heading', { name: level.name });
+      await expect(heading).toBeVisible();
+      if (index > 0) await expect(heading).toBeFocused();
+      await arrange(viewer, game, level, level.solution);
+      await viewer.getByRole('button', { name: game.testLabel }).click();
+      await expect(viewer.getByText(level.success)).toBeVisible();
+      if (index === 0 || index === 4) await accessible();
+      await viewer
+        .getByRole('button', { name: /^(Next level|Finish the mission)$/ })
+        .click();
+    }
+    await expect(
+      viewer.getByRole('heading', { name: 'Mission complete!' }),
+    ).toBeFocused();
+    await expect(viewer.getByText(game.badges.secure)).toBeVisible();
+    await accessible();
+    await viewer.getByRole('button', { name: 'Try the bonus mission' }).click();
+    await arrange(viewer, game, game.bonus, game.bonus.solution);
+    await viewer.getByRole('button', { name: game.testLabel }).click();
+    await expect(viewer.getByText(game.bonus.success)).toBeVisible();
+    await viewer.getByRole('button', { name: 'Finish the mission' }).click();
+    await page.reload();
+    await expect(
+      viewer.getByText('Your personal best is 270 XP.'),
+    ).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+}
+
+test('mistakes get specific feedback, extra support and one review level', async ({
+  page,
+}) => {
+  const game = games['plank-bridge'];
+  const viewer = await open(page, lessons[0][1]);
+  const test = viewer.getByRole('button', { name: game.testLabel });
+  for (const level of game.levels.slice(0, 2)) {
+    await arrange(viewer, game, level, level.solution);
+    await test.click();
+    await viewer.getByRole('button', { name: 'Next level' }).click();
+  }
+  const level = game.levels[2];
+  await test.click();
+  await expect(
+    viewer.getByText(game.misconceptions['wrong-cut']),
+  ).toBeVisible();
+  await test.click();
+  await expect(viewer.getByText('Same setup')).toBeVisible();
+  await expect(viewer.getByText(level.support)).toHaveCount(0);
+  await arrange(viewer, game, level, { cut: 6, take: 6 });
+  await test.click();
+  await expect(viewer.getByText(game.misconceptions['too-long'])).toBeVisible();
+  await expect(viewer.getByText(level.support)).toBeVisible();
+  await viewer.getByRole('button', { name: 'Hint' }).click();
+  await expect(viewer.getByText(level.hints[0])).toBeVisible();
+  // The keyboard works without the slider being dragged.
+  await viewer.getByRole('button', { name: 'Pieces to lay: less' }).focus();
+  await page.keyboard.press('Enter');
+  await test.click();
+  await expect(viewer.getByText(level.success)).toBeVisible();
+  await expect(viewer.getByLabel('Progress map')).toContainText(
+    levelById(game, 'pb-compare-review').name,
+  );
+});
+
+test('the lighthouse beam can be dragged', async ({ page }) => {
+  const viewer = await open(page, lessons[2][1]);
+  const scene = viewer.locator('.ls-game-scene');
+  await scene.scrollIntoViewIfNeeded();
+  const box = await scene.boundingBox();
+  if (!box) throw new Error('The scene is not visible');
+  const at = (degrees: number) => {
+    const a = (degrees * Math.PI) / 180;
+    return [
+      box.x + ((240 + 150 * Math.cos(a)) / 480) * box.width,
+      box.y + ((232 - 150 * Math.sin(a)) / 260) * box.height,
+    ] as const;
+  };
+  await page.mouse.move(...at(10));
+  await page.mouse.down();
+  await page.mouse.move(...at(40), { steps: 5 });
+  await page.mouse.up();
+  await expect(
+    viewer.getByRole('slider', { name: 'Turn the beam' }),
+  ).toHaveValue('40');
+});

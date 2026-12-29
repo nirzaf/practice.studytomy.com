@@ -73,36 +73,10 @@
           "blocks": [
             {
               "id": "watch",
-              "kind": "video",
-              "title": "How plants suit their habitats",
-              "source": {
-                "kind": "recorded",
-                "src": "/learning/y5-plant-adaptations/lesson.mp4"
-              },
-              "captionTrack": "/learning/y5-plant-adaptations/captions.vtt",
-              "poster": "/learning/y5-plant-adaptations/poster.webp",
-              "transcript": [
-                {
-                  "startMs": 240,
-                  "endMs": 11887,
-                  "text": "A garden centre has a desert cactus in a pot and a giant waterlily in a pond. The labels have fallen off. What clues could you use? A habitat is where a living thing lives."
-                },
-                {
-                  "startMs": 13157,
-                  "endMs": 24433,
-                  "text": "A desert can have long periods without rain. This cactus has a thick stem that stores water. The stored water helps it through dry spells. The cactus still needs water."
-                },
-                {
-                  "startMs": 25698,
-                  "endMs": 36335,
-                  "text": "Air can get trapped in spaces between the ribs under a giant Amazonian waterlily leaf. The air helps the leaf float. At the surface, the leaf can receive light."
-                },
-                {
-                  "startMs": 37615,
-                  "endMs": 53128,
-                  "text": "Notice the feature first. Explain how it helps. Then predict the habitat. A feature is a clue, not proof. Habitats differ in light and water. A useful feature helps a plant cope with the conditions in its habitat."
-                }
-              ]
+              "kind": "game",
+              "title": "Greenhouse Rescue",
+              "gameId": "greenhouse-rescue",
+              "summary": "Build and test plants, then use their features as evidence to match them to a habitat."
             },
             {
               "id": "look-for-clues",
@@ -314,11 +288,7 @@
                       "label": "Explain that the air spaces help the leaf float"
                     }
                   ],
-                  "answerIds": [
-                    "observe",
-                    "benefit",
-                    "predict"
-                  ]
+                  "answerIds": ["observe", "benefit", "predict"]
                 }
               ]
             },
@@ -345,13 +315,8 @@
           "gradeLevel": 5,
           "strand": "biology",
           "canonicalTopicId": "plant-adaptations-habitats",
-          "objectiveCodes": [
-            "B5.1A",
-            "B5.1B"
-          ],
-          "manipulativeIds": [
-            "anatomy-diagram-labeler"
-          ]
+          "objectiveCodes": ["B5.1A", "B5.1B"],
+          "manipulativeIds": ["anatomy-diagram-labeler"]
         }
       ]
     },
@@ -374,14 +339,8 @@
           "gradeLevel": 5,
           "strand": "biology",
           "canonicalTopicId": "flower-structure-life-cycle",
-          "objectiveCodes": [
-            "B5.2A",
-            "B5.2B",
-            "B5.2C"
-          ],
-          "manipulativeIds": [
-            "anatomy-diagram-labeler"
-          ],
+          "objectiveCodes": ["B5.2A", "B5.2B", "B5.2C"],
+          "manipulativeIds": ["anatomy-diagram-labeler"],
           "objectives": [
             {
               "id": "flower-parts",
@@ -666,12 +625,7 @@
                       "label": "Fertilisation joins pollen and ovule"
                     }
                   ],
-                  "answerIds": [
-                    "poll",
-                    "fert",
-                    "disp",
-                    "germ"
-                  ]
+                  "answerIds": ["poll", "fert", "disp", "germ"]
                 },
                 {
                   "id": "y5fl-q3",
@@ -771,10 +725,7 @@
                   "hint": "Starts with f.",
                   "workedSolution": "Fertilisation produces a seed.",
                   "correctFeedback": "Yes, fertilisation!",
-                  "acceptedAnswers": [
-                    "fertilisation",
-                    "fertilization"
-                  ],
+                  "acceptedAnswers": ["fertilisation", "fertilization"],
                   "comparison": "case_insensitive_text"
                 }
               ]
@@ -810,13 +761,8 @@
           "gradeLevel": 5,
           "strand": "biology",
           "canonicalTopicId": "human-digestion-balanced-diet",
-          "objectiveCodes": [
-            "B5.3A",
-            "B5.3B"
-          ],
-          "manipulativeIds": [
-            "anatomy-diagram-labeler"
-          ],
+          "objectiveCodes": ["B5.3A", "B5.3B"],
+          "manipulativeIds": ["anatomy-diagram-labeler"],
           "objectives": [
             {
               "id": "cycles",
@@ -1024,12 +970,7 @@
                       "label": "Larva (caterpillar)"
                     }
                   ],
-                  "answerIds": [
-                    "egg",
-                    "larva",
-                    "pupa",
-                    "adult"
-                  ]
+                  "answerIds": ["egg", "larva", "pupa", "adult"]
                 },
                 {
                   "id": "y5ah-q2",
@@ -1173,9 +1114,7 @@
                   "hint": "Starts with n.",
                   "workedSolution": "A young dragonfly or grasshopper is a nymph.",
                   "correctFeedback": "Yes, nymph!",
-                  "acceptedAnswers": [
-                    "nymph"
-                  ],
+                  "acceptedAnswers": ["nymph"],
                   "comparison": "case_insensitive_text"
                 }
               ]
@@ -1211,16 +1150,8 @@
           "gradeLevel": 5,
           "strand": "chemistry",
           "canonicalTopicId": "dissolving-solutions-separating-mixtures",
-          "objectiveCodes": [
-            "C5.1A",
-            "C5.1B",
-            "SE5.1",
-            "SE5.2"
-          ],
-          "manipulativeIds": [
-            "mixture-separator-lab",
-            "particle-model-lab"
-          ],
+          "objectiveCodes": ["C5.1A", "C5.1B", "SE5.1", "SE5.2"],
+          "manipulativeIds": ["mixture-separator-lab", "particle-model-lab"],
           "objectives": [
             {
               "id": "dissolve",
@@ -1445,9 +1376,7 @@
                   ],
                   "independentId": "temp",
                   "dependentId": "time",
-                  "controlIds": [
-                    "amt"
-                  ]
+                  "controlIds": ["amt"]
                 },
                 {
                   "id": "y5ms-q3",
@@ -1539,9 +1468,7 @@
                   "hint": "Add a prefix to soluble.",
                   "workedSolution": "Sand is insoluble in water.",
                   "correctFeedback": "Yes, insoluble!",
-                  "acceptedAnswers": [
-                    "insoluble"
-                  ],
+                  "acceptedAnswers": ["insoluble"],
                   "comparison": "case_insensitive_text"
                 }
               ]
@@ -1568,14 +1495,8 @@
           "gradeLevel": 5,
           "strand": "chemistry",
           "canonicalTopicId": "reversible-irreversible-changes",
-          "objectiveCodes": [
-            "C5.1C",
-            "C5.1D"
-          ],
-          "manipulativeIds": [
-            "particle-model-lab",
-            "mixture-separator-lab"
-          ],
+          "objectiveCodes": ["C5.1C", "C5.1D"],
+          "manipulativeIds": ["particle-model-lab", "mixture-separator-lab"],
           "objectives": [
             {
               "id": "rev",
@@ -1885,9 +1806,7 @@
                   "hint": "Common gas starting with c.",
                   "workedSolution": "The reaction produces carbon dioxide gas.",
                   "correctFeedback": "Yes, carbon dioxide!",
-                  "acceptedAnswers": [
-                    "carbon"
-                  ],
+                  "acceptedAnswers": ["carbon"],
                   "comparison": "case_insensitive_text"
                 }
               ]
@@ -1923,11 +1842,7 @@
           "gradeLevel": 5,
           "strand": "physics",
           "canonicalTopicId": "forces-friction-resistance-upthrust",
-          "objectiveCodes": [
-            "P5.1B",
-            "SE5.1",
-            "SE5.2"
-          ],
+          "objectiveCodes": ["P5.1B", "SE5.1", "SE5.2"],
           "objectives": [
             {
               "id": "explain-friction",
@@ -1982,41 +1897,10 @@
           "blocks": [
             {
               "id": "watch",
-              "kind": "video",
-              "title": "Why does the block stop?",
-              "source": {
-                "kind": "recorded",
-                "src": "/learning/y5-friction/lesson.mp4"
-              },
-              "captionTrack": "/learning/y5-friction/captions.vtt",
-              "poster": "/learning/y5-friction/poster.webp",
-              "transcript": [
-                {
-                  "startMs": 240,
-                  "endMs": 9760,
-                  "text": "Slide a small block across a desk and let go. The desk and block rub against each other. Friction acts against the sliding and slows the block down."
-                },
-                {
-                  "startMs": 11032,
-                  "endMs": 20925,
-                  "text": "For a fair test, release the same block without pushing it. Keep the low ramp and starting line the same. Change only the flat surface below the ramp."
-                },
-                {
-                  "startMs": 22198,
-                  "endMs": 29798,
-                  "text": "Measure from the foot of the ramp to where the front of the block stops. Record the distance in centimetres and repeat on each surface."
-                },
-                {
-                  "startMs": 31073,
-                  "endMs": 42127,
-                  "text": "In our example, the block went about forty centimetres on card, but only about twenty on felt. Felt slowed this block more. Your result may be different with other materials."
-                },
-                {
-                  "startMs": 43407,
-                  "endMs": 58752,
-                  "text": "Friction is a force between touching surfaces. It opposes sliding. In this fair test, change only the surface. Keep the block, starting point and ramp the same. Measure the same way every time. Repeat each test and compare the results."
-                }
-              ]
+              "kind": "game",
+              "title": "The Sliding Lab",
+              "gameId": "sliding-lab",
+              "summary": "Find out which way friction acts, set up fair tests and read the results."
             },
             {
               "id": "explain-friction",
@@ -2139,11 +2023,7 @@
                   "hint": "The column heading already tells you the unit. Enter just the number.",
                   "workedSolution": "Write 16. The measurement is 16 centimetres from the foot of the ramp to the front of the stopped block.",
                   "correctFeedback": "Yes, 16. The column heading shows that it means 16 centimetres.",
-                  "acceptedAnswers": [
-                    "16",
-                    "sixteen",
-                    "16 cm"
-                  ],
+                  "acceptedAnswers": ["16", "sixteen", "16 cm"],
                   "comparison": "case_insensitive_text"
                 },
                 {
@@ -2253,12 +2133,7 @@
                       "label": "Place the block at the marked line"
                     }
                   ],
-                  "answerIds": [
-                    "place",
-                    "release",
-                    "stop",
-                    "measure"
-                  ]
+                  "answerIds": ["place", "release", "stop", "measure"]
                 }
               ]
             },
@@ -2301,9 +2176,7 @@
             "SE5.3",
             "SE5.4"
           ],
-          "manipulativeIds": [
-            "force-arrow-canvas"
-          ],
+          "manipulativeIds": ["force-arrow-canvas"],
           "objectives": [
             {
               "id": "grav-weight",
@@ -2646,9 +2519,7 @@
                   "hint": "Starts with u.",
                   "workedSolution": "Upthrust supports floating objects in water.",
                   "correctFeedback": "Yes, upthrust!",
-                  "acceptedAnswers": [
-                    "upthrust"
-                  ],
+                  "acceptedAnswers": ["upthrust"],
                   "comparison": "case_insensitive_text"
                 }
               ]
@@ -2684,15 +2555,8 @@
           "gradeLevel": 5,
           "strand": "earth-and-space",
           "canonicalTopicId": "earth-orbit-seasons-moon-phases",
-          "objectiveCodes": [
-            "P5.2A",
-            "P5.2B",
-            "P5.2C",
-            "P5.2D"
-          ],
-          "manipulativeIds": [
-            "earth-orbit-and-layers"
-          ],
+          "objectiveCodes": ["P5.2A", "P5.2B", "P5.2C", "P5.2D"],
+          "manipulativeIds": ["earth-orbit-and-layers"],
           "objectives": [
             {
               "id": "spheres",
@@ -2904,13 +2768,7 @@
                       "label": "Earth"
                     }
                   ],
-                  "answerIds": [
-                    "mercury",
-                    "venus",
-                    "earth",
-                    "mars",
-                    "jupiter"
-                  ]
+                  "answerIds": ["mercury", "venus", "earth", "mars", "jupiter"]
                 },
                 {
                   "id": "y5sp-q2",
@@ -3015,10 +2873,7 @@
                   "hint": "365 or 365.25.",
                   "workedSolution": "Earth orbits the Sun in 365.25 days.",
                   "correctFeedback": "Yes, ~365.25 days.",
-                  "acceptedAnswers": [
-                    "365",
-                    "365.25"
-                  ],
+                  "acceptedAnswers": ["365", "365.25"],
                   "comparison": "case_insensitive_text"
                 }
               ]

@@ -1,3 +1,4 @@
+import { GAME_IDS } from '../games/ids';
 import {
   asObject,
   asset,
@@ -388,6 +389,13 @@ export const blockDecoders = {
     transcript: timedCues(cueDecoder),
     poster: maybe(asset('jpg', 'png', 'webp')),
   }),
+  /** An interactive game that takes the place of a lesson video. */
+  game: decodeObject({
+    ...heading,
+    kind: choice('game'),
+    gameId: choice(...GAME_IDS),
+    summary: copy,
+  }),
   text: decodeObject({
     ...heading,
     kind: choice('text'),
@@ -502,7 +510,9 @@ function validateLesson(cursor: Cursor) {
       );
     }
   }
+  const hasGame = value.blocks.some((block) => block.kind === 'game');
   for (const kind of Object.keys(blockDecoders)) {
+    if (kind === 'game' || (kind === 'video' && hasGame)) continue;
     if (!value.blocks.some((block) => block.kind === kind))
       fail(
         child(cursor, 'blocks', value.blocks),

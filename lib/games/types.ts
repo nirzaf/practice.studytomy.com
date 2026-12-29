@@ -1,0 +1,140 @@
+import type { GameId } from './ids';
+
+export type Value = string | number;
+export type Setup = Readonly<Record<string, Value>>;
+
+export interface Choice {
+  readonly value: string;
+  readonly label: string;
+}
+export type Control =
+  | {
+      readonly kind: 'choice';
+      readonly key: string;
+      readonly label: string;
+      readonly options: readonly Choice[];
+    }
+  | {
+      readonly kind: 'range';
+      readonly key: string;
+      readonly label: string;
+      readonly min: number;
+      readonly max: number;
+      readonly step: number;
+      readonly unit: string;
+    };
+
+/**
+ * 2 tutorial, 3 guided, 4 independent, 5 problem-solving, 6 advanced,
+ * 7 final mastery, 8 optional bonus. Stage 1 is the story and has no level.
+ */
+export type Stage = 2 | 3 | 4 | 5 | 6 | 7 | 8;
+
+export const STAGE_NAMES: Readonly<Record<Stage, string>> = {
+  2: 'Tutorial',
+  3: 'Guided exploration',
+  4: 'Challenge',
+  5: 'Problem-solving mission',
+  6: 'Advanced mission',
+  7: 'Final challenge',
+  8: 'Bonus mission',
+};
+
+export interface Level {
+  readonly id: string;
+  readonly stage: Stage;
+  readonly skill: string;
+  readonly name: string;
+  /** Spoken by the game's guide. */
+  readonly story: string;
+  /** The exact instruction for the player. */
+  readonly task: string;
+  /** Chooses the apparatus and the rule used to test it. */
+  readonly mode: string;
+  readonly goal: Setup;
+  readonly start: Setup;
+  /** One correct setup, used by the tests and the written specification. */
+  readonly solution: Setup;
+  readonly hints: readonly [string, string, string];
+  readonly success: string;
+  /** A different way to picture the idea, shown after two unsuccessful tests. */
+  readonly support: string;
+}
+
+export type Verdict =
+  | { readonly ok: true }
+  | { readonly ok: false; readonly misconception: string };
+
+export interface Skill {
+  readonly id: string;
+  readonly label: string;
+  readonly objective: string;
+  readonly mechanic: string;
+  readonly evidence: string;
+}
+
+export interface GameDefinition {
+  readonly id: GameId;
+  readonly title: string;
+  readonly genre: string;
+  readonly setting: string;
+  readonly role: string;
+  readonly guide: { readonly name: string; readonly description: string };
+  readonly intro: readonly string[];
+  readonly mission: string;
+  readonly testLabel: string;
+  readonly skills: readonly Skill[];
+  readonly levels: readonly Level[];
+  /** One extra level per skill, used when a learner needs another go. */
+  readonly reviews: readonly Level[];
+  readonly bonus: Level;
+  /** What to tell the learner about each mistake the rules can detect. */
+  readonly misconceptions: Readonly<Record<string, string>>;
+  readonly badges: {
+    readonly finish: string;
+    readonly bounceBack: string;
+    readonly secure: string;
+  };
+  readonly collectible: string;
+  readonly recap: readonly string[];
+  readonly sceneNotes: string;
+  readonly controls: (level: Level, setup: Setup) => readonly Control[];
+  readonly evaluate: (level: Level, setup: Setup) => Verdict;
+  /** Text description of the picture, for screen readers. */
+  readonly describe: (level: Level, setup: Setup) => string;
+  /** Keeps linked controls consistent, such as pieces used and pieces cut. */
+  readonly settle?: (level: Level, setup: Setup) => Setup;
+}
+
+export const yes: Verdict = { ok: true };
+export const no = (misconception: string): Verdict => ({
+  ok: false,
+  misconception,
+});
+
+export function choice(
+  key: string,
+  label: string,
+  options: Readonly<Record<string, string>>,
+): Control {
+  return {
+    kind: 'choice',
+    key,
+    label,
+    options: Object.entries(options).map(([value, text]) => ({
+      value,
+      label: text,
+    })),
+  };
+}
+
+export function range(
+  key: string,
+  label: string,
+  min: number,
+  max: number,
+  step = 1,
+  unit = '',
+): Control {
+  return { kind: 'range', key, label, min, max, step, unit };
+}

@@ -59,33 +59,13 @@ for (const [index, sample] of samples.entries()) {
     await expect(
       viewer.getByRole('heading', { name: 'Three things to remember' }),
     ).toBeVisible();
-    await viewer.getByRole('button', { name: 'Watch' }).click();
-    const video = viewer.locator('video');
+    await expect(viewer.getByRole('button', { name: 'Watch' })).toHaveCount(0);
+    await viewer.getByRole('button', { name: 'Play', exact: true }).click();
     await expect(
-      viewer.getByRole('button', { name: 'Play video' }),
-    ).toBeEnabled({ timeout: 15_000 });
-    await expect(video).toHaveJSProperty('paused', true);
-    await viewer.getByRole('button', { name: 'Captions' }).click();
-    await expect
-      .poll(() =>
-        video.evaluate((item) =>
-          item instanceof HTMLVideoElement
-            ? item.textTracks[0].cues?.length
-            : 0,
-        ),
-      )
-      .toBeGreaterThanOrEqual(4);
-    await viewer.getByRole('button', { name: 'Play video' }).click();
-    await expect(video).toHaveJSProperty('paused', false);
-    await expect
-      .poll(() =>
-        video.evaluate((item) =>
-          item instanceof HTMLVideoElement ? item.currentTime : 0,
-        ),
-      )
-      .toBeGreaterThan(0.2);
+      viewer.getByRole('button', { name: 'Start the game' }),
+    ).toBeVisible({ timeout: 15_000 });
+    await expect(viewer.locator('video')).toHaveCount(0);
     await viewer.getByRole('button', { name: 'Listen' }).click();
-    await expect(video).toHaveJSProperty('paused', true);
     const audio = viewer.locator('audio');
     await expect(audio).toHaveJSProperty('paused', true);
     await viewer.getByRole('button', { name: 'Replay this section' }).click();

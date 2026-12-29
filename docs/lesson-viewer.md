@@ -3,6 +3,7 @@
 Existing Grade 5 Maths lessons still use the original Lesson Studio. Available lessons in the new library show their objectives and four modes:
 
 - **Read** opens first. Written blocks follow the authored order. Worked examples reveal one step at a time; vocabulary has definitions, optional pronunciation notes, and a tap-to-hear control when an on-device English voice exists.
+- **Play** takes the place of Watch in lessons that have a [learning game](games/README.md). The game loads only when it is opened.
 - **Watch** lazily mounts the video, with no autoplay. The player has play/pause, volume and full screen, with large controls for rewinding 10 seconds, captions and playback speed. The transcript stays available when playback or captions cannot load. A video marked as a placeholder is always labelled as such.
 - **Listen** prefers recorded narration. Sections highlight while the recording plays, and learners can jump to or replay a section at their chosen speed. Without a recording, or if it fails, the optional browser voice runs only when started by the learner and only when the browser identifies the English voice as on-device. On-device narration pauses by stopping the current utterance and restarts that section on demand. If no suitable voice is installed, readable narration is always available.
 

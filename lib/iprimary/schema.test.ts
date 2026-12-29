@@ -168,7 +168,7 @@ test('validates all six block types, all five question types and versioned refer
   assert.ok(result);
   assert.deepEqual(
     result.blocks.map(({ kind }) => kind),
-    Object.keys(blockDecoders),
+    Object.keys(blockDecoders).filter((kind) => kind !== 'game'),
   );
   const practice = result.blocks.find((block) => block.kind === 'practice');
   assert.ok(practice);
@@ -180,6 +180,42 @@ test('validates all six block types, all five question types and versioned refer
   assert.equal(result.curriculumRef, undefined);
   assert.equal(result.assessmentVersion, 1);
   assert.equal(result.contentVersion, 1);
+});
+
+test('a game can replace the video, but only a registered game', () => {
+  const withGame = (gameId: string) => {
+    const value = lesson();
+    return makeCatalogue(
+      getInputs({
+        ...science(),
+        units: [
+          {
+            id: 'circuits',
+            title: 'Paths',
+            order: 1,
+            lessons: [
+              {
+                ...value,
+                blocks: value.blocks.map((block) =>
+                  block.kind === 'video'
+                    ? {
+                        id: block.id,
+                        kind: 'game',
+                        title: 'Play',
+                        gameId,
+                        summary: 'Play a game.',
+                      }
+                    : block,
+                ),
+              },
+            ],
+          },
+        ],
+      }),
+    );
+  };
+  assert.ok(withGame('sliding-lab').findLesson(lookup));
+  assert.throws(() => withGame('unknown-game'), /\.gameId/);
 });
 
 test('rejects a missing or mistyped field with the source file and exact lesson path', () => {

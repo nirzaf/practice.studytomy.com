@@ -16,6 +16,7 @@
     "curriculum:check": "bun run scripts/validate-curriculum.ts && bun run learning:check",
     "learning:check": "bun run scripts/validate-iprimary-content.ts",
     "practice:coverage": "bun run scripts/build-practice-interaction-matrix.ts",
+    "games:specs": "bun run scripts/build-game-specs.ts && bunx --no-install prettier --write docs/games",
     "tts:prewarm": "bun run scripts/prewarm-tts.ts",
     "typecheck": "bun --bun tsc --noEmit",
     "test": "bun test",

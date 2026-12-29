@@ -31,16 +31,8 @@
           "gradeLevel": 4,
           "strand": "biology",
           "canonicalTopicId": "variation-classification-keys",
-          "objectiveCodes": [
-            "B4.1A",
-            "B4.1B",
-            "B4.1C",
-            "B4.1D",
-            "SE4.1"
-          ],
-          "manipulativeIds": [
-            "dichotomous-key-explorer"
-          ],
+          "objectiveCodes": ["B4.1A", "B4.1B", "B4.1C", "B4.1D", "SE4.1"],
+          "manipulativeIds": ["dichotomous-key-explorer"],
           "objectives": [
             {
               "id": "group-living",
@@ -387,10 +379,7 @@
                   "hint": "Think of the five vertebrate classes.",
                   "workedSolution": "Mammals have hair or fur and produce milk for their young.",
                   "correctFeedback": "Yes, mammal!",
-                  "acceptedAnswers": [
-                    "mammal",
-                    "mammals"
-                  ],
+                  "acceptedAnswers": ["mammal", "mammals"],
                   "comparison": "case_insensitive_text"
                 }
               ]
@@ -426,15 +415,8 @@
           "gradeLevel": 4,
           "strand": "biology",
           "canonicalTopicId": "skeleton-muscles-movement",
-          "objectiveCodes": [
-            "B4.2A",
-            "B4.2B",
-            "B4.2C",
-            "B4.2D"
-          ],
-          "manipulativeIds": [
-            "anatomy-diagram-labeler"
-          ],
+          "objectiveCodes": ["B4.2A", "B4.2B", "B4.2C", "B4.2D"],
+          "manipulativeIds": ["anatomy-diagram-labeler"],
           "objectives": [
             {
               "id": "skel-roles",
@@ -788,10 +770,7 @@
                   "hint": "Opposite of relaxes.",
                   "workedSolution": "When a muscle shortens to pull a bone, it contracts.",
                   "correctFeedback": "Yes, contracts!",
-                  "acceptedAnswers": [
-                    "contracts",
-                    "contract"
-                  ],
+                  "acceptedAnswers": ["contracts", "contract"],
                   "comparison": "case_insensitive_text"
                 },
                 {
@@ -861,10 +840,7 @@
             "SE4.2",
             "SE4.3"
           ],
-          "manipulativeIds": [
-            "anatomy-diagram-labeler",
-            "measurement"
-          ],
+          "manipulativeIds": ["anatomy-diagram-labeler", "measurement"],
           "objectives": [
             {
               "id": "organs",
@@ -1082,12 +1058,7 @@
                       "label": "Roots"
                     }
                   ],
-                  "answerIds": [
-                    "soil",
-                    "roots",
-                    "stem",
-                    "leaves"
-                  ]
+                  "answerIds": ["soil", "roots", "stem", "leaves"]
                 },
                 {
                   "id": "y4p-q2",
@@ -1178,9 +1149,7 @@
                   ],
                   "independentId": "water",
                   "dependentId": "height",
-                  "controlIds": [
-                    "light"
-                  ]
+                  "controlIds": ["light"]
                 },
                 {
                   "id": "y4p-q4",
@@ -1289,14 +1258,8 @@
           "gradeLevel": 4,
           "strand": "biology",
           "canonicalTopicId": "habitats-food-chains-webs",
-          "objectiveCodes": [
-            "B4.4A",
-            "B4.4B",
-            "B4.4C"
-          ],
-          "manipulativeIds": [
-            "food-web-builder"
-          ],
+          "objectiveCodes": ["B4.4A", "B4.4B", "B4.4C"],
+          "manipulativeIds": ["food-web-builder"],
           "objectives": [
             {
               "id": "roles",
@@ -1509,12 +1472,7 @@
                       "label": "Caterpillar"
                     }
                   ],
-                  "answerIds": [
-                    "cabbage",
-                    "caterpillar",
-                    "tit",
-                    "hawk"
-                  ]
+                  "answerIds": ["cabbage", "caterpillar", "tit", "hawk"]
                 },
                 {
                   "id": "y4f-q2",
@@ -1626,10 +1584,7 @@
                   "hint": "Starts with p.",
                   "workedSolution": "Green plants are producers.",
                   "correctFeedback": "Yes, producer!",
-                  "acceptedAnswers": [
-                    "producer",
-                    "producers"
-                  ],
+                  "acceptedAnswers": ["producer", "producers"],
                   "comparison": "case_insensitive_text"
                 }
               ]
@@ -1665,10 +1620,7 @@
           "gradeLevel": 4,
           "strand": "chemistry",
           "canonicalTopicId": "states-of-matter-water-changes",
-          "objectiveCodes": [
-            "C4.1A",
-            "C4.1B"
-          ],
+          "objectiveCodes": ["C4.1A", "C4.1B"],
           "objectives": [
             {
               "id": "identify-water-states",
@@ -1730,46 +1682,10 @@
           "blocks": [
             {
               "id": "watch",
-              "kind": "video",
-              "title": "Watch water change state",
-              "source": {
-                "kind": "recorded",
-                "src": "/learning/y4-water-states/lesson.mp4"
-              },
-              "captionTrack": "/learning/y4-water-states/captions.vtt",
-              "poster": "/learning/y4-water-states/poster.webp",
-              "transcript": [
-                {
-                  "startMs": 240,
-                  "endMs": 7898,
-                  "text": "Water can be solid ice, a liquid, or an invisible gas called water vapour. The substance is still water."
-                },
-                {
-                  "startMs": 9157,
-                  "endMs": 16643,
-                  "text": "Ice that warms enough melts into liquid water. When liquid water cools enough, it freezes into solid ice."
-                },
-                {
-                  "startMs": 17907,
-                  "endMs": 26713,
-                  "text": "A puddle can shrink without boiling. Some liquid water changes into invisible water vapour and mixes with the air. This is evaporation."
-                },
-                {
-                  "startMs": 27990,
-                  "endMs": 35646,
-                  "text": "Look at a cold glass. Water vapour in the nearby air cools and forms liquid drops on the outside. That is condensation."
-                },
-                {
-                  "startMs": 36907,
-                  "endMs": 42480,
-                  "text": "To name a change, ask: What state did the water start in? What state is it in now?"
-                },
-                {
-                  "startMs": 43740,
-                  "endMs": 59642,
-                  "text": "Ice is solid water. Liquid water can flow. Water vapour is an invisible gas. Melting changes solid to liquid. Freezing changes liquid to solid. Evaporation changes liquid to gas. Condensation changes gas to liquid."
-                }
-              ]
+              "kind": "game",
+              "title": "Dew’s Great Journey",
+              "gameId": "droplet-journey",
+              "summary": "Guide Dew between solid, liquid and gas by choosing the right changes of state."
             },
             {
               "id": "identify-states",
@@ -1919,9 +1835,7 @@
                   "hint": "The new solid is ice. Which word describes how it formed?",
                   "workedSolution": "When liquid water cools enough to become solid ice, it freezes. The process is called freezing.",
                   "correctFeedback": "Freezing changes water from liquid to solid.",
-                  "acceptedAnswers": [
-                    "freezing"
-                  ],
+                  "acceptedAnswers": ["freezing"],
                   "comparison": "case_insensitive_text"
                 },
                 {
@@ -1992,11 +1906,7 @@
                       "label": "Water vapour cools near the glass"
                     }
                   ],
-                  "answerIds": [
-                    "vapour-in-air",
-                    "vapour-cools",
-                    "liquid-drops"
-                  ]
+                  "answerIds": ["vapour-in-air", "vapour-cools", "liquid-drops"]
                 }
               ]
             },
@@ -2031,15 +1941,8 @@
           "gradeLevel": 4,
           "strand": "chemistry",
           "canonicalTopicId": "states-of-matter-water-changes",
-          "objectiveCodes": [
-            "C4.1A",
-            "C4.1B",
-            "C4.1C",
-            "SE4.4"
-          ],
-          "manipulativeIds": [
-            "particle-model-lab"
-          ],
+          "objectiveCodes": ["C4.1A", "C4.1B", "C4.1C", "SE4.4"],
+          "manipulativeIds": ["particle-model-lab"],
           "objectives": [
             {
               "id": "compare-states",
@@ -2378,11 +2281,7 @@
                   "hint": "The freezing and melting point of pure water.",
                   "workedSolution": "Pure ice melts and pure liquid water freezes at 0 °C.",
                   "correctFeedback": "Yes, 0 °C.",
-                  "acceptedAnswers": [
-                    "0",
-                    "0 °c",
-                    "zero"
-                  ],
+                  "acceptedAnswers": ["0", "0 °c", "zero"],
                   "comparison": "case_insensitive_text"
                 }
               ]
@@ -2418,16 +2317,8 @@
           "gradeLevel": 4,
           "strand": "physics",
           "canonicalTopicId": "simple-circuits-conductors",
-          "objectiveCodes": [
-            "P4.1A",
-            "P4.1B",
-            "P4.1C",
-            "P4.1D",
-            "SE4.2"
-          ],
-          "manipulativeIds": [
-            "circuit-builder"
-          ],
+          "objectiveCodes": ["P4.1A", "P4.1B", "P4.1C", "P4.1D", "SE4.2"],
+          "manipulativeIds": ["circuit-builder"],
           "objectives": [
             {
               "id": "appliances",
@@ -2759,9 +2650,7 @@
                   "hint": "Opposite of conductor.",
                   "workedSolution": "Plastic is an electrical insulator that stops current reaching your hand.",
                   "correctFeedback": "Yes, insulator!",
-                  "acceptedAnswers": [
-                    "insulator"
-                  ],
+                  "acceptedAnswers": ["insulator"],
                   "comparison": "case_insensitive_text"
                 }
               ]
@@ -2797,15 +2686,8 @@
           "gradeLevel": 4,
           "strand": "physics",
           "canonicalTopicId": "sound-vibrations-pitch-volume",
-          "objectiveCodes": [
-            "P4.2A",
-            "P4.2B",
-            "P4.2C",
-            "SE4.3"
-          ],
-          "manipulativeIds": [
-            "sound-wave-bench"
-          ],
+          "objectiveCodes": ["P4.2A", "P4.2B", "P4.2C", "SE4.3"],
+          "manipulativeIds": ["sound-wave-bench"],
           "objectives": [
             {
               "id": "vibrations",
@@ -3048,9 +2930,7 @@
                   ],
                   "independentId": "len",
                   "dependentId": "pitch",
-                  "controlIds": [
-                    "push"
-                  ]
+                  "controlIds": ["push"]
                 },
                 {
                   "id": "y4snd-q4",
@@ -3074,11 +2954,7 @@
                       "label": "Air particles pass vibrations outward"
                     }
                   ],
-                  "answerIds": [
-                    "drum",
-                    "air",
-                    "ear"
-                  ]
+                  "answerIds": ["drum", "air", "ear"]
                 },
                 {
                   "id": "y4snd-q5",
@@ -3098,10 +2974,7 @@
                   "hint": "Moves back and forth quickly.",
                   "workedSolution": "All sounds are produced when an object vibrates.",
                   "correctFeedback": "Yes, vibrates!",
-                  "acceptedAnswers": [
-                    "vibrates",
-                    "vibrate"
-                  ],
+                  "acceptedAnswers": ["vibrates", "vibrate"],
                   "comparison": "case_insensitive_text"
                 }
               ]

@@ -82,46 +82,10 @@
           "blocks": [
             {
               "id": "watch",
-              "kind": "video",
-              "title": "Watch: measure and draw 40°",
-              "source": {
-                "kind": "recorded",
-                "src": "/learning/y5-measuring-angles/lesson.mp4"
-              },
-              "captionTrack": "/learning/y5-measuring-angles/captions.vtt",
-              "poster": "/learning/y5-measuring-angles/poster.webp",
-              "transcript": [
-                {
-                  "startMs": 240,
-                  "endMs": 5075,
-                  "text": "An angle measures a turn between two rays. The point where they meet is the vertex."
-                },
-                {
-                  "startMs": 6365,
-                  "endMs": 12356,
-                  "text": "Put the centre of the protractor on the vertex. Line up its straight baseline with the starting ray."
-                },
-                {
-                  "startMs": 13615,
-                  "endMs": 22931,
-                  "text": "This starting ray points right. Read the scale with zero on the right. The other ray crosses at forty degrees, not one hundred and forty."
-                },
-                {
-                  "startMs": 24198,
-                  "endMs": 31614,
-                  "text": "To draw forty degrees, start with a ray. Line up the protractor and mark forty on the scale that starts at your ray."
-                },
-                {
-                  "startMs": 32865,
-                  "endMs": 40757,
-                  "text": "Lift the protractor and draw a ray from the vertex through your mark. Forty degrees is less than ninety, so the angle is acute."
-                },
-                {
-                  "startMs": 42032,
-                  "endMs": 55746,
-                  "text": "An angle measures turn, not the lengths of the drawn rays. Centre the protractor on the vertex and line up the baseline. Read from the zero that meets the first ray. An acute angle is greater than zero and less than ninety degrees."
-                }
-              ]
+              "kind": "game",
+              "title": "The Beam Keeper",
+              "gameId": "beam-keeper",
+              "summary": "Line up a protractor, read angles and turn a lighthouse beam to guide boats home."
             },
             {
               "id": "turns",
@@ -228,10 +192,7 @@
                   "id": "classify-fifty",
                   "kind": "fill_blank",
                   "prompt": "Write the name for a 50° angle. Is it acute, right or obtuse?",
-                  "acceptedAnswers": [
-                    "acute",
-                    "acute angle"
-                  ],
+                  "acceptedAnswers": ["acute", "acute angle"],
                   "comparison": "case_insensitive_text",
                   "hint": "Compare 50° with a right angle, which is 90°.",
                   "workedSolution": "50° is greater than 0° and less than 90°, so it is an acute angle.",
@@ -341,12 +302,7 @@
                       "label": "Line up the centre and baseline"
                     }
                   ],
-                  "answerIds": [
-                    "start",
-                    "align",
-                    "mark",
-                    "join"
-                  ],
+                  "answerIds": ["start", "align", "mark", "join"],
                   "hint": "You need a starting ray before you can line up the protractor.",
                   "workedSolution": "First draw the starting ray. Then line up the protractor, mark the chosen tick, and lift the tool before drawing from the vertex through the mark.",
                   "correctFeedback": "That order gives you both the right position and the right direction."

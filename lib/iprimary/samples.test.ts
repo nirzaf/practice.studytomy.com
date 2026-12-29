@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
-import { readFile, stat } from 'node:fs/promises';
+import { stat } from 'node:fs/promises';
 import { test } from 'bun:test';
+import { games } from '../games';
+import { GAME_IDS } from '../games/ids';
 import { fileLearningRepository } from './files';
 
 const samples = [
@@ -11,11 +13,12 @@ const samples = [
   ['year-5', 'science', 'forces', 'y5-friction'],
 ] as const;
 
-test('each sample is discoverable and has all modes, matching captions and practice formats', async () => {
+test('each sample is discoverable and has a game, narration and practice formats', async () => {
   const catalogue = await fileLearningRepository(
     'content/iprimary',
     'public',
   ).load();
+  const played = new Set<string>();
   for (const [yearId, subjectId, unitId, lessonId] of samples) {
     const lesson = catalogue.findLesson({
       yearId,
@@ -50,39 +53,16 @@ test('each sample is discoverable and has all modes, matching captions and pract
         'ordering',
       ]),
     );
-    const video = lesson.blocks.find((block) => block.kind === 'video');
-    assert.ok(video?.source.kind === 'recorded');
-    assert.ok(lesson.narration.recordedAudio && video.poster);
-    for (const asset of [
-      video.source.src,
-      video.captionTrack,
-      video.poster,
-      lesson.narration.recordedAudio,
-    ]) {
-      const info = await stat(`public${asset}`);
-      assert.ok(info.size > 100 && info.size < 5_000_000, asset);
-    }
-    const vtt = (await readFile(`public${video.captionTrack}`, 'utf8'))
-      .trim()
-      .split(/\r?\n\r?\n/)
-      .map((entry) => entry.replace(/\r\n/g, '\n'));
-    assert.equal(vtt.shift(), 'WEBVTT');
-    const stamp = (ms: number) => new Date(ms).toISOString().slice(11, 23);
-    assert.deepEqual(
-      vtt,
-      video.transcript.map(
-        (cue) => `${stamp(cue.startMs)} --> ${stamp(cue.endMs)}\n${cue.text}`,
-      ),
-    );
-    assert.deepEqual(
-      video.transcript,
-      lesson.narration.sections.map(({ startMs, endMs, text }) => ({
-        startMs,
-        endMs,
-        text,
-      })),
-    );
+    assert.ok(!lesson.blocks.some((block) => block.kind === 'video'));
+    const game = lesson.blocks.find((block) => block.kind === 'game');
+    assert.ok(game, lessonId);
+    assert.equal(game.title, games[game.gameId].title);
+    played.add(game.gameId);
+    assert.ok(lesson.narration.recordedAudio);
+    const info = await stat(`public${lesson.narration.recordedAudio}`);
+    assert.ok(info.size > 100 && info.size < 5_000_000, lessonId);
   }
+  assert.equal(played.size, GAME_IDS.length);
 });
 
 test('Year 5 Science leads with plant adaptations and preserves friction progress identifiers', async () => {

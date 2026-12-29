@@ -1,7 +1,10 @@
 import type { CurriculumBoard, Lesson, ScienceStrand } from './schema';
 
 type Block = Lesson['blocks'][number];
-export type ReadableBlock = Exclude<Block, { kind: 'video' | 'practice' }>;
+export type ReadableBlock = Exclude<
+  Block,
+  { kind: 'video' | 'game' | 'practice' }
+>;
 export type PracticeBlock = Extract<Block, { kind: 'practice' }>;
 export type PracticeQuestion = PracticeBlock['questions'][number];
 export type VideoBlock = Extract<Block, { kind: 'video' }>;
@@ -31,8 +34,12 @@ export function projectLessonViewer(
     requiredChecks: lesson.requiredChecks,
     practice: lesson.blocks.filter((block) => block.kind === 'practice'),
     videos: lesson.blocks.filter((block) => block.kind === 'video'),
+    games: lesson.blocks.filter((block) => block.kind === 'game'),
     reading: lesson.blocks.filter(
-      (block) => block.kind !== 'video' && block.kind !== 'practice',
+      (block) =>
+        block.kind !== 'video' &&
+        block.kind !== 'game' &&
+        block.kind !== 'practice',
     ),
     narration: lesson.narration,
   };

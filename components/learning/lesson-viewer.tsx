@@ -1,7 +1,14 @@
-import { useEffect, useRef, useState, type SyntheticEvent } from 'react';
-import { BookOpen, Headphones, ListChecks, Play } from 'lucide-react';
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  type SyntheticEvent,
+} from 'react';
+import { BookOpen, Gamepad2, Headphones, ListChecks, Play } from 'lucide-react';
 import { sectionAt, type LessonViewerData } from '@/lib/iprimary/viewer';
-import { LearningButton, LearningCard } from './primitives';
+import { LearningButton, LearningCard, LearningState } from './primitives';
 import { useLocalSpeech } from './local-speech';
 import { ReadingBlock } from './read-blocks';
 import { PlaybackSpeed, WatchPanel } from './watch-panel';
@@ -19,6 +26,10 @@ import {
   useLessonProgress,
 } from './use-progress';
 import './viewer.css';
+
+const GamePlayer = lazy(async () => ({
+  default: (await import('./games/game-player')).GamePlayer,
+}));
 
 const modes = [
   { id: 'read', title: 'Read', Icon: BookOpen },
@@ -231,18 +242,23 @@ export function LessonViewer({
         aria-label="Learning modes"
         className="ls-viewer-controls"
       >
-        {modes.map(({ id, title, Icon }) => (
-          <LearningButton
-            key={id}
-            ref={id === 'read' ? readButton : undefined}
-            variant={mode === id ? 'primary' : 'secondary'}
-            aria-pressed={mode === id}
-            onClick={() => select(id)}
-          >
-            <Icon size={21} aria-hidden="true" />
-            {title}
-          </LearningButton>
-        ))}
+        {modes.map(({ id, title, Icon }) => {
+          // Games share the saved “watch” mode, so existing progress still loads.
+          const isGame = id === 'watch' && data.games.length > 0;
+          const ModeIcon = isGame ? Gamepad2 : Icon;
+          return (
+            <LearningButton
+              key={id}
+              ref={id === 'read' ? readButton : undefined}
+              variant={mode === id ? 'primary' : 'secondary'}
+              aria-pressed={mode === id}
+              onClick={() => select(id)}
+            >
+              <ModeIcon size={21} aria-hidden="true" />
+              {isGame ? 'Play' : title}
+            </LearningButton>
+          );
+        })}
       </div>
       <p className="ls-viewer-status" role="status">
         {notice}
@@ -266,7 +282,17 @@ export function LessonViewer({
 
       {isMounted('watch') && (
         <div hidden={mode !== 'watch'} className="ls-viewer-stack">
-          <h2>Watch the lesson</h2>
+          <h2>
+            {data.games.length > 0 ? 'Play the lesson' : 'Watch the lesson'}
+          </h2>
+          {data.games.map((block) => (
+            <Suspense
+              key={block.id}
+              fallback={<LearningState state="loading" />}
+            >
+              <GamePlayer gameId={block.gameId} active={mode === 'watch'} />
+            </Suspense>
+          ))}
           {data.videos.map((block) => (
             <WatchPanel
               key={block.id}

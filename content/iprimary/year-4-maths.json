@@ -75,41 +75,10 @@
           "blocks": [
             {
               "id": "fraction-video",
-              "kind": "video",
-              "title": "Watch: compare fraction strips",
-              "source": {
-                "kind": "recorded",
-                "src": "/learning/y4-compare-fractions/lesson.mp4"
-              },
-              "captionTrack": "/learning/y4-compare-fractions/captions.vtt",
-              "transcript": [
-                {
-                  "startMs": 240,
-                  "endMs": 8405,
-                  "text": "Start with two paper strips of the same length. Divide each strip into eight equal pieces, so each small piece is one eighth."
-                },
-                {
-                  "startMs": 9657,
-                  "endMs": 16253,
-                  "text": "The denominator tells us the number of equal parts in one whole. The numerator counts the parts we have."
-                },
-                {
-                  "startMs": 17532,
-                  "endMs": 25274,
-                  "text": "Both strips have eighths of the same size. Five pieces cover more than three pieces, so five eighths is greater than three eighths."
-                },
-                {
-                  "startMs": 26532,
-                  "endMs": 34962,
-                  "text": "When all the pieces are the same size, order the fractions by the number of pieces. One eighth comes before four eighths, then seven eighths."
-                },
-                {
-                  "startMs": 36240,
-                  "endMs": 49188,
-                  "text": "The denominator tells how many equal parts make one whole. With the same denominator, a greater numerator gives a greater fraction. To compare physical lengths, check the sizes of the original wholes."
-                }
-              ],
-              "poster": "/learning/y4-compare-fractions/poster.webp"
+              "kind": "game",
+              "title": "Plank Bridge Builders",
+              "gameId": "plank-bridge",
+              "summary": "Cut, compare and order planks to rebuild the bridges at Mosswick Gorge."
             },
             {
               "id": "same-whole",

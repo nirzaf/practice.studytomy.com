@@ -93,6 +93,9 @@ function collectLessonStrings(
           });
         }
         break;
+      case 'game':
+        out.push({ field: `blocks[${bi}].summary`, text: block.summary });
+        break;
       case 'text':
         block.paragraphs.forEach((p, pi) =>
           out.push({ field: `blocks[${bi}].paragraphs[${pi}]`, text: p }),
