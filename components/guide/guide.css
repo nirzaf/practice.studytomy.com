@@ -1,0 +1,334 @@
+/* Tomy, the site's guide: a corner companion that can rise to help. */
+.tg-dock {
+  --tg-size: 112px;
+  --tg-ink: var(--studytomy-primary, #01304c);
+  --tg-orange: var(--studytomy-orange, #e85e23);
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: 8px;
+  max-inline-size: calc(100vw - 32px);
+  pointer-events: none;
+  transition: transform 700ms cubic-bezier(0.34, 1.3, 0.64, 1);
+  font-family: var(--font-sans, system-ui, sans-serif);
+}
+
+@media (max-width: 639px) {
+  .tg-dock {
+    --tg-size: 84px;
+    right: max(10px, env(safe-area-inset-right));
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .tg-bubble {
+    padding: 10px 12px;
+    font-size: 1rem;
+  }
+}
+
+.tg-avatar,
+.tg-bubble,
+.tg-show {
+  pointer-events: auto;
+}
+
+.tg-avatar {
+  position: relative;
+  inline-size: var(--tg-size);
+  block-size: var(--tg-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tg-avatar:focus-visible,
+.tg-button:focus-visible,
+.tg-link:focus-visible,
+.tg-show:focus-visible {
+  outline: 3px solid var(--tg-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+
+.tg-figure {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.tg-canvas,
+.tg-svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.tg-figure[data-ready='false'] .tg-canvas {
+  opacity: 0;
+}
+
+.tg-bubble {
+  position: relative;
+  inline-size: min(320px, calc(100vw - 32px));
+  padding: 14px 16px 12px;
+  border: 2px solid var(--tg-ink);
+  border-radius: 20px 20px 6px 20px;
+  color: var(--studytomy-text, #172b3a);
+  background: #fff;
+  box-shadow: 0 10px 30px rgb(0 47 73 / 18%);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  animation: tg-pop 220ms ease-out;
+}
+
+.tg-bubble[hidden] {
+  display: none;
+}
+
+.tg-bubble[data-kind='clue'] {
+  border-color: var(--tg-orange);
+}
+
+.tg-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 4px;
+  color: var(--tg-ink);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.tg-name span {
+  color: var(--studytomy-accent, #b54708);
+  font-weight: 700;
+}
+
+.tg-text {
+  margin: 0;
+}
+
+.tg-actions,
+.tg-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tg-settings {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--studytomy-border, #cbd8e0);
+}
+
+.tg-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--tg-ink);
+  border-radius: 12px;
+  color: var(--tg-ink);
+  background: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tg-button:hover {
+  background: var(--studytomy-secondary, #e5edf2);
+}
+
+.tg-primary {
+  color: #fff;
+  background: var(--tg-ink);
+}
+
+.tg-primary:hover {
+  background: var(--studytomy-hover, #002338);
+}
+
+.tg-link,
+.tg-show {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 44px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--studytomy-muted, #526778);
+  background: transparent;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.tg-link[aria-pressed='true'] {
+  color: var(--tg-ink);
+}
+
+.tg-show {
+  padding: 6px 12px;
+  border: 1px solid var(--studytomy-border, #cbd8e0);
+  border-radius: 999px;
+  color: var(--tg-ink);
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(0 48 73 / 12%);
+  text-decoration: none;
+}
+
+/* The flat Tomy, used without WebGL and while the 3D view loads. */
+.tg-svg-shadow {
+  fill: rgb(0 0 0 / 14%);
+}
+.tg-svg-stem,
+.tg-svg-arm path {
+  fill: none;
+  stroke: var(--tg-ink);
+  stroke-linecap: round;
+}
+.tg-svg-stem {
+  stroke-width: 7;
+}
+.tg-svg-arm path {
+  stroke-width: 4;
+}
+.tg-svg-arm circle,
+.tg-svg-foot,
+.tg-svg-pupil {
+  fill: var(--tg-ink);
+}
+.tg-svg-arm-l {
+  transform-origin: 48px 68px;
+}
+.tg-svg-arm-r {
+  transform-origin: 52px 68px;
+}
+.tg-svg-swirl {
+  fill: none;
+  stroke: #fff3ea;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.tg-svg-cheek {
+  fill: #ff8a6a;
+  opacity: 0.55;
+}
+.tg-svg-smile {
+  fill: none;
+  stroke: var(--tg-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.tg-svg-mouth {
+  fill: #3a0d16;
+  display: none;
+}
+.tg-svg-eyes {
+  transform-origin: 50px 38px;
+  animation: tg-blink 4.1s infinite;
+}
+.tg-svg-body {
+  transform-origin: 50px 92px;
+  animation: tg-bob 2.8s ease-in-out infinite;
+}
+.tg-svg:is([data-mood='talk'], [data-mood='point'], [data-mood='wave'])
+  .tg-svg-smile {
+  display: none;
+}
+.tg-svg:is(
+    [data-mood='talk'],
+    [data-mood='point'],
+    [data-mood='wave'],
+    [data-mood='celebrate']
+  )
+  .tg-svg-mouth {
+  display: inline;
+  transform-origin: 50px 48px;
+  animation: tg-speak 0.42s ease-in-out infinite alternate;
+}
+.tg-svg[data-mood='point'] .tg-svg-arm-l {
+  transform: rotate(80deg);
+}
+.tg-svg[data-mood='wave'] .tg-svg-arm-r {
+  animation: tg-wave 0.5s ease-in-out infinite alternate;
+}
+.tg-svg[data-mood='celebrate'] .tg-svg-arm-l {
+  transform: rotate(120deg);
+}
+.tg-svg[data-mood='celebrate'] .tg-svg-arm-r {
+  transform: rotate(-120deg);
+}
+.tg-svg[data-mood='celebrate'] .tg-svg-body {
+  animation: tg-hop 0.5s ease-in-out infinite alternate;
+}
+.tg-svg[data-mood='rest'] .tg-svg-eyes {
+  transform: scaleY(0.5);
+  animation: none;
+}
+
+@keyframes tg-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+@keyframes tg-blink {
+  0%,
+  96%,
+  100% {
+    transform: scaleY(1);
+  }
+  98% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes tg-bob {
+  50% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes tg-hop {
+  to {
+    transform: translateY(-8px) scaleY(1.03);
+  }
+}
+@keyframes tg-speak {
+  from {
+    transform: scaleY(0.35);
+  }
+}
+@keyframes tg-wave {
+  from {
+    transform: rotate(-100deg);
+  }
+  to {
+    transform: rotate(-140deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tg-dock {
+    transition: none;
+  }
+  .tg-bubble,
+  .tg-svg *,
+  .tg-svg-body,
+  .tg-svg-eyes {
+    animation: none !important;
+  }
+}

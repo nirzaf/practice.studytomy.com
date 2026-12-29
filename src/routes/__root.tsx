@@ -22,6 +22,7 @@ function ActivityOutlet() {
   return <Outlet key={p.enabled ? p.account : 'guest'} />;
 }
 import { RecordSync } from '@/components/RecordSettings';
+import { GuideProvider } from '@/components/guide/guide-provider';
 
 const pageTitle = 'Studytomy | Year 5 Maths & Primary Learning Library';
 const pageDescription =
@@ -80,21 +81,23 @@ function RootDocument() {
         suppressHydrationWarning
         className="font-sans bg-slate-50 text-slate-900 antialiased selection:bg-sky-200 selection:text-slate-900"
       >
-        <div id="app-shell-root" className="min-h-screen flex flex-col">
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:rounded-lg focus:bg-slate-900 focus:text-white focus:text-xs"
-          >
-            Skip to main content
-          </a>
-          <PlayNav />
-          <main
-            id="main-content"
-            className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 sm:py-7"
-          >
-            <ActivityOutlet />
-          </main>
-        </div>
+        <GuideProvider>
+          <div id="app-shell-root" className="min-h-screen flex flex-col">
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:rounded-lg focus:bg-slate-900 focus:text-white focus:text-xs"
+            >
+              Skip to main content
+            </a>
+            <PlayNav />
+            <main
+              id="main-content"
+              className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 pt-5 pb-24 sm:pt-7 sm:pb-28"
+            >
+              <ActivityOutlet />
+            </main>
+          </div>
+        </GuideProvider>
         <RecordSync />
         <Scripts />
       </body>
