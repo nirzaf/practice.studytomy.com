@@ -1,22 +1,20 @@
 # Studytomy Practice
 
-Free Maths and Science lessons for children in Years 4 and 5, live at [practice.studytomy.com](https://practice.studytomy.com). Children learn by doing: they play a game, work with a model, or answer questions that explain mistakes. No account is needed.
+Free Maths and Science lessons and games for children in Years 1, 4 and 5, live at [practice.studytomy.com](https://practice.studytomy.com). Children learn by doing: they play a game, work with a model, or answer questions that explain mistakes. No account is needed.
 
 ## What it teaches
 
 | Area                                      | Content                                                                                                                      |
 | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | Year 5 Maths Learning Studio              | 8 strands, 16 units and 48 animated lessons, with 147 objectives, a question generator for each objective and 21 assessments |
-| Edexcel iPrimary Science, Years 4 and 5   | 16 lessons, each with its own [learning game](docs/games/README.md)                                                          |
-| Cambridge Primary Science, Stages 4 and 5 | 21 lessons, each with an animated storyboard                                                                                 |
-| Maths samples, Years 4 and 5              | 2 [sample lessons](docs/sample-lessons.md), each with a learning game                                                        |
+| Science and maths games, Years 1, 4 and 5 | 25 [learning games](docs/games/README.md) at `/games`, each with a short lesson, eight levels and a bonus mission            |
 
-There are 18 learning games. The Maths and Science lessons also share 31 interactive SVG models, such as fraction bars, a protractor and a circuit builder.
+The old learning library at `/learn` and its Cambridge Primary lessons were removed on 29 December 2026. Old library addresses redirect to the matching game, or to `/games`. The Maths and Science lessons also share 31 interactive SVG models, such as fraction bars, a protractor and a circuit builder.
 
 ## How children learn
 
 - **Play or Watch:** a lesson has a game or an animation. The rules of each game model the topic, so solving a level means using the idea.
-- **Listen and Read:** library lessons have narration text, short explanations, worked examples and vocabulary.
+- **Listen and Read:** game pages have narration text, short explanations, worked examples and vocabulary.
 - **Practise:** questions give a hint first, then a worked solution. Children can try again as often as they like.
 - **No pressure:** games have no timers, lives, rankings or random rewards, and mistakes never take points away.
 - **Private by default:** progress stays in the browser unless the learner signs in and turns on online saving.
@@ -37,7 +35,7 @@ Run `bun test lib/seo/seo.test.ts` and `bun run test:e2e --output=test-results/d
 | -------------------------------------------------------------- | -------------------------------------------------- |
 | [Learning games](docs/games/README.md)                         | Rules, scoring and a specification for each game   |
 | [Lesson viewer](docs/lesson-viewer.md)                         | Play, Watch, Listen, Read and Practise; completion |
-| [Learning navigation](docs/learning-navigation.md)             | Library addresses and public discovery             |
+| [Games pages](docs/learning-navigation.md)                     | Game addresses, redirects and public discovery     |
 | [Science curriculum](docs/SCIENCE_CURRICULUM_SPEC.md)          | Boards, topics, objectives and content rules       |
 | [Science coverage](docs/science-curriculum-coverage.md)        | Every Science lesson and its objective codes       |
 | [Practice interactions](docs/practice-interaction-coverage.md) | The model used for each Maths objective            |
@@ -49,25 +47,25 @@ These are records of earlier work and are not updated: the original [Maths speci
 
 ## Coverage honesty
 
-- This is independent material. It is not endorsed by Pearson or Cambridge.
+- This is independent material. It is not endorsed by Pearson.
 - Maths `officialCoverage` is set to `'unverified'` and `coverageProof` to `null` until an authorised Pearson Edexcel Year 5 inventory is attached and mapped.
-- Library lessons keep `mapping: "needs_review"` until an educator checks them against an authorised curriculum edition.
+- Game lessons keep `mapping: "needs_review"` until an educator checks them against an authorised curriculum edition.
 - Lessons are written in British English (`en-GB`). Maths money questions use the Qatari riyal (`QAR`), and Science uses metric units.
 
 ## Technology
 
 TanStack Start, React 19, TypeScript, Vite 8 and Tailwind CSS 4, with inline SVG for lessons, models and games. The site runs on Bun on a Hostinger VPS, a Cloudflare Worker provides narration, and an optional records service uses PostgreSQL and DuckDB.
 
-| Folder                      | Contents                                               |
-| --------------------------- | ------------------------------------------------------ |
-| `content/`                  | Library lessons as JSON, for both boards               |
-| `lib/games/`                | Game rules, scoring and saved results                  |
-| `components/learning/`      | Library pages, lesson viewer, game player and drawings |
-| `lib/curriculum/`           | The 48 Year 5 Maths lessons and assessments            |
-| `lib/practice/`             | Question generators and marking                        |
-| `components/manipulatives/` | Interactive SVG models                                 |
-| `src/routes/`               | Pages                                                  |
-| `records/`                  | Online progress service                                |
+| Folder                      | Contents                                             |
+| --------------------------- | ---------------------------------------------------- |
+| `content/`                  | Game lessons as JSON                                 |
+| `lib/games/`                | Game rules, scoring and saved results                |
+| `components/learning/`      | Games pages, lesson viewer, game player and drawings |
+| `lib/curriculum/`           | The 48 Year 5 Maths lessons and assessments          |
+| `lib/practice/`             | Question generators and marking                      |
+| `components/manipulatives/` | Interactive SVG models                               |
+| `src/routes/`               | Pages                                                |
+| `records/`                  | Online progress service                              |
 
 ## Requirements
 
@@ -185,7 +183,9 @@ Keep the credential values in GitHub Secrets; never put them in the repository.
 ## Main routes
 
 - `/`: Year 5 Maths Learning Studio, with search and a mastery overview
-- `/learn`: [Years 4 and 5 learning library](docs/learning-navigation.md), with a choice of curriculum board
+- `/games`: [every science and maths game](docs/learning-navigation.md), grouped by year and subject
+- `/games/$gameId`: one game with its short lesson, such as `/games/toy-parade`
+- `/learn/...`: old library addresses, which redirect with a 301
 - `/unit/$unitId`: Maths unit overview and its 3 lessons (`U01`–`U16`)
 - `/lesson/$lessonId`: animated 9-scene Maths lesson (`L01`–`L48`), with full screen and WebM export
 - `/practice/$lessonId`: Maths Practice Lab (`guided`, `independent`, `mastery`) with interactive models
@@ -193,9 +193,9 @@ Keep the credential values in GitHub Secrets; never put them in the repository.
 - `/progress`: account dashboard, older browser import, signed-in tab backups, online saving and deletion
 - `/lessons/$slug`: redirects for older topic addresses
 
-## Add or change a library lesson
+## Add or change a game lesson
 
-Library lessons are JSON files, found automatically in `content/iprimary` and `content/boards`. The Year 5 Maths subject in the library also links to the 48 Maths lessons and their Practice Labs. A subject with no approved lessons can be listed as coming soon.
+Game lessons are JSON files, found automatically in `content/iprimary`. A lesson appears on `/games` only when it has a `kind: game` block.
 
 - **Files:** add a `kind: year` document and a `kind: subject` document that refers to it with `yearId`. Start from the existing files. Subjects contain ordered units, and units contain ordered lessons.
 - **Stable IDs:** never change a lesson or question ID. Raise `contentVersion` for changes that learners can see. Raise `assessmentVersion` only when the required checks change in substance. A new content version resets media positions, and a new assessment version resets earned checks.

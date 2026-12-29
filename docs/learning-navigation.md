@@ -1,40 +1,23 @@
-# Studytomy learning navigation
+# Studytomy games pages
 
-The learning library is available at `/learn`. Each URL is a hierarchy, not a separate page template:
+The science and maths games live at `/games`.
 
-- `/learn/year-4`: subjects for Year 4.
-- `/learn/year-4/science`: units for that subject, or a coming-soon state.
-- `/learn/<year>/<subject>/<unit>`: lessons in a unit.
-- `/learn/<year>/<subject>/<unit>/<lesson>`: learning objectives, breadcrumbs and adjacent lessons within the same subject.
-- `/learn/cambridge-primary/<stage>/<subject>/<unit>/<lesson>`: a Cambridge lesson, such as `/learn/cambridge-primary/stage-4/science/s4-electricity/s4-cambridge-circuits-conductors`.
+- `/games`: every game, grouped by year and subject (Year 1 Science, Year 4 Maths, Year 4 Science, Year 5 Maths, Year 5 Science). Each group has an anchor, such as `/games#year-1-science`.
+- `/games/<game-id>`: one game with its short lesson, such as `/games/toy-parade`. The page has Read, Play, Listen and Practise, breadcrumbs back to its group, and links to the previous and next game in that group.
 
-The library opens in a combined view of both boards. Filters limit it to Edexcel iPrimary or Cambridge Primary, and to Grade 4 or Grade 5.
+A lesson in `content/iprimary` appears here only when it has a `kind: game` block. `lib/iprimary/game-pages.ts` builds the list from the validated catalogue.
 
-The existing Grade 5 Maths curriculum, diagnostic, progress, and all bookmarked URLs still use their original routes. A lesson page includes [Play or Watch, Listen, Read and Practise](lesson-viewer.md). The library shows Continue learning and practice progress from this browser, without changing the existing Grade 5 Maths dashboard.
+## The old library
 
-The server reads the validated JSON catalogue and returns only the navigation view for the requested location. A planned subject is visible as coming soon, but its draft units and lesson content are not returned. Invalid or misplaced IDs return 404 rather than silently redirecting to another lesson.
+The learning library at `/learn` and its 21 Cambridge Primary lessons were removed on 29 December 2026. The last commit with the library is kept on the branch `backup/pre-library-removal-2026-12-29`.
 
-## Verify data-only navigation
+Old addresses send a 301:
 
-Run the usual navigation checks with `bun run test:e2e -- --output=test-results/learning-navigation tests/e2e/learning-navigation.pw.ts`. To exercise the unit and lesson routes before sample content is published, add one synthetic subject to a **local test checkout only**:
+- An address that ended in a game lesson, such as `/learn/year-1/science/pushes-pulls/y1-toy-parade`, goes to that game's page.
+- Any other `/learn` address goes to `/games`.
 
-```sh
-(
-  set -euC
-  fixture=content/iprimary/navigation-fixture.json
-  test ! -e "$fixture"
-  cat tests/fixtures/learning-navigation/subject.json > "$fixture"
-  trap 'rm -f "$fixture"' EXIT
-  E2E_LEARNING_FIXTURE=1 bun run test:e2e -- --output=test-results/learning-navigation tests/e2e/learning-navigation.pw.ts
-)
-```
-
-Do not commit the temporary subject or include it in a deployment. For actual content, use the catalogue authoring instructions in the README, including valid media references.
+Learner progress is still stored against the lesson's content address, so progress saved on the old library pages for a game lesson still shows on its game page.
 
 ## Public discovery
 
-The Practice Lab serves a catalogue-driven sitemap at `/sitemap.xml` and advertises it in `/robots.txt`. It lists canonical production URLs for the public learning library and its available years, subjects, units and lessons, not draft or planned subjects, personal progress, or assessments. Public route titles, descriptions and canonical links are rendered server-side, with no sign-in or client JavaScript required to discover them. Query parameters and alternate hosts do not change the declared production canonical.
-
-Personal progress and assessments use a noindex directive, which is not an access-control mechanism. Do not put paid lesson files under `public/`. Future private content must be authorised server-side on every serving host.
-
-Verify with `bun run test:e2e tests/e2e/public-discovery.pw.ts` and check the deployed sitemap, canonical markup, and robots response before submitting it in Search Console. This improves crawlability, not ranking guarantees.
+The sitemap, `llms.txt`, `catalogue.json` and on-site search list `/games` and every game page, and no `/learn` address. Run `tests/e2e/games-index.pw.ts` and `tests/e2e/public-discovery.pw.ts` to check this.

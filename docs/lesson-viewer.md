@@ -23,10 +23,4 @@ Use stable lesson and question IDs. A content version change resets the old medi
 
 Follow the content schema in the README. Keep media same-origin, synchronise each VTT cue and narration timecode to the matching recording, and use the same words in the transcripts. Firefox, Safari, iOS and browser voice availability should be tested on the intended devices before shipping real lessons.
 
-To exercise playback with disposable test data, install the repo's Playwright Chromium and have FFmpeg with VP8 and Opus support on your local path. Run:
-
-```sh
-bash tests/fixtures/lesson-viewer/run.sh
-```
-
-The script uses a flat colour and test tones, not student lesson media. It temporarily adds one local subject and its media, runs the viewer and practice browser suites, then removes the generated files. Do not run it against a remote server or commit the temporary assets.
+The synthetic media fixture and its browser suites were removed with the old learning library on 29 December 2026, because a lesson without a game no longer has a page. `tests/e2e/sample-lessons.pw.ts` checks Read, Play, Listen and Practise on five game pages.

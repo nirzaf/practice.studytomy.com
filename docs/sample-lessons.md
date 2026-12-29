@@ -1,14 +1,14 @@
 # Studytomy sample lessons
 
-These five lessons were the first in the learning library, and the only ones with recorded narration. The library now has 39 lessons. See the [Science coverage matrix](science-curriculum-coverage.md) for the rest.
+These five lessons were the first in the old learning library, and the only ones with recorded narration. Each now lives on its game page under `/games`; the library itself was removed on 29 December 2026. See the [Science coverage matrix](science-curriculum-coverage.md) for the rest.
 
-| Year | Subject       | Original sample                                                                                   |
-| ---- | ------------- | ------------------------------------------------------------------------------------------------- |
-| 4    | Maths         | [Compare fractions with the same denominator](/learn/year-4/maths/fractions/y4-compare-fractions) |
-| 4    | Science       | [How water changes state](/learn/year-4/science/states-of-matter/y4-water-states)                 |
-| 5    | Maths         | [Measure and draw acute angles](/learn/year-5/maths/angles/y5-measuring-angles)                   |
-| 5    | Science       | [How plants suit their habitats](/learn/year-5/science/plant-adaptations/y5-plant-adaptations)    |
-| 5    | Science recap | [Friction: test two surfaces](/learn/year-5/science/forces/y5-friction)                           |
+| Year | Subject       | Original sample                                                    |
+| ---- | ------------- | ------------------------------------------------------------------ |
+| 4    | Maths         | [Compare fractions with the same denominator](/games/plank-bridge) |
+| 4    | Science       | [How water changes state](/games/droplet-journey)                  |
+| 5    | Maths         | [Measure and draw acute angles](/games/beam-keeper)                |
+| 5    | Science       | [How plants suit their habitats](/games/greenhouse-rescue)         |
+| 5    | Science recap | [Friction: test two surfaces](/games/sliding-lab)                  |
 
 Each sample includes an [interactive learning game](games/README.md), same-origin audio narration with a matching transcript, an explanation, two worked examples, vocabulary and five practice formats. These are independent materials written in British English for Years 4 and 5. The media use a local synthetic demonstration voice and no external streaming dependencies.
 
