@@ -320,6 +320,17 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
       <circle cx="40" cy="12" r="4" fill="#ffd166" />
     </g>
   ),
+  'toy-parade': (
+    <g>
+      <path
+        d="M40 10c14 10 18 24 18 34c0 18-8 28-18 28s-18-10-18-28c0-10 4-24 18-34z"
+        fill="#e8772e"
+      />
+      <ellipse cx="40" cy="46" rx="12" ry="14" fill="#fde2c4" />
+      <path d="M40 10V4" stroke="#33475a" strokeWidth="3" />
+      <circle cx="40" cy="4" r="3" fill="#3a7bd5" />
+    </g>
+  ),
 };
 /** Characters with a beak rather than a smile. */
 const beaks: Partial<Record<GameId, string>> = {

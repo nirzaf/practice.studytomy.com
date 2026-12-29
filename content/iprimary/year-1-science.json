@@ -31,11 +31,7 @@
           "gradeLevel": 1,
           "strand": "biology",
           "canonicalTopicId": "plants-parts-growth",
-          "objectiveCodes": [
-            "Y1T4.1",
-            "Y1T4.2",
-            "Y1T4.3"
-          ],
+          "objectiveCodes": ["Y1T4.1", "Y1T4.2", "Y1T4.3"],
           "objectives": [
             {
               "id": "parts",
@@ -323,11 +319,7 @@
                       "label": "Root"
                     }
                   ],
-                  "answerIds": [
-                    "seed",
-                    "root",
-                    "leaves"
-                  ],
+                  "answerIds": ["seed", "root", "leaves"],
                   "id": "y1gd-q5"
                 },
                 {
@@ -389,11 +381,7 @@
           "gradeLevel": 1,
           "strand": "chemistry",
           "canonicalTopicId": "everyday-materials-properties",
-          "objectiveCodes": [
-            "Y1T5.1",
-            "Y1T5.2",
-            "Y1T5.3"
-          ],
+          "objectiveCodes": ["Y1T5.1", "Y1T5.2", "Y1T5.3"],
           "objectives": [
             {
               "id": "name",
@@ -745,11 +733,7 @@
           "gradeLevel": 1,
           "strand": "physics",
           "canonicalTopicId": "light-sources-day-night",
-          "objectiveCodes": [
-            "Y1T6.1",
-            "Y1T6.2",
-            "Y1T6.3"
-          ],
+          "objectiveCodes": ["Y1T6.1", "Y1T6.2", "Y1T6.3"],
           "objectives": [
             {
               "id": "sources",
@@ -1037,6 +1021,328 @@
             "y1ll-q4",
             "y1ll-q5",
             "y1ll-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pushes-pulls",
+      "title": "Pushes and pulls",
+      "order": 7,
+      "strand": "physics",
+      "canonicalTopicId": "pushes-pulls-movement",
+      "lessons": [
+        {
+          "id": "y1-toy-parade",
+          "title": "Pushes and pulls",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "edexcel-iprimary",
+          "frameworkVersion": "Pearson International Primary Science Year 1 (2023)",
+          "gradeLevel": 1,
+          "strand": "physics",
+          "canonicalTopicId": "pushes-pulls-movement",
+          "objectiveCodes": ["Y1T7.1", "Y1T7.2", "Y1T7.3"],
+          "objectives": [
+            {
+              "id": "moving",
+              "text": "Describe different ways people and things move, and compare how fast they go."
+            },
+            {
+              "id": "forces",
+              "text": "Say that pushes and pulls are forces that can start, stop and change movement, and follow a turn clockwise or anticlockwise."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "People and things move in many ways. We can walk, run, jump, climb and swing. Toys can roll, spin, rock and bounce."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "A push moves something away from you. A pull moves something towards you. Pushes and pulls are forces."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "When two people push something equally hard from opposite sides, it stays still."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "game",
+              "title": "Pip’s Moving Toy Parade",
+              "gameId": "toy-parade",
+              "summary": "Get a toy parade moving: compare speeds, tally animals, use pushes and pulls to start and stop things, and follow turning wheels."
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Ways of moving",
+              "paragraphs": [
+                "People and things move in many ways. We can walk, run, jump, climb and swing. Toys can roll, spin, rock and bounce.",
+                "Something that goes the same distance in less time is faster."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Pushes and pulls",
+              "paragraphs": [
+                "A push moves something away from you. A pull moves something towards you. Pushes and pulls are forces.",
+                "A force can start something moving, stop it, or change its direction. A bigger push can make something go further."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Equal pushes balance",
+              "tone": "watch_out",
+              "text": "When two people push something equally hard from opposite sides, it stays still."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Who pushes and who pulls?",
+              "prompt": "Two people move a crate to the left. One holds a rope on the left. One has flat hands on the right.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "1. Look at the hands",
+                  "explanation": "A rope can only pull. Flat hands push."
+                },
+                {
+                  "id": "st2",
+                  "title": "2. Name each force",
+                  "explanation": "The person with the rope pulls. The person with flat hands pushes."
+                },
+                {
+                  "id": "st3",
+                  "title": "3. Check",
+                  "explanation": "Both forces act to the left, so the crate moves left."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "force",
+                  "term": "Force",
+                  "definition": "A push or a pull."
+                },
+                {
+                  "id": "push",
+                  "term": "Push",
+                  "definition": "Moving something away from you."
+                },
+                {
+                  "id": "pull",
+                  "term": "Pull",
+                  "definition": "Moving something towards you."
+                },
+                {
+                  "id": "clockwise",
+                  "term": "Clockwise",
+                  "definition": "Turning the same way as a clock’s hands."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "kind": "classify_sort",
+                  "objectiveCode": "Y1T7.2",
+                  "prompt": "Sort these into push and pull.",
+                  "hint": "Is it moving away from the person or towards them?",
+                  "workedSolution": "A pushchair and a scooter are pushed. A rope and an open door are pulled.",
+                  "correctFeedback": "Well sorted!",
+                  "buckets": [
+                    {
+                      "id": "push",
+                      "label": "Push"
+                    },
+                    {
+                      "id": "pull",
+                      "label": "Pull"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "id": "pushchair",
+                      "label": "Pushchair"
+                    },
+                    {
+                      "id": "rope",
+                      "label": "Rope held tight"
+                    },
+                    {
+                      "id": "scooter",
+                      "label": "Scooter foot on the ground"
+                    },
+                    {
+                      "id": "door",
+                      "label": "Door opened towards you"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "itemId": "pushchair",
+                      "bucketId": "push"
+                    },
+                    {
+                      "itemId": "rope",
+                      "bucketId": "pull"
+                    },
+                    {
+                      "itemId": "scooter",
+                      "bucketId": "push"
+                    },
+                    {
+                      "itemId": "door",
+                      "bucketId": "pull"
+                    }
+                  ],
+                  "id": "y1tp-q1"
+                },
+                {
+                  "kind": "multiple_choice",
+                  "objectiveCode": "Y1T7.2",
+                  "prompt": "What do scientists call pushes and pulls?",
+                  "hint": "It is one word.",
+                  "workedSolution": "Pushes and pulls are forces.",
+                  "correctFeedback": "Yes, forces!",
+                  "options": [
+                    {
+                      "id": "forces",
+                      "label": "Forces"
+                    },
+                    {
+                      "id": "speeds",
+                      "label": "Speeds",
+                      "feedback": "Speed is how fast something goes."
+                    },
+                    {
+                      "id": "turns",
+                      "label": "Turns",
+                      "feedback": "A turn is a way of moving."
+                    }
+                  ],
+                  "answerId": "forces",
+                  "id": "y1tp-q2"
+                },
+                {
+                  "kind": "multiple_choice",
+                  "objectiveCode": "Y1T7.1",
+                  "prompt": "A walker and a runner go along the same path. Who gets to the end first?",
+                  "hint": "Which is faster?",
+                  "workedSolution": "The runner, because running is faster than walking.",
+                  "correctFeedback": "Yes!",
+                  "options": [
+                    {
+                      "id": "runner",
+                      "label": "The runner"
+                    },
+                    {
+                      "id": "walker",
+                      "label": "The walker",
+                      "feedback": "Walking is slower than running."
+                    },
+                    {
+                      "id": "same",
+                      "label": "They arrive together",
+                      "feedback": "One of them is faster."
+                    }
+                  ],
+                  "answerId": "runner",
+                  "id": "y1tp-q3"
+                },
+                {
+                  "kind": "true_false",
+                  "objectiveCode": "Y1T7.2",
+                  "prompt": "True or false: two equal pushes from opposite sides keep a stone still.",
+                  "hint": "Press your hands together.",
+                  "workedSolution": "True. Equal and opposite pushes balance.",
+                  "correctFeedback": "Correct!",
+                  "answer": true,
+                  "id": "y1tp-q4"
+                },
+                {
+                  "kind": "multiple_choice",
+                  "objectiveCode": "Y1T7.3",
+                  "prompt": "Which toy turns like a Ferris wheel?",
+                  "hint": "Which one goes round and round?",
+                  "workedSolution": "The pinwheel turns round and round.",
+                  "correctFeedback": "Yes!",
+                  "options": [
+                    {
+                      "id": "pinwheel",
+                      "label": "A pinwheel"
+                    },
+                    {
+                      "id": "kite",
+                      "label": "A kite",
+                      "feedback": "A kite flies in the wind."
+                    },
+                    {
+                      "id": "horse",
+                      "label": "A rocking horse",
+                      "feedback": "A rocking horse goes back and forth."
+                    }
+                  ],
+                  "answerId": "pinwheel",
+                  "id": "y1tp-q5"
+                },
+                {
+                  "kind": "multiple_choice",
+                  "objectiveCode": "Y1T7.3",
+                  "prompt": "Which way do a clock’s hands turn?",
+                  "hint": "It has a special name.",
+                  "workedSolution": "Clockwise.",
+                  "correctFeedback": "Yes!",
+                  "options": [
+                    {
+                      "id": "clockwise",
+                      "label": "Clockwise"
+                    },
+                    {
+                      "id": "anticlockwise",
+                      "label": "Anticlockwise",
+                      "feedback": "That is the opposite way."
+                    }
+                  ],
+                  "answerId": "clockwise",
+                  "id": "y1tp-q6"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "y1tp-q1",
+            "y1tp-q2",
+            "y1tp-q3",
+            "y1tp-q4",
+            "y1tp-q5",
+            "y1tp-q6"
           ]
         }
       ]

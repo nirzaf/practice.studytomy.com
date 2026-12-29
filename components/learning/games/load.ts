@@ -158,6 +158,11 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('@/lib/games/lighthouse-letter').then((m) => m.lighthouseLetter),
       import('./scenes/lighthouse-letter'),
     ),
+  'toy-parade': () =>
+    with3D(
+      import('@/lib/games/toy-parade').then((m) => m.toyParade),
+      import('./scenes/toy-parade'),
+    ),
 };
 
 const loaded = new Map<GameId, Promise<LoadedGame>>();

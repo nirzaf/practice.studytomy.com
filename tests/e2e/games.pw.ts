@@ -94,6 +94,7 @@ const lessons: readonly (readonly [GameId, string, number])[] = [
     768,
   ],
   ['lighthouse-letter', 'year-1/science/light-dark/y1-lighthouse-letter', 390],
+  ['toy-parade', 'year-1/science/pushes-pulls/y1-toy-parade', 1024],
 ];
 
 async function open(page: Page, path: string): Promise<Locator> {
