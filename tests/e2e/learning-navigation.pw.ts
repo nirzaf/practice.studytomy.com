@@ -19,10 +19,10 @@ test('learn is discoverable, works with keyboard, and preserves Grade 5 Maths', 
   await expect(title).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(
-    main.getByRole('link', { name: /^Maths 0 of 1 lessons complete$/ }),
+    main.getByRole('link', { name: /^Maths 0 of 1 lesson complete$/ }),
   ).toBeFocused();
   await main
-    .getByRole('link', { name: /^Maths 0 of 1 lessons complete$/ })
+    .getByRole('link', { name: /^Maths 0 of 1 lesson complete$/ })
     .press('Enter');
   await expect(
     main.getByRole('link', { name: /^Angles/ }).first(),

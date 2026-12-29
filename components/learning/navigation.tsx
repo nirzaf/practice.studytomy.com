@@ -269,6 +269,26 @@ export function LearningNavigationPage({
         <p>{view.eyebrow}</p>
         <h1 tabIndex={-1}>{view.title}</h1>
         <p>{view.introduction}</p>
+        {currentPath === '' && (
+          <form
+            className="ls-library-search"
+            role="search"
+            action="/"
+            method="get"
+          >
+            <label htmlFor="library-search">Search every lesson and game</label>
+            <div>
+              <input
+                id="library-search"
+                name="q"
+                type="search"
+                placeholder="Try “plants”"
+                maxLength={100}
+              />
+              <button type="submit">Search</button>
+            </div>
+          </form>
+        )}
         {(view.metadata?.board ||
           view.metadata?.strand ||
           (view.metadata?.objectiveCodes &&
@@ -336,7 +356,7 @@ export function LearningNavigationPage({
               ? undefined
               : stats?.kind === 'lesson'
                 ? progressLabels[states[0]]
-                : `${states.filter((state) => state === 'completed').length} of ${states.length} lessons complete`;
+                : `${states.filter((state) => state === 'completed').length} of ${states.length} ${states.length === 1 ? 'lesson' : 'lessons'} complete`;
 
             const sharedMastered =
               ready && card.metadata?.canonicalTopicId && card.metadata?.board

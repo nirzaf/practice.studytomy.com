@@ -119,4 +119,14 @@ test('the home page leads to the newest games and every year group', async ({
   await years.getByRole('link', { name: 'Year 1' }).click();
   await expect(page).toHaveURL(/\/discover\/year-1$/);
   await expect(page.locator('main h1').first()).toBeVisible();
+  await page.goto('/learn');
+  const search = page.getByRole('searchbox', {
+    name: 'Search every lesson and game',
+  });
+  await search.fill('plants');
+  await search.press('Enter');
+  await expect(page).toHaveURL(/\/\?q=plants$/);
+  await expect(
+    page.getByRole('heading', { name: /activities found/ }),
+  ).toBeVisible();
 });

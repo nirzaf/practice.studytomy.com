@@ -362,7 +362,12 @@ export function buildLearningNavigation(
         const yearGrade = inferGradeLevel(year.gradeLevel, year.id);
         return {
           ...link(year.id, year),
-          note: year.frameworkVersion,
+          note:
+            year.frameworkVersion ??
+            `${BOARD_LABELS[yearBoard]} · ${catalogue
+              .subjectsForYear(year.id)
+              .map((subject) => subject.title)
+              .join(' and ')}`,
           metadata: {
             board: yearBoard,
             frameworkVersion: year.frameworkVersion,
