@@ -9,6 +9,9 @@ export interface SceneProps {
   onSet: (key: string, value: Value) => void;
 }
 
+/** What a 3D model is drawn from: the same state as the flat picture. */
+export type ModelProps = Pick<SceneProps, 'level' | 'setup' | 'outcome'>;
+
 export const ink = '#172b3a';
 export const list = (count: number) =>
   Array.from({ length: count }, (_, i) => i);

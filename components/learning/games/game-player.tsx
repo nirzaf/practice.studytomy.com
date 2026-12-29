@@ -1,4 +1,14 @@
-import { use, useEffect, useId, useReducer, useRef, useState } from 'react';
+import {
+  Suspense,
+  lazy,
+  use,
+  useEffect,
+  useId,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+} from 'react';
 import { Award, Lightbulb, Minus, Plus, Volume2, VolumeX } from 'lucide-react';
 import type { GameId } from '@/lib/games/ids';
 import {
@@ -21,6 +31,11 @@ import { useLocalSpeech } from '../local-speech';
 import { GuidePicture } from './guides';
 import { loadGame, type LoadedGame } from './load';
 import { playNote, playTone } from './sound';
+import { canShow3D } from './can-show-3d';
+
+const Stage3D = lazy(() =>
+  import('./stage-3d').then(({ Stage3D }) => ({ default: Stage3D })),
+);
 import './game.css';
 
 const statusLabels: Record<SkillStatus, string> = {
@@ -114,11 +129,51 @@ export function GamePlayer({
   gameId,
   active,
 }: PlayerProps & { gameId: GameId }) {
-  const { game, Scene } = use(loadGame(gameId));
-  return <LoadedPlayer game={game} Scene={Scene} active={active} />;
+  const { game, Scene, model } = use(loadGame(gameId));
+  return (
+    <LoadedPlayer game={game} Scene={Scene} model={model} active={active} />
+  );
 }
 
-function LoadedPlayer({ game, Scene, active }: PlayerProps & LoadedGame) {
+const VIEW_KEY = 'studytomy:game-view';
+
+/** Remembers whether the learner prefers the 3D view, where it is offered. */
+function use3DView(offered: boolean) {
+  const [state, setState] = useState<{
+    possible: boolean;
+    on: boolean;
+    problem: string | null;
+  }>({ possible: false, on: false, problem: null });
+  useEffect(() => {
+    if (!offered || !canShow3D()) return;
+    let on = false;
+    try {
+      on = localStorage.getItem(VIEW_KEY) === '3d';
+    } catch {
+      on = false;
+    }
+    // The browser is only known after the first render.
+    setState({ possible: true, on, problem: null });
+  }, [offered]);
+  const choose = (on: boolean) => {
+    try {
+      localStorage.setItem(VIEW_KEY, on ? '3d' : 'flat');
+    } catch {
+      // The choice still applies to this visit.
+    }
+    setState((now) => ({ ...now, on, problem: null }));
+  };
+  const fail = (problem: string) =>
+    setState((now) => ({ ...now, on: false, problem }));
+  return { ...state, choose, fail };
+}
+
+function LoadedPlayer({
+  game,
+  Scene,
+  model,
+  active,
+}: PlayerProps & LoadedGame) {
   const [session, dispatch] = useReducer(
     (state: Session, action: Action) => reduce(game, state, action),
     newSession,
@@ -130,6 +185,14 @@ function LoadedPlayer({ game, Scene, active }: PlayerProps & LoadedGame) {
   const speech = useLocalSpeech();
   const { stop } = speech;
   const level = currentLevel(game, session);
+  const view = use3DView(!!model);
+  const shape = useMemo(
+    () =>
+      model && level
+        ? model({ level, setup: session.setup, outcome: session.outcome })
+        : null,
+    [model, level, session.setup, session.outcome],
+  );
   const place = `${session.phase}-${session.index}`;
   const lastPlace = useRef(place);
 
@@ -342,11 +405,46 @@ function LoadedPlayer({ game, Scene, active }: PlayerProps & LoadedGame) {
       </div>
       <p className="ls-game-task">{level.task}</p>
       <figure>
+        {view.possible && (
+          <div className="ls-game-view" role="group" aria-label="Picture">
+            <LearningButton
+              variant="secondary"
+              aria-pressed={!view.on}
+              onClick={() => view.choose(false)}
+            >
+              Flat picture
+            </LearningButton>
+            <LearningButton
+              variant="secondary"
+              aria-pressed={view.on}
+              onClick={() => view.choose(true)}
+            >
+              3D model
+            </LearningButton>
+          </div>
+        )}
+        {view.problem && (
+          <p className="ls-game-3d-status" role="status">
+            {view.problem} Showing the flat picture instead.
+          </p>
+        )}
+        {view.on && shape && (
+          <Suspense
+            fallback={<p className="ls-game-3d-status">Loading the 3D view…</p>}
+          >
+            <Stage3D
+              model={shape}
+              label={game.describe(level, session.setup)}
+              onFail={view.fail}
+            />
+          </Suspense>
+        )}
         <svg
           key={level.id}
           viewBox="0 0 480 260"
           className="ls-game-scene"
           aria-hidden="true"
+          style={view.on && shape ? { display: 'none' } : undefined}
         >
           <Scene
             level={level}

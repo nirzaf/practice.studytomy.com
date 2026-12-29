@@ -153,3 +153,43 @@ ol.ls-game-list {
     transition: none;
   }
 }
+.ls-game-view {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ls-space-2);
+  margin-block-end: var(--ls-space-2);
+}
+.ls-game-3d {
+  position: relative;
+}
+.ls-game-3d canvas {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 480 / 260;
+  border-radius: var(--ls-radius, 12px);
+  background: #e6f0f2;
+  touch-action: none;
+  cursor: grab;
+}
+.ls-game-3d canvas:active {
+  cursor: grabbing;
+}
+.ls-game-3d canvas:focus-visible {
+  outline: 3px solid var(--ls-ink);
+  outline-offset: 2px;
+}
+.ls-game-3d[data-ready='false'] canvas {
+  opacity: 0.4;
+}
+.ls-game-3d-status {
+  margin-block: var(--ls-space-2);
+  color: var(--ls-ink);
+  font-weight: 600;
+}
+.ls-game-3d .ls-game-3d-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+}

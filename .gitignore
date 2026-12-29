@@ -23,3 +23,6 @@ coverage/
 .dev.vars*
 !.dev.vars.example
 .cloudflare/
+
+# Copied from node_modules by scripts/copy-filament.ts
+/public/vendor/filament/

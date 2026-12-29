@@ -8,8 +8,9 @@
     "node": ">=22.18.0"
   },
   "scripts": {
+    "predev": "bun run vendor:3d",
     "dev": "vite --host 0.0.0.0",
-    "prebuild": "bun run curriculum:generate && bun run curriculum:check",
+    "prebuild": "bun run vendor:3d && bun run curriculum:generate && bun run curriculum:check",
     "build": "vite build",
     "build:hostinger": "DEPLOY_TARGET=hostinger bun run build",
     "curriculum:generate": "bun run scripts/build-curriculum-index.ts",
@@ -26,7 +27,8 @@
     "clean": "rm -rf .output .tanstack .vite",
     "deploy": "cf deploy",
     "cf-typegen": "cf workers types",
-    "test:design": "playwright test --config playwright.design.config.ts"
+    "test:design": "playwright test --config playwright.design.config.ts",
+    "vendor:3d": "bun run scripts/copy-filament.ts"
   },
   "dependencies": {
     "@fontsource-variable/outfit": "^5.3.0",
@@ -37,6 +39,7 @@
     "autoprefixer": "^10.4.21",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "filament": "1.53.4",
     "lucide-react": "^0.553.0",
     "motion": "^12.23.24",
     "postcss": "^8.5.6",

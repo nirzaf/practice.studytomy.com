@@ -12,6 +12,7 @@ export default tseslint.config(
       '.cloudflare/**',
       'node_modules/**',
       'src/routeTree.gen.ts',
+      'public/vendor/**',
     ],
   },
   eslint.configs.recommended,

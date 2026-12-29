@@ -240,6 +240,29 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
       <rect x="19" y="28" width="42" height="28" rx="14" fill="#bfe3f7" />
     </g>
   ),
+  'mixture-mission': (
+    <g>
+      <path
+        d="M12 80q28-26 56 0z"
+        fill="#ffffff"
+        stroke="#8fa3b0"
+        strokeWidth="2"
+      />
+      <circle cx="40" cy="42" r="26" fill="#c98b5e" />
+      <path d="M14 34q26-26 52 0q-4-22-26-22T14 34z" fill="#2b2b2b" />
+      <rect
+        x="18"
+        y="33"
+        width="44"
+        height="14"
+        rx="7"
+        fill="#bfe3f7"
+        stroke="#01304c"
+        strokeWidth="2"
+        opacity="0.85"
+      />
+    </g>
+  ),
 };
 /** Characters with a beak rather than a smile. */
 const beaks: Partial<Record<GameId, string>> = {

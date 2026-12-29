@@ -1295,9 +1295,355 @@
           ]
         },
         {
+          "id": "y5-mixture-mission",
+          "title": "Separating mixtures by their properties",
+          "order": 2,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "edexcel-iprimary",
+          "frameworkVersion": "Edexcel iPrimary Science (2018)",
+          "gradeLevel": 5,
+          "strand": "chemistry",
+          "canonicalTopicId": "dissolving-solutions-separating-mixtures",
+          "objectiveCodes": ["C5.1B", "SE5.1", "SE5.2"],
+          "manipulativeIds": ["mixture-separator-lab"],
+          "objectives": [
+            {
+              "id": "properties",
+              "text": "Choose a magnet, a sieve, filtration or evaporation by the properties of the materials in a mixture."
+            },
+            {
+              "id": "fair-test",
+              "text": "Plan a fair test of dissolving and display the results with a suitable graph."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "A mixture has two or more materials together. We separate it by using what is different about them: a magnet pulls out magnetic iron, and a sieve keeps back pieces that are bigger than its holes."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "In a fair test you change one factor, measure one outcome and keep everything else the same. Repeating each trial makes the results more reliable."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "A model bottle filter can make muddy water look clearer, but it does not remove germs or dissolved salt. Never drink water from a model filter."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "game",
+              "title": "Mixture Mission: The Coastal Science Lab",
+              "gameId": "mixture-mission",
+              "summary": "Use magnets, sieves, filters and evaporation to restore a seaside lab, then plan a fair dissolving test."
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Properties decide the method",
+              "paragraphs": [
+                "A mixture has two or more materials together. We separate it by using what is different about them: a magnet pulls out magnetic iron, and a sieve keeps back pieces that are bigger than its holes.",
+                "Filter paper traps undissolved solids such as sand, while water passes through. Dissolved salt passes through as well, so we warm the solution in an evaporating dish: the water goes into the air and the salt is left."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Fair tests and graphs",
+              "paragraphs": [
+                "In a fair test you change one factor, measure one outcome and keep everything else the same. Repeating each trial makes the results more reliable.",
+                "Use a line graph when the factor you change is a number on a scale, such as temperature. Use a bar chart for separate categories, such as types of sugar."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Clear water is not safe water",
+              "tone": "watch_out",
+              "text": "A model bottle filter can make muddy water look clearer, but it does not remove germs or dissolved salt. Never drink water from a model filter."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Recovering iron, sand and salt",
+              "prompt": "Plan the steps that separate a dry mixture of iron filings, sand and salt.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "1. Magnet",
+                  "explanation": "Pull out the magnetic iron filings while the mixture is dry."
+                },
+                {
+                  "id": "st2",
+                  "title": "2. Add water and filter",
+                  "explanation": "The salt dissolves. Filter paper traps the sand, and the salty water passes through."
+                },
+                {
+                  "id": "st3",
+                  "title": "3. Evaporate",
+                  "explanation": "Warm the salty water in an evaporating dish. The water goes into the air and the salt is left."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "residue",
+                  "term": "Residue",
+                  "definition": "The solid left on the filter paper after filtering."
+                },
+                {
+                  "id": "filtrate",
+                  "term": "Filtrate",
+                  "definition": "The liquid that passes through the filter paper."
+                },
+                {
+                  "id": "mesh",
+                  "term": "Mesh",
+                  "definition": "The holes in a sieve. Their size decides what passes through."
+                },
+                {
+                  "id": "fair-test",
+                  "term": "Fair test",
+                  "definition": "A test where only one factor is changed and everything else is kept the same."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "kind": "multiple_choice",
+                  "objectiveCode": "C5.1B",
+                  "prompt": "Which object will a magnet attract?",
+                  "hint": "Not all metals are magnetic.",
+                  "workedSolution": "A steel paperclip is attracted; copper, aluminium and wood are not.",
+                  "correctFeedback": "Yes, steel contains iron.",
+                  "options": [
+                    {
+                      "id": "steel",
+                      "label": "A steel paperclip"
+                    },
+                    {
+                      "id": "copper",
+                      "label": "A copper wire",
+                      "feedback": "Copper is a metal, but it is not magnetic."
+                    },
+                    {
+                      "id": "wood",
+                      "label": "A wooden dowel",
+                      "feedback": "Wood is not magnetic."
+                    }
+                  ],
+                  "answerId": "steel",
+                  "id": "y5mm-q1"
+                },
+                {
+                  "kind": "multiple_choice",
+                  "objectiveCode": "C5.1B",
+                  "prompt": "A sieve has 2 mm holes. Which mixture can it separate?",
+                  "hint": "Look for one material bigger and one smaller than 2 mm.",
+                  "workedSolution": "Seeds (about 4 mm) stay in the sieve and flour falls through.",
+                  "correctFeedback": "Right, the sizes are different.",
+                  "options": [
+                    {
+                      "id": "flour-seeds",
+                      "label": "Flour and seeds"
+                    },
+                    {
+                      "id": "sand-salt",
+                      "label": "Fine sand and salt",
+                      "feedback": "Their grains are too similar in size."
+                    },
+                    {
+                      "id": "salt-water",
+                      "label": "Salt water",
+                      "feedback": "The salt is dissolved, so a sieve cannot catch it."
+                    }
+                  ],
+                  "answerId": "flour-seeds",
+                  "id": "y5mm-q2"
+                },
+                {
+                  "kind": "true_false",
+                  "objectiveCode": "C5.1B",
+                  "prompt": "True or false: filter paper can take dissolved salt out of salt water.",
+                  "hint": "Think about the size of the dissolved salt pieces.",
+                  "workedSolution": "False. Dissolved salt passes through the paper with the water; evaporation leaves the salt behind.",
+                  "correctFeedback": "Correct: you need evaporation for dissolved salt.",
+                  "answer": false,
+                  "id": "y5mm-q3"
+                },
+                {
+                  "kind": "sequence_order",
+                  "objectiveCode": "C5.1B",
+                  "prompt": "Put the steps for separating iron, sand and salt in order.",
+                  "hint": "Start with the step that works while everything is dry.",
+                  "workedSolution": "Magnet, then add water, then filter, then evaporate.",
+                  "correctFeedback": "Perfect order!",
+                  "items": [
+                    {
+                      "id": "filter",
+                      "label": "Filter"
+                    },
+                    {
+                      "id": "magnet",
+                      "label": "Use a magnet"
+                    },
+                    {
+                      "id": "evaporate",
+                      "label": "Evaporate"
+                    },
+                    {
+                      "id": "water",
+                      "label": "Add water and stir"
+                    }
+                  ],
+                  "answerIds": ["magnet", "water", "filter", "evaporate"],
+                  "id": "y5mm-q4"
+                },
+                {
+                  "kind": "matching",
+                  "objectiveCode": "SE5.1",
+                  "prompt": "Match each part of the fair test to what it is.",
+                  "hint": "Which do you change, and which do you measure?",
+                  "workedSolution": "Change the water temperature, measure the time to dissolve, keep the amount of water the same.",
+                  "correctFeedback": "Well planned!",
+                  "left": [
+                    {
+                      "id": "change",
+                      "label": "Factor you change"
+                    },
+                    {
+                      "id": "measure",
+                      "label": "Factor you measure"
+                    },
+                    {
+                      "id": "same",
+                      "label": "Factor you keep the same"
+                    }
+                  ],
+                  "right": [
+                    {
+                      "id": "volume",
+                      "label": "Amount of water"
+                    },
+                    {
+                      "id": "temp",
+                      "label": "Water temperature"
+                    },
+                    {
+                      "id": "time",
+                      "label": "Time to dissolve"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "leftId": "change",
+                      "rightId": "temp"
+                    },
+                    {
+                      "leftId": "measure",
+                      "rightId": "time"
+                    },
+                    {
+                      "leftId": "same",
+                      "rightId": "volume"
+                    }
+                  ],
+                  "id": "y5mm-q5"
+                },
+                {
+                  "kind": "classify_sort",
+                  "objectiveCode": "SE5.2",
+                  "prompt": "Sort each set of results by the graph that suits it.",
+                  "hint": "Is the factor a number on a scale, or a set of names?",
+                  "workedSolution": "Temperature and time are numbers on scales, so use a line graph. Sugar types and materials are categories, so use a bar chart.",
+                  "correctFeedback": "Great choices!",
+                  "buckets": [
+                    {
+                      "id": "line",
+                      "label": "Line graph"
+                    },
+                    {
+                      "id": "bar",
+                      "label": "Bar chart"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "id": "temp",
+                      "label": "Water temperature and dissolving time"
+                    },
+                    {
+                      "id": "type",
+                      "label": "Type of sugar and dissolving time"
+                    },
+                    {
+                      "id": "mass",
+                      "label": "Mass of salt added and time"
+                    },
+                    {
+                      "id": "material",
+                      "label": "Sieve material and flour collected"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "itemId": "temp",
+                      "bucketId": "line"
+                    },
+                    {
+                      "itemId": "type",
+                      "bucketId": "bar"
+                    },
+                    {
+                      "itemId": "mass",
+                      "bucketId": "line"
+                    },
+                    {
+                      "itemId": "material",
+                      "bucketId": "bar"
+                    }
+                  ],
+                  "id": "y5mm-q6"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "y5mm-q1",
+            "y5mm-q2",
+            "y5mm-q3",
+            "y5mm-q4",
+            "y5mm-q5",
+            "y5mm-q6"
+          ]
+        },
+        {
           "id": "y5-edexcel-reversible-irreversible",
           "title": "Reversible and irreversible changes",
-          "order": 2,
+          "order": 3,
           "contentVersion": 1,
           "assessmentVersion": 1,
           "mapping": "needs_review",

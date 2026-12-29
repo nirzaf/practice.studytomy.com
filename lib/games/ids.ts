@@ -18,5 +18,6 @@ export const GAME_IDS = [
   'undo-machine',
   'sky-sea-rescue',
   'orbit-station',
+  'mixture-mission',
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];

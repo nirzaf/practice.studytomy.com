@@ -80,6 +80,11 @@ const lessons: readonly (readonly [GameId, string, number])[] = [
     'year-5/science/earth-and-space/y5-edexcel-earth-and-space',
     320,
   ],
+  [
+    'mixture-mission',
+    'year-5/science/mixing-separating/y5-mixture-mission',
+    390,
+  ],
 ];
 
 async function open(page: Page, path: string): Promise<Locator> {
@@ -217,4 +222,28 @@ test('the lighthouse beam can be dragged', async ({ page }) => {
   await expect(
     viewer.getByRole('slider', { name: 'Turn the beam' }),
   ).toHaveValue('40');
+});
+
+test('a game with a 3D model can switch views and falls back to the flat picture', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  const viewer = await open(
+    page,
+    'year-5/science/mixing-separating/y5-mixture-mission',
+  );
+  const picture = viewer.getByRole('group', { name: 'Picture' });
+  // Browsers without WebGL 2 only ever see the flat picture.
+  if ((await picture.count()) === 0) {
+    await expect(viewer.locator('svg.ls-game-scene')).toBeVisible();
+    return;
+  }
+  await picture.getByRole('button', { name: '3D model' }).click();
+  const model = viewer.getByRole('img', { name: /turn the 3D model/ });
+  const fallback = viewer.getByText('Showing the flat picture instead.');
+  await expect(model.or(fallback)).toBeVisible();
+  await picture.getByRole('button', { name: 'Flat picture' }).click();
+  await expect(viewer.locator('svg.ls-game-scene')).toBeVisible();
+  expect(errors).toEqual([]);
 });

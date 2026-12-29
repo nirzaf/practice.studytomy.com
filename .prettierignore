@@ -8,3 +8,4 @@ AGENTS.md
 .tanstack/
 node_modules/
 src/routeTree.gen.ts
+public/vendor

@@ -1,11 +1,14 @@
 import type { ComponentType } from 'react';
 import type { GameId } from '@/lib/games/ids';
 import type { GameDefinition } from '@/lib/games/types';
-import type { SceneProps } from './scene-kit';
+import type { ModelProps, SceneProps } from './scene-kit';
+import type { Model3D } from '@/lib/three-d/model';
 
 export interface LoadedGame {
   readonly game: GameDefinition;
   readonly Scene: ComponentType<SceneProps>;
+  /** Describes the same picture in 3D, for games that offer a 3D view. */
+  readonly model?: (props: ModelProps) => Model3D;
 }
 
 const from = async (
@@ -14,6 +17,17 @@ const from = async (
 ): Promise<LoadedGame> => {
   const [game, Scene] = await Promise.all([rules, picture]);
   return { game, Scene };
+};
+/** For games whose scene module also exports a 3D model. */
+const with3D = async (
+  rules: Promise<GameDefinition>,
+  scene: Promise<{
+    Scene: ComponentType<SceneProps>;
+    model: (props: ModelProps) => Model3D;
+  }>,
+): Promise<LoadedGame> => {
+  const [game, { Scene, model }] = await Promise.all([rules, scene]);
+  return { game, Scene, model };
 };
 const firstScenes = async (id: keyof typeof import('./scenes').scenes) =>
   (await import('./scenes')).scenes[id];
@@ -109,6 +123,11 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
     from(
       import('@/lib/games/orbit-station').then((m) => m.orbitStation),
       import('./scenes/orbit-station').then((m) => m.Scene),
+    ),
+  'mixture-mission': () =>
+    with3D(
+      import('@/lib/games/mixture-mission').then((m) => m.mixtureMission),
+      import('./scenes/mixture-mission'),
     ),
 };
 

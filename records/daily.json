@@ -472,6 +472,26 @@
       ]
     },
     {
+      "lesson": "y5-mixture-mission",
+      "id": "y5mm-q1",
+      "answer": "steel",
+      "options": [
+        "steel",
+        "copper",
+        "wood"
+      ]
+    },
+    {
+      "lesson": "y5-mixture-mission",
+      "id": "y5mm-q2",
+      "answer": "flour-seeds",
+      "options": [
+        "flour-seeds",
+        "sand-salt",
+        "salt-water"
+      ]
+    },
+    {
       "lesson": "y5-edexcel-reversible-irreversible",
       "id": "y5rv-q3",
       "answer": "new-sub",
