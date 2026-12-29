@@ -24,13 +24,16 @@
 
 ### 1.3 Content Layout
 
-- Legacy / Edexcel foundation files remain under `content/iprimary/` (`year-4.json`, `year-5.json`, `year-4-maths.json`, `year-5-maths.json`, `year-4-science.json`, `year-5-science.json`).
-- Multi-board science curricula live under `content/boards/{board}/` (`edexcel-iprimary/` and `cambridge-primary/`).
+- Edexcel lessons are under `content/iprimary/` (`year-4.json`, `year-5.json`, `year-4-maths.json`, `year-5-maths.json`, `year-4-science.json`, `year-5-science.json`).
+- Cambridge lessons are under `content/boards/cambridge-primary/`. Any other board gets its own folder under `content/boards/`.
+- There are 37 Science lessons: 16 for Edexcel and 21 for Cambridge. The [coverage matrix](science-curriculum-coverage.md) lists them all.
 - Every lesson includes:
   - `board`, `frameworkVersion`, `gradeLevel` (`4 | 5`), `strand`, `canonicalTopicId`, `objectiveCodes`, `manipulativeIds`
-  - Declarative `storyboard` video block (inline SVG scenes + synchronized captions + TTS/speech narration + mid-lesson `"Predict what happens next"` checkpoints) — zero new `.mp4` or `.m4a` binaries committed to `public/learning/`
+  - One main activity, with no video file:
+    - Edexcel lessons have a `game` block. The learner sets up apparatus, tests it and gets feedback on specific misconceptions. See [learning games](games/README.md).
+    - Cambridge lessons have a `storyboard` video block, with inline SVG scenes, synchronised captions, narration and `"Predict what happens next"` checkpoints.
   - Readable blocks (`text`, `callout`, `worked_example`, `vocabulary`)
-  - Practice bank with at least 6–8 varied items across recall, concept application, misconception busting, and scientific enquiry.
+  - Practice bank with 5 or 6 varied items across recall, concept application, misconception busting, and scientific enquiry.
 
 ---
 
@@ -53,7 +56,7 @@ Completing a lesson in either board records mastery against its `canonicalTopicI
 | `sound-vibrations-pitch-volume`            | 4/5   | `physics`         | `y4-edexcel-sound-vibrations`                                       | `s5-cambridge-sound-pitch-volume`        | `SoundWaveBench`                               |
 | `planet-earth-volcanoes-earthquakes`       | 4     | `earth-and-space` | —                                                                   | `s4-cambridge-earth-layers-volcanoes`    | `EarthOrbitAndLayers`                          |
 | `earth-spin-shadows-planetary-system`      | 4     | `earth-and-space` | — _(Y5 in Edexcel)_                                                 | `s4-cambridge-earth-in-space`            | `EarthOrbitAndLayers`, `RayAndShadowLab`       |
-| `plant-adaptations-habitats`               | 5     | `biology`         | `y5-edexcel-plant-adaptations`                                      | `s5-cambridge-adaptations-predator-prey` | `AnatomyDiagramLabeler`                        |
+| `plant-adaptations-habitats`               | 5     | `biology`         | `y5-plant-adaptations`                                              | `s5-cambridge-adaptations-predator-prey` | `AnatomyDiagramLabeler`                        |
 | `flower-structure-life-cycle`              | 5     | `biology`         | `y5-edexcel-flower-reproduction`                                    | `s5-cambridge-flowers-life-cycle`        | `AnatomyDiagramLabeler`                        |
 | `human-digestion-balanced-diet`            | 5     | `biology`         | `y5-edexcel-animal-human-lifecycles`                                | `s5-cambridge-digestion-balanced-diet`   | `AnatomyDiagramLabeler`                        |
 | `particle-model-gases-boiling-freezing`    | 5     | `chemistry`       | —                                                                   | `s5-cambridge-gases-water-points`        | `ParticleModelLab`, `MeasurementScale`         |
@@ -85,7 +88,7 @@ Completing a lesson in either board records mastery against its `canonicalTopicI
 
 | Unit                              | Objective Code                     | Description                                                                                                                                        | Lesson ID                                                            |
 | --------------------------------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Plant Adaptations                 | `B5.1A`, `B5.1B`                   | Desert, aquatic, rainforest, cold/windy plant structural adaptations; cross-environment comparisons.                                               | `y5-edexcel-plant-adaptations`                                       |
+| Plant Adaptations                 | `B5.1A`, `B5.1B`                   | Desert, aquatic, rainforest, cold/windy plant structural adaptations; cross-environment comparisons.                                               | `y5-plant-adaptations`                                               |
 | Flowering Plant Life Cycles       | `B5.2A`, `B5.2B`, `B5.2C`          | Flower anatomy (petals, sepals, stamen, carpel); insect/wind pollination & fertilisation; seed dispersal & germination.                            | `y5-edexcel-flower-reproduction`                                     |
 | Animal Life Cycles & Human Growth | `B5.3A`, `B5.3B`                   | Life cycles of mammals, birds, amphibians (metamorphosis), insects (complete/incomplete); human development & healthy nutrition.                   | `y5-edexcel-animal-human-lifecycles`                                 |
 | Mixing & Separating Materials     | `C5.1A`, `C5.1B`, `C5.1C`, `C5.1D` | Solubility, solute/solvent/solution, dissolving rate; sieving, magnetism, decanting, filtration, evaporation; reversible vs. irreversible changes. | `y5-edexcel-mixing-separating`, `y5-edexcel-reversible-irreversible` |
@@ -125,10 +128,14 @@ Completing a lesson in either board records mastery against its `canonicalTopicI
 
 ---
 
-## 5. SI Metric Rules & Declarative Storyboard Contract
+## 5. SI Metric Rules, Games & Storyboard Contract
 
 1. **SI Metric Enforcement:** `lib/iprimary/science-validator.ts` rejects any Science content containing non-metric units (`fahrenheit`, `inch`, `inches`, `pound`, `pounds`, `ounce`, `ounces`, `mile`, `miles`, `°F`). Note: `£`/currency or `"pound"` in monetary maths is isolated to Maths only.
-2. **Declarative Storyboard Video Blocks** (Cambridge lessons; the Edexcel Science lessons use [interactive games](games/README.md) instead):
+2. **Game Blocks** (Edexcel lessons):
+   - `kind === "game"`, with a `title`, a `summary` and a `gameId` from `lib/games/ids.ts`. Each game belongs to one lesson.
+   - The rules in `lib/games/` decide every result, with no chance involved. `GamePlayer` loads a game only when it is played.
+   - Playing a game does not complete a lesson. Completion still depends on the required practice checks.
+3. **Declarative Storyboard Video Blocks** (Cambridge lessons):
    - `source.kind === "storyboard"`
    - `scenes`: array of non-overlapping timed scenes (`id`, `startMs`, `endMs`, `title`, `caption`, `visualKind`, optional `visualCaption`, optional `checkpoint`).
    - `WatchPanel` renders inline SVG visuals for each `visualKind`, synchronized captions, TTS/speech playback, and mid-lesson prediction checkpoints without external `.mp4` binaries.

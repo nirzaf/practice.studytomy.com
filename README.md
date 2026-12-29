@@ -1,11 +1,63 @@
-# Studytomy Grade 5 Edexcel Mathematics
+# Studytomy Practice
 
-Interactive Grade 5 mathematics curriculum platform covering 8 strands, 16 units, 48 animated HyperFrames SVG lessons, 147 deterministic objective generators, 21 structured assessments, 21 portable SVG manipulatives, and isolated WebM video export.
+Free Maths and Science lessons for children in Years 4 and 5, live at [practice.studytomy.com](https://practice.studytomy.com). Children learn by doing: they play a game, work with a model, or answer questions that explain mistakes. No account is needed.
 
-## Coverage Honesty
+## What it teaches
 
-- `officialCoverage` is set to `'unverified'` and `coverageProof` to `null` until an authorised Pearson Edexcel Year 5 inventory is attached and mapped.
-- Default learner locale is `en-GB` with `QAR` (Qatari riyal) currency.
+| Area                                      | Content                                                                                                                      |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Year 5 Maths Learning Studio              | 8 strands, 16 units and 48 animated lessons, with 147 objectives, a question generator for each objective and 21 assessments |
+| Edexcel iPrimary Science, Years 4 and 5   | 16 lessons, each with its own [learning game](docs/games/README.md)                                                          |
+| Cambridge Primary Science, Stages 4 and 5 | 21 lessons, each with an animated storyboard                                                                                 |
+| Maths samples, Years 4 and 5              | 2 [sample lessons](docs/sample-lessons.md), each with a learning game                                                        |
+
+There are 18 learning games. The Maths and Science lessons also share 31 interactive SVG models, such as fraction bars, a protractor and a circuit builder.
+
+## How children learn
+
+- **Play or Watch:** a lesson has a game or an animation. The rules of each game model the topic, so solving a level means using the idea.
+- **Listen and Read:** library lessons have narration text, short explanations, worked examples and vocabulary.
+- **Practise:** questions give a hint first, then a worked solution. Children can try again as often as they like.
+- **No pressure:** games have no timers, lives, rankings or random rewards, and mistakes never take points away.
+- **Private by default:** progress stays in the browser unless the learner signs in and turns on online saving.
+
+## Documentation
+
+| Document                                                       | Contents                                           |
+| -------------------------------------------------------------- | -------------------------------------------------- |
+| [Learning games](docs/games/README.md)                         | Rules, scoring and a specification for each game   |
+| [Lesson viewer](docs/lesson-viewer.md)                         | Play, Watch, Listen, Read and Practise; completion |
+| [Learning navigation](docs/learning-navigation.md)             | Library addresses and public discovery             |
+| [Science curriculum](docs/SCIENCE_CURRICULUM_SPEC.md)          | Boards, topics, objectives and content rules       |
+| [Science coverage](docs/science-curriculum-coverage.md)        | Every Science lesson and its objective codes       |
+| [Practice interactions](docs/practice-interaction-coverage.md) | The model used for each Maths objective            |
+| [Sample lessons](docs/sample-lessons.md)                       | The five sample lessons and their sources          |
+| [Search engine decisions](SEO_DECISIONS.md)                    | Titles, indexing, crawler rules and redirects      |
+| [Design system](docs/learning-design-system.md)                | Colours, type, spacing and components              |
+
+These are records of earlier work and are not updated: the original [Maths specification](GRADE5_EDEXCEL_SPEC.md), the [implementation log](docs/implementation-log.md), the [interface audit](docs/learning-ui-audit.md), and the search engine [audit](SEO_AUDIT.md) and [report](SEO_REPORT.md).
+
+## Coverage honesty
+
+- This is independent material. It is not endorsed by Pearson or Cambridge.
+- Maths `officialCoverage` is set to `'unverified'` and `coverageProof` to `null` until an authorised Pearson Edexcel Year 5 inventory is attached and mapped.
+- Library lessons keep `mapping: "needs_review"` until an educator checks them against an authorised curriculum edition.
+- Lessons are written in British English (`en-GB`). Maths money questions use the Qatari riyal (`QAR`), and Science uses metric units.
+
+## Technology
+
+TanStack Start, React 19, TypeScript, Vite 8 and Tailwind CSS 4, with inline SVG for lessons, models and games. The site runs on Bun on a Hostinger VPS, a Cloudflare Worker provides narration, and an optional records service uses PostgreSQL and DuckDB.
+
+| Folder                      | Contents                                               |
+| --------------------------- | ------------------------------------------------------ |
+| `content/`                  | Library lessons as JSON, for both boards               |
+| `lib/games/`                | Game rules, scoring and saved results                  |
+| `components/learning/`      | Library pages, lesson viewer, game player and drawings |
+| `lib/curriculum/`           | The 48 Year 5 Maths lessons and assessments            |
+| `lib/practice/`             | Question generators and marking                        |
+| `components/manipulatives/` | Interactive SVG models                                 |
+| `src/routes/`               | Pages                                                  |
+| `records/`                  | Online progress service                                |
 
 ## Requirements
 
@@ -133,24 +185,45 @@ The workflow reads these GitHub Actions repository secrets:
 The workflow uses the project's `cf` CLI and committed `cloudflare.config.ts`.
 Keep the credential values in GitHub Secrets; never put them in the repository.
 
-## Main Routes
+## Main routes
 
-- `/learn` — [Years 4 and 5 learning library](docs/learning-navigation.md)
-- `/` — 8-strand / 16-unit dashboard, search, and mastery overview
-- `/unit/$unitId` — Unit overview and 3-lesson progression (`U01`–`U16`)
-- `/lesson/$lessonId` — Interactive 9-scene Lesson Studio (`L01`–`L48`, preserving `L35` Angles), gates, fullscreen modal, and isolated WebM export
-- `/practice/$lessonId` — Deterministic Practice Lab (`guided`, `independent`, `mastery`) with interactive SVG manipulatives
-- `/assessment/$unitId` — Unit assessments (`U01`–`U16`), `diagnostic`, `term-1`, `term-2`, `term-3`, and `year`
-- `/progress` — 147-objective mastery dashboard, JSON export/import, and local reset
-- `/lessons/$slug` — 301-equivalent replace redirects for legacy topic URLs
+- `/`: Year 5 Maths Learning Studio, with search and a mastery overview
+- `/learn`: [Years 4 and 5 learning library](docs/learning-navigation.md), with a choice of curriculum board
+- `/unit/$unitId`: Maths unit overview and its 3 lessons (`U01`–`U16`)
+- `/lesson/$lessonId`: animated 9-scene Maths lesson (`L01`–`L48`), with full screen and WebM export
+- `/practice/$lessonId`: Maths Practice Lab (`guided`, `independent`, `mastery`) with interactive models
+- `/assessment/$unitId`: Maths assessments (`U01`–`U16`, `diagnostic`, `term-1`, `term-2`, `term-3` and `year`)
+- `/progress`: mastery dashboard, JSON export and import, online saving and local reset
+- `/lessons/$slug`: redirects for older topic addresses
 
-## iPrimary content schema (foundation)
+## Add or change a library lesson
 
-Browse the Years 4–5 catalogue at `/learn`. The Year 5 Maths subject links to all 48 existing lessons and their Practice Labs, grouped by unit. The existing Grade 5 Maths pages retain their original URLs. The catalogue includes [four original Maths and Science sample lessons](docs/sample-lessons.md). The samples are not official Pearson materials; their exact mappings remain `needs_review`. English, Computing, Global Citizenship and other subjects can be added as data when approved.
+Library lessons are JSON files, found automatically in `content/iprimary` and `content/boards`. The Year 5 Maths subject in the library also links to the 48 Maths lessons and their Practice Labs. A subject with no approved lessons can be listed as coming soon.
 
-- Add a `kind: year` JSON document and a `kind: subject` document that references it with `yearId`. Start from the existing files in `content/iprimary`. Files are discovered automatically. Subjects contain ordered units; units contain ordered lessons.
-- A lesson has a globally unique stable `id`, `contentVersion`, `assessmentVersion`, child-friendly objectives and ordered blocks. Keep IDs unchanged through edits. Bump `contentVersion` for learner-visible edits, and bump `assessmentVersion` only when required mastery checks change materially. The device-local progress adapter uses that distinction to preserve earned checks across wording edits and reset positions when media changes.
-- Include one or more blocks of each kind: `video` (or `game`, with a `gameId` from `lib/games/ids.ts`), `text`, `callout`, `worked_example`, `vocabulary`, and `practice`. Every lesson has a narration transcript with timed sections pointing at readable block IDs, optional same-origin recorded audio, and `requiredChecks` referencing question IDs. The schema validates multiple choice, true/false, text input, matching and ordering. See `lib/iprimary/schema.ts` and the complete fixture in `lib/iprimary/schema.test.ts`.
-- Leave `mapping: "needs_review"` while the Pearson year mapping is unverified. To mark it verified, provide an independently checked `curriculumRef` with the objective code, edition and exact source locator. Author original content in British English; cite rather than reproduce Pearson material or branding.
-- For missing video, set the video source to `kind: placeholder` with a clear label. Still supply the intended caption track and matching timed transcript. To replace it, copy the finished video under `public/learning/` and change the source to `kind: recorded` with its `/learning/…` path. Update captions and transcript together if timing changes. Put optional narration audio and posters in the same directory. The validator rejects external media and missing declared files.
-- Run `bun run learning:check` for file and field diagnostics. The new check also runs through `bun run curriculum:check`, the existing build preflight and CI.
+- **Files:** add a `kind: year` document and a `kind: subject` document that refers to it with `yearId`. Start from the existing files. Subjects contain ordered units, and units contain ordered lessons.
+- **Stable IDs:** never change a lesson or question ID. Raise `contentVersion` for changes that learners can see. Raise `assessmentVersion` only when the required checks change in substance. A new content version resets media positions, and a new assessment version resets earned checks.
+- **Blocks:** include `text`, `callout`, `worked_example`, `vocabulary` and `practice` blocks, and either a `game` or a `video`. See `lib/iprimary/schema.ts` and the complete example in `lib/iprimary/schema.test.ts`.
+- **Narration:** every lesson needs a transcript with timed sections that point to readable blocks. Recorded audio is optional and must be on the same site.
+- **Practice:** `requiredChecks` lists the question IDs needed for completion. Questions can be multiple choice, true or false, typed answers, matching or ordering.
+- **Curriculum mapping:** to mark a mapping as verified, provide an independently checked `curriculumRef` with the objective code, edition and exact source. Write original content, and cite Pearson or Cambridge material instead of copying it.
+
+Run `bun run learning:check` to find problems by file and field. It also runs in `bun run curriculum:check`, the build and CI.
+
+### Games
+
+A `game` block names a `gameId` from `lib/games/ids.ts`. To add a game:
+
+1. Define its rules in `lib/games/<id>.ts`, then add it to `ids.ts` and `index.ts`.
+2. Draw its scene in `components/learning/games/scenes/<id>.tsx` and its character in `guides.tsx`.
+3. Add it to `components/learning/games/load.ts`, which downloads a game only when it is played.
+4. Add its lesson to `tests/e2e/games.pw.ts`.
+5. Run `bun run games:specs` to write its specification.
+
+`lib/games/games.test.ts` tries every setup in every game. It rejects levels that are easy to guess and levels that cannot be solved.
+
+### Videos
+
+A `video` block can be an animated `storyboard`, a `recorded` file or a labelled `placeholder`. No lesson currently uses a recorded file or a placeholder.
+
+- A storyboard is a list of timed scenes and needs no media file.
+- A recording goes under `public/learning/`, with a caption track and a matching transcript. Update these together if the timing changes. The validator rejects media from other sites and missing files.

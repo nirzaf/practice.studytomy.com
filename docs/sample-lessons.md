@@ -1,5 +1,7 @@
 # Studytomy sample lessons
 
+These five lessons were the first in the learning library, and the only ones with recorded narration. The library now has 39 lessons. See the [Science coverage matrix](science-curriculum-coverage.md) for the rest.
+
 | Year | Subject       | Original sample                                                                                   |
 | ---- | ------------- | ------------------------------------------------------------------------------------------------- |
 | 4    | Maths         | [Compare fractions with the same denominator](/learn/year-4/maths/fractions/y4-compare-fractions) |

@@ -6,8 +6,11 @@ The learning library is available at `/learn`. Each URL is a hierarchy, not a se
 - `/learn/year-4/science`: units for that subject, or a coming-soon state.
 - `/learn/<year>/<subject>/<unit>`: lessons in a unit.
 - `/learn/<year>/<subject>/<unit>/<lesson>`: learning objectives, breadcrumbs and adjacent lessons within the same subject.
+- `/learn/cambridge-primary/<stage>/<subject>/<unit>/<lesson>`: a Cambridge lesson, such as `/learn/cambridge-primary/stage-4/science/s4-electricity/s4-cambridge-circuits-conductors`.
 
-The existing Grade 5 Maths curriculum, diagnostic, progress, and all bookmarked URLs still use their original routes. A lesson page includes [Watch, Listen, Read and Practise](lesson-viewer.md). The library shows Continue learning and practice progress from this browser, without changing the existing Grade 5 Maths dashboard.
+The library opens in a combined view of both boards. Filters limit it to Edexcel iPrimary or Cambridge Primary, and to Grade 4 or Grade 5.
+
+The existing Grade 5 Maths curriculum, diagnostic, progress, and all bookmarked URLs still use their original routes. A lesson page includes [Play or Watch, Listen, Read and Practise](lesson-viewer.md). The library shows Continue learning and practice progress from this browser, without changing the existing Grade 5 Maths dashboard.
 
 The server reads the validated JSON catalogue and returns only the navigation view for the requested location. A planned subject is visible as coming soon, but its draft units and lesson content are not returned. Invalid or misplaced IDs return 404 rather than silently redirecting to another lesson.
 

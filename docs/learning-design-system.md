@@ -4,6 +4,8 @@ The legacy Maths and Years 4–5 learning surfaces share the official
 Studytomy colour tokens in `src/styles/globals.css`. The existing logo is
 unchanged; colours inside educational diagrams retain their meaning.
 Use `LearningSurface` for new learning components, not a second theme.
+Learning games use the same tokens and controls for everything around the
+picture. Colours inside a game scene belong to its setting.
 
 | Role                           | Colour                                                                                |
 | ------------------------------ | ------------------------------------------------------------------------------------- |
@@ -24,6 +26,7 @@ Never use colour alone to signal selection, correctness, completion or errors.
 - Use buttons for actions and real links for navigation. Keep visible focus, native semantics and browser zoom. Do not add automatic motion; any control transitions respect reduced-motion preferences.
 - Use `LearningCallout` for tips and feedback. Set `announce` for changing feedback and keep its live-region container mounted before updating its contents. Do not announce static tips.
 - Use `LearningState` for loading, empty, error and offline-media messages. Offer retry only when it can work. If a retry replaces the focused control, the consuming screen must move focus to a stable heading or next action. Keep the text route to the material available when media cannot load.
+- Put a text description under every game scene that gives the same information as the picture. Dragging or tapping a scene is an optional shortcut, so every action also needs a button or slider. Show results only after the learner tests a setup.
 - Use `LearningProgress` with a unique ID and descriptive label. The primitive shows a count and does not decide which activities complete a lesson. A zero total is shown as “No lessons yet,” not indeterminate progress.
 
 The component gallery is a test fixture, not a production route. Run `bun run test:design` after installing Playwright Chromium with `bunx --no-install playwright install chromium`. To view it locally, run `bunx --no-install vite --config tests/fixtures/design-system/vite.config.ts --host 127.0.0.1 --port 4182` and open `http://127.0.0.1:4182/tests/fixtures/design-system/`. The fixture has no production service bindings and includes no curriculum content.

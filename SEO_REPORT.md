@@ -1,5 +1,7 @@
 # Technical SEO & GEO Implementation Report
 
+> **Historical record.** This report describes work finished on 9 December 2026. Page counts and the hosting setup have changed since then. See the [README](README.md) for the project as it is now.
+
 **Branch:** `seo/organic-optimization`  
 **Target Origin:** `https://practice.studytomy.com/`  
 **Audit Baseline:** [SEO_AUDIT.md](./SEO_AUDIT.md)  

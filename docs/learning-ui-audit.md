@@ -1,5 +1,7 @@
 # Studytomy UI redesign audit
 
+> **Historical record.** This audit covers the December 2026 redesign, before the learning games were added. See the [README](../README.md) for the project as it is now.
+
 Baseline: production commit `010aeded`, observed before source edits. The
 baseline captures covered the library, Year 5 Maths subject, curriculum,
 Unit U01, Angles Studio, Year 4 fractions, Practice Lab, diagnostic assessment

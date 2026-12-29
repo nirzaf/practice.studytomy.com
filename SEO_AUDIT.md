@@ -1,5 +1,7 @@
 # Technical SEO & AI-Engine Optimization (GEO) Baseline Audit
 
+> **Historical record.** This audit describes the site on 9 December 2026, before the fixes in the [report](SEO_REPORT.md). See the [README](README.md) for the project as it is now.
+
 **Target Site:** `https://practice.studytomy.com/`  
 **Audit Date:** 2026-12-09  
 **Stack (Confirmed):** TanStack Start (`@tanstack/react-start` `^1.170.1`), TanStack Router (`@tanstack/react-router` `^1.171.0`), Vite 8, React 19, Cloudflare Workers (`cloudflare.config.ts`).

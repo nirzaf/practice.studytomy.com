@@ -2,6 +2,8 @@
 
 Every technical SEO and AI-engine optimization (GEO) decision made on branch `seo/organic-optimization` follows the project's decision defaults, white-hat rules, and repository constraints. Each decision records its rationale and how to reverse it cleanly.
 
+These decisions still apply. The branch has since been merged, and the site now runs on a Hostinger VPS. See the [README](README.md).
+
 ---
 
 ## 1. Market, Language & Grade Terminology (`en-GB` / "Year 5 Maths")

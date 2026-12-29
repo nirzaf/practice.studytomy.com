@@ -2,7 +2,9 @@
 
 Generated directly from validated content under `content/iprimary/` and `content/boards/`.
 
-Total Science lessons: **37**
+Total Science lessons: **37** (16 Edexcel iPrimary, 21 Cambridge Primary)
+
+Each Edexcel lesson has a [learning game](games/README.md). Each Cambridge lesson has an animated storyboard.
 
 | Board             | Grade   | Strand          | Unit                                                 | Lesson ID                                | Objective Codes                              | Canonical Topic ID                         | Manipulative(s)                             | Practice Items |
 | ----------------- | ------- | --------------- | ---------------------------------------------------- | ---------------------------------------- | -------------------------------------------- | ------------------------------------------ | ------------------------------------------- | -------------- |

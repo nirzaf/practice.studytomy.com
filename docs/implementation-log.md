@@ -1,5 +1,7 @@
 # Grade 5 Edexcel implementation log
 
+> **Historical record.** This log covers the first Year 5 Maths release in December 2026. It does not cover the later Science lessons or learning games. See the [README](../README.md) for the project as it is now.
+
 ## Baseline — 6 December 2026
 
 - Audited checkout: `main` at `341077eadba9b645c88779d432d6617892d03150`.
