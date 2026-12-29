@@ -145,7 +145,9 @@ export function PlayNav() {
           ))}
           {p.account ? (
             <details>
-              <summary>★ {p.xp} XP · Account</summary>
+              <summary>
+                ★ {p.xp} XP · <bdi>{p.givenName?.trim() || 'Account'}</bdi>
+              </summary>
               <div>
                 <a href="/progress">My dashboard</a>
                 <a href="https://lms.studytomy.com/">Manage LMS account</a>

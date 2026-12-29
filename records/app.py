@@ -1,4 +1,4 @@
-"""LMS account-scoped progress records. No learner identity or answer text."""
+"""LMS account-scoped progress records. No learner names or answer text stored."""
 from collections import OrderedDict
 from hashlib import sha256
 import json
@@ -6,7 +6,7 @@ import os
 from history import history, persist, valid
 from pathlib import Path
 import re
-from http.client import HTTPConnection
+from http.client import HTTPConnection, HTTPException
 import time
 
 import duckdb
@@ -115,6 +115,28 @@ def lms_user():
     return user
 
 
+def given_name(user):
+    """Optional display data only. Never use the profile for authorization."""
+    connection = HTTPConnection("portal", 80, timeout=2)
+    try:
+        connection.request("GET", "/api/v1/users/profile", headers={
+            "Host": LMS, "Cookie": "LH_access=" + request.cookies["LH_access"],
+            "X-Forwarded-Proto": "https",
+        })
+        response = connection.getresponse()
+        if response.status != 200:
+            return None
+        profile = json.loads(response.read(65536))
+        if isinstance(profile, dict) and profile.get("user_uuid") == user:
+            name = profile.get("first_name")
+            if isinstance(name, str) and "@" not in name:
+                return name.strip() or None
+    except (OSError, HTTPException, ValueError):
+        return None
+    finally:
+        connection.close()
+
+
 @app.after_request
 def private(response):
     response.headers["Cache-Control"] = "private, no-store"
@@ -137,7 +159,8 @@ def records():
     device = request.headers.get("X-Practice", "")
     if not re.fullmatch("[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}", device):
         abort(400)
-    owner = sha256(("practice:" + lms_user()).encode()).hexdigest()
+    user = lms_user()
+    owner = sha256(("practice:" + user).encode()).hexdigest()
     binding = sha256((owner + device).encode()).hexdigest()
     if request.method != "GET" and request.headers.get("X-Practice-Account") != binding:
         abort(403)
@@ -155,6 +178,9 @@ def records():
             abort(400)
         rows = body.get("rows")
         validate(rows)
+    display = {}
+    if request.method == "GET" and request.args.get("v") == "2":
+        display["givenName"] = given_name(user)
     with psycopg.connect(host=os.getenv("PRACTICE_DB_HOST","postgres"), dbname="practice", user="practice_writer",
                          password=PASSWORD, connect_timeout=4,
                          options="-c statement_timeout=8000 -c lock_timeout=3000") as db:
@@ -169,7 +195,7 @@ def records():
         if not profile:
             if request.method != "GET":
                 abort(409)
-            return jsonify(enabled=False, account=binding, revision=0)
+            return jsonify(enabled=False, account=binding, revision=0, **display)
         revision = profile[0]
         detailed=request.args.get("v")=="2"
         enabled = db.execute("SELECT EXISTS(SELECT FROM records WHERE device=%s)",
@@ -193,4 +219,4 @@ def records():
             enabled = bool(rows)
             db.execute("UPDATE profiles SET updated_at=now(),revision=%s WHERE owner=%s",
                        (revision, owner))
-        return jsonify(enabled=enabled, account=binding, revision=revision, summary=summary(db),**(history(db) if detailed else {}))
+        return jsonify(enabled=enabled, account=binding, revision=revision, summary=summary(db), **display, **(history(db) if detailed else {}))

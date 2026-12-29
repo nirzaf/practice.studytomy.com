@@ -1,4 +1,5 @@
 """Run with python -m unittest test_records against the dedicated service DB."""
+import json
 import unittest
 from unittest.mock import patch
 import uuid
@@ -7,6 +8,31 @@ from app import app, ORIGIN, LMS
 
 
 class RecordTests(unittest.TestCase):
+    @patch("app.psycopg.connect")
+    @patch("app.HTTPConnection")
+    def test_given_name(self, connection, connect):
+        client = app.test_client()
+        client.set_cookie("LH_access", "x" * 24, domain=LMS)
+        headers = {"Origin": ORIGIN, "X-Practice": str(uuid.uuid4())}
+        connect.return_value.__enter__.return_value.execute.return_value.fetchone.return_value = None
+        response = connection.return_value.getresponse.return_value
+        response.status = 200
+        identity = b'{"user_uuid":"one","is_api_token":false}'
+        for owner, name, expected in [
+            ("one", "  Ana María ", "Ana María"),
+            ("two", "Someone", None),
+            ("one", " ", None),
+            ("one", "person@example.org", None),
+            ("one", None, None),
+        ]:
+            profile = json.dumps(dict(user_uuid=owner, first_name=name)).encode()
+            response.read.side_effect = [identity, profile if name else TimeoutError()]
+            result = client.get("/api/practice/records?v=2", base_url="https://" + LMS, headers=headers)
+            self.assertEqual(result.status_code, 200)
+            self.assertEqual(result.json["givenName"], expected)
+            self.assertNotIn("user_uuid", result.json)
+            self.assertIn("no-store", result.headers["Cache-Control"])
+
     def test_lms_required_and_isolated(self):
         client = app.test_client()
         path = "/api/practice/records"
@@ -65,7 +91,7 @@ class RecordTests(unittest.TestCase):
         client=app.test_client()
         headers={"Origin":ORIGIN,"X-Practice":str(uuid.uuid4())}
         kw=dict(base_url="https://"+LMS,headers=headers)
-        with patch("app.lms_user",return_value="test_"+str(uuid.uuid4())):
+        with patch("app.lms_user", return_value="test_"+str(uuid.uuid4())), patch("app.given_name", return_value="Ana"):
             headers["X-Practice-Account"]=client.get(path,**kw).json["account"]
             def put(revision,rows,enable=False):
                 return client.put(path,json=dict(revision=revision,enable=enable,rows=rows),**kw)

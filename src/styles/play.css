@@ -104,6 +104,12 @@
 .play-head details {
   position: relative;
 }
+.play-head summary bdi {
+  max-width: 12ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .play-head details > div {
   position: absolute;
   right: 0;
