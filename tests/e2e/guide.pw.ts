@@ -75,6 +75,11 @@ async function arrange(
 
 test.beforeEach(async ({ page }) => {
   await page.clock.install();
+  // These tests fast-forward Tomy's timers by minutes. With motion on, the
+  // production build draws a WebGL frame for every faked animation frame,
+  // which took up to a minute per test in CI. Reduced motion keeps Tomy's
+  // hints and timing the same and draws each pose once.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
 });
 
 test('a stuck learner gets a nudge, then the game’s own clues one at a time', async ({
