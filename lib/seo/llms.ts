@@ -2,6 +2,7 @@ import { curriculumManifest } from '@/lib/curriculum/manifest';
 import type { LearningCatalogue } from '@/lib/iprimary/catalogue';
 import { publicLibraryUrls } from '@/lib/iprimary/discovery';
 import { buildLearningNavigation } from '@/lib/iprimary/navigation';
+import { publicIndex } from '@/src/server/resources.server';
 import { SITE_NAME, SITE_ORIGIN } from './metadata';
 
 function toLearnRelativePath(url: string): string {
@@ -13,17 +14,22 @@ function toLearnRelativePath(url: string): string {
 
 export function buildLlmsTxt(catalogue: LearningCatalogue): string {
   const lines: string[] = [
-    `# ${SITE_NAME}`,
+    `# ${SITE_NAME} Practice`,
     '',
-    '> Free primary Year 4 and Year 5 Science and Maths lessons, interactive visual models, and practice exercises in British English (en-GB).',
+    '> Free maths and science lessons, interactive models, quizzes and games for Years 4 and 5 and Cambridge Primary Stages 4 and 5. Written in British English. No account is required to practise.',
     '',
     '## Search and Discovery',
-    `- [XML Sitemap](${SITE_ORIGIN}/sitemap.xml): Canonical index of all public Year 5 Maths and Learning Library URLs.`,
+    `- [XML Sitemap](${SITE_ORIGIN}/sitemap.xml): Canonical URLs for the curriculum, learning library and activity collections.`,
     `- [Full Lesson Index](${SITE_ORIGIN}/llms-full.txt): Expanded Markdown index of every unit, lesson, and learning objective.`,
-    `- [AI Search Endpoint](${SITE_ORIGIN}/.well-known/search?q={query}): Query site content as Markdown (Cloudflare AI Search).`,
+    `- [Search activities](${SITE_ORIGIN}/search.md?q=fractions): Replace fractions with a URL-encoded topic or skill to get up to 12 results in Markdown.`,
+    `- [Public activity catalogue](${SITE_ORIGIN}/catalogue.json): JSON with canonical URLs, Markdown guides, objectives and lesson links. Cite the canonical page in each url field.`,
+    `- [Maths practice sets](${SITE_ORIGIN}/discover/type-practice): Independent practice with interactive models.`,
+    `- [Science and maths questions](${SITE_ORIGIN}/discover/type-questions): Practice by lesson and topic.`,
+    `- [Learning games](${SITE_ORIGIN}/discover/type-game): Explore skills through playable missions.`,
+    `- [Assessment guides](${SITE_ORIGIN}/discover/type-assessment): Review the skills each assessment covers.`,
     '',
     '## Year 5 Maths Curriculum (8 Strands, 16 Units, 48 Lessons)',
-    `- [Year 5 Maths Learning Studio](${SITE_ORIGIN}/): Complete overview of all 16 units across 8 primary Maths strands.`,
+    `- [Year 5 Maths Learning Studio](${SITE_ORIGIN}/curriculum): Complete overview of all 16 units across 8 primary Maths strands.`,
   ];
 
   for (const strand of curriculumManifest.strands) {
@@ -61,7 +67,13 @@ export function buildLlmsTxt(catalogue: LearningCatalogue): string {
   return `${lines.join('\n')}\n`;
 }
 
-export function buildLlmsFullTxt(catalogue: LearningCatalogue): string {
+export async function buildLlmsFullTxt(catalogue: LearningCatalogue) {
+  const { entries } = await publicIndex(catalogue);
+  const practice = new Map(
+    entries
+      .filter((r) => r.type === 'Practice')
+      .map((r) => [r.lessons[0]?.url, r]),
+  );
   const lines: string[] = [
     `# ${SITE_NAME} — Full Public Lesson Index`,
     '',
@@ -82,8 +94,15 @@ export function buildLlmsFullTxt(catalogue: LearningCatalogue): string {
     for (const lessonId of unit.lessonIds) {
       const lesson = curriculumManifest.lessons.find((l) => l.id === lessonId);
       if (!lesson) continue;
+      const activity = practice.get(SITE_ORIGIN + '/lesson/' + lesson.id);
       lines.push(
         `- [${lesson.id}: ${lesson.title}](${SITE_ORIGIN}/lesson/${lesson.id}) — ${lesson.shortDescription}`,
+        ...(activity
+          ? [
+              ...activity.objectives.map((o) => '  - ' + o),
+              '  - [Practice guide](' + activity.url + ')',
+            ]
+          : []),
       );
     }
   }
@@ -96,9 +115,33 @@ export function buildLlmsFullTxt(catalogue: LearningCatalogue): string {
     const view = buildLearningNavigation(catalogue, relPath);
     if (!view || !view.objectives || view.objectives.length === 0) continue;
     lines.push(
-      `- [${view.title}](${url}) — ${view.introduction} Objectives: ${view.objectives.join('; ')}`,
+      `- [${view.title}](${url}) — ${view.eyebrow}. ${view.objectives.join(' ')}`,
     );
   }
 
+  for (const [type, label] of [
+    ['Questions', 'Question sets'],
+    ['Game', 'Learning games'],
+    ['Assessment', 'Assessments'],
+  ]) {
+    lines.push('', '## ' + label, '');
+    for (const r of entries.filter((r) => r.type === type)) {
+      lines.push(
+        '- [' +
+          r.title +
+          '](' +
+          r.url +
+          ') — ' +
+          r.level +
+          ' · ' +
+          r.board +
+          '. ' +
+          r.summary +
+          ' [Markdown guide](' +
+          r.markdown +
+          ')',
+      );
+    }
+  }
   return `${lines.join('\n')}\n`;
 }

@@ -10,12 +10,14 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CatalogueDotjsonRouteImport } from './routes/catalogue[.]json'
 import { Route as CurriculumRouteImport } from './routes/curriculum'
 import { Route as DailyRouteImport } from './routes/daily'
 import { Route as LearnRouteImport } from './routes/learn'
 import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as ProgressRouteImport } from './routes/progress'
+import { Route as SearchDotmdRouteImport } from './routes/search[.]md'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ApiTtsRouteImport } from './routes/api/tts'
 import { Route as AssessmentUnitIdRouteImport } from './routes/assessment/$unitId'
@@ -25,11 +27,17 @@ import { Route as LearnSplatRouteImport } from './routes/learn.$'
 import { Route as LessonLessonIdRouteImport } from './routes/lesson/$lessonId'
 import { Route as LessonsSlugRouteImport } from './routes/lessons/$slug'
 import { Route as PracticeLessonIdRouteImport } from './routes/practice/$lessonId'
+import { Route as ResourcesSlugRouteImport } from './routes/resources.$slug'
 import { Route as UnitUnitIdRouteImport } from './routes/unit/$unitId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CatalogueDotjsonRoute = CatalogueDotjsonRouteImport.update({
+  id: '/catalogue.json',
+  path: '/catalogue.json',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CurriculumRoute = CurriculumRouteImport.update({
@@ -60,6 +68,11 @@ const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
 const ProgressRoute = ProgressRouteImport.update({
   id: '/progress',
   path: '/progress',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchDotmdRoute = SearchDotmdRouteImport.update({
+  id: '/search.md',
+  path: '/search.md',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -107,6 +120,11 @@ const PracticeLessonIdRoute = PracticeLessonIdRouteImport.update({
   path: '/practice/$lessonId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResourcesSlugRoute = ResourcesSlugRouteImport.update({
+  id: '/resources/$slug',
+  path: '/resources/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UnitUnitIdRoute = UnitUnitIdRouteImport.update({
   id: '/unit/$unitId',
   path: '/unit/$unitId',
@@ -115,12 +133,14 @@ const UnitUnitIdRoute = UnitUnitIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/catalogue.json': typeof CatalogueDotjsonRoute
   '/curriculum': typeof CurriculumRoute
   '/daily': typeof DailyRoute
   '/learn': typeof LearnRouteWithChildren
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/progress': typeof ProgressRoute
+  '/search.md': typeof SearchDotmdRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/tts': typeof ApiTtsRoute
   '/assessment/$unitId': typeof AssessmentUnitIdRoute
@@ -129,16 +149,19 @@ export interface FileRoutesByFullPath {
   '/lesson/$lessonId': typeof LessonLessonIdRoute
   '/lessons/$slug': typeof LessonsSlugRoute
   '/practice/$lessonId': typeof PracticeLessonIdRoute
+  '/resources/$slug': typeof ResourcesSlugRoute
   '/unit/$unitId': typeof UnitUnitIdRoute
   '/learn/': typeof LearnIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/catalogue.json': typeof CatalogueDotjsonRoute
   '/curriculum': typeof CurriculumRoute
   '/daily': typeof DailyRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/progress': typeof ProgressRoute
+  '/search.md': typeof SearchDotmdRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/tts': typeof ApiTtsRoute
   '/assessment/$unitId': typeof AssessmentUnitIdRoute
@@ -147,18 +170,21 @@ export interface FileRoutesByTo {
   '/lesson/$lessonId': typeof LessonLessonIdRoute
   '/lessons/$slug': typeof LessonsSlugRoute
   '/practice/$lessonId': typeof PracticeLessonIdRoute
+  '/resources/$slug': typeof ResourcesSlugRoute
   '/unit/$unitId': typeof UnitUnitIdRoute
   '/learn': typeof LearnIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/catalogue.json': typeof CatalogueDotjsonRoute
   '/curriculum': typeof CurriculumRoute
   '/daily': typeof DailyRoute
   '/learn': typeof LearnRouteWithChildren
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/progress': typeof ProgressRoute
+  '/search.md': typeof SearchDotmdRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/tts': typeof ApiTtsRoute
   '/assessment/$unitId': typeof AssessmentUnitIdRoute
@@ -167,6 +193,7 @@ export interface FileRoutesById {
   '/lesson/$lessonId': typeof LessonLessonIdRoute
   '/lessons/$slug': typeof LessonsSlugRoute
   '/practice/$lessonId': typeof PracticeLessonIdRoute
+  '/resources/$slug': typeof ResourcesSlugRoute
   '/unit/$unitId': typeof UnitUnitIdRoute
   '/learn/': typeof LearnIndexRoute
 }
@@ -174,12 +201,14 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/catalogue.json'
     | '/curriculum'
     | '/daily'
     | '/learn'
     | '/llms-full.txt'
     | '/llms.txt'
     | '/progress'
+    | '/search.md'
     | '/sitemap.xml'
     | '/api/tts'
     | '/assessment/$unitId'
@@ -188,16 +217,19 @@ export interface FileRouteTypes {
     | '/lesson/$lessonId'
     | '/lessons/$slug'
     | '/practice/$lessonId'
+    | '/resources/$slug'
     | '/unit/$unitId'
     | '/learn/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/catalogue.json'
     | '/curriculum'
     | '/daily'
     | '/llms-full.txt'
     | '/llms.txt'
     | '/progress'
+    | '/search.md'
     | '/sitemap.xml'
     | '/api/tts'
     | '/assessment/$unitId'
@@ -206,17 +238,20 @@ export interface FileRouteTypes {
     | '/lesson/$lessonId'
     | '/lessons/$slug'
     | '/practice/$lessonId'
+    | '/resources/$slug'
     | '/unit/$unitId'
     | '/learn'
   id:
     | '__root__'
     | '/'
+    | '/catalogue.json'
     | '/curriculum'
     | '/daily'
     | '/learn'
     | '/llms-full.txt'
     | '/llms.txt'
     | '/progress'
+    | '/search.md'
     | '/sitemap.xml'
     | '/api/tts'
     | '/assessment/$unitId'
@@ -225,18 +260,21 @@ export interface FileRouteTypes {
     | '/lesson/$lessonId'
     | '/lessons/$slug'
     | '/practice/$lessonId'
+    | '/resources/$slug'
     | '/unit/$unitId'
     | '/learn/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CatalogueDotjsonRoute: typeof CatalogueDotjsonRoute
   CurriculumRoute: typeof CurriculumRoute
   DailyRoute: typeof DailyRoute
   LearnRoute: typeof LearnRouteWithChildren
   LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   ProgressRoute: typeof ProgressRoute
+  SearchDotmdRoute: typeof SearchDotmdRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiTtsRoute: typeof ApiTtsRoute
   AssessmentUnitIdRoute: typeof AssessmentUnitIdRoute
@@ -244,6 +282,7 @@ export interface RootRouteChildren {
   LessonLessonIdRoute: typeof LessonLessonIdRoute
   LessonsSlugRoute: typeof LessonsSlugRoute
   PracticeLessonIdRoute: typeof PracticeLessonIdRoute
+  ResourcesSlugRoute: typeof ResourcesSlugRoute
   UnitUnitIdRoute: typeof UnitUnitIdRoute
 }
 
@@ -254,6 +293,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catalogue.json': {
+      id: '/catalogue.json'
+      path: '/catalogue.json'
+      fullPath: '/catalogue.json'
+      preLoaderRoute: typeof CatalogueDotjsonRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/curriculum': {
@@ -296,6 +342,13 @@ declare module '@tanstack/react-router' {
       path: '/progress'
       fullPath: '/progress'
       preLoaderRoute: typeof ProgressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search.md': {
+      id: '/search.md'
+      path: '/search.md'
+      fullPath: '/search.md'
+      preLoaderRoute: typeof SearchDotmdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -361,6 +414,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PracticeLessonIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/resources/$slug': {
+      id: '/resources/$slug'
+      path: '/resources/$slug'
+      fullPath: '/resources/$slug'
+      preLoaderRoute: typeof ResourcesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/unit/$unitId': {
       id: '/unit/$unitId'
       path: '/unit/$unitId'
@@ -385,12 +445,14 @@ const LearnRouteWithChildren = LearnRoute._addFileChildren(LearnRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CatalogueDotjsonRoute: CatalogueDotjsonRoute,
   CurriculumRoute: CurriculumRoute,
   DailyRoute: DailyRoute,
   LearnRoute: LearnRouteWithChildren,
   LlmsFullDottxtRoute: LlmsFullDottxtRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   ProgressRoute: ProgressRoute,
+  SearchDotmdRoute: SearchDotmdRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiTtsRoute: ApiTtsRoute,
   AssessmentUnitIdRoute: AssessmentUnitIdRoute,
@@ -398,6 +460,7 @@ const rootRouteChildren: RootRouteChildren = {
   LessonLessonIdRoute: LessonLessonIdRoute,
   LessonsSlugRoute: LessonsSlugRoute,
   PracticeLessonIdRoute: PracticeLessonIdRoute,
+  ResourcesSlugRoute: ResourcesSlugRoute,
   UnitUnitIdRoute: UnitUnitIdRoute,
 }
 export const routeTree = rootRouteImport

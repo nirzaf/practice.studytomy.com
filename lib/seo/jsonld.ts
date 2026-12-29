@@ -36,8 +36,17 @@ export function websiteJsonLd(): JsonLdObject {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': `${SITE_ORIGIN}/#website`,
-    name: SITE_NAME,
+    name: 'Studytomy Practice',
+    alternateName: SITE_NAME,
     url: `${SITE_ORIGIN}/`,
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: SITE_ORIGIN + '/?q={search_term_string}',
+      },
+      'query-input': 'required name=search_term_string',
+    },
     inLanguage: 'en-GB',
     publisher: {
       '@id': `${SITE_ORIGIN}/#organization`,

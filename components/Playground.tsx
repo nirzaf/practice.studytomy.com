@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import {
   activities,
+  collectionPath,
   findActivities,
   fields,
   land,
@@ -425,14 +426,13 @@ export function Playground({
             <div className="play-actions">
               {(['subject', 'year', 'board'] as const).flatMap((field) =>
                 values(field).map((v) => (
-                  <a
-                    key={field + v}
-                    href={'/discover/' + field + '-' + slug(v)}
-                  >
+                  <a key={field + v} href={collectionPath(field, v)}>
                     {v}
                   </a>
                 )),
               )}
+              <a href="/discover/type-practice">Maths practice sets</a>
+              <a href="/discover/type-questions">Maths and science questions</a>
               <a href="/learn">Learning library</a>
               <a href="/curriculum">Year 5 Maths Learning Studio</a>
             </div>

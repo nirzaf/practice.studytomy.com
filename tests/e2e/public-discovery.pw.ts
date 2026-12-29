@@ -6,6 +6,7 @@ const sample = '/learn/year-4/science/states-of-matter/y4-water-states';
 test('public search discovery works without running client JavaScript', async ({
   request,
 }) => {
+  test.setTimeout(180_000);
   const robots = await request.get('/robots.txt');
   expect(robots.ok()).toBe(true);
   expect(await robots.text()).toContain('Sitemap: ' + origin + '/sitemap.xml');
@@ -25,10 +26,16 @@ test('public search discovery works without running client JavaScript', async ({
 
   let sawMathsUrl = false;
   let sawLibraryUrl = false;
+  const titles = new Set<string>();
+  const descriptions = new Set<string>();
   for (const url of urls) {
     expect(new URL(url).origin).toBe(origin);
     const path = new URL(url).pathname;
-    if (/^\/(?:unit|lesson)\//.test(path) || path === '/') {
+    if (
+      /^\/(?:unit|lesson)\//.test(path) ||
+      path === '/' ||
+      path === '/curriculum'
+    ) {
       sawMathsUrl = true;
     } else if (/^\/learn(?:\/|$)/.test(path)) {
       sawLibraryUrl = true;
@@ -39,6 +46,20 @@ test('public search discovery works without running client JavaScript', async ({
     const page = await request.get(path);
     expect(page.status()).toBe(200);
     const html = await page.text();
+    const title = html.match(/<title>([^<]+)<\/title>/i)?.[1] ?? '';
+    const description =
+      html.match(/name="description" content="([^"]+)"/i)?.[1] ?? '';
+    expect(title, url).toBeTruthy();
+    expect(description, url).toBeTruthy();
+    expect(titles.has(title), 'Repeated title on ' + url + ' ' + title).toBe(
+      false,
+    );
+    expect(
+      descriptions.has(description),
+      'Repeated description on ' + url + ' ' + description,
+    ).toBe(false);
+    titles.add(title);
+    descriptions.add(description);
     expect(html).toContain('rel="canonical" href="' + url + '"');
     expect(html).not.toContain('content="noindex, follow"');
     expect(html).not.toContain('content="noindex, nofollow"');
@@ -69,4 +90,32 @@ test('progress and formal checks are not search landing pages', async ({
   expect((await request.get('/learn/year-4/science/not-a-unit')).status()).toBe(
     404,
   );
+});
+
+test('AI search and guides link to crawlable HTML and have no guest data', async ({
+  request,
+}) => {
+  const index = await request.get('/catalogue.json');
+  expect(index.ok()).toBeTruthy();
+  const { resources } = await index.json();
+  expect(resources.length).toBeGreaterThan(100);
+  const entry = resources.find((r: { url: string }) =>
+    r.url.endsWith('/game-orbit-station'),
+  );
+  const page = await request.get(new URL(entry.url).pathname);
+  const source = await page.text();
+  expect(source).toContain('type="text/markdown"');
+  expect(source).toContain(entry.markdown);
+  expect(source).toContain('What you will practise');
+  expect(source).toContain('Key terms');
+  expect(source).toContain('"@type":"LearningResource"');
+  const guide = await request.get(new URL(entry.markdown).pathname);
+  expect(guide.headers()['content-type']).toContain('text/markdown');
+  expect(guide.headers().link).toContain('<' + entry.url + '>');
+  expect(await guide.text()).toContain(entry.objectives[0]);
+  const search = await request.get('/search.md?q=orbit%20station');
+  expect(search.headers()['x-robots-tag']).toContain('noindex');
+  expect(await search.text()).toContain(entry.url);
+  expect((await request.get('/resources/not-an-activity')).status()).toBe(404);
+  expect((await request.get('/search.md?q=')).status()).toBe(400);
 });

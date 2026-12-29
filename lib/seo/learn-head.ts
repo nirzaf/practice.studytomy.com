@@ -4,19 +4,11 @@ import {
   itemListJsonLd,
   learningResourceJsonLd,
 } from './jsonld';
-import { seo, type JsonLdObject } from './metadata';
+import { seo, summarizeDescription, type JsonLdObject } from './metadata';
 
 function toLearnPath(relativePath: string): string {
   const cleaned = relativePath.replace(/^\/+/, '');
   return cleaned ? `/learn/${cleaned}` : '/learn';
-}
-
-function summarizeDescription(text: string): string {
-  const normalized = text.replace(/\s+/g, ' ').trim();
-  if (normalized.length <= 155) return normalized;
-  const truncated = normalized.slice(0, 152);
-  const lastSpace = truncated.lastIndexOf(' ');
-  return `${lastSpace > 80 ? truncated.slice(0, lastSpace) : truncated}...`;
 }
 
 export function learningRouteHead(
@@ -35,12 +27,34 @@ export function learningRouteHead(
   }
 
   const isLibraryRoot = !splatPath;
+  const context = view.breadcrumbs
+    .slice(1, 3)
+    .map((c) => c.label)
+    .join(' ');
+  const name =
+    view.breadcrumbs.length <= 3 ? context : view.title + ' – ' + context;
   const title = isLibraryRoot
     ? 'Learning Library – Year 4 & Year 5 Science and Maths | Studytomy'
-    : `${view.title} | Studytomy`;
+    : (name || view.title) +
+      (view.objectives?.length ? ' lesson' : '') +
+      ' | Studytomy';
   const description = summarizeDescription(
-    view.introduction ||
-      `${view.title} primary lesson with clear explanations and interactive practice on Studytomy.`,
+    isLibraryRoot
+      ? 'Explore free primary maths and science lessons with diagrams, vocabulary and questions for Edexcel Years 4 and 5 and Cambridge Primary Stages 4 and 5.'
+      : view.objectives?.length
+        ? context +
+          ' lesson on ' +
+          view.title +
+          '. ' +
+          view.objectives.join(' ')
+        : 'Explore ' +
+          (name || view.title) +
+          ' with free lessons and practice. Topics include ' +
+          view.cards
+            .slice(0, 4)
+            .map((c) => c.label)
+            .join(', ') +
+          '.',
   );
 
   const lastCrumb = view.breadcrumbs.at(-1);

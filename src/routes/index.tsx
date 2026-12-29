@@ -1,6 +1,5 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
 import { Playground } from '@/components/Playground';
-import { curriculumManifest } from '@/lib/curriculum/manifest';
 import { resolveLegacyHomeRedirect } from '@/lib/routes';
 import { itemListJsonLd } from '@/lib/seo/jsonld';
 import { seo } from '@/lib/seo/metadata';
@@ -59,14 +58,24 @@ export const Route = createFileRoute('/')({
       description: homeDescription,
       path: '/',
       jsonLd: itemListJsonLd({
-        idSuffix: 'units',
-        name: 'Year 5 Maths Units',
+        idSuffix: 'collections',
+        name: 'Free maths and science activities',
         description: homeDescription,
         path: '/',
-        items: curriculumManifest.units.map((unit) => ({
-          name: `${unit.id}: ${unit.title}`,
-          path: `/unit/${unit.id}`,
-        })),
+        items: [
+          { name: 'Maths practice sets', path: '/discover/type-practice' },
+          {
+            name: 'Maths and science questions',
+            path: '/discover/type-questions',
+          },
+          { name: 'Games', path: '/discover/type-game' },
+          {
+            name: 'Year 5 maths assessments',
+            path: '/discover/type-assessment',
+          },
+          { name: 'Learning library', path: '/learn' },
+          { name: 'Year 5 Maths Learning Studio', path: '/curriculum' },
+        ],
       }),
     }),
   component: HomeRoutePage,

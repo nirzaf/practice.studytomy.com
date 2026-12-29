@@ -1,3 +1,8 @@
+import {
+  publicIndex,
+  searchText,
+  resourceText,
+} from '@/src/server/resources.server';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'bun:test';
@@ -14,7 +19,7 @@ import {
 import { buildLlmsFullTxt, buildLlmsTxt } from './llms';
 import { learningRouteHead } from './learn-head';
 import {
-  CONTENT_LAST_MODIFIED,
+  serializeJsonLd,
   SITE_ORIGIN,
   absoluteUrl,
   normalizeCanonicalPath,
@@ -107,7 +112,8 @@ test('combined sitemap includes Maths and Learning Library URLs and excludes noi
 
   const xml = buildSiteSitemap(catalogue);
   assert.ok(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
-  assert.ok(xml.includes(`<lastmod>${CONTENT_LAST_MODIFIED}</lastmod>`));
+  assert.ok(urls.includes(SITE_ORIGIN + '/curriculum'));
+  assert.ok(!xml.includes('<lastmod>'), 'Omit invented shared dates');
   assert.equal(xml.match(/<loc>/g)?.length, urls.length);
 });
 
@@ -214,14 +220,52 @@ test('llms.txt and llms-full.txt expose AI discovery index, strands, units, and 
   ).load();
   const concise = buildLlmsTxt(catalogue);
   assert.ok(concise.includes('# Studytomy'));
-  assert.ok(concise.includes(`${SITE_ORIGIN}/.well-known/search?q={query}`));
+  assert.ok(concise.includes(SITE_ORIGIN + '/search.md?q=fractions'));
+  assert.ok(!concise.includes('.well-known/search'));
+  assert.ok(concise.includes(SITE_ORIGIN + '/catalogue.json'));
   assert.ok(concise.includes(`${SITE_ORIGIN}/sitemap.xml`));
   assert.ok(concise.includes(`${SITE_ORIGIN}/unit/U01`));
   assert.ok(concise.includes(`${SITE_ORIGIN}/learn`));
 
-  const full = buildLlmsFullTxt(catalogue);
+  const full = await buildLlmsFullTxt(catalogue);
   assert.ok(full.includes(`${SITE_ORIGIN}/lesson/L01`));
   assert.ok(full.includes(`${SITE_ORIGIN}/lesson/L35`));
   assert.ok(full.includes('Angles'));
+  assert.ok(full.includes('1,000,000 in numerals'));
+  assert.ok(full.includes('/discover/game-'));
   assert.ok(!full.includes('migrated reference lesson'));
+});
+
+test('JSON-LD stays inside its script even when a title contains HTML', () => {
+  const obj = { name: 'A </script><script> tag' };
+  const encoded = serializeJsonLd(obj);
+  assert.ok(!encoded.includes('<'));
+  assert.deepEqual(JSON.parse(encoded), obj);
+});
+
+test('public guides cite unique canonical pages and exclude responses, keys and private pages', async () => {
+  const catalogue = await fileLearningRepository(
+    'content/iprimary',
+    'public',
+  ).load();
+  const { entries, byUrl } = await publicIndex(catalogue);
+  const urls = new Set(allPublicIndexableUrls(catalogue));
+  assert.equal(entries.length, byUrl.size);
+  assert.ok(entries.length >= 48);
+  for (const r of entries) {
+    assert.ok(urls.has(r.url), r.url);
+    assert.ok(r.objectives.length);
+    assert.ok(r.lessons.length);
+    for (const l of r.lessons) assert.ok(urls.has(l.url), l.url);
+    assert.ok(resourceText(r).includes('](' + r.url + ')'));
+  }
+  assert.doesNotMatch(
+    JSON.stringify(entries),
+    /"(?:answerId|workedSolution|attempts|choices|sessionId|correctAnswer|answer|draft)":|\/(?:progress|api|assessment|practice)\//,
+  );
+  const result = await searchText(catalogue, 'fractions');
+  assert.equal(result.status, 200);
+  assert.match(await result.text(), /\/discover\/.*fraction/i);
+  assert.equal((await searchText(catalogue, 'x'.repeat(101))).status, 400);
+  assert.equal((await searchText(catalogue, '  ')).status, 400);
 });

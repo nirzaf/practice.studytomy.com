@@ -100,7 +100,8 @@ export const Route = createFileRoute('/lesson/$lessonId')({
       path: `/lesson/${summary.id}`,
       jsonLd: [
         breadcrumbJsonLd([
-          { name: 'Year 5 Maths', path: '/' },
+          { name: 'Home', path: '/' },
+          { name: 'Year 5 Maths', path: '/curriculum' },
           { name: unitName, path: unitPath },
           {
             name: `${summary.id}: ${summary.title}`,

@@ -1,55 +1,178 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
 import { Cards } from '@/components/Playground';
-import { activities, groups } from '@/lib/discover';
-import { loadHomeTopics } from '@/src/server/home-topics.functions';
-import { seo } from '@/lib/seo/metadata';
-import { itemListJsonLd } from '@/lib/seo/jsonld';
+import { collectionPath, land } from '@/lib/discover';
+import { loadDiscovery } from '@/src/server/discovery.functions';
+import { seo, summarizeDescription } from '@/lib/seo/metadata';
+import {
+  breadcrumbJsonLd,
+  itemListJsonLd,
+  learningResourceJsonLd,
+} from '@/lib/seo/jsonld';
+
 export const Route = createFileRoute('/discover/$slug')({
   loader: async ({ params }) => {
-    const path = '/discover/' + params.slug;
-    const page = groups(activities(await loadHomeTopics())).get(path);
+    const page = await loadDiscovery({ data: params.slug });
     if (!page) throw notFound();
-    return { ...page, path };
+    const { detail, items } = page;
+    const subject = items[0].subject;
+    const parent = detail
+      ? { name: subject, path: collectionPath('subject', subject) }
+      : null;
+    const topicNames = [...new Set(items.map((a) => a.topic))];
+    const intro = detail
+      ? detail.summary
+      : 'Choose from ' +
+        items.length +
+        ' free activities. Topics include ' +
+        topicNames.slice(0, 4).join(', ') +
+        '.';
+    return { ...page, parent, intro };
   },
   head: ({ loaderData: p }) => {
     if (!p) return {};
-    const description =
-      'Explore ' +
-      p.title +
-      ' on Studytomy. ' +
-      p.items
-        .slice(0, 2)
-        .map((a) => a.year + ' ' + a.subject + ' · ' + a.topic)
-        .join(', ') +
-      '. Free practice with feedback.';
+    const { title, path, detail, items, intro, parent } = p;
+    const description = summarizeDescription(
+      detail
+        ? detail.title +
+            ' · ' +
+            detail.level +
+            (detail.type === 'Assessment'
+              ? ''
+              : ' ' + detail.type.toLowerCase()) +
+            '. ' +
+            intro
+        : title + '. ' + intro,
+    );
     return seo({
-      title: p.title + ' | Studytomy Practice',
+      title:
+        (detail
+          ? detail.title +
+            ' – ' +
+            detail.level +
+            (detail.type === 'Assessment'
+              ? ''
+              : ' ' + detail.type.toLowerCase())
+          : title) + ' | Studytomy',
       description,
-      path: p.path,
-      jsonLd: itemListJsonLd({
-        idSuffix: 'activities',
-        name: p.title,
-        path: p.path,
-        description,
-        items: p.items.map((a) => ({ name: a.title, path: a.url })),
-      }),
+      path,
+      markdown: detail?.markdown,
+      jsonLd: [
+        breadcrumbJsonLd([
+          { name: 'Explore', path: '/' },
+          ...(parent ? [parent] : []),
+          { name: title, path },
+        ]),
+        detail
+          ? learningResourceJsonLd({
+              title: detail.title,
+              path,
+              description,
+              educationalLevel: detail.level,
+              teaches: detail.objectives,
+              learningResourceType: detail.type,
+              partOfName: detail.subject,
+              partOfPath: parent?.path,
+            })
+          : itemListJsonLd({
+              idSuffix: 'activities',
+              name: title,
+              path,
+              description,
+              items: items.map((a) => ({ name: a.title, path: land(a) })),
+            }),
+      ],
     });
   },
-  component: function DiscoveryPage() {
-    const { title, items } = Route.useLoaderData();
-    return (
-      <div className="play-page">
-        <nav aria-label="Breadcrumb">
-          <a href="/">Explore</a> / {title}
-        </nav>
-        <h1>{title}</h1>
-        <p>
-          Try these activities for free. You can ask for help as you practise.
+  component: DiscoveryPage,
+});
+
+function DiscoveryPage() {
+  const { title, items, parent, intro, detail, related } =
+    Route.useLoaderData();
+  return (
+    <div className="play-page">
+      <nav aria-label="Breadcrumb">
+        <a href="/">Explore</a> /{' '}
+        {parent && (
+          <>
+            <a href={parent.path}>{parent.name}</a> /{' '}
+          </>
+        )}
+        <span aria-current="page">{title}</span>
+      </nav>
+      <h1>{title}</h1>
+      {detail && (
+        <p className="eyebrow">
+          {detail.level} · {detail.board}
         </p>
+      )}
+      {(!detail || detail.summary !== detail.objectives[0]) && <p>{intro}</p>}
+      {detail ? (
+        <div className="play-panel">
+          <div className="play-actions">
+            <a className="play-primary" href={items[0].url}>
+              {detail.type === 'Game'
+                ? 'Play now'
+                : detail.type === 'Assessment'
+                  ? 'Start assessment'
+                  : 'Start practice'}
+            </a>
+            <a href={collectionPath('type', detail.type)}>
+              Browse more{' '}
+              {detail.type === 'Practice'
+                ? 'practice sets'
+                : detail.type === 'Questions'
+                  ? 'questions'
+                  : detail.type.toLowerCase() + 's'}
+            </a>
+          </div>
+          <p>
+            {detail.questionCount ? detail.questionCount + ' questions · ' : ''}
+            {detail.formats.join(' · ')} · Free without signing in
+          </p>
+          <h2>What you will practise</h2>
+          <ul className="list-disc pl-6 space-y-2">
+            {detail.objectives.map((o, i) => (
+              <li key={i}>{o}</li>
+            ))}
+          </ul>
+          {detail.vocabulary.length > 0 && (
+            <section>
+              <h2>Key terms</h2>
+              <dl>
+                {detail.vocabulary.map((v) => (
+                  <div key={v.term} className="my-3">
+                    <dt className="font-bold">{v.term}</dt>
+                    <dd>{v.definition}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
+          <section>
+            <h2>Review the lesson{detail.lessons.length > 1 ? 's' : ''}</h2>
+            {detail.lessons.map((l) => (
+              <a className="play-link" key={l.url} href={l.url}>
+                {l.title} →
+              </a>
+            ))}
+          </section>
+          {related.length > 0 && (
+            <section>
+              <h2>Related activities</h2>
+              {related.map((r) => (
+                <a key={r.url} className="play-link" href={r.url}>
+                  {r.title} · {r.type} →
+                </a>
+              ))}
+            </section>
+          )}
+        </div>
+      ) : (
         <section>
           <Cards items={items} />
         </section>
-      </div>
-    );
-  },
-});
+      )}
+    </div>
+  );
+}

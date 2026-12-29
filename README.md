@@ -21,6 +21,16 @@ There are 18 learning games. The Maths and Science lessons also share 31 interac
 - **No pressure:** games have no timers, lives, rankings or random rewards, and mistakes never take points away.
 - **Private by default:** progress stays in the browser unless the learner signs in and turns on online saving.
 
+## Public search and AI discovery
+
+- [Sitemap](https://practice.studytomy.com/sitemap.xml) lists canonical HTML pages only. The [curriculum](https://practice.studytomy.com/curriculum) and [subject collections](https://practice.studytomy.com/discover/subject-science) link to lessons and activity guides without JavaScript.
+- [AI index](https://practice.studytomy.com/llms.txt) and [full index](https://practice.studytomy.com/llms-full.txt) are generated from the public content at runtime.
+- [Activity catalogue](https://practice.studytomy.com/catalogue.json) returns JSON with the HTML citation URL, Markdown guide, lesson links, objectives and terms for each activity. [Example guide](https://practice.studytomy.com/resources/game-orbit-station).
+- [Markdown search](https://practice.studytomy.com/search.md?q=fractions) uses the same topic matching as the homepage. Supply a URL-encoded topic in `q` (up to 100 characters). Up to 12 results are returned. This route works independently of Cloudflare AI Search.
+- The sitemap excludes learner dashboards, question sessions, daily results, API paths and machine-readable copies. The projection in `src/server/resources.server.ts` does not load personal records or publish answer keys. Each Markdown guide points to its HTML canonical URL.
+
+Run `bun test lib/seo/seo.test.ts` and `bun run test:e2e --output=test-results/discovery tests/e2e/public-discovery.pw.ts tests/e2e/seo.pw.ts` to check the catalogue, crawl the sitemap and validate search.
+
 ## Documentation
 
 | Document                                                       | Contents                                           |

@@ -52,7 +52,8 @@ export const Route = createFileRoute('/unit/$unitId')({
       path: `/unit/${unit.id}`,
       jsonLd: [
         breadcrumbJsonLd([
-          { name: 'Year 5 Maths', path: '/' },
+          { name: 'Home', path: '/' },
+          { name: 'Year 5 Maths', path: '/curriculum' },
           { name: `${unit.id}: ${unit.title}`, path: `/unit/${unit.id}` },
         ]),
         itemListJsonLd({

@@ -193,14 +193,35 @@ export function findActivities(rows: Activity[], filters: Filters) {
     .sort((a, b) => b.score - a.score)
     .map((r) => r.a);
 }
+export const collectionPath = (field: string, value: string) =>
+  '/discover/' + (field === 'year' ? '' : field + '-') + slug(value);
+const collectionTitles: Record<string, string> = {
+  Practice: 'Year 5 maths practice sets',
+  Questions: 'Maths and science questions',
+  Game: 'Maths and science games',
+  Assessment: 'Year 5 maths assessments',
+  Cambridge: 'Cambridge Primary science activities',
+  Edexcel: 'Edexcel maths and science activities',
+  Maths: 'Maths practice and games',
+  Science: 'Science practice and games',
+};
 export function groups(rows: Activity[]) {
   const map = new Map<string, { title: string; items: Activity[] }>();
   for (const row of rows) {
-    map.set(land(row), { title: row.title + ' · ' + row.type, items: [row] });
+    map.set(land(row), {
+      title:
+        row.type === 'Assessment' ? row.title : row.title + ' · ' + row.type,
+      items: [row],
+    });
     for (const field of ['subject', 'year', 'board', 'type'] as const) {
-      const path = '/discover/' + field + '-' + slug(row[field]);
+      const path = collectionPath(field, row[field]);
       if (!map.has(path))
-        map.set(path, { title: row[field] + ' activities', items: [] });
+        map.set(path, {
+          title:
+            collectionTitles[row[field]] ??
+            row[field] + ' maths and science activities',
+          items: [],
+        });
       map.get(path)!.items.push(row);
     }
   }

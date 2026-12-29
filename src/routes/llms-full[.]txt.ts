@@ -7,7 +7,7 @@ export const Route = createFileRoute('/llms-full.txt')({
     handlers: {
       GET: async () => {
         const catalogue = await learningRepository.load();
-        return new Response(buildLlmsFullTxt(catalogue), {
+        return new Response(await buildLlmsFullTxt(catalogue), {
           status: 200,
           headers: {
             'Content-Type': 'text/plain; charset=utf-8',

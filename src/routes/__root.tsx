@@ -15,7 +15,7 @@ import {
 } from '@tanstack/react-router';
 
 import { organizationJsonLd, websiteJsonLd } from '@/lib/seo/jsonld';
-import { SITE_ORIGIN } from '@/lib/seo/metadata';
+import { SITE_ORIGIN, serializeJsonLd } from '@/lib/seo/metadata';
 import { useProfile } from '@/lib/progress/account';
 function ActivityOutlet() {
   const p = useProfile();
@@ -33,6 +33,17 @@ export const Route = createRootRoute({
       { rel: 'icon', type: 'image/png', href: '/studytomy-logo.png' },
       {
         rel: 'alternate',
+        type: 'application/json',
+        title: 'Public activity catalogue',
+        href: SITE_ORIGIN + '/catalogue.json',
+      },
+      {
+        rel: 'sitemap',
+        type: 'application/xml',
+        href: SITE_ORIGIN + '/sitemap.xml',
+      },
+      {
+        rel: 'alternate',
         type: 'text/plain',
         href: `${SITE_ORIGIN}/llms.txt`,
         title: 'LLMs Index',
@@ -41,11 +52,11 @@ export const Route = createRootRoute({
     scripts: [
       {
         type: 'application/ld+json',
-        children: JSON.stringify(organizationJsonLd()),
+        children: serializeJsonLd(organizationJsonLd()),
       },
       {
         type: 'application/ld+json',
-        children: JSON.stringify(websiteJsonLd()),
+        children: serializeJsonLd(websiteJsonLd()),
       },
     ],
     meta: [

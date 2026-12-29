@@ -147,7 +147,7 @@ test('robots.txt, llms.txt, and llms-full.txt are published and well-formed', as
   const llmsText = await llms.text();
   expect(llmsText).toContain('# Studytomy');
   expect(llmsText).toContain(
-    'https://practice.studytomy.com/.well-known/search?q={query}',
+    'https://practice.studytomy.com/search.md?q=fractions',
   );
   expect(llmsText).toContain('https://practice.studytomy.com/unit/U01');
 
