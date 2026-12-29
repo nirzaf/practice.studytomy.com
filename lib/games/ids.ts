@@ -5,5 +5,18 @@ export const GAME_IDS = [
   'beam-keeper',
   'greenhouse-rescue',
   'sliding-lab',
+  'key-keepers',
+  'bone-workshop',
+  'sunny-patch',
+  'meadow-web',
+  'weather-workshop',
+  'circuit-town',
+  'sound-studio',
+  'bloom-valley',
+  'life-nursery',
+  'salvage-lab',
+  'undo-machine',
+  'sky-sea-rescue',
+  'orbit-station',
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];

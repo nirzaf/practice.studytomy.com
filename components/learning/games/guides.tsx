@@ -1,73 +1,266 @@
+import type { ReactNode } from 'react';
 import type { GameId } from '@/lib/games/ids';
+
+const pictures: Readonly<Record<GameId, ReactNode>> = {
+  'plank-bridge': (
+    <g>
+      <circle cx="20" cy="24" r="8" fill="#7a4a2b" />
+      <circle cx="60" cy="24" r="8" fill="#7a4a2b" />
+      <ellipse cx="40" cy="42" rx="28" ry="27" fill="#8f5a36" />
+      <ellipse cx="40" cy="52" rx="17" ry="13" fill="#f3dcc0" />
+      <path d="M14 26a26 18 0 0 1 52 0z" fill="#f2a900" />
+      <rect x="10" y="24" width="60" height="6" rx="3" fill="#c98500" />
+    </g>
+  ),
+  'droplet-journey': (
+    <path
+      d="M40 4C54 26 66 36 66 50a26 26 0 0 1-52 0C14 36 26 26 40 4z"
+      fill="#4aa8dc"
+      stroke="#12628f"
+      strokeWidth="2"
+    />
+  ),
+  'beam-keeper': (
+    <g>
+      <path d="M62 46l16-14-4 22z" fill="#6b4a32" />
+      <circle cx="38" cy="44" r="28" fill="#95694a" />
+      <ellipse cx="38" cy="56" rx="17" ry="14" fill="#f2e1cd" />
+      <path d="M14 24h48l-6-14H20z" fill="#01304c" />
+      <rect x="10" y="22" width="56" height="6" rx="3" fill="#f2a900" />
+    </g>
+  ),
+  'greenhouse-rescue': (
+    <g>
+      <path d="M40 16V6" stroke="#35506b" strokeWidth="3" />
+      <path d="M40 8c8-8 14-4 14-4s-2 10-14 8z" fill="#3f9b57" />
+      <rect x="12" y="16" width="56" height="52" rx="14" fill="#a9c4d6" />
+      <rect x="18" y="28" width="44" height="28" rx="10" fill="#eef6fb" />
+    </g>
+  ),
+  'sliding-lab': (
+    <g>
+      <circle cx="40" cy="42" r="30" fill="#20303c" />
+      <ellipse cx="40" cy="44" rx="22" ry="21" fill="#fff" />
+      <circle
+        cx="29"
+        cy="38"
+        r="10"
+        fill="none"
+        stroke="#b54708"
+        strokeWidth="3"
+      />
+      <circle
+        cx="51"
+        cy="38"
+        r="10"
+        fill="none"
+        stroke="#b54708"
+        strokeWidth="3"
+      />
+    </g>
+  ),
+  'key-keepers': (
+    <g>
+      <path
+        d="M6 40L2 24l11 4L9 12l13 8L22 4l12 11L40 0l6 15L58 4l0 16 13-8-4 16 11-4-4 16z"
+        fill="#5a4636"
+      />
+      <ellipse cx="40" cy="46" rx="26" ry="25" fill="#a88560" />
+      <ellipse cx="40" cy="56" rx="14" ry="10" fill="#ecd9bf" />
+      <ellipse cx="40" cy="48" rx="5" ry="3.5" fill="#172b3a" />
+    </g>
+  ),
+  'bone-workshop': (
+    <g>
+      <path d="M40 14V4" stroke="#35506b" strokeWidth="3" />
+      <circle cx="40" cy="5" r="4" fill="#c23b32" />
+      <rect
+        x="12"
+        y="14"
+        width="56"
+        height="54"
+        rx="12"
+        fill="#c98f3c"
+        stroke="#7a5716"
+        strokeWidth="3"
+      />
+      <rect x="19" y="27" width="42" height="32" rx="8" fill="#fff6e0" />
+      <circle cx="9" cy="42" r="6" fill="#7a5716" />
+      <circle cx="71" cy="42" r="6" fill="#7a5716" />
+    </g>
+  ),
+  'sunny-patch': (
+    <g>
+      <ellipse cx="40" cy="44" rx="30" ry="27" fill="#4a4550" />
+      <ellipse cx="40" cy="54" rx="13" ry="9" fill="#e9a9a0" />
+      <path
+        d="M8 26q32-24 64 0l-8 4q-24-14-48 0z"
+        fill="#d9b44a"
+        stroke="#8a6a12"
+        strokeWidth="2"
+      />
+      <circle cx="29" cy="40" r="7" fill="#fff" />
+      <circle cx="51" cy="40" r="7" fill="#fff" />
+    </g>
+  ),
+  'meadow-web': (
+    <g>
+      <path
+        d="M8 52L2 38l10 0L6 22l13 5L20 10l12 9L40 4l8 15 12-9 1 17 13-5-6 16h10l-6 14z"
+        fill="#6b4d33"
+      />
+      <ellipse cx="40" cy="48" rx="25" ry="23" fill="#d9b48c" />
+      <circle cx="40" cy="47" r="4" fill="#172b3a" />
+    </g>
+  ),
+  'weather-workshop': (
+    <g>
+      <path
+        d="M40 2C64 2 72 22 72 36 72 52 52 64 40 64S8 52 8 36C8 22 16 2 40 2z"
+        fill="#e2574c"
+      />
+      <path d="M40 2c-12 12-12 50 0 62 12-12 12-50 0-62z" fill="#ffd9a0" />
+      <path d="M32 66h16v11H32z" fill="#a97b4b" />
+    </g>
+  ),
+  'circuit-town': (
+    <g>
+      <path d="M28 14L20 2M52 14L60 2" stroke="#172b3a" strokeWidth="3" />
+      <ellipse cx="14" cy="42" rx="12" ry="20" fill="#cfe6f5" />
+      <ellipse cx="66" cy="42" rx="12" ry="20" fill="#cfe6f5" />
+      <circle cx="40" cy="38" r="26" fill="#8a5a2b" />
+      <ellipse cx="40" cy="42" rx="20" ry="18" fill="#f3dcc0" />
+      <ellipse cx="40" cy="70" rx="14" ry="9" fill="#ffd84d" />
+    </g>
+  ),
+  'sound-studio': (
+    <g>
+      <path d="M14 34L6 4l22 12zM66 34L74 4 52 16z" fill="#5c4668" />
+      <circle cx="40" cy="44" r="29" fill="#5c4668" />
+      <ellipse cx="40" cy="50" rx="19" ry="17" fill="#d8c3e0" />
+    </g>
+  ),
+  'bloom-valley': (
+    <g>
+      <path d="M30 16L22 4M50 16L58 4" stroke="#172b3a" strokeWidth="3" />
+      <circle cx="40" cy="44" r="30" fill="#f0b52a" />
+      <path
+        d="M14 30q26-22 52 0-26-8-52 0zM16 62q24 12 48 0-24-4-48 0z"
+        fill="#172b3a"
+      />
+      <circle cx="12" cy="56" r="4" fill="#ffd84d" stroke="#8a5b00" />
+      <circle cx="68" cy="58" r="4" fill="#ffd84d" stroke="#8a5b00" />
+    </g>
+  ),
+  'life-nursery': (
+    <g>
+      <path d="M20 14l6-12 8 9 6-11 6 11 8-9 6 12z" fill="#d9772e" />
+      <ellipse cx="40" cy="44" rx="32" ry="27" fill="#6f8f3a" />
+      <ellipse cx="40" cy="58" rx="22" ry="11" fill="#e8a24a" />
+      <circle cx="29" cy="40" r="7" fill="#fff" />
+      <circle cx="51" cy="40" r="7" fill="#fff" />
+    </g>
+  ),
+  'salvage-lab': (
+    <g>
+      <path
+        d="M16 36Q0 26 4 8q6 8 14 6-2 10 2 16zM64 36Q80 26 76 8q-6 8-14 6 2 10-2 16z"
+        fill="#d9523a"
+      />
+      <ellipse cx="40" cy="48" rx="33" ry="22" fill="#d9523a" />
+      <circle cx="29" cy="40" r="7" fill="#fff" />
+      <circle cx="51" cy="40" r="7" fill="#fff" />
+    </g>
+  ),
+  'undo-machine': (
+    <g>
+      <path
+        d="M6 44a34 34 0 0 1 68 0z"
+        fill="#b08a3a"
+        stroke="#6b4f12"
+        strokeWidth="3"
+      />
+      <path
+        d="M24 22l10 14M56 22L46 36M34 36h12"
+        stroke="#6b4f12"
+        strokeWidth="3"
+      />
+      <ellipse cx="40" cy="48" rx="24" ry="22" fill="#8fae6c" />
+      <circle
+        cx="29"
+        cy="40"
+        r="7"
+        fill="#fff"
+        stroke="#6b4f12"
+        strokeWidth="2"
+      />
+      <circle
+        cx="51"
+        cy="40"
+        r="7"
+        fill="#fff"
+        stroke="#6b4f12"
+        strokeWidth="2"
+      />
+    </g>
+  ),
+  'sky-sea-rescue': (
+    <g>
+      <circle
+        cx="40"
+        cy="36"
+        r="27"
+        fill="#fff"
+        stroke="#9fb2c0"
+        strokeWidth="2"
+      />
+      <path d="M14 66q26-14 52 0v14H14z" fill="#e8772e" />
+      <path d="M32 8q8-10 16 0" fill="none" stroke="#9fb2c0" strokeWidth="4" />
+    </g>
+  ),
+  'orbit-station': (
+    <g>
+      <ellipse
+        cx="40"
+        cy="44"
+        rx="38"
+        ry="10"
+        fill="none"
+        stroke="#ffc933"
+        strokeWidth="4"
+      />
+      <circle
+        cx="40"
+        cy="42"
+        r="28"
+        fill="#dfe7f2"
+        stroke="#5d6a80"
+        strokeWidth="3"
+      />
+      <rect x="19" y="28" width="42" height="28" rx="14" fill="#bfe3f7" />
+    </g>
+  ),
+};
+/** Characters with a beak rather than a smile. */
+const beaks: Partial<Record<GameId, string>> = {
+  'beam-keeper': 'M34 48h12l-6 11z',
+  'sliding-lab': 'M34 48h12l-6 11z',
+  'sky-sea-rescue': 'M30 46h20l-6 26q-4 4-8 0z',
+};
 
 /** Original line-drawn characters, one for each game. */
 export function GuidePicture({ game }: { game: GameId }) {
+  const beak = beaks[game];
   return (
     <svg viewBox="0 0 80 80" className="ls-game-guide" aria-hidden="true">
-      {game === 'plank-bridge' && (
-        <g>
-          <circle cx="20" cy="24" r="8" fill="#7a4a2b" />
-          <circle cx="60" cy="24" r="8" fill="#7a4a2b" />
-          <ellipse cx="40" cy="42" rx="28" ry="27" fill="#8f5a36" />
-          <ellipse cx="40" cy="52" rx="17" ry="13" fill="#f3dcc0" />
-          <path d="M14 26a26 18 0 0 1 52 0z" fill="#f2a900" />
-          <rect x="10" y="24" width="60" height="6" rx="3" fill="#c98500" />
-        </g>
-      )}
-      {game === 'droplet-journey' && (
-        <path
-          d="M40 4C54 26 66 36 66 50a26 26 0 0 1-52 0C14 36 26 26 40 4z"
-          fill="#4aa8dc"
-          stroke="#12628f"
-          strokeWidth="2"
-        />
-      )}
-      {game === 'beam-keeper' && (
-        <g>
-          <path d="M62 46l16-14-4 22z" fill="#6b4a32" />
-          <circle cx="38" cy="44" r="28" fill="#95694a" />
-          <ellipse cx="38" cy="56" rx="17" ry="14" fill="#f2e1cd" />
-          <path d="M14 24h48l-6-14H20z" fill="#01304c" />
-          <rect x="10" y="22" width="56" height="6" rx="3" fill="#f2a900" />
-        </g>
-      )}
-      {game === 'greenhouse-rescue' && (
-        <g>
-          <path d="M40 16V6" stroke="#35506b" strokeWidth="3" />
-          <path d="M40 8c8-8 14-4 14-4s-2 10-14 8z" fill="#3f9b57" />
-          <rect x="12" y="16" width="56" height="52" rx="14" fill="#a9c4d6" />
-          <rect x="18" y="28" width="44" height="28" rx="10" fill="#eef6fb" />
-        </g>
-      )}
-      {game === 'sliding-lab' && (
-        <g>
-          <circle cx="40" cy="42" r="30" fill="#20303c" />
-          <ellipse cx="40" cy="44" rx="22" ry="21" fill="#fff" />
-          <circle
-            cx="29"
-            cy="38"
-            r="10"
-            fill="none"
-            stroke="#b54708"
-            strokeWidth="3"
-          />
-          <circle
-            cx="51"
-            cy="38"
-            r="10"
-            fill="none"
-            stroke="#b54708"
-            strokeWidth="3"
-          />
-        </g>
-      )}
+      {pictures[game]}
       <circle cx="29" cy="40" r="3.5" fill="#172b3a" />
       <circle cx="51" cy="40" r="3.5" fill="#172b3a" />
-      {game === 'beam-keeper' || game === 'sliding-lab' ? (
-        <path d="M34 48h12l-6 11z" fill="#e8772e" />
+      {beak ? (
+        <path d={beak} fill="#e8772e" />
       ) : (
         <path
-          d="M32 50q8 7 16 0"
+          d="M32 52q8 7 16 0"
           fill="none"
           stroke="#172b3a"
           strokeWidth="2.5"

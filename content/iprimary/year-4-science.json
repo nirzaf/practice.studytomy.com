@@ -76,87 +76,10 @@
           "blocks": [
             {
               "id": "watch",
-              "kind": "video",
-              "title": "Watch: Variation and classification keys",
-              "source": {
-                "kind": "storyboard",
-                "label": "Interactive storyboard for Variation and classification keys",
-                "scenes": [
-                  {
-                    "id": "s1",
-                    "startMs": 0,
-                    "endMs": 5000,
-                    "title": "Observable features",
-                    "caption": "Scientists sort living things by features we can observe, such as backbones, feathers, or flowers.",
-                    "visualKind": "anatomy",
-                    "visualCaption": "Comparing vertebrates, invertebrates, and plants"
-                  },
-                  {
-                    "id": "s2",
-                    "startMs": 5000,
-                    "endMs": 10000,
-                    "title": "Vertebrates and invertebrates",
-                    "caption": "Fish, amphibians, reptiles, birds, and mammals are vertebrates with a backbone. Insects, spiders, snails, and worms are invertebrates.",
-                    "visualKind": "anatomy",
-                    "visualCaption": "5 vertebrate groups vs. invertebrates",
-                    "checkpoint": {
-                      "prompt": "A garden snail has a hard shell on the outside and no backbone inside. Which group does it belong to?",
-                      "options": [
-                        {
-                          "id": "invertebrate",
-                          "label": "Invertebrate"
-                        },
-                        {
-                          "id": "vertebrate",
-                          "label": "Vertebrate"
-                        }
-                      ],
-                      "answerId": "invertebrate",
-                      "explanation": "A shell is not a backbone. Snails have no backbone, so they are invertebrates."
-                    }
-                  },
-                  {
-                    "id": "s3",
-                    "startMs": 10000,
-                    "endMs": 15000,
-                    "title": "Flowering and non-flowering plants",
-                    "caption": "Grasses, shrubs, and oak trees are flowering plants that make seeds. Ferns and mosses are non-flowering plants that make spores.",
-                    "visualKind": "plant",
-                    "visualCaption": "Flowering vs. non-flowering plants"
-                  },
-                  {
-                    "id": "s4",
-                    "startMs": 15000,
-                    "endMs": 20000,
-                    "title": "Using a dichotomous key",
-                    "caption": "A classification key uses clear yes-or-no questions to narrow down one organism at a time.",
-                    "visualKind": "anatomy",
-                    "visualCaption": "Step-by-step yes/no questions"
-                  }
-                ]
-              },
-              "transcript": [
-                {
-                  "startMs": 0,
-                  "endMs": 5000,
-                  "text": "Scientists sort living things by features we can observe, such as backbones, feathers, or flowers."
-                },
-                {
-                  "startMs": 5000,
-                  "endMs": 10000,
-                  "text": "Fish, amphibians, reptiles, birds, and mammals are vertebrates with a backbone. Insects, spiders, snails, and worms are invertebrates."
-                },
-                {
-                  "startMs": 10000,
-                  "endMs": 15000,
-                  "text": "Grasses, shrubs, and oak trees are flowering plants that make seeds. Ferns and mosses are non-flowering plants that make spores."
-                },
-                {
-                  "startMs": 15000,
-                  "endMs": 20000,
-                  "text": "A classification key uses clear yes-or-no questions to narrow down one organism at a time."
-                }
-              ]
+              "kind": "game",
+              "title": "The Key Keepers",
+              "gameId": "key-keepers",
+              "summary": "Sort museum displays with a feature net, animal labels and keys that you build."
             },
             {
               "id": "read-main",
@@ -460,73 +383,10 @@
           "blocks": [
             {
               "id": "watch",
-              "kind": "video",
-              "title": "Watch: Human skeleton, joints and muscles",
-              "source": {
-                "kind": "storyboard",
-                "label": "Interactive storyboard for Human skeleton, joints and muscles",
-                "scenes": [
-                  {
-                    "id": "s1",
-                    "startMs": 0,
-                    "endMs": 5000,
-                    "title": "Support and protection",
-                    "caption": "Our internal skeleton holds us upright and protects delicate organs: the skull shields the brain, and the rib cage shields the heart and lungs.",
-                    "visualKind": "anatomy",
-                    "visualCaption": "Skull, rib cage, and spine"
-                  },
-                  {
-                    "id": "s2",
-                    "startMs": 5000,
-                    "endMs": 10000,
-                    "title": "Blood cells and joints",
-                    "caption": "Bone marrow inside large bones makes new blood cells. Bones meet at joints so the body can bend and rotate.",
-                    "visualKind": "anatomy",
-                    "visualCaption": "Hinge, ball-and-socket, and fixed joints",
-                    "checkpoint": {
-                      "prompt": "Which part of the skeleton protects the heart and lungs?",
-                      "options": [
-                        {
-                          "id": "ribs",
-                          "label": "Rib cage"
-                        },
-                        {
-                          "id": "skull",
-                          "label": "Skull"
-                        }
-                      ],
-                      "answerId": "ribs",
-                      "explanation": "The rib cage forms a protective cage around the heart and lungs."
-                    }
-                  },
-                  {
-                    "id": "s3",
-                    "startMs": 10000,
-                    "endMs": 15000,
-                    "title": "Antagonistic muscle pairs",
-                    "caption": "Muscles can only pull—they cannot push. When the biceps contracts and shortens, it pulls the forearm up while the triceps relaxes.",
-                    "visualKind": "anatomy",
-                    "visualCaption": "Biceps contracts while triceps relaxes"
-                  }
-                ]
-              },
-              "transcript": [
-                {
-                  "startMs": 0,
-                  "endMs": 5000,
-                  "text": "Our internal skeleton holds us upright and protects delicate organs: the skull shields the brain, and the rib cage shields the heart and lungs."
-                },
-                {
-                  "startMs": 5000,
-                  "endMs": 10000,
-                  "text": "Bone marrow inside large bones makes new blood cells. Bones meet at joints so the body can bend and rotate."
-                },
-                {
-                  "startMs": 10000,
-                  "endMs": 15000,
-                  "text": "Muscles can only pull—they cannot push. When the biceps contracts and shortens, it pulls the forearm up while the triceps relaxes."
-                }
-              ]
+              "kind": "game",
+              "title": "Clank’s Bone Workshop",
+              "gameId": "bone-workshop",
+              "summary": "Give a robot a skeleton: fit bones, pull muscles in pairs and plan how to stay strong."
             },
             {
               "id": "read-main",
@@ -884,73 +744,10 @@
           "blocks": [
             {
               "id": "watch",
-              "kind": "video",
-              "title": "Watch: Growing plants and water transport",
-              "source": {
-                "kind": "storyboard",
-                "label": "Interactive storyboard for Growing plants and water transport",
-                "scenes": [
-                  {
-                    "id": "s1",
-                    "startMs": 0,
-                    "endMs": 5000,
-                    "title": "Plant organs",
-                    "caption": "Roots anchor the plant and absorb water. The stem holds leaves up and carries water. Leaves make food using light, and flowers make seeds.",
-                    "visualKind": "plant",
-                    "visualCaption": "Roots, stem, leaves, and flower"
-                  },
-                  {
-                    "id": "s2",
-                    "startMs": 5000,
-                    "endMs": 10000,
-                    "title": "Water pathway",
-                    "caption": "Coloured water climbs from the soil into the roots, up through the stem, and out into the leaves.",
-                    "visualKind": "plant",
-                    "visualCaption": "Soil -> roots -> stem -> leaves",
-                    "checkpoint": {
-                      "prompt": "If you place white celery in blue-dyed water for 4 hours, where will blue colour appear?",
-                      "options": [
-                        {
-                          "id": "stem-leaves",
-                          "label": "Inside the stem and leaves"
-                        },
-                        {
-                          "id": "nowhere",
-                          "label": "Only outside the bottom of the stem"
-                        }
-                      ],
-                      "answerId": "stem-leaves",
-                      "explanation": "Water travels upward inside the stem tubes to reach the leaves."
-                    }
-                  },
-                  {
-                    "id": "s3",
-                    "startMs": 10000,
-                    "endMs": 15000,
-                    "title": "Healthy growth and minerals",
-                    "caption": "Plants need the right amount of water, light, warmth, and soil minerals. Fertilisers or compost replenish used minerals.",
-                    "visualKind": "plant",
-                    "visualCaption": "Measuring plant height in cm"
-                  }
-                ]
-              },
-              "transcript": [
-                {
-                  "startMs": 0,
-                  "endMs": 5000,
-                  "text": "Roots anchor the plant and absorb water. The stem holds leaves up and carries water. Leaves make food using light, and flowers make seeds."
-                },
-                {
-                  "startMs": 5000,
-                  "endMs": 10000,
-                  "text": "Coloured water climbs from the soil into the roots, up through the stem, and out into the leaves."
-                },
-                {
-                  "startMs": 10000,
-                  "endMs": 15000,
-                  "text": "Plants need the right amount of water, light, warmth, and soil minerals. Fertilisers or compost replenish used minerals."
-                }
-              ]
+              "kind": "game",
+              "title": "Digby’s Sunny Patch",
+              "gameId": "sunny-patch",
+              "summary": "Grow healthy plants, run fair tests and follow water from the roots to the leaves."
             },
             {
               "id": "read-main",
@@ -1303,73 +1100,10 @@
           "blocks": [
             {
               "id": "watch",
-              "kind": "video",
-              "title": "Watch: Feeding relationships and food webs",
-              "source": {
-                "kind": "storyboard",
-                "label": "Interactive storyboard for Feeding relationships and food webs",
-                "scenes": [
-                  {
-                    "id": "s1",
-                    "startMs": 0,
-                    "endMs": 5000,
-                    "title": "Producers and consumers",
-                    "caption": "Green plants are producers that capture light energy from the Sun. Animals are consumers because they eat plants or other animals.",
-                    "visualKind": "food-web",
-                    "visualCaption": "Sun -> Producer -> Herbivore -> Predator"
-                  },
-                  {
-                    "id": "s2",
-                    "startMs": 5000,
-                    "endMs": 10000,
-                    "title": "What arrows mean",
-                    "caption": "In a food chain, each arrow points from the organism being eaten to the organism that eats it—showing the flow of energy.",
-                    "visualKind": "food-web",
-                    "visualCaption": "Arrows show energy transfer",
-                    "checkpoint": {
-                      "prompt": "In Grass -> Rabbit -> Fox, what does the arrow between Grass and Rabbit show?",
-                      "options": [
-                        {
-                          "id": "energy",
-                          "label": "Energy flows from grass to the rabbit that eats it"
-                        },
-                        {
-                          "id": "hunts",
-                          "label": "Grass hunts and eats rabbits"
-                        }
-                      ],
-                      "answerId": "energy",
-                      "explanation": "Arrows show the direction of energy transfer: from food to consumer."
-                    }
-                  },
-                  {
-                    "id": "s3",
-                    "startMs": 10000,
-                    "endMs": 15000,
-                    "title": "Food web population ripples",
-                    "caption": "In a food web, if one plant species disappears, herbivores that depend on it decline—and predators have less prey.",
-                    "visualKind": "food-web",
-                    "visualCaption": "Population ripple effects"
-                  }
-                ]
-              },
-              "transcript": [
-                {
-                  "startMs": 0,
-                  "endMs": 5000,
-                  "text": "Green plants are producers that capture light energy from the Sun. Animals are consumers because they eat plants or other animals."
-                },
-                {
-                  "startMs": 5000,
-                  "endMs": 10000,
-                  "text": "In a food chain, each arrow points from the organism being eaten to the organism that eats it—showing the flow of energy."
-                },
-                {
-                  "startMs": 10000,
-                  "endMs": 15000,
-                  "text": "In a food web, if one plant species disappears, herbivores that depend on it decline—and predators have less prey."
-                }
-              ]
+              "kind": "game",
+              "title": "Meadow Web Keepers",
+              "gameId": "meadow-web",
+              "summary": "Build food chains, complete animal cards and predict what happens when a food web changes."
             },
             {
               "id": "read-main",
@@ -1982,73 +1716,10 @@
           "blocks": [
             {
               "id": "watch",
-              "kind": "video",
-              "title": "Watch: Solids, liquids, gases and the water cycle",
-              "source": {
-                "kind": "storyboard",
-                "label": "Interactive storyboard for Solids, liquids, gases and the water cycle",
-                "scenes": [
-                  {
-                    "id": "s1",
-                    "startMs": 0,
-                    "endMs": 5000,
-                    "title": "Comparing three states",
-                    "caption": "Solids keep a fixed shape and volume. Liquids flow to fit their container with a fixed volume. Gases spread to fill any space and can be compressed.",
-                    "visualKind": "particles",
-                    "visualCaption": "Solid, liquid, and gas properties"
-                  },
-                  {
-                    "id": "s2",
-                    "startMs": 5000,
-                    "endMs": 10000,
-                    "title": "Heating and cooling water",
-                    "caption": "Pure water freezes and melts at 0 °C, and boils at 100 °C. Evaporation happens at any temperature above freezing.",
-                    "visualKind": "particles",
-                    "visualCaption": "0 °C and 100 °C thermometer markers",
-                    "checkpoint": {
-                      "prompt": "Which state of matter spreads out to fill an entire room and can be squashed (compressed)?",
-                      "options": [
-                        {
-                          "id": "gas",
-                          "label": "Gas"
-                        },
-                        {
-                          "id": "liquid",
-                          "label": "Liquid"
-                        }
-                      ],
-                      "answerId": "gas",
-                      "explanation": "Gas particles have large spaces between them, so gases spread out and compress easily."
-                    }
-                  },
-                  {
-                    "id": "s3",
-                    "startMs": 10000,
-                    "endMs": 15000,
-                    "title": "Evaporation and condensation outdoors",
-                    "caption": "Sunlight warms oceans and puddles so water evaporates into water vapour. High in the cool sky, vapour condenses into cloud droplets.",
-                    "visualKind": "particles",
-                    "visualCaption": "Evaporation and condensation in the water cycle"
-                  }
-                ]
-              },
-              "transcript": [
-                {
-                  "startMs": 0,
-                  "endMs": 5000,
-                  "text": "Solids keep a fixed shape and volume. Liquids flow to fit their container with a fixed volume. Gases spread to fill any space and can be compressed."
-                },
-                {
-                  "startMs": 5000,
-                  "endMs": 10000,
-                  "text": "Pure water freezes and melts at 0 °C, and boils at 100 °C. Evaporation happens at any temperature above freezing."
-                },
-                {
-                  "startMs": 10000,
-                  "endMs": 15000,
-                  "text": "Sunlight warms oceans and puddles so water evaporates into water vapour. High in the cool sky, vapour condenses into cloud droplets."
-                }
-              ]
+              "kind": "game",
+              "title": "The Weather Workshop",
+              "gameId": "weather-workshop",
+              "summary": "Test solids, liquids and gases, dry a towel and restart the water cycle."
             },
             {
               "id": "read-main",
@@ -2362,73 +2033,10 @@
           "blocks": [
             {
               "id": "watch",
-              "kind": "video",
-              "title": "Watch: Everyday electricity and simple circuits",
-              "source": {
-                "kind": "storyboard",
-                "label": "Interactive storyboard for Everyday electricity and simple circuits",
-                "scenes": [
-                  {
-                    "id": "s1",
-                    "startMs": 0,
-                    "endMs": 5000,
-                    "title": "Electricity at home and safety",
-                    "caption": "Mains appliances plug into wall sockets; battery devices use cells. Never touch mains sockets with wet hands or damaged cables.",
-                    "visualKind": "circuit",
-                    "visualCaption": "Appliances convert electricity to light, heat, sound, movement"
-                  },
-                  {
-                    "id": "s2",
-                    "startMs": 5000,
-                    "endMs": 10000,
-                    "title": "Complete loop and switches",
-                    "caption": "For a lamp or buzzer to work, wires must form an unbroken loop with a closed switch and a working cell.",
-                    "visualKind": "circuit",
-                    "visualCaption": "Closed switch completes the loop",
-                    "checkpoint": {
-                      "prompt": "A series circuit has a cell, wires, a lamp, and an open switch. Will the lamp light?",
-                      "options": [
-                        {
-                          "id": "no",
-                          "label": "No, because the open switch breaks the loop"
-                        },
-                        {
-                          "id": "yes",
-                          "label": "Yes, electricity jumps across the gap"
-                        }
-                      ],
-                      "answerId": "no",
-                      "explanation": "Low-voltage cells cannot push current across an air gap; the loop must be closed."
-                    }
-                  },
-                  {
-                    "id": "s3",
-                    "startMs": 10000,
-                    "endMs": 15000,
-                    "title": "Conductors and insulators",
-                    "caption": "Metals like copper and steel are electrical conductors. Plastic, wood, rubber, and glass are electrical insulators used for safe wire coatings.",
-                    "visualKind": "circuit",
-                    "visualCaption": "Copper conducts; plastic insulates"
-                  }
-                ]
-              },
-              "transcript": [
-                {
-                  "startMs": 0,
-                  "endMs": 5000,
-                  "text": "Mains appliances plug into wall sockets; battery devices use cells. Never touch mains sockets with wet hands or damaged cables."
-                },
-                {
-                  "startMs": 5000,
-                  "endMs": 10000,
-                  "text": "For a lamp or buzzer to work, wires must form an unbroken loop with a closed switch and a working cell."
-                },
-                {
-                  "startMs": 10000,
-                  "endMs": 15000,
-                  "text": "Metals like copper and steel are electrical conductors. Plastic, wood, rubber, and glass are electrical insulators used for safe wire coatings."
-                }
-              ]
+              "kind": "game",
+              "title": "Lights On in Circuit Town",
+              "gameId": "circuit-town",
+              "summary": "Build circuits, test conductors and light up a model town safely."
             },
             {
               "id": "read-main",
@@ -2727,73 +2335,10 @@
           "blocks": [
             {
               "id": "watch",
-              "kind": "video",
-              "title": "Watch: Sound, vibrations, pitch and volume",
-              "source": {
-                "kind": "storyboard",
-                "label": "Interactive storyboard for Sound, vibrations, pitch and volume",
-                "scenes": [
-                  {
-                    "id": "s1",
-                    "startMs": 0,
-                    "endMs": 5000,
-                    "title": "Sounds come from vibrations",
-                    "caption": "Pluck a guitar string or tap a drum and it vibrates back and forth. Stopping the vibration stops the sound.",
-                    "visualKind": "sound-wave",
-                    "visualCaption": "Vibrating source creates sound waves"
-                  },
-                  {
-                    "id": "s2",
-                    "startMs": 5000,
-                    "endMs": 10000,
-                    "title": "Pitch vs. volume",
-                    "caption": "Faster vibrations make a higher pitch; shorter or tighter strings vibrate faster. Bigger vibrations make a louder volume.",
-                    "visualKind": "sound-wave",
-                    "visualCaption": "Frequency = pitch · Amplitude = volume",
-                    "checkpoint": {
-                      "prompt": "How can you make a guitar string produce a HIGHER pitch without changing how loudly you pluck it?",
-                      "options": [
-                        {
-                          "id": "shorten",
-                          "label": "Press a fret to make the vibrating string shorter"
-                        },
-                        {
-                          "id": "harder",
-                          "label": "Pluck the same open string much harder"
-                        }
-                      ],
-                      "answerId": "shorten",
-                      "explanation": "Plucking harder increases volume, not pitch. Shortening or tightening the string makes faster vibrations and a higher pitch."
-                    }
-                  },
-                  {
-                    "id": "s3",
-                    "startMs": 10000,
-                    "endMs": 15000,
-                    "title": "How sound travels",
-                    "caption": "Sound travels through solids, liquids, and gases—even faster through solids like wood than through air—but cannot travel through a vacuum.",
-                    "visualKind": "sound-wave",
-                    "visualCaption": "Sound needs particles to travel"
-                  }
-                ]
-              },
-              "transcript": [
-                {
-                  "startMs": 0,
-                  "endMs": 5000,
-                  "text": "Pluck a guitar string or tap a drum and it vibrates back and forth. Stopping the vibration stops the sound."
-                },
-                {
-                  "startMs": 5000,
-                  "endMs": 10000,
-                  "text": "Faster vibrations make a higher pitch; shorter or tighter strings vibrate faster. Bigger vibrations make a louder volume."
-                },
-                {
-                  "startMs": 10000,
-                  "endMs": 15000,
-                  "text": "Sound travels through solids, liquids, and gases—even faster through solids like wood than through air—but cannot travel through a vacuum."
-                }
-              ]
+              "kind": "game",
+              "title": "Echo’s Sound Studio",
+              "gameId": "sound-studio",
+              "summary": "Tune strings for pitch and volume, and send sounds through different materials."
             },
             {
               "id": "read-main",

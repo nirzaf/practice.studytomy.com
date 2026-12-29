@@ -1,0 +1,125 @@
+import type { ComponentType } from 'react';
+import type { GameId } from '@/lib/games/ids';
+import type { GameDefinition } from '@/lib/games/types';
+import type { SceneProps } from './scene-kit';
+
+export interface LoadedGame {
+  readonly game: GameDefinition;
+  readonly Scene: ComponentType<SceneProps>;
+}
+
+const from = async (
+  rules: Promise<GameDefinition>,
+  picture: Promise<ComponentType<SceneProps>>,
+): Promise<LoadedGame> => {
+  const [game, Scene] = await Promise.all([rules, picture]);
+  return { game, Scene };
+};
+const firstScenes = async (id: keyof typeof import('./scenes').scenes) =>
+  (await import('./scenes')).scenes[id];
+
+/** Each game is fetched only when its lesson is played. */
+const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
+  'plank-bridge': () =>
+    from(
+      import('@/lib/games/plank-bridge').then((m) => m.plankBridge),
+      firstScenes('plank-bridge'),
+    ),
+  'droplet-journey': () =>
+    from(
+      import('@/lib/games/droplet-journey').then((m) => m.dropletJourney),
+      firstScenes('droplet-journey'),
+    ),
+  'beam-keeper': () =>
+    from(
+      import('@/lib/games/beam-keeper').then((m) => m.beamKeeper),
+      firstScenes('beam-keeper'),
+    ),
+  'greenhouse-rescue': () =>
+    from(
+      import('@/lib/games/greenhouse-rescue').then((m) => m.greenhouseRescue),
+      firstScenes('greenhouse-rescue'),
+    ),
+  'sliding-lab': () =>
+    from(
+      import('@/lib/games/sliding-lab').then((m) => m.slidingLab),
+      firstScenes('sliding-lab'),
+    ),
+  'key-keepers': () =>
+    from(
+      import('@/lib/games/key-keepers').then((m) => m.keyKeepers),
+      import('./scenes/key-keepers').then((m) => m.Scene),
+    ),
+  'bone-workshop': () =>
+    from(
+      import('@/lib/games/bone-workshop').then((m) => m.boneWorkshop),
+      import('./scenes/bone-workshop').then((m) => m.Scene),
+    ),
+  'sunny-patch': () =>
+    from(
+      import('@/lib/games/sunny-patch').then((m) => m.sunnyPatch),
+      import('./scenes/sunny-patch').then((m) => m.Scene),
+    ),
+  'meadow-web': () =>
+    from(
+      import('@/lib/games/meadow-web').then((m) => m.meadowWeb),
+      import('./scenes/meadow-web').then((m) => m.Scene),
+    ),
+  'weather-workshop': () =>
+    from(
+      import('@/lib/games/weather-workshop').then((m) => m.weatherWorkshop),
+      import('./scenes/weather-workshop').then((m) => m.Scene),
+    ),
+  'circuit-town': () =>
+    from(
+      import('@/lib/games/circuit-town').then((m) => m.circuitTown),
+      import('./scenes/circuit-town').then((m) => m.Scene),
+    ),
+  'sound-studio': () =>
+    from(
+      import('@/lib/games/sound-studio').then((m) => m.soundStudio),
+      import('./scenes/sound-studio').then((m) => m.Scene),
+    ),
+  'bloom-valley': () =>
+    from(
+      import('@/lib/games/bloom-valley').then((m) => m.bloomValley),
+      import('./scenes/bloom-valley').then((m) => m.Scene),
+    ),
+  'life-nursery': () =>
+    from(
+      import('@/lib/games/life-nursery').then((m) => m.lifeNursery),
+      import('./scenes/life-nursery').then((m) => m.Scene),
+    ),
+  'salvage-lab': () =>
+    from(
+      import('@/lib/games/salvage-lab').then((m) => m.salvageLab),
+      import('./scenes/salvage-lab').then((m) => m.Scene),
+    ),
+  'undo-machine': () =>
+    from(
+      import('@/lib/games/undo-machine').then((m) => m.undoMachine),
+      import('./scenes/undo-machine').then((m) => m.Scene),
+    ),
+  'sky-sea-rescue': () =>
+    from(
+      import('@/lib/games/sky-sea-rescue').then((m) => m.skySeaRescue),
+      import('./scenes/sky-sea-rescue').then((m) => m.Scene),
+    ),
+  'orbit-station': () =>
+    from(
+      import('@/lib/games/orbit-station').then((m) => m.orbitStation),
+      import('./scenes/orbit-station').then((m) => m.Scene),
+    ),
+};
+
+const loaded = new Map<GameId, Promise<LoadedGame>>();
+
+/** Always gives the same promise for a game, so React can wait for it. */
+export function loadGame(id: GameId): Promise<LoadedGame> {
+  let game = loaded.get(id);
+  if (!game) {
+    game = loaders[id]();
+    loaded.set(id, game);
+  }
+  return game;
+}

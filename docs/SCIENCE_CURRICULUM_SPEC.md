@@ -128,7 +128,7 @@ Completing a lesson in either board records mastery against its `canonicalTopicI
 ## 5. SI Metric Rules & Declarative Storyboard Contract
 
 1. **SI Metric Enforcement:** `lib/iprimary/science-validator.ts` rejects any Science content containing non-metric units (`fahrenheit`, `inch`, `inches`, `pound`, `pounds`, `ounce`, `ounces`, `mile`, `miles`, `°F`). Note: `£`/currency or `"pound"` in monetary maths is isolated to Maths only.
-2. **Declarative Storyboard Video Blocks:**
+2. **Declarative Storyboard Video Blocks** (Cambridge lessons; the Edexcel Science lessons use [interactive games](games/README.md) instead):
    - `source.kind === "storyboard"`
    - `scenes`: array of non-overlapping timed scenes (`id`, `startMs`, `endMs`, `title`, `caption`, `visualKind`, optional `visualCaption`, optional `checkpoint`).
    - `WatchPanel` renders inline SVG visuals for each `visualKind`, synchronized captions, TTS/speech playback, and mid-lesson prediction checkpoints without external `.mp4` binaries.

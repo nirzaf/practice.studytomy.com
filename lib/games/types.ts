@@ -102,6 +102,11 @@ export interface GameDefinition {
   readonly evaluate: (level: Level, setup: Setup) => Verdict;
   /** Text description of the picture, for screen readers. */
   readonly describe: (level: Level, setup: Setup) => string;
+  /** A short note to play when a setup is tested, for games about sound. */
+  readonly tone?: (
+    level: Level,
+    setup: Setup,
+  ) => { readonly frequency: number; readonly volume: number } | null;
   /** Keeps linked controls consistent, such as pieces used and pieces cut. */
   readonly settle?: (level: Level, setup: Setup) => Setup;
 }

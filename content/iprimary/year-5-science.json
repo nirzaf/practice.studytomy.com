@@ -380,73 +380,10 @@
           "blocks": [
             {
               "id": "watch",
-              "kind": "video",
-              "title": "Watch: Flowering plant life cycles and reproduction",
-              "source": {
-                "kind": "storyboard",
-                "label": "Interactive storyboard for Flowering plant life cycles and reproduction",
-                "scenes": [
-                  {
-                    "id": "s1",
-                    "startMs": 0,
-                    "endMs": 5000,
-                    "title": "Parts of a flower",
-                    "caption": "Sepals protect the bud, petals attract insects, stamens make pollen in the anther, and the carpel receives pollen on the stigma.",
-                    "visualKind": "anatomy",
-                    "visualCaption": "Flower structures for reproduction"
-                  },
-                  {
-                    "id": "s2",
-                    "startMs": 5000,
-                    "endMs": 10000,
-                    "title": "Pollination and fertilisation",
-                    "caption": "Pollination moves pollen from anther to stigma. Fertilisation happens when pollen joins an ovule inside the ovary to make a seed.",
-                    "visualKind": "plant",
-                    "visualCaption": "Pollination vs. fertilisation",
-                    "checkpoint": {
-                      "prompt": "Which flower has dull small petals, long dangling anthers, and feathery stigmas?",
-                      "options": [
-                        {
-                          "id": "wind",
-                          "label": "A wind-pollinated flower"
-                        },
-                        {
-                          "id": "insect",
-                          "label": "An insect-pollinated flower"
-                        }
-                      ],
-                      "answerId": "wind",
-                      "explanation": "Wind-pollinated flowers (such as grasses) do not need bright petals or nectar; feathery stigmas catch airborne pollen."
-                    }
-                  },
-                  {
-                    "id": "s3",
-                    "startMs": 10000,
-                    "endMs": 15000,
-                    "title": "Seed dispersal and germination",
-                    "caption": "Seeds spread by wind, water, animals, or explosion so seedlings do not crowd the parent plant. Germination needs water, warmth, and oxygen.",
-                    "visualKind": "plant",
-                    "visualCaption": "Dispersal -> germination"
-                  }
-                ]
-              },
-              "transcript": [
-                {
-                  "startMs": 0,
-                  "endMs": 5000,
-                  "text": "Sepals protect the bud, petals attract insects, stamens make pollen in the anther, and the carpel receives pollen on the stigma."
-                },
-                {
-                  "startMs": 5000,
-                  "endMs": 10000,
-                  "text": "Pollination moves pollen from anther to stigma. Fertilisation happens when pollen joins an ovule inside the ovary to make a seed."
-                },
-                {
-                  "startMs": 10000,
-                  "endMs": 15000,
-                  "text": "Seeds spread by wind, water, animals, or explosion so seedlings do not crowd the parent plant. Germination needs water, warmth, and oxygen."
-                }
-              ]
+              "kind": "game",
+              "title": "Bloom Valley",
+              "gameId": "bloom-valley",
+              "summary": "Carry pollen, design flowers, spread seeds and help them to germinate."
             },
             {
               "id": "read-main",
@@ -802,73 +739,10 @@
           "blocks": [
             {
               "id": "watch",
-              "kind": "video",
-              "title": "Watch: Animal life cycles, metamorphosis and human growth",
-              "source": {
-                "kind": "storyboard",
-                "label": "Interactive storyboard for Animal life cycles, metamorphosis and human growth",
-                "scenes": [
-                  {
-                    "id": "s1",
-                    "startMs": 0,
-                    "endMs": 5000,
-                    "title": "Animal life cycles",
-                    "caption": "Mammals give birth to live young and feed them milk. Birds, amphibians, and most insects hatch from eggs.",
-                    "visualKind": "anatomy",
-                    "visualCaption": "Mammal, bird, amphibian, and insect cycles"
-                  },
-                  {
-                    "id": "s2",
-                    "startMs": 5000,
-                    "endMs": 10000,
-                    "title": "Complete vs. incomplete metamorphosis",
-                    "caption": "Butterflies go through complete metamorphosis: egg -> larva (caterpillar) -> pupa (chrysalis) -> adult. Dragonflies and grasshoppers skip the pupa stage.",
-                    "visualKind": "anatomy",
-                    "visualCaption": "4-stage vs. 3-stage insect metamorphosis",
-                    "checkpoint": {
-                      "prompt": "Which insect goes through 3 stages (egg -> nymph -> adult) with NO pupa stage?",
-                      "options": [
-                        {
-                          "id": "grasshopper",
-                          "label": "Grasshopper (incomplete metamorphosis)"
-                        },
-                        {
-                          "id": "butterfly",
-                          "label": "Butterfly (complete metamorphosis)"
-                        }
-                      ],
-                      "answerId": "grasshopper",
-                      "explanation": "Grasshoppers hatch as wingless nymphs and moult directly into adults without a pupa."
-                    }
-                  },
-                  {
-                    "id": "s3",
-                    "startMs": 10000,
-                    "endMs": 15000,
-                    "title": "Human growth and healthy lifestyle",
-                    "caption": "Humans grow from baby -> toddler -> child -> adolescent -> adult -> older adult, supported by balanced nutrition, sleep, and exercise.",
-                    "visualKind": "anatomy",
-                    "visualCaption": "Human development stages"
-                  }
-                ]
-              },
-              "transcript": [
-                {
-                  "startMs": 0,
-                  "endMs": 5000,
-                  "text": "Mammals give birth to live young and feed them milk. Birds, amphibians, and most insects hatch from eggs."
-                },
-                {
-                  "startMs": 5000,
-                  "endMs": 10000,
-                  "text": "Butterflies go through complete metamorphosis: egg -> larva (caterpillar) -> pupa (chrysalis) -> adult. Dragonflies and grasshoppers skip the pupa stage."
-                },
-                {
-                  "startMs": 10000,
-                  "endMs": 15000,
-                  "text": "Humans grow from baby -> toddler -> child -> adolescent -> adult -> older adult, supported by balanced nutrition, sleep, and exercise."
-                }
-              ]
+              "kind": "game",
+              "title": "The Life Cycle Nursery",
+              "gameId": "life-nursery",
+              "summary": "Set up life cycles, care for young animals and find out how people grow."
             },
             {
               "id": "read-main",
@@ -1191,73 +1065,10 @@
           "blocks": [
             {
               "id": "watch",
-              "kind": "video",
-              "title": "Watch: Dissolving solutions and separating mixtures",
-              "source": {
-                "kind": "storyboard",
-                "label": "Interactive storyboard for Dissolving solutions and separating mixtures",
-                "scenes": [
-                  {
-                    "id": "s1",
-                    "startMs": 0,
-                    "endMs": 5000,
-                    "title": "Solute, solvent, solution",
-                    "caption": "When soluble salt (solute) dissolves in water (solvent), it forms a clear saltwater solution. Sand is insoluble and settles.",
-                    "visualKind": "particles",
-                    "visualCaption": "Soluble solute spreads among solvent particles"
-                  },
-                  {
-                    "id": "s2",
-                    "startMs": 5000,
-                    "endMs": 10000,
-                    "title": "Filtering vs. evaporating",
-                    "caption": "Filter paper has tiny pores that let liquid and dissolved solute pass through, while trapping larger insoluble sand grains.",
-                    "visualKind": "particles",
-                    "visualCaption": "Filtration traps insoluble solids",
-                    "checkpoint": {
-                      "prompt": "How can you recover solid salt dissolved inside clear saltwater?",
-                      "options": [
-                        {
-                          "id": "evaporate",
-                          "label": "Evaporate the water so solid salt crystals remain"
-                        },
-                        {
-                          "id": "filter",
-                          "label": "Pour it through paper filter funnel"
-                        }
-                      ],
-                      "answerId": "evaporate",
-                      "explanation": "Dissolved salt particles are tiny enough to pass straight through filter paper pores; evaporation leaves the salt behind."
-                    }
-                  },
-                  {
-                    "id": "s3",
-                    "startMs": 10000,
-                    "endMs": 15000,
-                    "title": "Multi-step mixture separation",
-                    "caption": "To separate iron filings + sand + salt: use a magnet for iron, add water to dissolve salt, filter out sand, then evaporate the water.",
-                    "visualKind": "particles",
-                    "visualCaption": "Magnet -> add water -> filter -> evaporate"
-                  }
-                ]
-              },
-              "transcript": [
-                {
-                  "startMs": 0,
-                  "endMs": 5000,
-                  "text": "When soluble salt (solute) dissolves in water (solvent), it forms a clear saltwater solution. Sand is insoluble and settles."
-                },
-                {
-                  "startMs": 5000,
-                  "endMs": 10000,
-                  "text": "Filter paper has tiny pores that let liquid and dissolved solute pass through, while trapping larger insoluble sand grains."
-                },
-                {
-                  "startMs": 10000,
-                  "endMs": 15000,
-                  "text": "To separate iron filings + sand + salt: use a magnet for iron, add water to dissolve salt, filter out sand, then evaporate the water."
-                }
-              ]
+              "kind": "game",
+              "title": "Marlow’s Salvage Lab",
+              "gameId": "salvage-lab",
+              "summary": "Dissolve, weigh and separate mixtures in a seaside lab."
             },
             {
               "id": "read-main",
@@ -1536,73 +1347,10 @@
           "blocks": [
             {
               "id": "watch",
-              "kind": "video",
-              "title": "Watch: Reversible and irreversible changes",
-              "source": {
-                "kind": "storyboard",
-                "label": "Interactive storyboard for Reversible and irreversible changes",
-                "scenes": [
-                  {
-                    "id": "s1",
-                    "startMs": 0,
-                    "endMs": 5000,
-                    "title": "Reversible physical changes",
-                    "caption": "When ice melts, water evaporates, or salt dissolves, no new substance forms. We can reverse the change by cooling or evaporating.",
-                    "visualKind": "particles",
-                    "visualCaption": "Reversible changes recover original material"
-                  },
-                  {
-                    "id": "s2",
-                    "startMs": 5000,
-                    "endMs": 10000,
-                    "title": "Irreversible chemical changes",
-                    "caption": "Burning paper makes ash and smoke; rusting iron makes orange iron oxide; baking batter or mixing vinegar with bicarbonate makes new substances you cannot turn back.",
-                    "visualKind": "particles",
-                    "visualCaption": "New substances = irreversible",
-                    "checkpoint": {
-                      "prompt": "Which change is REVERSIBLE?",
-                      "options": [
-                        {
-                          "id": "dissolve-salt",
-                          "label": "Dissolving salt in warm water"
-                        },
-                        {
-                          "id": "toast",
-                          "label": "Toasting bread until black"
-                        }
-                      ],
-                      "answerId": "dissolve-salt",
-                      "explanation": "Evaporating the water recovers the original salt crystals; burnt toast is permanently changed."
-                    }
-                  },
-                  {
-                    "id": "s3",
-                    "startMs": 10000,
-                    "endMs": 15000,
-                    "title": "Clues of a chemical change",
-                    "caption": "Look for fizzing gas bubbles, permanent colour change, heat or light released, or a brand-new solid forming.",
-                    "visualKind": "particles",
-                    "visualCaption": "Gas bubbles, ash, or rust"
-                  }
-                ]
-              },
-              "transcript": [
-                {
-                  "startMs": 0,
-                  "endMs": 5000,
-                  "text": "When ice melts, water evaporates, or salt dissolves, no new substance forms. We can reverse the change by cooling or evaporating."
-                },
-                {
-                  "startMs": 5000,
-                  "endMs": 10000,
-                  "text": "Burning paper makes ash and smoke; rusting iron makes orange iron oxide; baking batter or mixing vinegar with bicarbonate makes new substances you cannot turn back."
-                },
-                {
-                  "startMs": 10000,
-                  "endMs": 15000,
-                  "text": "Look for fizzing gas bubbles, permanent colour change, heat or light released, or a brand-new solid forming."
-                }
-              ]
+              "kind": "game",
+              "title": "The Undo Machine",
+              "gameId": "undo-machine",
+              "summary": "Find out which changes a machine can undo, and which make something new."
             },
             {
               "id": "read-main",
@@ -2220,73 +1968,10 @@
           "blocks": [
             {
               "id": "watch",
-              "kind": "video",
-              "title": "Watch: Gravity, air/water resistance, upthrust and balanced forces",
-              "source": {
-                "kind": "storyboard",
-                "label": "Interactive storyboard for Gravity, air/water resistance, upthrust and balanced forces",
-                "scenes": [
-                  {
-                    "id": "s1",
-                    "startMs": 0,
-                    "endMs": 5000,
-                    "title": "Gravity, mass and weight",
-                    "caption": "Gravity is a non-contact pull toward Earth’s centre. Mass (kg) is how much matter an object has; weight (N) is the downward pull of gravity measured on a newton-meter.",
-                    "visualKind": "forces",
-                    "visualCaption": "Mass (kg) vs. Weight (N)"
-                  },
-                  {
-                    "id": "s2",
-                    "startMs": 5000,
-                    "endMs": 10000,
-                    "title": "Air and water resistance",
-                    "caption": "Air resistance slows falling parachutes (larger surface area = greater drag). Streamlined boats and fish cut through water with less water resistance.",
-                    "visualKind": "forces",
-                    "visualCaption": "Streamlining reduces water resistance",
-                    "checkpoint": {
-                      "prompt": "A boat floats steadily on a calm lake. Gravity pulls down with 4000 N. What is the upward upthrust?",
-                      "options": [
-                        {
-                          "id": "4000",
-                          "label": "4000 N upward (balanced forces)"
-                        },
-                        {
-                          "id": "0",
-                          "label": "0 N because the boat is not moving"
-                        }
-                      ],
-                      "answerId": "4000",
-                      "explanation": "A floating stationary boat has balanced vertical forces: upthrust (4000 N) equals gravity (4000 N)."
-                    }
-                  },
-                  {
-                    "id": "s3",
-                    "startMs": 10000,
-                    "endMs": 15000,
-                    "title": "Balanced vs. unbalanced arrows",
-                    "caption": "Equal opposite arrows show balanced forces (no change in speed). Unequal arrows show unbalanced forces (speed or direction changes).",
-                    "visualKind": "forces",
-                    "visualCaption": "Balanced vs. unbalanced force arrows"
-                  }
-                ]
-              },
-              "transcript": [
-                {
-                  "startMs": 0,
-                  "endMs": 5000,
-                  "text": "Gravity is a non-contact pull toward Earth’s centre. Mass (kg) is how much matter an object has; weight (N) is the downward pull of gravity measured on a newton-meter."
-                },
-                {
-                  "startMs": 5000,
-                  "endMs": 10000,
-                  "text": "Air resistance slows falling parachutes (larger surface area = greater drag). Streamlined boats and fish cut through water with less water resistance."
-                },
-                {
-                  "startMs": 10000,
-                  "endMs": 15000,
-                  "text": "Equal opposite arrows show balanced forces (no change in speed). Unequal arrows show unbalanced forces (speed or direction changes)."
-                }
-              ]
+              "kind": "game",
+              "title": "Sky and Sea Rescue",
+              "gameId": "sky-sea-rescue",
+              "summary": "Design parachutes and boats, and balance forces to deliver supplies."
             },
             {
               "id": "read-main",
@@ -2596,73 +2281,10 @@
           "blocks": [
             {
               "id": "watch",
-              "kind": "video",
-              "title": "Watch: Earth, Sun, Moon and the Solar System",
-              "source": {
-                "kind": "storyboard",
-                "label": "Interactive storyboard for Earth, Sun, Moon and the Solar System",
-                "scenes": [
-                  {
-                    "id": "s1",
-                    "startMs": 0,
-                    "endMs": 5000,
-                    "title": "Spherical Sun, Earth, Moon",
-                    "caption": "The Sun, Earth, and Moon are approximately spherical. The Sun is vastly larger than Earth, and Earth is about four times wider than the Moon.",
-                    "visualKind": "earth",
-                    "visualCaption": "Sun >> Earth > Moon"
-                  },
-                  {
-                    "id": "s2",
-                    "startMs": 5000,
-                    "endMs": 10000,
-                    "title": "Rotation and orbit",
-                    "caption": "Earth spins on its axis once in 24 hours (causing day, night, and shadow changes) while orbiting the Sun in ~365.25 days.",
-                    "visualKind": "earth",
-                    "visualCaption": "24 h spin · 365.25 d orbit · 8 planets",
-                    "checkpoint": {
-                      "prompt": "Which list gives the four inner rocky planets in order from the Sun?",
-                      "options": [
-                        {
-                          "id": "mvem",
-                          "label": "Mercury, Venus, Earth, Mars"
-                        },
-                        {
-                          "id": "mevm",
-                          "label": "Mercury, Earth, Venus, Mars"
-                        }
-                      ],
-                      "answerId": "mvem",
-                      "explanation": "Moving outward from the Sun: Mercury, Venus, Earth, Mars, then Jupiter, Saturn, Uranus, Neptune."
-                    }
-                  },
-                  {
-                    "id": "s3",
-                    "startMs": 10000,
-                    "endMs": 15000,
-                    "title": "Lunar phases (~28 days)",
-                    "caption": "The Moon orbits Earth in about 28 days. We see different phases (new, crescent, quarter, gibbous, full) as different amounts of its sunlit half face Earth.",
-                    "visualKind": "earth",
-                    "visualCaption": "28-day lunar cycle"
-                  }
-                ]
-              },
-              "transcript": [
-                {
-                  "startMs": 0,
-                  "endMs": 5000,
-                  "text": "The Sun, Earth, and Moon are approximately spherical. The Sun is vastly larger than Earth, and Earth is about four times wider than the Moon."
-                },
-                {
-                  "startMs": 5000,
-                  "endMs": 10000,
-                  "text": "Earth spins on its axis once in 24 hours (causing day, night, and shadow changes) while orbiting the Sun in ~365.25 days."
-                },
-                {
-                  "startMs": 10000,
-                  "endMs": 15000,
-                  "text": "The Moon orbits Earth in about 28 days. We see different phases (new, crescent, quarter, gibbous, full) as different amounts of its sunlit half face Earth."
-                }
-              ]
+              "kind": "game",
+              "title": "Orbit Station",
+              "gameId": "orbit-station",
+              "summary": "Turn the Earth, move the Moon and put the planets back in order."
             },
             {
               "id": "read-main",

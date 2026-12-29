@@ -5,11 +5,38 @@ import { dropletJourney } from './droplet-journey';
 import { greenhouseRescue } from './greenhouse-rescue';
 import { plankBridge } from './plank-bridge';
 import { slidingLab } from './sliding-lab';
+import { keyKeepers } from './key-keepers';
+import { boneWorkshop } from './bone-workshop';
+import { sunnyPatch } from './sunny-patch';
+import { meadowWeb } from './meadow-web';
+import { weatherWorkshop } from './weather-workshop';
+import { circuitTown } from './circuit-town';
+import { soundStudio } from './sound-studio';
+import { bloomValley } from './bloom-valley';
+import { lifeNursery } from './life-nursery';
+import { salvageLab } from './salvage-lab';
+import { undoMachine } from './undo-machine';
+import { skySeaRescue } from './sky-sea-rescue';
+import { orbitStation } from './orbit-station';
 
+/** Every game, for tests and specifications. The app loads one at a time. */
 export const games: Readonly<Record<GameId, GameDefinition>> = {
   'plank-bridge': plankBridge,
   'droplet-journey': dropletJourney,
   'beam-keeper': beamKeeper,
   'greenhouse-rescue': greenhouseRescue,
   'sliding-lab': slidingLab,
+  'key-keepers': keyKeepers,
+  'bone-workshop': boneWorkshop,
+  'sunny-patch': sunnyPatch,
+  'meadow-web': meadowWeb,
+  'weather-workshop': weatherWorkshop,
+  'circuit-town': circuitTown,
+  'sound-studio': soundStudio,
+  'bloom-valley': bloomValley,
+  'life-nursery': lifeNursery,
+  'salvage-lab': salvageLab,
+  'undo-machine': undoMachine,
+  'sky-sea-rescue': skySeaRescue,
+  'orbit-station': orbitStation,
 };

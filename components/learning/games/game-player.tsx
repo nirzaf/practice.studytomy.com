@@ -1,7 +1,6 @@
-import { useEffect, useId, useReducer, useRef, useState } from 'react';
+import { use, useEffect, useId, useReducer, useRef, useState } from 'react';
 import { Award, Lightbulb, Minus, Plus, Volume2, VolumeX } from 'lucide-react';
 import type { GameId } from '@/lib/games/ids';
-import { games } from '@/lib/games';
 import {
   SUPPORT_AFTER,
   currentLevel,
@@ -20,8 +19,8 @@ import { STAGE_NAMES, type Control, type Value } from '@/lib/games/types';
 import { LearningButton, LearningCallout, LearningCard } from '../primitives';
 import { useLocalSpeech } from '../local-speech';
 import { GuidePicture } from './guides';
-import { scenes } from './scenes';
-import { playTone } from './sound';
+import { loadGame, type LoadedGame } from './load';
+import { playNote, playTone } from './sound';
 import './game.css';
 
 const statusLabels: Record<SkillStatus, string> = {
@@ -105,16 +104,21 @@ function ControlInput({
   );
 }
 
+interface PlayerProps {
+  /** False while another learning mode is on screen. */
+  active: boolean;
+}
+
+/** Waits for one game to load. Render it inside a Suspense boundary. */
 export function GamePlayer({
   gameId,
   active,
-}: {
-  gameId: GameId;
-  /** False while another learning mode is on screen. */
-  active: boolean;
-}) {
-  const game = games[gameId];
-  const Scene = scenes[gameId];
+}: PlayerProps & { gameId: GameId }) {
+  const { game, Scene } = use(loadGame(gameId));
+  return <LoadedPlayer game={game} Scene={Scene} active={active} />;
+}
+
+function LoadedPlayer({ game, Scene, active }: PlayerProps & LoadedGame) {
   const [session, dispatch] = useReducer(
     (state: Session, action: Action) => reduce(game, state, action),
     newSession,
@@ -142,8 +146,11 @@ export function GamePlayer({
 
   const test = () => {
     const next = reduce(game, session, { type: 'test' });
-    if (sound && (next.outcome === 'solved' || next.outcome === 'try-again'))
-      playTone(next.outcome);
+    if (sound && (next.outcome === 'solved' || next.outcome === 'try-again')) {
+      const note = level && game.tone?.(level, session.setup);
+      if (note) playNote(note.frequency, note.volume);
+      playTone(next.outcome, note ? 0.8 : 0);
+    }
     dispatch({ type: 'test' });
   };
   const next = () => {

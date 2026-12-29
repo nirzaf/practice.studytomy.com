@@ -1,83 +1,11 @@
 import type { ComponentType, PointerEvent } from 'react';
 import type { GameId } from '@/lib/games/ids';
-import type { Session } from '@/lib/games/engine';
-import type { Level, Setup, Value } from '@/lib/games/types';
+import type { Value } from '@/lib/games/types';
 import { plankLength } from '@/lib/games/plank-bridge';
 import { travel, type WaterState } from '@/lib/games/droplet-journey';
 import { beamFromRight } from '@/lib/games/beam-keeper';
 import { BLOCK_LENGTH, distance } from '@/lib/games/sliding-lab';
-
-export interface SceneProps {
-  level: Level;
-  setup: Setup;
-  outcome: Session['outcome'];
-  misconception: string | null;
-  onSet: (key: string, value: Value) => void;
-}
-
-const ink = '#172b3a';
-const list = (count: number) => Array.from({ length: count }, (_, i) => i);
-
-function Label({
-  x,
-  y,
-  children,
-  size = 17,
-  fill = ink,
-  anchor = 'middle',
-}: {
-  x: number;
-  y: number;
-  children: string;
-  size?: number;
-  fill?: string;
-  anchor?: 'start' | 'middle' | 'end';
-}) {
-  return (
-    <text
-      x={x}
-      y={y}
-      textAnchor={anchor}
-      fontSize={size}
-      fontWeight="700"
-      fill={fill}
-    >
-      {children}
-    </text>
-  );
-}
-
-function Arrow({
-  from,
-  to,
-  color,
-  dashed = false,
-}: {
-  from: readonly [number, number];
-  to: readonly [number, number];
-  color: string;
-  dashed?: boolean;
-}) {
-  const angle = (Math.atan2(to[1] - from[1], to[0] - from[0]) * 180) / Math.PI;
-  return (
-    <g>
-      <line
-        x1={from[0]}
-        y1={from[1]}
-        x2={to[0]}
-        y2={to[1]}
-        stroke={color}
-        strokeWidth="6"
-        strokeDasharray={dashed ? '8 7' : undefined}
-      />
-      <path
-        d="M-4 -11L14 0L-4 11z"
-        fill={color}
-        transform={`translate(${to[0]} ${to[1]}) rotate(${angle})`}
-      />
-    </g>
-  );
-}
+import { Arrow, Label, ink, list, type SceneProps } from './scene-kit';
 
 /* Plank Bridge Builders */
 
@@ -1047,10 +975,11 @@ function SlidingScene({ level, setup, outcome }: SceneProps) {
   );
 }
 
-export const scenes: Readonly<Record<GameId, ComponentType<SceneProps>>> = {
+/** The first five games. Later games each have a file in ./scenes/. */
+export const scenes = {
   'plank-bridge': BridgeScene,
   'droplet-journey': WaterScene,
   'beam-keeper': BeamScene,
   'greenhouse-rescue': PlantScene,
   'sliding-lab': SlidingScene,
-};
+} satisfies Partial<Record<GameId, ComponentType<SceneProps>>>;

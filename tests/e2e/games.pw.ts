@@ -15,6 +15,71 @@ const lessons: readonly (readonly [GameId, string, number])[] = [
     1024,
   ],
   ['sliding-lab', 'year-5/science/forces/y5-friction', 1440],
+  [
+    'key-keepers',
+    'year-4/science/variation-classification/y4-edexcel-variation-keys',
+    360,
+  ],
+  [
+    'bone-workshop',
+    'year-4/science/skeleton-and-muscles/y4-edexcel-skeleton-muscles',
+    414,
+  ],
+  [
+    'sunny-patch',
+    'year-4/science/growing-plants/y4-edexcel-growing-plants',
+    320,
+  ],
+  [
+    'meadow-web',
+    'year-4/science/feeding-relationships/y4-edexcel-food-chains-habitats',
+    768,
+  ],
+  [
+    'weather-workshop',
+    'year-4/science/states-of-matter/y4-edexcel-solids-liquids-gases',
+    1024,
+  ],
+  [
+    'circuit-town',
+    'year-4/science/electricity-circuits/y4-edexcel-electricity-circuits',
+    1440,
+  ],
+  [
+    'sound-studio',
+    'year-4/science/sound-vibrations/y4-edexcel-sound-vibrations',
+    390,
+  ],
+  [
+    'bloom-valley',
+    'year-5/science/flower-reproduction/y5-edexcel-flower-reproduction',
+    320,
+  ],
+  [
+    'life-nursery',
+    'year-5/science/animal-human-lifecycles/y5-edexcel-animal-human-lifecycles',
+    360,
+  ],
+  [
+    'salvage-lab',
+    'year-5/science/mixing-separating/y5-edexcel-mixing-separating',
+    414,
+  ],
+  [
+    'undo-machine',
+    'year-5/science/mixing-separating/y5-edexcel-reversible-irreversible',
+    768,
+  ],
+  [
+    'sky-sea-rescue',
+    'year-5/science/forces/y5-edexcel-forces-resistance-upthrust',
+    1280,
+  ],
+  [
+    'orbit-station',
+    'year-5/science/earth-and-space/y5-edexcel-earth-and-space',
+    320,
+  ],
 ];
 
 async function open(page: Page, path: string): Promise<Locator> {

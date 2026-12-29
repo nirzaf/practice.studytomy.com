@@ -62,7 +62,24 @@ test('each sample is discoverable and has a game, narration and practice formats
     const info = await stat(`public${lesson.narration.recordedAudio}`);
     assert.ok(info.size > 100 && info.size < 5_000_000, lessonId);
   }
-  assert.equal(played.size, GAME_IDS.length);
+  assert.equal(played.size, samples.length);
+});
+
+test('every game belongs to one lesson and replaces its video', async () => {
+  const catalogue = await fileLearningRepository(
+    'content/iprimary',
+    'public',
+  ).load();
+  const played: string[] = [];
+  for (const { lesson } of catalogue.allLessons())
+    for (const block of lesson.blocks) {
+      if (block.kind !== 'game') continue;
+      played.push(block.gameId);
+      assert.equal(block.title, games[block.gameId].title, lesson.id);
+      assert.ok(!lesson.blocks.some((item) => item.kind === 'video'));
+      assert.ok(lesson.blocks.some((item) => item.kind === 'practice'));
+    }
+  assert.deepEqual(played.toSorted(), [...GAME_IDS].sort());
 });
 
 test('Year 5 Science leads with plant adaptations and preserves friction progress identifiers', async () => {
