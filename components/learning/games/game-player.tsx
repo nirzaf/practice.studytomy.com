@@ -32,6 +32,8 @@ import { GuidePicture } from './guides';
 import { loadGame, type LoadedGame } from './load';
 import { playNote, playTone } from './sound';
 import { canShow3D } from './can-show-3d';
+import { useGuideTask } from '../../guide/guide-provider';
+import { audienceForGame } from '@/lib/guide/copy';
 
 const Stage3D = lazy(() =>
   import('./stage-3d').then(({ Stage3D }) => ({ default: Stage3D })),
@@ -195,6 +197,38 @@ function LoadedPlayer({
   );
   const place = `${session.phase}-${session.index}`;
   const lastPlace = useRef(place);
+  const controlsRef = useRef<HTMLDivElement>(null);
+  // Tells Tomy, the site's guide, about the level, so it can nudge and
+  // offer this level's own hints when the learner seems stuck.
+  const guideTask = useMemo(
+    () =>
+      active && level
+        ? {
+            key: `${game.id}:${session.index}:${level.id}`,
+            kind: 'game' as const,
+            audience: audienceForGame(game.id),
+            action: game.testLabel,
+            solved: session.outcome === 'solved',
+            wrongStreak: session.unsuccessful,
+            afterMistake: session.outcome === 'try-again',
+            clues: level.hints,
+            cluesShown: session.hints,
+            showClue: () => dispatch({ type: 'hint' }),
+            anchor: controlsRef,
+          }
+        : null,
+    [
+      active,
+      level,
+      game.id,
+      game.testLabel,
+      session.index,
+      session.outcome,
+      session.unsuccessful,
+      session.hints,
+    ],
+  );
+  useGuideTask(guideTask);
 
   useEffect(() => {
     if (lastPlace.current === place) return;
@@ -456,7 +490,7 @@ function LoadedPlayer({
         </svg>
         <figcaption>{game.describe(level, session.setup)}</figcaption>
       </figure>
-      <div className="ls-game-controls">
+      <div className="ls-game-controls" ref={controlsRef}>
         {game.controls(level, session.setup).map((control) => (
           <ControlInput
             key={`${level.id}-${control.key}`}

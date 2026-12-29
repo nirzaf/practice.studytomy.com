@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { tab } from '@/lib/progress/tab';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useGuideTask } from '@/components/guide/guide-provider';
 import { loadDaily } from '@/src/server/daily.functions';
 import { login, offerDaily, useProfile, sync } from '@/lib/progress/account';
 import rewards from '@/lib/progress/rewards.json';
@@ -45,9 +46,32 @@ function Daily() {
     selected = answers[step],
     score = questions.filter((q, i) => answers[i] === q.answerId).length;
   const saved = profile.rows.some((r) => r.kind === 'daily' && r.id === day);
+  // Tomy offers this question's hint when a learner seems stuck.
+  const panel = useRef<HTMLDivElement>(null);
+  const guideTask = useMemo(
+    () =>
+      q && ready
+        ? {
+            key: `daily:${day}:${step}`,
+            kind: 'question' as const,
+            audience: 'older' as const,
+            action: 'Hint',
+            solved: !!selected && selected === q.answerId,
+            wrongStreak: 0,
+            afterMistake: false,
+            clues: q.hint ? [q.hint] : [],
+            cluesShown: hint ? 1 : 0,
+            showClue: () => help(true),
+            anchor: panel,
+          }
+        : null,
+    [q, ready, day, step, selected, hint],
+  );
+  // A chosen answer ends the question, so Tomy stays out of the way.
+  useGuideTask(selected && selected !== q?.answerId ? null : guideTask);
   return (
     <div className="play-page max-w-3xl">
-      <div className="play-panel">
+      <div className="play-panel" ref={panel}>
         <span className="eyebrow">DAILY CHALLENGE · {day} UTC</span>
         {q ? (
           <>

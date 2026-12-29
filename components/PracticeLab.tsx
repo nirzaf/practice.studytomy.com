@@ -3,7 +3,13 @@
 import { tally } from '@/lib/progress/insights';
 import type { SavedRow } from '@/lib/progress/account';
 import { Completion } from './Completion';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import {
   CheckCircle2,
   ChevronRight,
@@ -34,6 +40,7 @@ import {
 import { QuestionView } from '@/components/practice/QuestionView';
 import { formatAnswerBrief } from '@/components/LessonStudio';
 import { playProceduralSfx } from '@/lib/audio-engine';
+import { useGuideTask } from '@/components/guide/guide-provider';
 
 export type PracticeMode = Exclude<LearningMode, 'assessment'>;
 
@@ -111,6 +118,46 @@ export function PracticeLab({
   const feedbackAudioContext = useRef<AudioContext | null>(null);
 
   const { session, error } = sessionState;
+  // Tomy, the site's guide, nudges and offers this question's own hints when
+  // the learner seems stuck. It never reveals the solution.
+  const [wrong, setWrong] = useState({ id: '', count: 0 });
+  const questionRef = useRef<HTMLDivElement>(null);
+  const askHint = useRef<() => void>(() => {});
+  const guideQuestion =
+    session && session.state !== 'completed'
+      ? session.questions[session.currentIndex]
+      : undefined;
+  const guideHints =
+    session && guideQuestion
+      ? session.mode === 'guided'
+        ? Math.max(1, session.hintsUsed[guideQuestion.id] ?? 1)
+        : (session.hintsUsed[guideQuestion.id] ?? 0)
+      : 0;
+  const guideSolved =
+    session?.state === 'feedback' && lastFeedback?.outcome === 'correct';
+  const guideWrong =
+    guideQuestion && wrong.id === guideQuestion.id ? wrong.count : 0;
+  const guideTask = useMemo(
+    () =>
+      session && guideQuestion
+        ? {
+            key: `${session.id}:${guideQuestion.id}`,
+            kind: 'question' as const,
+            audience: 'older' as const,
+            action: 'Check Answer',
+            solved: guideSolved,
+            wrongStreak: guideWrong,
+            afterMistake: guideWrong > 0 && !guideSolved,
+            // The session records two hints at most.
+            clues: guideQuestion.hints.slice(0, 2),
+            cluesShown: Math.min(guideHints, 2),
+            showClue: () => askHint.current(),
+            anchor: questionRef,
+          }
+        : null,
+    [session, guideQuestion, guideSolved, guideWrong, guideHints],
+  );
+  useGuideTask(guideTask);
   const sessionRef = useRef(session);
   sessionRef.current = session;
 
@@ -292,6 +339,12 @@ export function PracticeLab({
     if (!currentQuestion || isExploring) return;
     const res = submitPracticeAnswer(session, draft);
     setLastFeedback(res.result);
+    if (res.result.outcome === 'incorrect')
+      setWrong((now) =>
+        now.id === currentQuestion.id
+          ? { id: now.id, count: now.count + 1 }
+          : { id: currentQuestion.id, count: 1 },
+      );
     if (progressState.preferences.soundEffects) {
       try {
         const AudioContextConstructor = window.AudioContext;
@@ -313,6 +366,11 @@ export function PracticeLab({
       addAttempt(res.attempt);
     }
     updateAndPersist(res.session);
+  };
+
+  askHint.current = () => {
+    if (currentQuestion)
+      updateAndPersist(requestPracticeHint(session, currentQuestion.id));
   };
 
   const handleAdvance = () => {
@@ -530,7 +588,10 @@ export function PracticeLab({
         </section>
       ) : (
         currentQuestion && (
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-5 shadow-xs">
+          <div
+            ref={questionRef}
+            className="rounded-2xl border border-slate-200 bg-white p-6 space-y-5 shadow-xs"
+          >
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2 text-xs font-medium text-slate-600">
                 <span className="px-2.5 py-1 rounded-lg bg-slate-100 font-bold text-slate-900">
