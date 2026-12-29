@@ -112,7 +112,7 @@ jobs:
           retention-days: 7
 
   e2e:
-    name: browser tests (${{ matrix.shard }}/3)
+    name: browser tests (${{ matrix.shard }}/4)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     concurrency:
@@ -121,7 +121,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -137,7 +137,7 @@ jobs:
       - name: Build the site under test
         run: bun run build
       - name: Run browser tests against the built site
-        run: bunx --no-install playwright test --shard=${{ matrix.shard }}/3
+        run: bunx --no-install playwright test --shard=${{ matrix.shard }}/4 --workers=3
         env:
           OPENAI_API_KEY: ci-test-placeholder
           TTS_PREWARM_KEY: ci-test-placeholder
