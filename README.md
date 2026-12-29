@@ -144,12 +144,17 @@ The Hostinger build calls `https://lms.studytomy.com/api/practice/records?v=2` w
 Existing databases require a reviewed backup and the transactional `records/002_history.sql` migration as database owner before updating the API. Fresh Compose volumes apply both scripts automatically. Verify the API before shipping the client. Regenerate the daily answer key with `bun scripts/build-daily.ts` after changing eligible content. Validation checks for drift.
 
 The isolated Compose project lives at `/opt/studytomy-practice/records`.
-Database files use the `practice-records_data` volume. PostgreSQL has no
+PostgreSQL 19 uses the `practice-records_data19` volume. PostgreSQL has no
 published port. The API uses a restricted writer credential. The
 administrator credential is mounted only in PostgreSQL. Keep both files
 outside the source tree under the server's root-only `credentials` directory.
 The SQL bootstrap runs on first creation. Apply future migrations separately
 to the existing database. Never remove the volume to apply a migration.
+
+For an existing PostgreSQL 18 deployment, restore a verified backup into
+the new volume before starting the API. A fresh volume starts empty.
+Keep `practice-records_data` and the previous Compose file for rollback.
+After writes resume, reconcile any new records before reverting to 18.
 
 CI tests the records service on a disposable database. Deploy service changes
 separately as an administrator by copying the reviewed `records/` files and
@@ -157,8 +162,11 @@ running the following in the server's records directory.
 
 ```sh
 docker compose up -d --build --wait
-docker compose exec -T api python -m unittest test_records
+docker compose exec -T postgres pg_isready -U postgres -d practice
 ```
+
+Run `python -m unittest test_records` only against a disposable database.
+Verify production with a signed-in dashboard refresh.
 
 ## Cloudflare narration and CI
 
