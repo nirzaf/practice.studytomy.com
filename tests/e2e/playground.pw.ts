@@ -132,3 +132,50 @@ test('the home page leads to the newest games and every year group', async ({
     page.getByRole('heading', { name: /activities found/ }),
   ).toBeVisible();
 });
+for (const width of [1280, 390]) {
+  test(`every top navigation link leads somewhere at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const nav = page.getByRole('navigation', { name: 'Primary navigation' });
+    const toggle = page.getByRole('button', { name: 'Toggle navigation' });
+    const open = async (path: string) => {
+      await page.goto(path);
+      await expect(page.locator('main h1').first()).toBeVisible();
+      if (width < 960)
+        await expect(async () => {
+          if ((await toggle.getAttribute('aria-expanded')) !== 'true')
+            await toggle.click();
+          await expect(toggle).toHaveAttribute('aria-expanded', 'true', {
+            timeout: 1000,
+          });
+        }).toPass();
+    };
+    await open('/');
+    await expect(nav.getByRole('link', { name: 'Explore' })).toHaveCount(0);
+    for (const [name, url] of [
+      ['Library', /\/learn$/],
+      ['Games', /\/discover\/type-game$/],
+      ['My progress', /\/progress$/],
+    ] as const) {
+      await open('/');
+      await nav.getByRole('link', { name, exact: true }).click();
+      await expect(page).toHaveURL(url);
+      await expect(page.locator('main h1').first()).toBeVisible();
+      await expect(
+        nav.getByRole('link', { name, exact: true }),
+      ).toHaveAttribute('aria-current', 'page');
+    }
+    for (const [name, id] of [
+      ['Subjects', 'subjects'],
+      ['Challenges', 'challenges'],
+    ] as const) {
+      await open('/learn');
+      await nav.getByRole('link', { name, exact: true }).click();
+      await expect(page).toHaveURL(new RegExp('/#' + id + '$'));
+      await expect(page.locator('#' + id)).toBeInViewport();
+      if (width < 960)
+        await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    }
+  });
+}

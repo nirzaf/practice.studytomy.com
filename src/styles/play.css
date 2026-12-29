@@ -613,3 +613,11 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
+
+/* The section a learner is in. */
+.play-head nav a[aria-current='page'] {
+  color: #423191;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
