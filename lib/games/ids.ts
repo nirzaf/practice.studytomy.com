@@ -22,5 +22,6 @@ export const GAME_IDS = [
   'skykeepers',
   'lightkeepers',
   'garden-of-discovery',
+  'travelling-workshop',
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];

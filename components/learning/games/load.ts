@@ -146,6 +146,13 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       ),
       import('./scenes/garden-of-discovery'),
     ),
+  'travelling-workshop': () =>
+    with3D(
+      import('@/lib/games/travelling-workshop').then(
+        (m) => m.travellingWorkshop,
+      ),
+      import('./scenes/travelling-workshop'),
+    ),
 };
 
 const loaded = new Map<GameId, Promise<LoadedGame>>();

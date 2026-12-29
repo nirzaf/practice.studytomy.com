@@ -361,6 +361,358 @@
           ]
         }
       ]
+    },
+    {
+      "id": "materials",
+      "title": "Sorting and grouping materials",
+      "order": 5,
+      "strand": "chemistry",
+      "canonicalTopicId": "everyday-materials-properties",
+      "lessons": [
+        {
+          "id": "y1-travelling-workshop",
+          "title": "Materials: naming, describing and sorting",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "edexcel-iprimary",
+          "frameworkVersion": "Pearson International Primary Science Year 1 (2023)",
+          "gradeLevel": 1,
+          "strand": "chemistry",
+          "canonicalTopicId": "everyday-materials-properties",
+          "objectiveCodes": ["Y1T5.1", "Y1T5.2", "Y1T5.3"],
+          "objectives": [
+            {
+              "id": "name",
+              "text": "Name wood, stone, glass, fabric, plastic and metal, and say where wood, cotton and wool come from."
+            },
+            {
+              "id": "describe",
+              "text": "Describe materials with words like hard, soft, rough, smooth and shiny, and sort them."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "An object is a thing. A material is what it is made from. Wood comes from trees, cotton comes from plants and wool comes from sheep and goats."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "We can describe materials as hard or soft, rough or smooth, and shiny or dull. A rough surface grips, and a hard tool keeps its shape."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "A spoon can be made of metal, wood or plastic. Look at what it is made from, not just what it is."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "game",
+              "title": "The Travelling Workshop",
+              "gameId": "travelling-workshop",
+              "summary": "Fix an exhibition cart by choosing wood, glass, fabric, plastic and metal for each part, then sort and use a key."
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Objects and materials",
+              "paragraphs": [
+                "An object is a thing. A material is what it is made from. Wood comes from trees, cotton comes from plants and wool comes from sheep and goats.",
+                "Glass lets light through, so we use it for windows. Most plastic is made from oil."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Describing and sorting",
+              "paragraphs": [
+                "We can describe materials as hard or soft, rough or smooth, and shiny or dull. A rough surface grips, and a hard tool keeps its shape.",
+                "We can sort the same things in different ways. Something can belong in two groups at once."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "The same object, different materials",
+              "tone": "watch_out",
+              "text": "A spoon can be made of metal, wood or plastic. Look at what it is made from, not just what it is."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Choosing a material for a job",
+              "prompt": "Which material should a window be made from?",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "1. What does it need to do?",
+                  "explanation": "A window must let us see through it."
+                },
+                {
+                  "id": "st2",
+                  "title": "2. Test the materials",
+                  "explanation": "Light passes through glass. It is blocked by wood and stone."
+                },
+                {
+                  "id": "st3",
+                  "title": "3. Choose",
+                  "explanation": "Glass is the best material for a window."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "material",
+                  "term": "Material",
+                  "definition": "What a thing is made from, such as wood or plastic."
+                },
+                {
+                  "id": "rough",
+                  "term": "Rough",
+                  "definition": "Bumpy to touch."
+                },
+                {
+                  "id": "smooth",
+                  "term": "Smooth",
+                  "definition": "Flat and even to touch."
+                },
+                {
+                  "id": "shiny",
+                  "term": "Shiny",
+                  "definition": "Bright when light shines on it."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "kind": "matching",
+                  "objectiveCode": "Y1T5.1",
+                  "prompt": "Match each object to its material.",
+                  "hint": "How does each one look and feel?",
+                  "workedSolution": "Spoon and fork: metal. Fence: wood. Bucket: plastic.",
+                  "correctFeedback": "Great matching!",
+                  "left": [
+                    {
+                      "id": "cutlery",
+                      "label": "Spoon and fork"
+                    },
+                    {
+                      "id": "fence",
+                      "label": "Fence"
+                    },
+                    {
+                      "id": "bucket",
+                      "label": "Bucket"
+                    }
+                  ],
+                  "right": [
+                    {
+                      "id": "plastic",
+                      "label": "Plastic"
+                    },
+                    {
+                      "id": "metal",
+                      "label": "Metal"
+                    },
+                    {
+                      "id": "wood",
+                      "label": "Wood"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "leftId": "cutlery",
+                      "rightId": "metal"
+                    },
+                    {
+                      "leftId": "fence",
+                      "rightId": "wood"
+                    },
+                    {
+                      "leftId": "bucket",
+                      "rightId": "plastic"
+                    }
+                  ],
+                  "id": "y1tw-q1"
+                },
+                {
+                  "kind": "multiple_choice",
+                  "objectiveCode": "Y1T5.1",
+                  "prompt": "Where does wool come from?",
+                  "hint": "Think of a woolly animal.",
+                  "workedSolution": "Wool comes from sheep and goats.",
+                  "correctFeedback": "Yes!",
+                  "options": [
+                    {
+                      "id": "animals",
+                      "label": "Sheep and goats"
+                    },
+                    {
+                      "id": "plants",
+                      "label": "Plants",
+                      "feedback": "Cotton comes from plants."
+                    },
+                    {
+                      "id": "oil",
+                      "label": "Oil",
+                      "feedback": "Plastic is made from oil."
+                    }
+                  ],
+                  "answerId": "animals",
+                  "id": "y1tw-q2"
+                },
+                {
+                  "kind": "multiple_choice",
+                  "objectiveCode": "Y1T5.2",
+                  "prompt": "Which is best for a window?",
+                  "hint": "You need to see through it.",
+                  "workedSolution": "Glass, because light passes through it.",
+                  "correctFeedback": "Yes, glass!",
+                  "options": [
+                    {
+                      "id": "glass",
+                      "label": "Glass"
+                    },
+                    {
+                      "id": "wood",
+                      "label": "Wood",
+                      "feedback": "Light cannot pass through wood."
+                    },
+                    {
+                      "id": "stone",
+                      "label": "Stone",
+                      "feedback": "Light cannot pass through stone."
+                    }
+                  ],
+                  "answerId": "glass",
+                  "id": "y1tw-q3"
+                },
+                {
+                  "kind": "true_false",
+                  "objectiveCode": "Y1T5.2",
+                  "prompt": "True or false: a rough step stops shoes slipping.",
+                  "hint": "Which surface grips?",
+                  "workedSolution": "True. Rough surfaces grip.",
+                  "correctFeedback": "Correct!",
+                  "answer": true,
+                  "id": "y1tw-q4"
+                },
+                {
+                  "kind": "classify_sort",
+                  "objectiveCode": "Y1T5.3",
+                  "prompt": "Sort these into hard and soft.",
+                  "hint": "Press each one gently.",
+                  "workedSolution": "A stone and a spanner are hard. A cushion and a scarf are soft.",
+                  "correctFeedback": "Well sorted!",
+                  "buckets": [
+                    {
+                      "id": "hard",
+                      "label": "Hard"
+                    },
+                    {
+                      "id": "soft",
+                      "label": "Soft"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "id": "stone",
+                      "label": "Stone"
+                    },
+                    {
+                      "id": "cushion",
+                      "label": "Cushion"
+                    },
+                    {
+                      "id": "spanner",
+                      "label": "Spanner"
+                    },
+                    {
+                      "id": "scarf",
+                      "label": "Scarf"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "itemId": "stone",
+                      "bucketId": "hard"
+                    },
+                    {
+                      "itemId": "cushion",
+                      "bucketId": "soft"
+                    },
+                    {
+                      "itemId": "spanner",
+                      "bucketId": "hard"
+                    },
+                    {
+                      "itemId": "scarf",
+                      "bucketId": "soft"
+                    }
+                  ],
+                  "id": "y1tw-q5"
+                },
+                {
+                  "kind": "multiple_choice",
+                  "objectiveCode": "Y1T5.3",
+                  "prompt": "A blue scarf is soft. Where does it go on mats for “soft” and “blue”?",
+                  "hint": "Is it soft? Is it blue?",
+                  "workedSolution": "It is soft and blue, so it goes where the mats overlap.",
+                  "correctFeedback": "Yes, in the middle!",
+                  "options": [
+                    {
+                      "id": "both",
+                      "label": "In the middle, in both"
+                    },
+                    {
+                      "id": "soft",
+                      "label": "Only on the soft mat",
+                      "feedback": "It is blue too."
+                    },
+                    {
+                      "id": "neither",
+                      "label": "Outside both mats",
+                      "feedback": "It is soft and blue."
+                    }
+                  ],
+                  "answerId": "both",
+                  "id": "y1tw-q6"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "y1tw-q1",
+            "y1tw-q2",
+            "y1tw-q3",
+            "y1tw-q4",
+            "y1tw-q5",
+            "y1tw-q6"
+          ]
+        }
+      ]
     }
   ]
 }

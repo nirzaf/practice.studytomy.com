@@ -303,6 +303,14 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
       <ellipse cx="40" cy="44" rx="18" ry="16" fill="#f2dcc0" />
     </g>
   ),
+  'travelling-workshop': (
+    <g>
+      <rect x="14" y="20" width="52" height="50" rx="14" fill="#9aa5b1" />
+      <rect x="20" y="28" width="40" height="30" rx="10" fill="#eef6fb" />
+      <path d="M40 20V8" stroke="#33475a" strokeWidth="3" />
+      <circle cx="40" cy="7" r="4" fill="#e8772e" />
+    </g>
+  ),
 };
 /** Characters with a beak rather than a smile. */
 const beaks: Partial<Record<GameId, string>> = {
