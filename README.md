@@ -9,7 +9,7 @@ Interactive Grade 5 mathematics curriculum platform covering 8 strands, 16 units
 
 ## Requirements
 
-- Bun (`>= 1.4.5`) is the package manager, script runner and unit test runner, and runs the typecheck, lint and format tools.
+- Bun (`>= 1.5`) is the package manager, script runner and unit test runner, and runs the typecheck, lint and format tools.
 - Node.js (`>= 22.18.0`) must also be installed. `@cloudflare/vite-plugin` and the `cf` CLI load `cloudflare.config.ts` with Node module hooks and refuse to run on Bun, so do not add `--bun` to the `dev`, `build`, `deploy` or `cf-typegen` scripts. Playwright also runs on Node.
 
 ## Development
