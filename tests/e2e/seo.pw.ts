@@ -16,11 +16,11 @@ test('public routes serve unique titles, descriptions, canonicals, JSON-LD, and 
 }) => {
   const publicRoutes = [
     '/',
-    '/learn',
+    '/games',
     '/unit/U01',
     '/lesson/L01',
     '/lesson/L35',
-    '/learn/year-4/science/states-of-matter/y4-water-states',
+    '/games/droplet-journey',
   ];
 
   const seenTitles = new Set<string>();
@@ -95,7 +95,7 @@ test('non-indexable routes carry strict robots directives and exclude sitemap', 
     '<loc>https://practice.studytomy.com/lesson/L01</loc>',
   );
   expect(sitemapXml).toContain(
-    '<loc>https://practice.studytomy.com/learn</loc>',
+    '<loc>https://practice.studytomy.com/games</loc>',
   );
   expect(sitemapXml).not.toContain('/progress<');
   expect(sitemapXml).not.toContain('/practice/');

@@ -3,24 +3,24 @@ import { expect, test } from '@playwright/test';
 
 const samples = [
   {
-    route: '/learn/year-4/maths/fractions/y4-compare-fractions',
-    title: 'Compare fractions with the same denominator',
+    route: '/games/plank-bridge',
+    title: 'Plank Bridge Builders',
   },
   {
-    route: '/learn/year-4/science/states-of-matter/y4-water-states',
-    title: 'How water changes state',
+    route: '/games/droplet-journey',
+    title: 'Dew’s Great Journey',
   },
   {
-    route: '/learn/year-5/maths/angles/y5-measuring-angles',
-    title: 'Measure and draw acute angles',
+    route: '/games/beam-keeper',
+    title: 'The Beam Keeper',
   },
   {
-    route: '/learn/year-5/science/plant-adaptations/y5-plant-adaptations',
-    title: 'How plants suit their habitats',
+    route: '/games/greenhouse-rescue',
+    title: 'Greenhouse Rescue',
   },
   {
-    route: '/learn/year-5/science/forces/y5-friction',
-    title: 'Friction: test two surfaces (prior-learning recap)',
+    route: '/games/sliding-lab',
+    title: 'The Sliding Lab',
   },
 ];
 
@@ -108,39 +108,31 @@ test('a learner can open the same friction recap with saved progress after visit
     checks: { 'friction-direction': { wrong: 1, last: 'correct' } },
     position: { videoMsByBlock: { watch: 6000 }, audioMs: 4000 },
   };
-  await page.goto('/learn/year-5/science');
-  await expect(
-    page.locator('a[href="/learn/year-5/science/plant-adaptations"]'),
-  ).toBeVisible();
+  await page.goto('/games');
+  const card = page.locator('a[href="/games/greenhouse-rescue"]').first();
+  await expect(card).toBeVisible();
   await page.evaluate(
     ({ key, previous }) => localStorage.setItem(key, JSON.stringify(previous)),
     { key, previous },
   );
-  await page
-    .locator('a[href="/learn/year-5/science/plant-adaptations"]')
-    .click();
-  await page
-    .locator(
-      'a[href="/learn/year-5/science/plant-adaptations/y5-plant-adaptations"]',
-    )
-    .click();
+  await card.click();
   await expect(
     page.getByRole('heading', {
-      name: 'How plants suit their habitats',
+      name: 'Greenhouse Rescue',
       level: 1,
     }),
   ).toBeVisible();
-  await page.goto('/learn/year-5/science/forces/y5-friction');
+  await page.goto('/games/sliding-lab');
   await expect(
     page.getByRole('heading', {
-      name: 'Friction: test two surfaces (prior-learning recap)',
+      name: 'The Sliding Lab',
       level: 1,
     }),
   ).toBeVisible();
   await page.reload();
   await expect(
     page.getByRole('heading', {
-      name: 'Friction: test two surfaces (prior-learning recap)',
+      name: 'The Sliding Lab',
       level: 1,
     }),
   ).toBeVisible();

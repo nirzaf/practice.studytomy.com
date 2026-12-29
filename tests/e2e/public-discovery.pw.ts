@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const origin = 'https://practice.studytomy.com';
-const sample = '/learn/year-4/science/states-of-matter/y4-water-states';
+const sample = '/games/droplet-journey';
 
 test('public search discovery works without running client JavaScript', async ({
   request,
@@ -19,13 +19,16 @@ test('public search discovery works without running client JavaScript', async ({
     xml.matchAll(/<loc>([^<]+)<\/loc>/g),
     (match) => match[1],
   );
-  expect(urls).toContain(origin + '/learn');
+  expect(urls).toContain(origin + '/games');
   expect(urls).toContain(origin + sample);
-  expect(urls).toContain(origin + '/learn/year-5/science/forces/y5-friction');
+  expect(urls).toContain(origin + '/games/sliding-lab');
+  expect(urls.some((url) => new URL(url).pathname.startsWith('/learn'))).toBe(
+    false,
+  );
   expect(new Set(urls).size).toBe(urls.length);
 
   let sawMathsUrl = false;
-  let sawLibraryUrl = false;
+  let sawGameUrl = false;
   const titles = new Set<string>();
   const descriptions = new Set<string>();
   for (const url of urls) {
@@ -37,8 +40,8 @@ test('public search discovery works without running client JavaScript', async ({
       path === '/curriculum'
     ) {
       sawMathsUrl = true;
-    } else if (/^\/learn(?:\/|$)/.test(path)) {
-      sawLibraryUrl = true;
+    } else if (/^\/games(?:\/|$)/.test(path)) {
+      sawGameUrl = true;
     } else {
       expect(path).toMatch(/^\/discover\/[a-z0-9-]+$/);
     }
@@ -65,10 +68,10 @@ test('public search discovery works without running client JavaScript', async ({
     expect(html).not.toContain('content="noindex, nofollow"');
   }
   expect(sawMathsUrl).toBe(true);
-  expect(sawLibraryUrl).toBe(true);
+  expect(sawGameUrl).toBe(true);
   const lesson = await request.get(sample + '?ref=sample');
   const html = await lesson.text();
-  expect(html).toMatch(/<h1[^>]*>How water changes state<\/h1>/);
+  expect(html).toMatch(/<h1[^>]*>Dew’s Great Journey<\/h1>/);
   expect(html).toContain('rel="canonical" href="' + origin + sample + '"');
   expect(html).toContain('property="og:url" content="' + origin + sample + '"');
   expect(html).toContain('What you will learn');
@@ -87,9 +90,7 @@ test('progress and formal checks are not search landing pages', async ({
   expect(await progressResponse.text()).toContain(
     'name="robots" content="noindex, nofollow"',
   );
-  expect((await request.get('/learn/year-4/science/not-a-unit')).status()).toBe(
-    404,
-  );
+  expect((await request.get('/games/not-a-game')).status()).toBe(404);
 });
 
 test('AI search and guides link to crawlable HTML and have no guest data', async ({

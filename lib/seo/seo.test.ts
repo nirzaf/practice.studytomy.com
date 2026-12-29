@@ -8,7 +8,6 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'bun:test';
 import { curriculumManifest } from '../curriculum/manifest';
 import { fileLearningRepository } from '../iprimary/files';
-import { buildLearningNavigation } from '../iprimary/navigation';
 import {
   breadcrumbJsonLd,
   itemListJsonLd,
@@ -17,7 +16,6 @@ import {
   websiteJsonLd,
 } from './jsonld';
 import { buildLlmsFullTxt, buildLlmsTxt } from './llms';
-import { learningRouteHead } from './learn-head';
 import {
   serializeJsonLd,
   SITE_ORIGIN,
@@ -89,7 +87,7 @@ test('Year 5 Maths units and lessons have clean unique titles without leftover l
   );
 });
 
-test('combined sitemap includes Maths and Learning Library URLs and excludes noindex paths', async () => {
+test('combined sitemap includes Maths and game URLs and excludes noindex paths', async () => {
   const catalogue = await fileLearningRepository(
     'content/iprimary',
     'public',
@@ -99,8 +97,9 @@ test('combined sitemap includes Maths and Learning Library URLs and excludes noi
   assert.ok(urls.includes(`${SITE_ORIGIN}/`));
   assert.ok(urls.includes(`${SITE_ORIGIN}/unit/U01`));
   assert.ok(urls.includes(`${SITE_ORIGIN}/lesson/L01`));
-  assert.ok(urls.includes(`${SITE_ORIGIN}/learn`));
-  assert.ok(urls.some((url) => url.startsWith(`${SITE_ORIGIN}/learn/`)));
+  assert.ok(urls.includes(`${SITE_ORIGIN}/games`));
+  assert.ok(urls.includes(`${SITE_ORIGIN}/games/toy-parade`));
+  assert.ok(urls.every((url) => !url.includes('/learn')));
   assert.ok(
     urls.every(
       (url) =>
@@ -173,46 +172,6 @@ test('JSON-LD builders emit valid Schema.org payloads without fabricated claims'
   }
 });
 
-test('learningRouteHead sets distinct library head and attaches LearningResource JSON-LD for lessons', async () => {
-  const catalogue = await fileLearningRepository(
-    'content/iprimary',
-    'public',
-  ).load();
-  const rootNav = buildLearningNavigation(catalogue, '');
-  assert.ok(rootNav);
-  const rootHead = learningRouteHead({ ...rootNav, indexable: true }, '');
-  assert.equal(rootHead.links[0]?.href, `${SITE_ORIGIN}/learn`);
-
-  const lessonPath = 'year-4/science/states-of-matter/y4-water-states';
-  const lessonNav = buildLearningNavigation(catalogue, lessonPath);
-  assert.ok(lessonNav);
-  const lessonHead = learningRouteHead(
-    { ...lessonNav, indexable: true },
-    lessonPath,
-  );
-  assert.equal(lessonHead.links[0]?.href, `${SITE_ORIGIN}/learn/${lessonPath}`);
-  assert.equal(lessonHead.scripts?.length, 2);
-  const crumbs = JSON.parse(String(lessonHead.scripts?.[0]?.children ?? '{}'));
-  assert.equal(crumbs['@type'], 'BreadcrumbList');
-  const crumbItems = crumbs.itemListElement.map(
-    (el: { item: string }) => el.item,
-  );
-  assert.equal(
-    new Set(crumbItems).size,
-    crumbItems.length,
-    'BreadcrumbList should not duplicate the current lesson item',
-  );
-  const resource = JSON.parse(
-    String(lessonHead.scripts?.[1]?.children ?? '{}'),
-  );
-  assert.equal(resource['@type'], 'LearningResource');
-  assert.equal(resource.isAccessibleForFree, true);
-  assert.equal(
-    resource.isPartOf?.url,
-    `${SITE_ORIGIN}/learn/year-4/science/states-of-matter`,
-  );
-});
-
 test('llms.txt and llms-full.txt expose AI discovery index, strands, units, and lessons', async () => {
   const catalogue = await fileLearningRepository(
     'content/iprimary',
@@ -225,7 +184,8 @@ test('llms.txt and llms-full.txt expose AI discovery index, strands, units, and 
   assert.ok(concise.includes(SITE_ORIGIN + '/catalogue.json'));
   assert.ok(concise.includes(`${SITE_ORIGIN}/sitemap.xml`));
   assert.ok(concise.includes(`${SITE_ORIGIN}/unit/U01`));
-  assert.ok(concise.includes(`${SITE_ORIGIN}/learn`));
+  assert.ok(concise.includes(`${SITE_ORIGIN}/games/toy-parade`));
+  assert.ok(!concise.includes('/learn'));
 
   const full = await buildLlmsFullTxt(catalogue);
   assert.ok(full.includes(`${SITE_ORIGIN}/lesson/L01`));
@@ -234,6 +194,7 @@ test('llms.txt and llms-full.txt expose AI discovery index, strands, units, and 
   assert.ok(full.includes('1,000,000 in numerals'));
   assert.ok(full.includes('/discover/game-'));
   assert.ok(!full.includes('migrated reference lesson'));
+  assert.ok(!full.includes('/learn'));
 });
 
 test('JSON-LD stays inside its script even when a title contains HTML', () => {

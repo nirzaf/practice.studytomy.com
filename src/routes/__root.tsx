@@ -117,10 +117,10 @@ export function NotFound() {
           This address does not match a lesson, unit or assessment.
         </p>
         <Link
-          to="/learn"
+          to="/games"
           className="inline-flex min-h-12 items-center justify-center rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 transition-colors"
         >
-          Browse the learning library
+          See all games
         </Link>
       </div>
     </div>

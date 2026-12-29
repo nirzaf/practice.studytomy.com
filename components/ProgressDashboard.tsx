@@ -339,10 +339,10 @@ export function ProgressDashboard() {
               </p>
             </div>
             <Link
-              to="/learn"
+              to="/games"
               className="inline-flex min-h-11 items-center text-brand-accent underline underline-offset-4 text-sm font-semibold"
             >
-              Open Learning library
+              See all games
             </Link>
           </div>
           {filteredScienceRecords.length === 0 ? (

@@ -97,8 +97,10 @@ const lessons: readonly (readonly [GameId, string, number])[] = [
   ['toy-parade', 'year-1/science/pushes-pulls/y1-toy-parade', 1024],
 ];
 
+/** Opens a game's page. Each game lives at /games/<id>; the path is its lesson in the content. */
 async function open(page: Page, path: string): Promise<Locator> {
-  await page.goto(`/learn/${path}`);
+  const id = lessons.find(([, lesson]) => lesson === path)?.[0];
+  await page.goto(`/games/${id}`);
   await expect(page.locator('[data-learning-ready]')).toBeVisible();
   const viewer = page.getByRole('region', { name: 'Lesson viewer' });
   await viewer.getByRole('button', { name: 'Play', exact: true }).click();

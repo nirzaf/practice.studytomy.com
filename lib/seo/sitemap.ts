@@ -2,7 +2,7 @@ import { describe } from '@/src/server/topics.server';
 import { activities, groups } from '@/lib/discover';
 import { curriculumManifest } from '@/lib/curriculum/manifest';
 import type { LearningCatalogue } from '@/lib/iprimary/catalogue';
-import { publicLibraryUrls } from '@/lib/iprimary/discovery';
+import { publicGameUrls } from '@/lib/iprimary/discovery';
 import { SITE_ORIGIN, absoluteUrl } from './metadata';
 
 function escapeXml(value: string): string {
@@ -24,14 +24,14 @@ export function allPublicIndexableUrls(catalogue: LearningCatalogue): string[] {
     ),
   ];
 
-  const learningLibraryUrls = publicLibraryUrls(catalogue).map((url) =>
+  const gameUrls = publicGameUrls(catalogue).map((url) =>
     url.startsWith('http') ? url : `${SITE_ORIGIN}${url}`,
   );
 
   const discovery = [...groups(activities(describe(catalogue))).keys()].map(
     (path) => absoluteUrl(path),
   );
-  return [...new Set([...mathsUrls, ...learningLibraryUrls, ...discovery])];
+  return [...new Set([...mathsUrls, ...gameUrls, ...discovery])];
 }
 
 export function buildSiteSitemap(catalogue: LearningCatalogue): string {

@@ -73,7 +73,7 @@ export const Route = createFileRoute('/')({
             name: 'Year 5 maths assessments',
             path: '/discover/type-assessment',
           },
-          { name: 'Learning library', path: '/learn' },
+          { name: 'Games', path: '/games' },
           { name: 'Year 5 Maths Learning Studio', path: '/curriculum' },
         ],
       }),

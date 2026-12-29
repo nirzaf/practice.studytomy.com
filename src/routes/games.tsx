@@ -5,15 +5,15 @@ import {
 } from '@tanstack/react-router';
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 
-export const Route = createFileRoute('/learn')({
-  component: LearningLayout,
+export const Route = createFileRoute('/games')({
+  component: GamesLayout,
 });
 
 const subscribe = () => () => {};
 const onClient = () => true;
 const onServer = () => false;
 
-function LearningLayout() {
+function GamesLayout() {
   const pathname = useRouterState({
     select: ({ location, resolvedLocation }) =>
       (resolvedLocation ?? location).pathname,

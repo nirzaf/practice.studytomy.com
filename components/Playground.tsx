@@ -545,7 +545,7 @@ export function Playground({
               <nav aria-label="Courses">
                 <h3>Courses</h3>
                 <div className="play-actions">
-                  <a href="/learn">Learning library</a>
+                  <a href="/games">All games</a>
                   <a href="/curriculum">Year 5 Maths Learning Studio</a>
                 </div>
               </nav>
@@ -554,7 +554,7 @@ export function Playground({
           <section id="games">
             <div className="play-title">
               <h2>New games</h2>
-              <a href="/discover/type-game">All {games.length} games →</a>
+              <a href="/games">All {games.length} games →</a>
             </div>
             <Cards items={newest.slice(0, 3)} />
           </section>

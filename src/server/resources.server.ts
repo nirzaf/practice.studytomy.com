@@ -23,7 +23,11 @@ async function buildIndex(catalogue: LearningCatalogue) {
     curriculumManifest.lessons.map((l) => getLesson(l.id)),
   );
   const byId = new Map(maths.map((l) => [l.id, l]));
-  const byPath = new Map(topics.map((t) => ['/learn/' + t.path, t]));
+  const byPath = new Map(
+    topics.flatMap((t) =>
+      t.game ? [['/games/' + t.game.id, t] as const] : [],
+    ),
+  );
   const pages = groups(rows);
   const entries = rows.map((a) => {
     const path = land(a);
@@ -59,7 +63,12 @@ async function buildIndex(catalogue: LearningCatalogue) {
           definition,
         }));
     const links = topic
-      ? [{ title: topic.title, url: absoluteUrl('/learn/' + topic.path) }]
+      ? [
+          {
+            title: topic.game?.title ?? topic.title,
+            url: absoluteUrl('/games/' + (topic.game?.id ?? '')),
+          },
+        ]
       : lessons.map((l) => ({
           title: l.title,
           url: absoluteUrl('/lesson/' + l.id),

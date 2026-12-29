@@ -101,13 +101,16 @@ export function activities(topics: readonly HomeLibraryTopic[]) {
         t.objectivePreview,
       ].join(' '),
     };
+    // Lessons live on as game pages; the lesson checks are part of each game page.
+    if (!t.game) continue;
+    const page = '/games/' + t.game.id;
     if (t.questions)
       rows.push({
         ...base,
         type: 'Questions',
         count: t.questions,
         format: t.formats,
-        url: '/learn/' + t.path + '#practise',
+        url: page + '#practise',
         xp: 'Lesson checks',
       });
     if (t.game)
@@ -118,7 +121,7 @@ export function activities(topics: readonly HomeLibraryTopic[]) {
         type: 'Game',
         count: 0,
         format: ['Game'],
-        url: '/learn/' + t.path + '#play',
+        url: page + '#play',
         words: [base.words, t.title, t.game.mission, t.game.words].join(' '),
         xp: 'Game XP',
         game: t.game.id,

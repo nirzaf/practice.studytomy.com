@@ -121,9 +121,9 @@ test('the home page leads to the newest games and every year group', async ({
   await years.getByRole('link', { name: 'Year 1' }).click();
   await expect(page).toHaveURL(/\/discover\/year-1$/);
   await expect(page.locator('main h1').first()).toBeVisible();
-  await page.goto('/learn');
-  const search = page.getByRole('searchbox', {
-    name: 'Search every lesson and game',
+  await page.goto('/games');
+  const search = page.getByRole('banner').getByRole('searchbox', {
+    name: 'Search lessons and games',
   });
   await search.fill('plants');
   await search.press('Enter');
@@ -154,8 +154,7 @@ for (const width of [1280, 390]) {
     await open('/');
     await expect(nav.getByRole('link', { name: 'Explore' })).toHaveCount(0);
     for (const [name, url] of [
-      ['Library', /\/learn$/],
-      ['Games', /\/discover\/type-game$/],
+      ['Games', /\/games$/],
       ['My progress', /\/progress$/],
     ] as const) {
       await open('/');
@@ -171,7 +170,7 @@ for (const width of [1280, 390]) {
       ['Subjects', 'subjects'],
       ['Challenges', 'challenges'],
     ] as const) {
-      await open('/learn');
+      await open('/games');
       await nav.getByRole('link', { name, exact: true }).click();
       await expect(page).toHaveURL(new RegExp('/#' + id + '$'));
       await expect(page.locator('#' + id)).toBeInViewport();
@@ -192,7 +191,7 @@ test('the top bar searches from any page, and the logo reads Studytomy', async (
   // The home page has its own search box, so the bar leaves search to it.
   await expect(header.getByRole('search')).toHaveCount(0);
 
-  const lesson = '/learn/year-1/science/pushes-pulls/y1-toy-parade';
+  const lesson = '/games/toy-parade';
   await page.goto(lesson);
   await expect(page.locator('main h1').first()).toBeVisible();
   const box = header.getByRole('searchbox', {

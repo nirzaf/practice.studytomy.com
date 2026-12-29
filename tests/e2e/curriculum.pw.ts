@@ -143,10 +143,18 @@ test('official navigation and the assessment keep learner controls clear', async
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/learn');
+  await page.goto('/games');
   const nav = page.getByRole('navigation', { name: 'Primary navigation' });
   await expect(page.locator('[data-learning-ready]')).toBeVisible();
-  await page.getByRole('button', { name: 'Toggle navigation' }).click();
+  const toggle = page.getByRole('button', { name: 'Toggle navigation' });
+  // The menu opens only once the page is interactive, so retry the first tap.
+  await expect(async () => {
+    if ((await toggle.getAttribute('aria-expanded')) !== 'true')
+      await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true', {
+      timeout: 1000,
+    });
+  }).toPass();
   await expect(nav.getByRole('link', { name: 'Games' })).toBeVisible();
   for (const link of await nav.getByRole('link').all())
     expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(44);

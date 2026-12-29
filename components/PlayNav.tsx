@@ -5,9 +5,8 @@ import { useProfile, login } from '@/lib/progress/account';
 
 /** The site’s main sections. The logo already leads home, so home has no second link. */
 export const NAV_LINKS: readonly { href: string; label: string }[] = [
-  { href: '/learn', label: 'Library' },
   { href: '/#subjects', label: 'Subjects' },
-  { href: '/discover/type-game', label: 'Games' },
+  { href: '/games', label: 'Games' },
   { href: '/#challenges', label: 'Challenges' },
   { href: '/progress', label: 'My progress' },
 ];

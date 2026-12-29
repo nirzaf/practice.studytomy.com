@@ -11,7 +11,6 @@ import {
   Compass,
   FlaskConical,
   Search,
-  Sparkles,
   X,
 } from 'lucide-react';
 import { useProgress } from '@/hooks/use-progress';
@@ -68,7 +67,14 @@ export interface ExploreLibraryProps {
   libraryTopics?: readonly HomeLibraryTopic[];
 }
 
-export function ExploreLibrary({ libraryTopics = [] }: ExploreLibraryProps) {
+export function ExploreLibrary({
+  libraryTopics: allTopics = [],
+}: ExploreLibraryProps) {
+  // Only lessons with a game still have a page, under /games.
+  const libraryTopics = useMemo(
+    () => allTopics.filter((topic) => topic.game),
+    [allTopics],
+  );
   const { hydrated, state: progressState } = useProgress();
   const [selectedStrand, setSelectedStrand] = useState<'all' | StrandId>('all');
   const [selectedScienceStrand, setSelectedScienceStrand] = useState<
@@ -284,8 +290,7 @@ export function ExploreLibrary({ libraryTopics = [] }: ExploreLibraryProps) {
           </a>
 
           <Link
-            to="/learn"
-            search={{ board: 'edexcel-iprimary' }}
+            to="/games"
             className="rounded-2xl border border-slate-200 bg-slate-50/80 hover:bg-sky-50/70 hover:border-sky-300 p-4 transition-colors flex items-center justify-between gap-3"
           >
             <div className="space-y-0.5">
@@ -295,26 +300,6 @@ export function ExploreLibrary({ libraryTopics = [] }: ExploreLibraryProps) {
               </div>
               <p className="text-sm font-bold text-slate-950">
                 Year 4 &amp; Year 5 Science
-              </p>
-            </div>
-            <ArrowRight
-              className="w-4 h-4 text-slate-600 shrink-0"
-              aria-hidden="true"
-            />
-          </Link>
-
-          <Link
-            to="/learn"
-            search={{ board: 'cambridge-primary' }}
-            className="rounded-2xl border border-slate-200 bg-slate-50/80 hover:bg-sky-50/70 hover:border-sky-300 p-4 transition-colors flex items-center justify-between gap-3"
-          >
-            <div className="space-y-0.5">
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-900">
-                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                Cambridge Primary (0097)
-              </div>
-              <p className="text-sm font-bold text-slate-950">
-                Stage 4 &amp; Stage 5 Science
               </p>
             </div>
             <ArrowRight
@@ -381,8 +366,8 @@ export function ExploreLibrary({ libraryTopics = [] }: ExploreLibraryProps) {
                 {matchingLibraryTopics.map((topic) => (
                   <Link
                     key={`${topic.board}-${topic.id}-${topic.path}`}
-                    to="/learn/$"
-                    params={{ _splat: topic.path }}
+                    to="/games/$gameId"
+                    params={{ gameId: topic.game?.id ?? '' }}
                     className="rounded-2xl border border-slate-200 bg-white hover:border-sky-300 hover:shadow-xs p-4 space-y-2 transition-all flex flex-col justify-between"
                   >
                     <div className="space-y-1.5">
@@ -634,15 +619,15 @@ export function ExploreLibrary({ libraryTopics = [] }: ExploreLibraryProps) {
                   Grade 1, 4 &amp; 5 Primary Science Topics
                 </h2>
                 <p className="text-sm text-slate-600">
-                  Browse Edexcel iPrimary and Cambridge Primary (0097) Science
-                  by strand, or use the search bar above for any topic.
+                  Every Science topic here has its own game. Browse by strand,
+                  or use the search bar above for any topic.
                 </p>
               </div>
               <Link
-                to="/learn"
+                to="/games"
                 className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-sky-50 px-4 py-2 text-sm font-semibold text-slate-900"
               >
-                Browse full Learning Library
+                See all games
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
@@ -673,8 +658,8 @@ export function ExploreLibrary({ libraryTopics = [] }: ExploreLibraryProps) {
               {curatedScienceTopics.map((topic) => (
                 <Link
                   key={`${topic.board}-${topic.id}-${topic.path}`}
-                  to="/learn/$"
-                  params={{ _splat: topic.path }}
+                  to="/games/$gameId"
+                  params={{ gameId: topic.game?.id ?? '' }}
                   className="rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white hover:border-sky-300 p-4 space-y-2 transition-colors flex flex-col justify-between"
                 >
                   <div className="space-y-1.5">

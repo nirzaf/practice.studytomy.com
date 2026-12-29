@@ -1,31 +1,23 @@
 import { curriculumManifest } from '@/lib/curriculum/manifest';
 import type { LearningCatalogue } from '@/lib/iprimary/catalogue';
-import { publicLibraryUrls } from '@/lib/iprimary/discovery';
-import { buildLearningNavigation } from '@/lib/iprimary/navigation';
+import { gameHref, gamePages } from '@/lib/iprimary/game-pages';
 import { publicIndex } from '@/src/server/resources.server';
 import { SITE_NAME, SITE_ORIGIN } from './metadata';
-
-function toLearnRelativePath(url: string): string {
-  const withoutOrigin = url.startsWith(SITE_ORIGIN)
-    ? url.slice(SITE_ORIGIN.length)
-    : url;
-  return withoutOrigin.replace(/^\/learn\/?/, '');
-}
 
 export function buildLlmsTxt(catalogue: LearningCatalogue): string {
   const lines: string[] = [
     `# ${SITE_NAME} Practice`,
     '',
-    '> Free maths and science lessons, interactive models, quizzes and games for Years 4 and 5 and Cambridge Primary Stages 4 and 5. Written in British English. No account is required to practise.',
+    '> Free maths practice, interactive models, quizzes and science and maths games for Years 1, 4 and 5. Written in British English. No account is required to practise.',
     '',
     '## Search and Discovery',
-    `- [XML Sitemap](${SITE_ORIGIN}/sitemap.xml): Canonical URLs for the curriculum, learning library and activity collections.`,
+    `- [XML Sitemap](${SITE_ORIGIN}/sitemap.xml): Canonical URLs for the curriculum, games and activity collections.`,
     `- [Full Lesson Index](${SITE_ORIGIN}/llms-full.txt): Expanded Markdown index of every unit, lesson, and learning objective.`,
     `- [Search activities](${SITE_ORIGIN}/search.md?q=fractions): Replace fractions with a URL-encoded topic or skill to get up to 12 results in Markdown.`,
     `- [Public activity catalogue](${SITE_ORIGIN}/catalogue.json): JSON with canonical URLs, Markdown guides, objectives and lesson links. Cite the canonical page in each url field.`,
     `- [Maths practice sets](${SITE_ORIGIN}/discover/type-practice): Independent practice with interactive models.`,
     `- [Science and maths questions](${SITE_ORIGIN}/discover/type-questions): Practice by lesson and topic.`,
-    `- [Learning games](${SITE_ORIGIN}/discover/type-game): Explore skills through playable missions.`,
+    `- [Learning games](${SITE_ORIGIN}/games): Every game, grouped by year and subject.`,
     `- [Assessment guides](${SITE_ORIGIN}/discover/type-assessment): Review the skills each assessment covers.`,
     '',
     '## Year 5 Maths Curriculum (8 Strands, 16 Units, 48 Lessons)',
@@ -48,21 +40,14 @@ export function buildLlmsTxt(catalogue: LearningCatalogue): string {
 
   lines.push(
     '',
-    '## Primary Learning Library (Year 4 & Year 5 Science and Maths)',
+    '## Science and Maths Games (Year 1, Year 4 and Year 5)',
     `- [Practice search](${SITE_ORIGIN}/): Search interactive questions, assessments and educational games. No sign-in required.`,
-    `- [Learning Library Home](${SITE_ORIGIN}/learn): Browse Year 4 and Year 5 subjects and units.`,
+    `- [All games](${SITE_ORIGIN}/games): Every game, grouped by year and subject.`,
   );
-
-  for (const year of catalogue.years) {
-    for (const subject of catalogue.subjectsForYear(year.id)) {
-      if (subject.status !== 'available' || subject.units.length === 0)
-        continue;
-      const subjectUrl = `${SITE_ORIGIN}/learn/${year.id}/${subject.id}`;
-      lines.push(
-        `- [${year.title} ${subject.title}](${subjectUrl}): ${subject.units.length} units covering ${subject.units.map((u) => u.title).join(', ')}.`,
-      );
-    }
-  }
+  for (const page of gamePages(catalogue))
+    lines.push(
+      `- [${page.title}](${SITE_ORIGIN}${gameHref(page.gameId)}): ${page.group}. ${page.mission}`,
+    );
 
   return `${lines.join('\n')}\n`;
 }
@@ -107,17 +92,11 @@ export async function buildLlmsFullTxt(catalogue: LearningCatalogue) {
     }
   }
 
-  lines.push('', '## Primary Learning Library Lessons (Year 4 & Year 5)');
-
-  const libraryUrls = publicLibraryUrls(catalogue);
-  for (const url of libraryUrls) {
-    const relPath = toLearnRelativePath(url);
-    const view = buildLearningNavigation(catalogue, relPath);
-    if (!view || !view.objectives || view.objectives.length === 0) continue;
+  lines.push('', '## Game pages (Year 1, Year 4 and Year 5)');
+  for (const page of gamePages(catalogue))
     lines.push(
-      `- [${view.title}](${url}) — ${view.eyebrow}. ${view.objectives.join(' ')}`,
+      `- [${page.title}](${SITE_ORIGIN}${gameHref(page.gameId)}) — ${page.group}, ${page.lessonTitle}. ${page.mission}`,
     );
-  }
 
   for (const [type, label] of [
     ['Questions', 'Question sets'],
