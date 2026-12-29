@@ -11,6 +11,7 @@ export default tseslint.config(
       '.tanstack/**',
       '.cloudflare/**',
       'node_modules/**',
+      '.agents/**',
       'src/routeTree.gen.ts',
       'public/vendor/**',
     ],
