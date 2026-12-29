@@ -20,6 +20,7 @@ import { skySeaRescue } from './sky-sea-rescue';
 import { orbitStation } from './orbit-station';
 import { mixtureMission } from './mixture-mission';
 import { skykeepers } from './skykeepers';
+import { lightkeepers } from './lightkeepers';
 
 /** Every game, for tests and specifications. The app loads one at a time. */
 export const games: Readonly<Record<GameId, GameDefinition>> = {
@@ -43,4 +44,5 @@ export const games: Readonly<Record<GameId, GameDefinition>> = {
   'orbit-station': orbitStation,
   'mixture-mission': mixtureMission,
   skykeepers,
+  lightkeepers,
 };

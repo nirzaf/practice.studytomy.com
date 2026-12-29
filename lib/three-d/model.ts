@@ -16,8 +16,11 @@ export interface Solid {
   readonly size: readonly [number, number, number];
   /** Hex colour, such as #d9a441. */
   readonly color: string;
-  /** Turns the solid about the vertical axis, then about the X axis, in degrees. */
-  readonly turn?: readonly [number, number];
+  /**
+   * Rotation in degrees: about the vertical Y axis, then the X axis, then
+   * the Z axis, applied to the solid in the reverse order (Z first).
+   */
+  readonly turn?: readonly [number, number] | readonly [number, number, number];
   /** Makes a solid glow, such as a light source. Kept low: Filament adds light to it. */
   readonly glow?: number;
   readonly metal?: boolean;
@@ -189,13 +192,25 @@ export function linearColor(hex: string): [number, number, number] {
   return [channel(n >> 16), channel((n >> 8) & 255), channel(n & 255)];
 }
 
-/** A quaternion for a turn about Y followed by a tilt about X, in degrees. */
-function rotation(turn: readonly [number, number] | undefined) {
+type Quaternion = [number, number, number, number];
+const multiply = (a: Quaternion, b: Quaternion): Quaternion => [
+  a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1],
+  a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0],
+  a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3],
+  a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2],
+];
+const about = (axis: 0 | 1 | 2, degrees: number): Quaternion => {
+  const half = (degrees * Math.PI) / 360;
+  const q: Quaternion = [0, 0, 0, Math.cos(half)];
+  q[axis] = Math.sin(half);
+  return q;
+};
+
+/** A glTF quaternion (x, y, z, w) for qY · qX · qZ. */
+export function rotation(turn: Solid['turn']): Quaternion | undefined {
   if (!turn) return undefined;
-  const [y, x] = turn.map((d) => (d * Math.PI) / 360);
-  const [cy, sy, cx, sx] = [Math.cos(y), Math.sin(y), Math.cos(x), Math.sin(x)];
-  // q = qY * qX
-  return [cy * sx, sy * cx, -sy * sx, cy * cx];
+  const [y, x, z = 0] = turn;
+  return multiply(multiply(about(1, y), about(0, x)), about(2, z));
 }
 
 const pad4 = (n: number) => (n + 3) & ~3;

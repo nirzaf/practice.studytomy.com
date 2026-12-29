@@ -3,7 +3,7 @@ import { test } from 'bun:test';
 import { fileLearningRepository } from './files';
 import { validateScienceLesson } from './science-validator';
 
-test('Grade 5 Science covers Edexcel Year 5 (6 units, 10 lessons) and Cambridge Stage 5 (8 units, 10 lessons) cleanly', async () => {
+test('Grade 5 Science covers Edexcel Year 5 (7 units, 11 lessons) and Cambridge Stage 5 (8 units, 10 lessons) cleanly', async () => {
   const catalogue = await fileLearningRepository('content/iprimary', 'public', [
     'content/boards',
   ]).load();
@@ -12,9 +12,9 @@ test('Grade 5 Science covers Edexcel Year 5 (6 units, 10 lessons) and Cambridge 
     .subjectsForBoard('edexcel-iprimary', 5)
     .find((s) => s.id === 'science');
   assert.ok(edexcelY5);
-  assert.equal(edexcelY5.units.length, 6);
+  assert.equal(edexcelY5.units.length, 7);
   const edexcelLessons = edexcelY5.units.flatMap((u) => u.lessons);
-  assert.equal(edexcelLessons.length, 10);
+  assert.equal(edexcelLessons.length, 11);
 
   const cambridgeS5 = catalogue
     .subjectsForBoard('cambridge-primary', 5)
@@ -28,7 +28,7 @@ test('Grade 5 Science covers Edexcel Year 5 (6 units, 10 lessons) and Cambridge 
   const grade5Entries = catalogue
     .allLessons()
     .filter((entry) => entry.subjectId === 'science' && entry.gradeLevel === 5);
-  assert.equal(grade5Entries.length, 20);
+  assert.equal(grade5Entries.length, 21);
 
   const preservedFiveQuestionIds = new Set([
     'y5-plant-adaptations',

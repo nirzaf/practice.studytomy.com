@@ -3163,6 +3163,317 @@
           ]
         }
       ]
+    },
+    {
+      "id": "seeing-reflecting",
+      "title": "Seeing and reflecting",
+      "order": 7,
+      "strand": "physics",
+      "canonicalTopicId": "light-rays-reflection-vision",
+      "lessons": [
+        {
+          "id": "y5-lightkeepers",
+          "title": "Seeing, shadows and reflection",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "edexcel-iprimary",
+          "frameworkVersion": "Edexcel iPrimary Science (2018)",
+          "gradeLevel": 5,
+          "strand": "physics",
+          "canonicalTopicId": "light-rays-reflection-vision",
+          "objectiveCodes": ["Y5T6.1", "Y5T6.2", "Y5T6.3"],
+          "manipulativeIds": ["ray-and-shadow-lab"],
+          "objectives": [
+            {
+              "id": "light",
+              "text": "Tell light sources from reflectors, and explain that we see objects when light travels from them into our eyes."
+            },
+            {
+              "id": "reflect",
+              "text": "Explain shadows, and use the rule that light leaves a mirror at the same angle to the normal as it arrives."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "A light source makes its own light, like the Sun, a torch or a lit screen. The Moon and mirrors are not sources: they reflect light from a source."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "An opaque object blocks light and makes a shadow. The closer the object is to the light source, the bigger its shadow."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "Rays are always drawn with arrows pointing from the light source, through any reflections, to the eye. Never from the eye."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "game",
+              "title": "Lightkeepers: The Reflection Rescue",
+              "gameId": "lightkeepers",
+              "summary": "Restore a museum after a blackout: sort light sources, line up a straight beam, aim mirrors and build a periscope."
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Sources, rays and seeing",
+              "paragraphs": [
+                "A light source makes its own light, like the Sun, a torch or a lit screen. The Moon and mirrors are not sources: they reflect light from a source.",
+                "Light travels in straight lines. We see a lamp when its light enters our eyes, and we see a book when light from a lamp bounces off the book and into our eyes."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Shadows and mirrors",
+              "paragraphs": [
+                "An opaque object blocks light and makes a shadow. The closer the object is to the light source, the bigger its shadow.",
+                "A smooth mirror reflects rays in an orderly way. Measured from the normal, a ray leaves the mirror at the same angle as it arrives. A periscope uses two mirrors to reflect light twice."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Eyes do not send out light",
+              "tone": "watch_out",
+              "text": "Rays are always drawn with arrows pointing from the light source, through any reflections, to the eye. Never from the eye."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Seeing round a wall with a periscope",
+              "prompt": "Trace the light from a hidden object to the viewer’s eye.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "1. Top mirror",
+                  "explanation": "Light from the object hits the top mirror, tilted at 45°, and reflects down the tube."
+                },
+                {
+                  "id": "st2",
+                  "title": "2. Bottom mirror",
+                  "explanation": "The light hits the bottom mirror, also at 45°, and reflects out to the eye."
+                },
+                {
+                  "id": "st3",
+                  "title": "3. Explain",
+                  "explanation": "The light was reflected twice. It never bent round the wall."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "light-source",
+                  "term": "Light source",
+                  "definition": "Something that makes its own light, such as the Sun or a lit bulb."
+                },
+                {
+                  "id": "opaque",
+                  "term": "Opaque",
+                  "definition": "Does not let light through, so it makes a dark shadow."
+                },
+                {
+                  "id": "normal",
+                  "term": "Normal",
+                  "definition": "An imaginary line at right angles to a mirror, used to measure the angles of rays."
+                },
+                {
+                  "id": "periscope",
+                  "term": "Periscope",
+                  "definition": "A tube with two mirrors for seeing over or around things."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "kind": "classify_sort",
+                  "objectiveCode": "Y5T6.1",
+                  "prompt": "Sort each object: does it make light, or reflect light?",
+                  "hint": "Would it glow in a completely dark room?",
+                  "workedSolution": "The torch and the candle flame make light; the Moon and the mirror reflect it.",
+                  "correctFeedback": "Great sorting!",
+                  "buckets": [
+                    {
+                      "id": "source",
+                      "label": "Makes light"
+                    },
+                    {
+                      "id": "reflector",
+                      "label": "Reflects light"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "id": "torch",
+                      "label": "Switched-on torch"
+                    },
+                    {
+                      "id": "moon",
+                      "label": "The Moon"
+                    },
+                    {
+                      "id": "flame",
+                      "label": "Candle flame"
+                    },
+                    {
+                      "id": "mirror",
+                      "label": "Mirror"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "itemId": "torch",
+                      "bucketId": "source"
+                    },
+                    {
+                      "itemId": "moon",
+                      "bucketId": "reflector"
+                    },
+                    {
+                      "itemId": "flame",
+                      "bucketId": "source"
+                    },
+                    {
+                      "itemId": "mirror",
+                      "bucketId": "reflector"
+                    }
+                  ],
+                  "id": "y5lk-q1"
+                },
+                {
+                  "kind": "sequence_order",
+                  "objectiveCode": "Y5T6.1",
+                  "prompt": "Put the path of light in order, for seeing a book lit by a lamp.",
+                  "hint": "Where does the light start?",
+                  "workedSolution": "Lamp, then book, then eye.",
+                  "correctFeedback": "That is how we see objects!",
+                  "items": [
+                    {
+                      "id": "eye",
+                      "label": "Your eye"
+                    },
+                    {
+                      "id": "lamp",
+                      "label": "The lamp"
+                    },
+                    {
+                      "id": "book",
+                      "label": "The book"
+                    }
+                  ],
+                  "answerIds": ["lamp", "book", "eye"],
+                  "id": "y5lk-q2"
+                },
+                {
+                  "kind": "multiple_choice",
+                  "objectiveCode": "Y5T6.2",
+                  "prompt": "A puppet moves closer to the lamp. What happens to its shadow on the screen?",
+                  "hint": "Think about how much light it blocks.",
+                  "workedSolution": "Closer to the lamp, the puppet blocks more light, so the shadow gets bigger.",
+                  "correctFeedback": "Yes, it gets bigger.",
+                  "options": [
+                    {
+                      "id": "bigger",
+                      "label": "It gets bigger"
+                    },
+                    {
+                      "id": "smaller",
+                      "label": "It gets smaller",
+                      "feedback": "That happens when it moves towards the screen."
+                    },
+                    {
+                      "id": "same",
+                      "label": "It stays the same size",
+                      "feedback": "Try it with a torch: the size changes with distance."
+                    }
+                  ],
+                  "answerId": "bigger",
+                  "id": "y5lk-q3"
+                },
+                {
+                  "kind": "fill_blank",
+                  "objectiveCode": "Y5T6.3",
+                  "prompt": "A ray hits a mirror 40° from the normal. It leaves at ____° from the normal.",
+                  "hint": "The angle out equals the angle in.",
+                  "workedSolution": "It leaves at 40° on the other side of the normal.",
+                  "correctFeedback": "Correct: 40°.",
+                  "acceptedAnswers": ["40"],
+                  "comparison": "case_insensitive_text",
+                  "id": "y5lk-q4"
+                },
+                {
+                  "kind": "true_false",
+                  "objectiveCode": "Y5T6.3",
+                  "prompt": "True or false: a brick wall reflects no light at all.",
+                  "hint": "How can you see the wall?",
+                  "workedSolution": "False. The brick reflects light, but its rough surface scatters it in many directions.",
+                  "correctFeedback": "Right: rough surfaces scatter light.",
+                  "answer": false,
+                  "id": "y5lk-q5"
+                },
+                {
+                  "kind": "multiple_choice",
+                  "objectiveCode": "Y5T6.2",
+                  "prompt": "Which clothing helps a driver see you at night?",
+                  "hint": "What happens when headlights shine on it?",
+                  "workedSolution": "A reflective strip sends headlight beams back to the driver.",
+                  "correctFeedback": "Yes, the strip reflects the headlights back.",
+                  "options": [
+                    {
+                      "id": "strip",
+                      "label": "A jacket with a reflective strip"
+                    },
+                    {
+                      "id": "dark",
+                      "label": "A dark coat",
+                      "feedback": "Dark colours reflect very little light."
+                    },
+                    {
+                      "id": "fabric",
+                      "label": "Bright fabric with no strip",
+                      "feedback": "Bright colours help by day, but a strip works better in headlights."
+                    }
+                  ],
+                  "answerId": "strip",
+                  "id": "y5lk-q6"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "y5lk-q1",
+            "y5lk-q2",
+            "y5lk-q3",
+            "y5lk-q4",
+            "y5lk-q5",
+            "y5lk-q6"
+          ]
+        }
+      ]
     }
   ]
 }

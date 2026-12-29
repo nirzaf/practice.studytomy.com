@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'bun:test';
-import { linearColor, toGlb } from './model';
+import { linearColor, rotation, toGlb } from './model';
 
 function readGlb(glb: Uint8Array) {
   const view = new DataView(glb.buffer, glb.byteOffset, glb.byteLength);
@@ -66,4 +66,17 @@ test('converts sRGB colours to linear values', () => {
   assert.deepEqual(linearColor('#000000'), [0, 0, 0]);
   assert.deepEqual(linearColor('#ffffff'), [1, 1, 1]);
   assert.ok(Math.abs(linearColor('#808080')[0] - 0.2158) < 0.001);
+});
+
+test('combines turns about Y, X and Z into one unit quaternion', () => {
+  const q = rotation([90, 0, 0]);
+  assert.ok(q);
+  assert.ok(
+    Math.abs(q[1] - Math.SQRT1_2) < 1e-9 &&
+      Math.abs(q[3] - Math.SQRT1_2) < 1e-9,
+  );
+  const r = rotation([30, 40, 50]);
+  assert.ok(r);
+  assert.ok(Math.abs(Math.hypot(...r) - 1) < 1e-9);
+  assert.equal(rotation(undefined), undefined);
 });

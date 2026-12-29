@@ -271,6 +271,30 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
       <path d="M58 14l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z" fill="#ffd166" />
     </g>
   ),
+  lightkeepers: (
+    <g>
+      <path d="M12 80q28-26 56 0z" fill="#3a7bd5" />
+      <circle cx="40" cy="42" r="26" fill="#f1c9a5" />
+      <path d="M14 36q2-24 26-24t26 24q-10-10-26-10T14 36z" fill="#9aa5b1" />
+      <circle
+        cx="29"
+        cy="40"
+        r="9"
+        fill="none"
+        stroke="#172b3a"
+        strokeWidth="2"
+      />
+      <circle
+        cx="51"
+        cy="40"
+        r="9"
+        fill="none"
+        stroke="#172b3a"
+        strokeWidth="2"
+      />
+      <path d="M38 40h4" stroke="#172b3a" strokeWidth="2" />
+    </g>
+  ),
 };
 /** Characters with a beak rather than a smile. */
 const beaks: Partial<Record<GameId, string>> = {

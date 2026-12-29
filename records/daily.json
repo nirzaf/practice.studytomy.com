@@ -556,6 +556,26 @@
         "shorter",
         "same"
       ]
+    },
+    {
+      "lesson": "y5-lightkeepers",
+      "id": "y5lk-q3",
+      "answer": "bigger",
+      "options": [
+        "bigger",
+        "smaller",
+        "same"
+      ]
+    },
+    {
+      "lesson": "y5-lightkeepers",
+      "id": "y5lk-q6",
+      "answer": "strip",
+      "options": [
+        "strip",
+        "dark",
+        "fabric"
+      ]
     }
   ]
 }
