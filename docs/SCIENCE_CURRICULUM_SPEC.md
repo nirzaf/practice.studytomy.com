@@ -1,7 +1,7 @@
-# Primary Science Curriculum Specification (Grade 4 & Grade 5)
+# Primary Science Curriculum Specification (Grades 1, 4 and 5)
 
 **Boards:** Pearson Edexcel iPrimary Science (2018) & Cambridge Primary Science (0097)  
-**Target Age Group:** Ages 8–10 (Year 4 / Stage 4 = Grade 4; Year 5 / Stage 5 = Grade 5)  
+**Target Age Group:** Ages 5–7 for Year 1 (Grade 1), and ages 8–10 for Year 4 / Stage 4 (Grade 4) and Year 5 / Stage 5 (Grade 5)  
 **Language & Measurement Standard:** British English (`en-GB`), **International Metric (SI) units only** (`°C`, `mm`, `cm`, `m`, `g`, `kg`, `ml`, `L`, `s`, `min`, `N`).
 
 ---
@@ -10,7 +10,7 @@
 
 ### 1.1 Curriculum Boards
 
-- `edexcel-iprimary` — **Pearson Edexcel iPrimary Science (2018)** (`Year 4`, `Year 5`)
+- `edexcel-iprimary` — **Pearson Edexcel iPrimary Science (2018)** (`Year 4`, `Year 5`) and **Pearson International Primary Science Year 1 (2023)** (`Year 1`)
 - `cambridge-primary` — **Cambridge Primary Science (0097)** (`Stage 4`, `Stage 5`)
 
 ### 1.2 Science Strands (`ScienceStrand`)
@@ -94,7 +94,23 @@ Completing a lesson in either board records mastery against its `canonicalTopicI
 | Mixing & Separating Materials     | `C5.1A`, `C5.1B`, `C5.1C`, `C5.1D` | Solubility, solute/solvent/solution, dissolving rate; sieving, magnetism, decanting, filtration, evaporation; reversible vs. irreversible changes. | `y5-edexcel-mixing-separating`, `y5-edexcel-reversible-irreversible` |
 | Forces                            | `P5.1A`, `P5.1B`, `P5.1C`, `P5.1D` | Gravity, mass (kg/g) vs. weight (N), newton-meter; friction; air & water resistance; upthrust; balanced/unbalanced force arrow diagrams.           | `y5-friction`, `y5-edexcel-forces-resistance-upthrust`               |
 | Earth and Space                   | `P5.2A`, `P5.2B`, `P5.2C`, `P5.2D` | Spherical Sun/Earth/Moon; 24 h rotation (day/night, shadows); ~365.25 d Solar System orbit; ~28 d Moon orbit & phases.                             | `y5-edexcel-earth-and-space`                                         |
+| Mixture Mission (game lesson)     | `C5.1B`, `SE5.1`, `SE5.2`          | Separating mixtures with magnets, sieves and filters; fair tests; graphs. Game: Mixture Mission.                                                   | `y5-mixture-mission`                                                 |
+| Skykeepers (game lesson)          | `P5.2A`, `P5.2B`, `P5.2C`          | Solar System roles, orbits, day and night, shadow length through the day. Game: Skykeepers.                                                        | `y5-skykeepers`                                                      |
+| Seeing and Reflecting             | `Y5T6.1`, `Y5T6.2`, `Y5T6.3`       | Light sources, light travelling in straight lines, shadows, mirrors and periscopes. Game: Lightkeepers. Codes are local, pending official mapping. | `y5-lightkeepers`                                                    |
 | Scientific Enquiry (Embedded Y5)  | `SE5.1`, `SE5.2`, `SE5.3`, `SE5.4` | Independent, dependent & control variables; repeat readings; bar charts vs. line graphs; anomalous results; evaluating evidence.                   | Embedded across all Y5 units                                         |
+
+---
+
+### 3.3 Year 1 (Grade 1)
+
+Pearson International Primary Science Year 1 (2023), Topics 4–7. The `Y1T` codes are local identifiers (topic.objective) until official codes are mapped. Grade 1 lessons are left out of the shared daily challenge, which is pitched at Grades 4 and 5.
+
+| Unit                           | Objective Code               | Description                                                                                 | Lesson ID                |
+| ------------------------------ | ---------------------------- | ------------------------------------------------------------------------------------------- | ------------------------ |
+| Plants                         | `Y1T4.1`, `Y1T4.2`, `Y1T4.3` | Parts of a plant, leaves and keys, what plants need to grow. Game: The Garden of Discovery. | `y1-garden-of-discovery` |
+| Sorting and grouping materials | `Y1T5.1`, `Y1T5.2`, `Y1T5.3` | Naming, describing and sorting materials. Game: The Travelling Workshop.                    | `y1-travelling-workshop` |
+| Light and dark                 | `Y1T6.1`, `Y1T6.2`, `Y1T6.3` | Light sources, reflection, bright and dim, day and night. Game: The Lighthouse Letter.      | `y1-lighthouse-letter`   |
+| Pushes and pulls               | `Y1T7.1`, `Y1T7.2`, `Y1T7.3` | Ways of moving, pushes and pulls as forces, turning. Game: Pip’s Moving Toy Parade.         | `y1-toy-parade`          |
 
 ---
 
