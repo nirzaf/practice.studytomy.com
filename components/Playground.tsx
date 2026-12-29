@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -11,20 +11,30 @@ import {
   Star,
   Sparkles,
   Bookmark,
+  X,
 } from 'lucide-react';
 import {
   activities,
   collectionPath,
+  didYouMean,
+  fieldLabels,
   findActivities,
   fields,
   land,
+  newestGames,
   slug,
+  variety,
   type Activity,
   type Filters,
 } from '@/lib/discover';
 import { sync, useProfile } from '@/lib/progress/account';
 import type { HomeLibraryTopic } from '@/src/server/home-topics.functions';
 import { nextSteps } from '@/lib/progress/insights';
+import { GuidePicture } from '@/components/learning/games/guides';
+import { GAME_IDS, type GameId } from '@/lib/games/ids';
+
+const isGame = (id?: string): id is GameId =>
+  !!id && (GAME_IDS as readonly string[]).includes(id);
 
 function Mark({ title, q }: { title: string; q: string }) {
   const i = title.toLowerCase().indexOf(q.toLowerCase());
@@ -58,8 +68,15 @@ export function Cards({ items, q = '' }: { items: Activity[]; q?: string }) {
         return (
           <article className="activity" key={id} data-kind={a.type}>
             <div className="flex items-center gap-3">
-              <span className="play-icon">
-                <Icon size={25} />
+              <span
+                className="play-icon"
+                data-art={isGame(a.game) || undefined}
+              >
+                {isGame(a.game) ? (
+                  <GuidePicture game={a.game} />
+                ) : (
+                  <Icon size={25} />
+                )}
               </span>
               <strong>
                 {a.subject} · {a.year}
@@ -210,6 +227,30 @@ export function Playground({
   };
   const suggestions = focus && !!q && results.length > 0;
   const [mix, setMix] = useState(['L01', 'L19']);
+  const box = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    // “/” jumps to the search box, as on many search sites.
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        e.key !== '/' ||
+        e.metaKey ||
+        e.ctrlKey ||
+        target?.closest('input, textarea, select, [contenteditable="true"]')
+      )
+        return;
+      e.preventDefault();
+      box.current?.focus();
+    };
+    addEventListener('keydown', onKey);
+    return () => removeEventListener('keydown', onKey);
+  }, []);
+  const newest = useMemo(() => newestGames(all), [all]);
+  const fixed = useMemo(
+    () => (q && !results.length ? didYouMean(all, q) : null),
+    [all, q, results.length],
+  );
+  const active = fields.filter((k) => filters[k]);
   return (
     <div className="play-home">
       <section className="play-hero">
@@ -225,10 +266,12 @@ export function Playground({
           <div className="play-search">
             <Search aria-hidden="true" size={24} />
             <input
+              ref={box}
               disabled={!ready}
               type="search"
               role="combobox"
               aria-label="Search topics, games and objectives"
+              aria-keyshortcuts="/"
               aria-autocomplete="list"
               aria-expanded={suggestions}
               aria-controls="play-suggestions"
@@ -241,7 +284,11 @@ export function Playground({
               onFocus={() => show(true)}
               onBlur={() => show(false)}
               onKeyDown={(e) => {
-                if (e.key === 'Escape') show(false);
+                if (e.key === 'Escape') {
+                  // The first Escape only closes the list, keeping the search.
+                  if (suggestions) e.preventDefault();
+                  show(false);
+                }
                 if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
                   e.preventDefault();
                   show(true);
@@ -279,13 +326,18 @@ export function Playground({
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => jump(a)}
                   >
-                    {a.title} · {a.type}
+                    <span>
+                      <Mark title={a.title} q={q} />
+                    </span>
+                    <small>
+                      {a.type} · {a.subject} · {a.year}
+                    </small>
                   </li>
                 ))}
             </ul>
           </div>
           <div className="play-actions">
-            <a href={games[0]?.url}>
+            <a href={newest[0]?.url}>
               <Gamepad2 />
               Play a game
             </a>
@@ -303,11 +355,13 @@ export function Playground({
       </section>
       <div className="filter-bar">
         <div>
-          {['Fractions', 'Electricity', 'Water cycle', 'Angles'].map((t) => (
-            <button key={t} onClick={() => change({ q: t })}>
-              {t}
-            </button>
-          ))}
+          {['Fractions', 'Plants', 'Light', 'Forces', 'Electricity'].map(
+            (t) => (
+              <button key={t} onClick={() => change({ q: t })}>
+                {t}
+              </button>
+            ),
+          )}
         </div>
         <details>
           <summary>
@@ -317,11 +371,7 @@ export function Playground({
           <div className="filter-options">
             {fields.map((k) => (
               <label key={k}>
-                {k === 'format'
-                  ? 'Question type'
-                  : k === 'type'
-                    ? 'Activity type'
-                    : k}
+                {fieldLabels[k]}
                 <select
                   value={filters[k] ?? ''}
                   onChange={(e) => change({ ...filters, [k]: e.target.value })}
@@ -344,7 +394,51 @@ export function Playground({
               Clear search and filters
             </button>
           </div>
-          {!results.length && <p>Try a shorter word or clear a filter.</p>}
+          {active.length > 0 && (
+            <ul className="play-chips" aria-label="Active filters">
+              {active.map((k) => (
+                <li key={k}>
+                  <button
+                    aria-label={
+                      'Remove filter ' + fieldLabels[k] + ': ' + filters[k]
+                    }
+                    onClick={() => change({ ...filters, [k]: undefined })}
+                  >
+                    {fieldLabels[k]}: {filters[k]}{' '}
+                    <X size={15} aria-hidden="true" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          {!results.length && (
+            <div className="play-panel play-empty">
+              {fixed ? (
+                <p>
+                  Did you mean{' '}
+                  <button
+                    className="play-link"
+                    onClick={() => change({ ...filters, q: fixed })}
+                  >
+                    {fixed}
+                  </button>
+                  ?
+                </p>
+              ) : (
+                <p>Try a shorter word, check the spelling or clear a filter.</p>
+              )}
+              <p>Popular searches:</p>
+              <div className="play-actions">
+                {['Fractions', 'Plants', 'Light', 'Forces', 'Solar system'].map(
+                  (t) => (
+                    <button key={t} onClick={() => change({ q: t })}>
+                      {t}
+                    </button>
+                  ),
+                )}
+              </div>
+            </div>
+          )}
           <Cards items={results.slice(0, limit)} q={q} />
           {results.length > limit && (
             <button
@@ -423,45 +517,57 @@ export function Playground({
           </section>
           <section id="subjects">
             <h2>Browse by subject, year or curriculum</h2>
-            <div className="play-actions">
-              {(['subject', 'year', 'board'] as const).flatMap((field) =>
-                values(field).map((v) => (
-                  <a key={field + v} href={collectionPath(field, v)}>
-                    {v}
-                  </a>
-                )),
-              )}
-              <a href="/discover/type-practice">Maths practice sets</a>
-              <a href="/discover/type-questions">Maths and science questions</a>
-              <a href="/learn">Learning library</a>
-              <a href="/curriculum">Year 5 Maths Learning Studio</a>
+            <div className="play-browse">
+              {(
+                [
+                  ['Subjects', 'subject'],
+                  ['Years', 'year'],
+                  ['Curricula', 'board'],
+                  ['Activity types', 'type'],
+                ] as const
+              ).map(([label, field]) => (
+                <nav key={field} aria-label={label}>
+                  <h3>{label}</h3>
+                  <div className="play-actions">
+                    {values(field).map((v) => (
+                      <a key={v} href={collectionPath(field, v)}>
+                        {v}
+                      </a>
+                    ))}
+                  </div>
+                </nav>
+              ))}
+              <nav aria-label="Courses">
+                <h3>Courses</h3>
+                <div className="play-actions">
+                  <a href="/learn">Learning library</a>
+                  <a href="/curriculum">Year 5 Maths curriculum</a>
+                </div>
+              </nav>
             </div>
           </section>
           <section id="games">
             <div className="play-title">
-              <h2>Games to play</h2>
-              <a href="/discover/type-game">All games →</a>
+              <h2>New games</h2>
+              <a href="/discover/type-game">All {games.length} games →</a>
             </div>
-            <Cards items={games.slice(0, 3)} />
+            <Cards items={newest.slice(0, 3)} />
           </section>
           <section>
             <h2>Good places to start</h2>
             <Cards
-              items={[
-                all[0],
-                ...all.filter((a) => a.type === 'Questions').slice(0, 2),
-              ]}
+              items={variety(
+                all.filter(
+                  (a) => a.type === 'Practice' || a.type === 'Questions',
+                ),
+                (a) => a.subject + a.year,
+                3,
+              )}
             />
           </section>
           <section>
-            <h2>Recently added games</h2>
-            <Cards
-              items={games.filter((g) =>
-                ['key-keepers', 'orbit-station', 'bone-workshop'].includes(
-                  g.id,
-                ),
-              )}
-            />
+            <h2>Games for every year</h2>
+            <Cards items={variety(newest.slice(3), (a) => a.year, 3)} />
           </section>
           <section className="play-panel">
             <h2>Ready for a course?</h2>

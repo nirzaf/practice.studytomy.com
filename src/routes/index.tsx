@@ -7,7 +7,7 @@ import { loadHomeTopics } from '@/src/server/home-topics.functions';
 
 const homeTitle = 'Free Maths and Science Practice & Games | Studytomy';
 const homeDescription =
-  'Search Year 4 and 5 questions, practise maths, investigate science and play free educational games.';
+  'Search Year 1, 4 and 5 questions, practise maths, investigate science and play free educational games.';
 
 export const Route = createFileRoute('/')({
   validateSearch: (search: Record<string, unknown>) => ({

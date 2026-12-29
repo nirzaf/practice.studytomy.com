@@ -70,3 +70,53 @@ test('guest dashboard is private and narrow screens do not overflow', async ({
     ).toBeLessThanOrEqual(320);
   }
 });
+test('search understands years, spelling slips and filters that can be removed', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const box = page.getByRole('combobox', { name: /Search topics/ });
+  await expect(box).toBeEnabled();
+  await page.locator('body').press('/');
+  await expect(box).toBeFocused();
+  await box.fill('year 1 lighthuose');
+  const options = page.getByRole('listbox', { name: 'Suggested activities' });
+  await expect(options.getByRole('option').first()).toContainText(
+    'The Lighthouse Letter',
+  );
+  await expect(options.getByRole('option').first()).toContainText('Year 1');
+  await box.press('Escape');
+  await expect(
+    page.locator('.activity').filter({ hasText: 'Year 4' }),
+  ).toHaveCount(0);
+
+  await box.fill('elektrisiti');
+  await expect(
+    page.getByRole('heading', { name: '0 activities found' }),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'electricity', exact: true }).click();
+  await expect(box).toHaveValue('electricity');
+  await expect(page.locator('.activity').first()).toBeVisible();
+
+  await page.goto('/?q=plants&year=Year%201');
+  const chip = page.getByRole('button', { name: 'Remove filter Year: Year 1' });
+  await expect(chip).toBeVisible();
+  await expect(
+    page.locator('.activity').filter({ hasText: 'Year 4' }),
+  ).toHaveCount(0);
+  await chip.click();
+  await expect(chip).toHaveCount(0);
+  await expect(page).not.toHaveURL(/year=/);
+});
+test('the home page leads to the newest games and every year group', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const newest = page.locator('#games .activity').first();
+  await expect(newest).toContainText('Pip’s Moving Toy Parade');
+  const years = page.getByRole('navigation', { name: 'Years' });
+  for (const year of ['Year 1', 'Year 4', 'Year 5'])
+    await expect(years.getByRole('link', { name: year })).toBeVisible();
+  await years.getByRole('link', { name: 'Year 1' }).click();
+  await expect(page).toHaveURL(/\/discover\/year-1$/);
+  await expect(page.locator('main h1').first()).toBeVisible();
+});

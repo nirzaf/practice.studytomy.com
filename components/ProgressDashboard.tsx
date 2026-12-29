@@ -237,8 +237,8 @@ export function ProgressDashboard() {
             Mastery & Progress Dashboard
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            Track Year 5 Maths mastery alongside Grade 4 & 5 multi-board Science
-            (Pearson Edexcel iPrimary & Cambridge Primary 0097).
+            Track Year 5 Maths mastery alongside Grade 1, 4 & 5 multi-board
+            Science (Pearson Edexcel iPrimary & Cambridge Primary 0097).
           </p>
         </div>
       </div>

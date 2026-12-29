@@ -26,6 +26,9 @@ export type Activity = {
   url: string;
   words: string;
   xp: string;
+  /** For games: which game, and its place in the order games were added. */
+  game?: string;
+  added?: number;
 };
 export const slug = (s: string) =>
   s
@@ -116,8 +119,10 @@ export function activities(topics: readonly HomeLibraryTopic[]) {
         count: 0,
         format: ['Game'],
         url: '/learn/' + t.path + '#play',
-        words: base.words + ' ' + t.title + ' ' + t.game.mission,
+        words: [base.words, t.title, t.game.mission, t.game.words].join(' '),
         xp: 'Game XP',
+        game: t.game.id,
+        added: t.game.added,
       });
   }
   return rows;
@@ -125,28 +130,163 @@ export function activities(topics: readonly HomeLibraryTopic[]) {
 const norm = (s: string) =>
   s
     .toLowerCase()
-    .replace(/mathematics/g, 'maths')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/mathematics|\bmath\b/g, 'maths')
+    .replace(/practis/g, 'practic')
     .replace(/times tables?/g, 'multiplication')
-    .replace(/\b(grade|stage)\s*/g, 'year ')
+    .replace(/\b(grade|stage|class)\s*/g, 'year ')
     .replace(/electric circuits?/g, 'electricity')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
-function near(a: string, b: string) {
-  if (a.length < 4 || Math.abs(a.length - b.length) > 1) return false;
-  let i = 0;
-  while (i < a.length && a[i] === b[i]) i++;
-  return (
-    a.slice(i + 1) === b.slice(i + 1) ||
-    a.slice(i + 1) === b.slice(i) ||
-    a.slice(i) === b.slice(i + 1) ||
-    (a[i] === b[i + 1] &&
-      a[i + 1] === b[i] &&
-      a.slice(i + 2) === b.slice(i + 2))
-  );
+
+/** Small words that say nothing about what a learner wants to find. */
+const STOP = new Set(
+  'a an the and or of to in on for with how what why when where which who do does did is are was be can i me my we about some any this that it its into show find want learn learning lesson lessons topic topics activity activities please'.split(
+    ' ',
+  ),
+);
+
+/** Everyday words a child or parent might type, and the curriculum words they mean. */
+const ALIASES: Readonly<Record<string, readonly string[]>> = {
+  space: ['solar', 'planet', 'planets', 'earth', 'moon', 'sun', 'orbit'],
+  planets: ['solar', 'planet', 'orbit'],
+  stars: ['sun', 'solar', 'star'],
+  body: ['skeleton', 'bones', 'muscles', 'organs', 'human'],
+  bones: ['skeleton', 'bone'],
+  animals: ['animal', 'living', 'habitat', 'habitats', 'vertebrates'],
+  sound: ['vibration', 'vibrations', 'pitch', 'volume', 'sounds'],
+  heat: ['temperature', 'thermal', 'insulator', 'warm'],
+  push: ['force', 'forces', 'pushes'],
+  pull: ['force', 'forces', 'pulls'],
+  force: ['push', 'pull', 'friction', 'forces'],
+  circuit: ['electricity', 'circuits'],
+  electric: ['electricity', 'circuit'],
+  shadow: ['shadows', 'light'],
+  mirror: ['mirrors', 'reflection', 'reflect', 'light'],
+  rainbow: ['light', 'colour', 'spectrum'],
+  times: ['multiplication', 'multiply'],
+  sums: ['addition', 'add'],
+  plus: ['addition', 'add'],
+  minus: ['subtraction', 'subtract'],
+  takeaway: ['subtraction', 'subtract'],
+  sharing: ['division', 'divide'],
+  divide: ['division'],
+  percent: ['percentage', 'percentages'],
+  shapes: ['shape', 'polygon', 'polygons', 'solids'],
+  clock: ['time', 'clocks'],
+  money: ['money', 'coins'],
+  weather: ['water', 'rain', 'evaporation'],
+  rocks: ['rock', 'soil', 'materials'],
+  dissolve: ['dissolving', 'solution', 'mixture'],
+  mixing: ['mixture', 'mixtures', 'separating'],
+  flowers: ['flower', 'plants', 'petals'],
+  trees: ['tree', 'plants'],
+  day: ['night', 'earth', 'sun'],
+  night: ['day', 'earth', 'dark'],
+  dark: ['light', 'night'],
+  toys: ['toy', 'moving'],
+};
+
+/** How many single-letter slips we forgive: none for short words, more for long ones. */
+const slips = (word: string) => (word.length < 4 ? 0 : word.length < 8 ? 1 : 2);
+
+/** Damerau–Levenshtein distance, giving up once it passes `limit`. */
+export function distance(a: string, b: string, limit = 2): number {
+  if (Math.abs(a.length - b.length) > limit) return limit + 1;
+  let prev2: number[] = [];
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    let best = i;
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      let value = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1])
+        value = Math.min(value, prev2[j - 2] + 1);
+      row.push(value);
+      best = Math.min(best, value);
+    }
+    if (best > limit) return limit + 1;
+    prev2 = prev;
+    prev = row;
+  }
+  return prev[b.length];
 }
-const tokens = new WeakMap<Activity, string>();
+
+/** Turns a search into its terms, pulling out a year such as “year 1”. */
+export function parseQuery(raw: string) {
+  let q = norm(raw.slice(0, 100));
+  let year: string | undefined;
+  const found = /\b(?:year|y)\s*([1-6])\b/.exec(q);
+  if (found) {
+    year = 'Year ' + found[1];
+    q = (q.slice(0, found.index) + ' ' + q.slice(found.index + found[0].length))
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  const words = q.split(' ').filter(Boolean);
+  const terms = words.filter((w) => !STOP.has(w));
+  return { q, year, terms: terms.length ? terms : words };
+}
+
+type Index = {
+  title: string;
+  text: string;
+  titleWords: string[];
+  words: string[];
+};
+const indexes = new WeakMap<Activity, Index>();
+function indexOf(a: Activity): Index {
+  let index = indexes.get(a);
+  if (!index) {
+    let text = norm(
+      [
+        a.title,
+        a.topic,
+        a.words,
+        a.year,
+        a.board,
+        a.subject,
+        a.type,
+        ...a.format,
+      ].join(' '),
+    );
+    if (/evaporat|condensat|precipitat/.test(text)) text += ' water cycle';
+    if (/circuit/.test(text)) text += ' electricity';
+    const title = norm(a.title);
+    index = {
+      title,
+      text,
+      titleWords: title.split(' '),
+      words: [...new Set(text.split(' '))],
+    };
+    indexes.set(a, index);
+  }
+  return index;
+}
+
+/** How well one search term matches a list of words: exact, start, alias or slip. */
+function termScore(term: string, words: readonly string[], weight: number) {
+  if (words.includes(term)) return 4 * weight;
+  if (term.length >= 3 && words.some((w) => w.startsWith(term)))
+    return 3 * weight;
+  const singular = term.replace(/(ies|es|s)$/, (m) => (m === 'ies' ? 'y' : ''));
+  if (singular.length >= 3 && words.some((w) => w.startsWith(singular)))
+    return 3 * weight;
+  if (/^\d+$/.test(term)) return 0;
+  if (ALIASES[term]?.some((alias) => words.includes(alias))) return 2 * weight;
+  const limit = slips(term);
+  if (
+    limit &&
+    words.some((w) => w.length >= 4 && distance(term, w, limit) <= limit)
+  )
+    return weight;
+  return 0;
+}
+
 export function findActivities(rows: Activity[], filters: Filters) {
-  const q = norm((filters.q ?? '').slice(0, 100));
+  const { q, year, terms } = parseQuery(filters.q ?? '');
   return rows
     .flatMap((a) => {
       if (
@@ -159,40 +299,110 @@ export function findActivities(rows: Activity[], filters: Filters) {
         )
       )
         return [];
+      if (year && a.year !== year) return [];
       if (!q) return [{ a, score: 0 }];
-      let text = tokens.get(a);
-      if (!text) {
-        text = norm(
-          [
-            a.title,
-            a.topic,
-            a.words,
-            a.year,
-            a.board,
-            a.subject,
-            a.type,
-            ...a.format,
-          ].join(' '),
-        );
-        if (/evaporat|condensat|precipitat/.test(text)) text += ' water cycle';
-        if (/circuit/.test(text)) text += ' electricity';
-        tokens.set(a, text);
-      }
-      const title = norm(a.title);
+      if (!terms.length) return [{ a, score: 1 }];
+      const index = indexOf(a);
+      const phrase = terms.join(' ');
       let score =
-        title === q ? 100 : title.includes(q) ? 40 : text.includes(q) ? 15 : 0;
-      for (const term of q.split(' ')) {
-        if (title.includes(term)) score += 6;
-        else if (text.includes(term)) score += 3;
-        else if (term.length > 3 && text.split(' ').some((w) => near(term, w)))
-          score++;
-        else return [];
+        index.title === phrase
+          ? 100
+          : index.title.startsWith(phrase)
+            ? 60
+            : index.title.includes(phrase)
+              ? 40
+              : index.text.includes(phrase)
+                ? 15
+                : 0;
+      for (const term of terms) {
+        const inTitle = termScore(term, index.titleWords, 2);
+        const found = inTitle || termScore(term, index.words, 1);
+        if (!found) return [];
+        score += found;
       }
+      // Games and lessons that a learner can start straight away come first on a tie.
+      if (a.type === 'Game') score += 0.5;
       return [{ a, score }];
     })
     .sort((a, b) => b.score - a.score)
     .map((r) => r.a);
 }
+
+/** Suggests a corrected search when nothing matches, such as “magnets” for “magnits”. */
+export function didYouMean(rows: Activity[], raw: string): string | null {
+  const { terms } = parseQuery(raw);
+  if (!terms.length) return null;
+  const vocabulary = new Set<string>();
+  for (const a of rows)
+    for (const w of norm(a.title + ' ' + a.topic).split(' '))
+      if (w.length >= 3 && !STOP.has(w)) vocabulary.add(w);
+  let changed = false;
+  const fixed = terms.map((term) => {
+    if (vocabulary.has(term)) return term;
+    // One more slip than the search itself forgives, so a suggestion can help.
+    const limit = slips(term) + 1;
+    let best = term;
+    let bestDistance = limit + 1;
+    for (const w of vocabulary) {
+      const d = distance(term, w, limit);
+      if (d < bestDistance || (d === bestDistance && w.length < best.length)) {
+        best = w;
+        bestDistance = d;
+      }
+    }
+    if (bestDistance > limit) return term;
+    changed = true;
+    return best;
+  });
+  const suggestion = fixed.join(' ');
+  return changed && findActivities(rows, { q: suggestion }).length
+    ? suggestion
+    : null;
+}
+
+/** Readable names for the filter menus and the chips that show them. */
+export const fieldLabels: Readonly<Record<(typeof fields)[number], string>> = {
+  subject: 'Subject',
+  year: 'Year',
+  board: 'Curriculum',
+  topic: 'Topic',
+  difficulty: 'Level',
+  type: 'Activity type',
+  format: 'Question type',
+  duration: 'Time',
+};
+
+/** The newest games first: a higher `added` number means a later game. */
+export const newestGames = (rows: readonly Activity[]) =>
+  rows
+    .filter((a) => a.type === 'Game')
+    .slice()
+    .sort((a, b) => (b.added ?? 0) - (a.added ?? 0));
+
+/** A short, varied list: the first item from each group, in turn. */
+export function variety<T>(
+  items: readonly T[],
+  key: (item: T) => string,
+  count: number,
+) {
+  const seen = new Map<string, T[]>();
+  for (const item of items) {
+    const k = key(item);
+    seen.set(k, [...(seen.get(k) ?? []), item]);
+  }
+  const out: T[] = [];
+  for (let round = 0; out.length < count; round++) {
+    let added = false;
+    for (const list of seen.values())
+      if (list[round] && out.length < count) {
+        out.push(list[round]);
+        added = true;
+      }
+    if (!added) break;
+  }
+  return out;
+}
+
 export const collectionPath = (field: string, value: string) =>
   '/discover/' + (field === 'year' ? '' : field + '-') + slug(value);
 const collectionTitles: Record<string, string> = {

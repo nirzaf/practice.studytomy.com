@@ -353,7 +353,7 @@ export function buildLearningNavigation(
       title: home.label,
       eyebrow:
         boardFilter === 'combined'
-          ? 'Studytomy · Grades 4 and 5 (Pearson Edexcel & Cambridge 0097)'
+          ? 'Studytomy · Grades 1, 4 and 5 (Pearson Edexcel & Cambridge 0097)'
           : `Studytomy · ${BOARD_LABELS[boardFilter]}`,
       introduction: 'Choose your year or stage to find a subject.',
       breadcrumbs: [home],

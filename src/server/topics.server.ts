@@ -1,6 +1,19 @@
 import type { LearningCatalogue } from '@/lib/iprimary/catalogue';
 
 import { games } from '@/lib/games';
+import { GAME_IDS } from '@/lib/games/ids';
+
+/** Words a learner might search for to find a game: its story, skills and levels. */
+function gameWords(id: keyof typeof games) {
+  const game = games[id];
+  return [
+    game.genre,
+    game.role,
+    game.setting,
+    ...game.skills.map((skill) => skill.label),
+    ...[...game.levels, game.bonus].map((level) => level.name),
+  ].join(' ');
+}
 export function describe(catalogue: LearningCatalogue) {
   return catalogue.allLessons().map((entry) => {
     const { lesson } = entry;
@@ -33,6 +46,8 @@ export function describe(catalogue: LearningCatalogue) {
             id: game.gameId,
             title: games[game.gameId].title,
             mission: games[game.gameId].mission,
+            words: gameWords(game.gameId),
+            added: GAME_IDS.indexOf(game.gameId),
           }
         : null,
     };

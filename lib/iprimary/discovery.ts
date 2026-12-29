@@ -3,7 +3,7 @@ import { buildLearningNavigation, type LearningNavigation } from './navigation';
 
 export const PRACTICE_ORIGIN = 'https://practice.studytomy.com';
 export const LIBRARY_DESCRIPTION =
-  'Explore free Grade 4 and Grade 5 Maths and Science lessons aligned with Pearson Edexcel iPrimary and Cambridge Primary (0097), with interactive models and practice.';
+  'Explore free Grade 1, 4 and 5 Maths and Science lessons aligned with Pearson Edexcel iPrimary and Cambridge Primary (0097), with interactive models and practice.';
 
 export const noIndex = { name: 'robots', content: 'noindex, follow' };
 

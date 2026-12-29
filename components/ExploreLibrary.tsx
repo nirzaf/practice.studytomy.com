@@ -176,13 +176,13 @@ export function ExploreLibrary({ libraryTopics = [] }: ExploreLibraryProps) {
           <div className="space-y-2.5 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-900 text-xs font-semibold">
               <Compass className="w-3.5 h-3.5" aria-hidden="true" />
-              Year 5 Maths &amp; Grade 4–5 Primary Science
+              Year 5 Maths &amp; Grade 1, 4 and 5 Primary Science
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold text-slate-950 font-display tracking-tight">
               Year 5 Maths Learning Studio
             </h1>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Search any Year 5 (Grade 5) Maths unit or Grade 4–5 Primary
+              Search any Year 5 (Grade 5) Maths unit or Grade 1, 4 or 5 Primary
               Science topic, open a step-by-step lesson, or launch practice.
             </p>
           </div>
@@ -631,7 +631,7 @@ export function ExploreLibrary({ libraryTopics = [] }: ExploreLibraryProps) {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-xl font-bold text-slate-950 font-display">
-                  Grade 4 &amp; 5 Primary Science Topics
+                  Grade 1, 4 &amp; 5 Primary Science Topics
                 </h2>
                 <p className="text-sm text-slate-600">
                   Browse Edexcel iPrimary and Cambridge Primary (0097) Science
