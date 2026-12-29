@@ -114,8 +114,9 @@
   border: 1px solid #ccd6e6;
   border-radius: 16px;
 }
-.play-head > div > button {
+.play-head-tools {
   display: none;
+  gap: 4px;
 }
 .play-home > section:not(:first-child),
 .play-page > section {
@@ -413,11 +414,31 @@
     gap: 0;
     min-height: 64px;
   }
-  .play-head > div > button {
+  .play-head-tools {
+    display: flex;
+    margin-left: auto;
+  }
+  .play-head-tools button {
     display: grid;
     min-width: 44px;
     height: 44px;
     place-items: center;
+    border-radius: 12px;
+  }
+  .play-head-tools button[aria-expanded='true'] {
+    background: #eef3f8;
+  }
+  .play-head-search {
+    order: 3;
+    flex: 1 0 100%;
+    max-width: none;
+    margin: 6px 0 10px;
+  }
+  .play-head-search[data-open='false'] {
+    display: none;
+  }
+  .play-head nav {
+    order: 4;
   }
   .play-head nav {
     width: 100%;
@@ -620,4 +641,69 @@
   text-decoration: underline;
   text-decoration-thickness: 3px;
   text-underline-offset: 6px;
+}
+
+/* A search box in the top bar, on every page but home. */
+.play-head-search {
+  flex: 1;
+  max-width: 340px;
+  margin: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 4px 0 12px;
+  border: 1px solid #b7c4d3;
+  border-radius: 12px;
+  background: #f7f9fc;
+}
+.play-head-search:focus-within {
+  border-color: #6e55c4;
+  background: #fff;
+  box-shadow: 0 0 0 3px #e3dcff;
+}
+.play-head-search svg {
+  flex: none;
+  color: #52627a;
+}
+.play-head-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 0.92rem;
+  outline: none;
+}
+.play-head-search button {
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 9px;
+  background: #01304c;
+  color: #fff;
+  font-weight: 750;
+  font-size: 0.85rem;
+}
+.play-head-search button:focus-visible,
+.play-head-tools button:focus-visible {
+  outline: 3px solid #f27b1f;
+  outline-offset: 2px;
+}
+.play-head-search input {
+  appearance: none;
+  box-shadow: none;
+}
+.play-head nav a,
+.play-head summary {
+  white-space: nowrap;
+}
+@media (min-width: 961px) and (max-width: 1180px) {
+  .play-head nav {
+    gap: 1rem;
+  }
+  .play-head-search {
+    margin: 0 12px;
+    min-width: 150px;
+  }
 }

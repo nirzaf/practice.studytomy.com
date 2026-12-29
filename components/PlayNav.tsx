@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { useRouterState } from '@tanstack/react-router';
+import { Menu, Search, X } from 'lucide-react';
 import { useProfile, login } from '@/lib/progress/account';
 
 /** The site’s main sections. The logo already leads home, so home has no second link. */
@@ -16,9 +17,10 @@ export function currentLink(
   pathname: string,
   hash: string,
 ): string | undefined {
+  const section = hash.replace(/^#/, '');
   if (pathname === '/')
-    return hash === '#subjects' || hash === '#challenges'
-      ? '/' + hash
+    return section === 'subjects' || section === 'challenges'
+      ? '/#' + section
       : undefined;
   return NAV_LINKS.find(
     ({ href }) =>
@@ -27,32 +29,108 @@ export function currentLink(
   )?.href;
 }
 
+/** True when a key press is meant for a field, so “/” should type rather than search. */
+const typing = (target: EventTarget | null) =>
+  !!(target as HTMLElement | null)?.closest?.(
+    'input, textarea, select, [contenteditable="true"]',
+  );
+
 export function PlayNav() {
   const [open, set] = useState(false),
-    [current, setCurrent] = useState<string>(),
+    [searching, search] = useState(false),
+    [hash, setHash] = useState(''),
     p = useProfile();
+  const pathname = useRouterState({
+    select: ({ location, resolvedLocation }) =>
+      (resolvedLocation ?? location).pathname,
+  });
+  const box = useRef<HTMLInputElement>(null);
+  // The home page has its own large search box, so the bar leaves search to it.
+  const home = pathname === '/';
+  const current = currentLink(pathname, hash);
+
   useEffect(() => {
-    const update = () =>
-      setCurrent(currentLink(location.pathname, location.hash));
+    const update = () => setHash(location.hash);
     update();
     addEventListener('hashchange', update);
     return () => removeEventListener('hashchange', update);
-  }, []);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (home) return;
+    // “/” jumps to the search box, as on many search sites.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || typing(e.target)) return;
+      e.preventDefault();
+      search(true);
+      requestAnimationFrame(() => box.current?.focus());
+    };
+    addEventListener('keydown', onKey);
+    return () => removeEventListener('keydown', onKey);
+  }, [home]);
+
   return (
     <header className="play-head">
       <div>
-        <a href="/" className="play-brand">
+        <a href="/" className="play-brand" aria-label="Studytomy home">
           <img src="/studytomy-logo.png" width="40" height="40" alt="" />
-          Studytomy <strong>Practice</strong>
+          Studytomy
         </a>
-        <button
-          aria-label="Toggle navigation"
-          aria-controls="play-nav"
-          aria-expanded={open}
-          onClick={() => set(!open)}
-        >
-          {open ? <X /> : <Menu />}
-        </button>
+        {!home && (
+          <form
+            id="play-head-search"
+            className="play-head-search"
+            role="search"
+            action="/"
+            method="get"
+            data-open={searching}
+          >
+            <Search aria-hidden="true" size={18} />
+            <input
+              ref={box}
+              type="search"
+              name="q"
+              aria-label="Search lessons and games"
+              aria-keyshortcuts="/"
+              placeholder="Search lessons and games"
+              maxLength={100}
+              required
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') {
+                  e.currentTarget.blur();
+                  search(false);
+                }
+              }}
+            />
+            <button type="submit">Search</button>
+          </form>
+        )}
+        <span className="play-head-tools">
+          {!home && (
+            <button
+              type="button"
+              aria-label="Search"
+              aria-controls="play-head-search"
+              aria-expanded={searching}
+              onClick={() => {
+                const next = !searching;
+                search(next);
+                if (next) requestAnimationFrame(() => box.current?.focus());
+              }}
+            >
+              <Search />
+            </button>
+          )}
+          <button
+            type="button"
+            aria-label="Toggle navigation"
+            aria-controls="play-nav"
+            aria-expanded={open}
+            onClick={() => set(!open)}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </span>
         <nav id="play-nav" aria-label="Primary navigation" data-open={open}>
           {NAV_LINKS.map(({ href, label }) => (
             <a

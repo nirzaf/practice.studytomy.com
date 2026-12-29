@@ -5,7 +5,7 @@ test('public discovery combines filters and plays a game with no login', async (
 }) => {
   await page.goto('/?q=electricity&subject=Science');
   await expect(
-    page.getByRole('heading', { name: /activities found/ }),
+    page.getByRole('heading', { name: /activit(y|ies) found/ }),
   ).toBeVisible();
   await page.getByRole('button', { name: 'Clear search and filters' }).click();
   const box = page.getByRole('combobox', { name: /Search topics/ });
@@ -129,7 +129,7 @@ test('the home page leads to the newest games and every year group', async ({
   await search.press('Enter');
   await expect(page).toHaveURL(/\/\?q=plants$/);
   await expect(
-    page.getByRole('heading', { name: /activities found/ }),
+    page.getByRole('heading', { name: /activit(y|ies) found/ }),
   ).toBeVisible();
 });
 for (const width of [1280, 390]) {
@@ -180,3 +180,52 @@ for (const width of [1280, 390]) {
     }
   });
 }
+test('the top bar searches from any page, and the logo reads Studytomy', async ({
+  page,
+}) => {
+  const header = page.getByRole('banner');
+  await page.goto('/');
+  await expect(header.getByRole('link', { name: 'Studytomy home' })).toHaveText(
+    'Studytomy',
+  );
+  await expect(header).not.toContainText('Practice');
+  // The home page has its own search box, so the bar leaves search to it.
+  await expect(header.getByRole('search')).toHaveCount(0);
+
+  const lesson = '/learn/year-1/science/pushes-pulls/y1-toy-parade';
+  await page.goto(lesson);
+  await expect(page.locator('main h1').first()).toBeVisible();
+  const box = header.getByRole('searchbox', {
+    name: 'Search lessons and games',
+  });
+  await expect(async () => {
+    await page.locator('body').press('/');
+    await expect(box).toBeFocused({ timeout: 1000 });
+  }).toPass();
+  await box.fill('plants');
+  await box.press('Enter');
+  await expect(page).toHaveURL(/\/\?q=plants$/);
+  await expect(
+    page.getByRole('heading', { name: /activit(y|ies) found/ }),
+  ).toBeVisible();
+  await expect(page.locator('.activity').first()).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/discover/type-game');
+  await expect(page.locator('main h1').first()).toBeVisible();
+  await expect(box).toBeHidden();
+  const open = header.locator('button[aria-controls="play-head-search"]');
+  await expect(async () => {
+    if ((await open.getAttribute('aria-expanded')) !== 'true')
+      await open.click();
+    await expect(box).toBeVisible({ timeout: 1000 });
+  }).toPass();
+  await expect(box).toBeFocused();
+  await box.fill('light');
+  await box.press('Enter');
+  await expect(page).toHaveURL(/\/\?q=light$/);
+  await expect(page.locator('.activity').first()).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+});

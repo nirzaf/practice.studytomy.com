@@ -190,7 +190,7 @@ test('homepage search finds Science and Maths topics across boards cleanly', asy
   await search.fill('electricity');
   await expect(
     page.getByRole('heading', {
-      name: /activities found/i,
+      name: /activit(y|ies) found/i,
     }),
   ).toBeVisible();
   const scienceMatch = page

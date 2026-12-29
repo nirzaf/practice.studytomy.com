@@ -389,7 +389,10 @@ export function Playground({
       {searching ? (
         <section>
           <div className="play-title">
-            <h2 aria-live="polite">{results.length} activities found</h2>
+            <h2 aria-live="polite">
+              {results.length}{' '}
+              {results.length === 1 ? 'activity' : 'activities'} found
+            </h2>
             <button disabled={!ready} onClick={() => change({})}>
               Clear search and filters
             </button>
