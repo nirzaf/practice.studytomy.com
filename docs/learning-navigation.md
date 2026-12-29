@@ -14,7 +14,9 @@ The learning library at `/learn` and its 21 Cambridge Primary lessons were remov
 Old addresses send a 301:
 
 - An address that ended in a game lesson, such as `/learn/year-1/science/pushes-pulls/y1-toy-parade`, goes to that game's page.
-- Any other `/learn` address goes to `/games`.
+- Any other address under `/learn/` goes to `/games`.
+
+`/learn` itself answers with a short page that says the library has moved and links to `/games`. It is marked noindex. It stays because the server's release health check, in `/opt/studytomy-practice/receive.py`, still asks `/learn` for the words "Learning Library". The copy in `deploy/receive.py` now checks `/games` instead. Once an administrator installs that copy on the server, `/learn` can redirect like the rest.
 
 Learner progress is still stored against the lesson's content address, so progress saved on the old library pages for a game lesson still shows on its game page.
 

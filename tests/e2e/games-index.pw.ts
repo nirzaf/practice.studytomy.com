@@ -56,6 +56,15 @@ test('old library addresses move to the games, and unknown games return a 404', 
   });
   expect(library.status()).toBe(301);
   expect(library.headers().location).toMatch(/\/games$/);
+  // The old library's front page says where the games went.
+  const front = await page.goto('/learn');
+  expect(front?.status()).toBe(200);
+  await expect(
+    page.getByRole('heading', { name: 'The Learning Library has moved' }),
+  ).toBeVisible();
+  expect(
+    await page.locator('meta[name="robots"]').getAttribute('content'),
+  ).toContain('noindex');
   const response = await page.goto('/games/not-a-game');
   expect(response?.status()).toBe(404);
   await page.getByRole('link', { name: 'See all games' }).click();
