@@ -311,6 +311,15 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
       <circle cx="40" cy="7" r="4" fill="#e8772e" />
     </g>
   ),
+  'lighthouse-letter': (
+    <g>
+      <path d="M26 72L30 26h20l4 46z" fill="#e63946" />
+      <path d="M28 48h24v8H28z" fill="#fff" />
+      <rect x="22" y="22" width="36" height="34" rx="12" fill="#f2f4f7" />
+      <path d="M32 22l8-14l8 14z" fill="#33475a" />
+      <circle cx="40" cy="12" r="4" fill="#ffd166" />
+    </g>
+  ),
 };
 /** Characters with a beak rather than a smile. */
 const beaks: Partial<Record<GameId, string>> = {

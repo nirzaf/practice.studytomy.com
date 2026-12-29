@@ -31,7 +31,11 @@
           "gradeLevel": 1,
           "strand": "biology",
           "canonicalTopicId": "plants-parts-growth",
-          "objectiveCodes": ["Y1T4.1", "Y1T4.2", "Y1T4.3"],
+          "objectiveCodes": [
+            "Y1T4.1",
+            "Y1T4.2",
+            "Y1T4.3"
+          ],
           "objectives": [
             {
               "id": "parts",
@@ -319,7 +323,11 @@
                       "label": "Root"
                     }
                   ],
-                  "answerIds": ["seed", "root", "leaves"],
+                  "answerIds": [
+                    "seed",
+                    "root",
+                    "leaves"
+                  ],
                   "id": "y1gd-q5"
                 },
                 {
@@ -381,7 +389,11 @@
           "gradeLevel": 1,
           "strand": "chemistry",
           "canonicalTopicId": "everyday-materials-properties",
-          "objectiveCodes": ["Y1T5.1", "Y1T5.2", "Y1T5.3"],
+          "objectiveCodes": [
+            "Y1T5.1",
+            "Y1T5.2",
+            "Y1T5.3"
+          ],
           "objectives": [
             {
               "id": "name",
@@ -710,6 +722,321 @@
             "y1tw-q4",
             "y1tw-q5",
             "y1tw-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "light-dark",
+      "title": "Light and dark",
+      "order": 6,
+      "strand": "physics",
+      "canonicalTopicId": "light-sources-day-night",
+      "lessons": [
+        {
+          "id": "y1-lighthouse-letter",
+          "title": "Light and dark",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "edexcel-iprimary",
+          "frameworkVersion": "Pearson International Primary Science Year 1 (2023)",
+          "gradeLevel": 1,
+          "strand": "physics",
+          "canonicalTopicId": "light-sources-day-night",
+          "objectiveCodes": [
+            "Y1T6.1",
+            "Y1T6.2",
+            "Y1T6.3"
+          ],
+          "objectives": [
+            {
+              "id": "sources",
+              "text": "Say what a light source is and that we need light to see."
+            },
+            {
+              "id": "earth",
+              "text": "Explain that the Sun gives us light and warmth, and that Earth turns to make day and night."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "A light source makes its own light. The Sun, a candle, a lit bulb and a switched-on torch are light sources."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "Mirrors and shiny things reflect light. They send light back, but they do not make it. The Moon reflects light from the Sun."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "Never look straight at the Sun. It can hurt your eyes."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "game",
+              "title": "The Lighthouse Letter",
+              "gameId": "lighthouse-letter",
+              "summary": "Find light sources, send light round a corner with a mirror, and turn a globe to answer a letter from a faraway harbour."
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Light sources",
+              "paragraphs": [
+                "A light source makes its own light. The Sun, a candle, a lit bulb and a switched-on torch are light sources.",
+                "We see with our eyes, and our eyes need light. With no light at all, we cannot see anything."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Mirrors and day and night",
+              "paragraphs": [
+                "Mirrors and shiny things reflect light. They send light back, but they do not make it. The Moon reflects light from the Sun.",
+                "Earth turns all the time. The side facing the Sun has day, and the side facing away has night."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Stay safe",
+              "tone": "watch_out",
+              "text": "Never look straight at the Sun. It can hurt your eyes."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Why is it night here and day there?",
+              "prompt": "A letter says the sky is sunny, but our sky is dark. Can both be right?",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "1. Find the Sun",
+                  "explanation": "The Sun lights the side of Earth that faces it."
+                },
+                {
+                  "id": "st2",
+                  "title": "2. Turn the Earth",
+                  "explanation": "As Earth turns, our side faces away from the Sun."
+                },
+                {
+                  "id": "st3",
+                  "title": "3. Answer",
+                  "explanation": "Both are right. It is night here and day on the other side of Earth."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "light-source",
+                  "term": "Light source",
+                  "definition": "Something that makes its own light."
+                },
+                {
+                  "id": "reflect",
+                  "term": "Reflect",
+                  "definition": "To send light back, like a mirror does."
+                },
+                {
+                  "id": "bright",
+                  "term": "Bright",
+                  "definition": "Giving a lot of light."
+                },
+                {
+                  "id": "dim",
+                  "term": "Dim",
+                  "definition": "Giving only a little light."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "kind": "classify_sort",
+                  "objectiveCode": "Y1T6.1",
+                  "prompt": "Sort these into “makes light” and “does not”.",
+                  "hint": "Would it glow in a dark cupboard?",
+                  "workedSolution": "A candle and a torch make light. A mirror and a puddle do not.",
+                  "correctFeedback": "Well sorted!",
+                  "buckets": [
+                    {
+                      "id": "makes",
+                      "label": "Makes light"
+                    },
+                    {
+                      "id": "not",
+                      "label": "Does not"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "id": "candle",
+                      "label": "Lit candle"
+                    },
+                    {
+                      "id": "mirror",
+                      "label": "Mirror"
+                    },
+                    {
+                      "id": "torch",
+                      "label": "Switched-on torch"
+                    },
+                    {
+                      "id": "puddle",
+                      "label": "Puddle"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "itemId": "candle",
+                      "bucketId": "makes"
+                    },
+                    {
+                      "itemId": "mirror",
+                      "bucketId": "not"
+                    },
+                    {
+                      "itemId": "torch",
+                      "bucketId": "makes"
+                    },
+                    {
+                      "itemId": "puddle",
+                      "bucketId": "not"
+                    }
+                  ],
+                  "id": "y1ll-q1"
+                },
+                {
+                  "kind": "multiple_choice",
+                  "objectiveCode": "Y1T6.1",
+                  "prompt": "What do we see with?",
+                  "hint": "Point to them.",
+                  "workedSolution": "We see with our eyes, and our eyes need light.",
+                  "correctFeedback": "Yes, our eyes!",
+                  "options": [
+                    {
+                      "id": "eyes",
+                      "label": "Our eyes"
+                    },
+                    {
+                      "id": "ears",
+                      "label": "Our ears",
+                      "feedback": "We hear with our ears."
+                    },
+                    {
+                      "id": "nose",
+                      "label": "Our nose",
+                      "feedback": "We smell with our nose."
+                    }
+                  ],
+                  "answerId": "eyes",
+                  "id": "y1ll-q2"
+                },
+                {
+                  "kind": "true_false",
+                  "objectiveCode": "Y1T6.2",
+                  "prompt": "True or false: a mirror makes its own light.",
+                  "hint": "Cover the mirror. Does the light stay?",
+                  "workedSolution": "False. A mirror reflects light. It does not make it.",
+                  "correctFeedback": "Correct!",
+                  "answer": false,
+                  "id": "y1ll-q3"
+                },
+                {
+                  "kind": "multiple_choice",
+                  "objectiveCode": "Y1T6.2",
+                  "prompt": "Which light is bright?",
+                  "hint": "Which would make you squint?",
+                  "workedSolution": "Floodlights are bright. Candles are dim.",
+                  "correctFeedback": "Yes!",
+                  "options": [
+                    {
+                      "id": "flood",
+                      "label": "Floodlights"
+                    },
+                    {
+                      "id": "candle",
+                      "label": "A candle",
+                      "feedback": "A candle gives a soft, dim light."
+                    },
+                    {
+                      "id": "lantern",
+                      "label": "A paper lantern",
+                      "feedback": "A paper lantern is dim."
+                    }
+                  ],
+                  "answerId": "flood",
+                  "id": "y1ll-q4"
+                },
+                {
+                  "kind": "multiple_choice",
+                  "objectiveCode": "Y1T6.3",
+                  "prompt": "Why is it night?",
+                  "hint": "Think of a ball turning in front of a lamp.",
+                  "workedSolution": "Earth turns, so our side faces away from the Sun.",
+                  "correctFeedback": "Yes!",
+                  "options": [
+                    {
+                      "id": "turns",
+                      "label": "Earth turns away from the Sun"
+                    },
+                    {
+                      "id": "off",
+                      "label": "The Sun switches off",
+                      "feedback": "The Sun keeps shining all the time."
+                    },
+                    {
+                      "id": "cloud",
+                      "label": "Clouds cover the Sun",
+                      "feedback": "Clouds can make it dull, but they do not make night."
+                    }
+                  ],
+                  "answerId": "turns",
+                  "id": "y1ll-q5"
+                },
+                {
+                  "kind": "true_false",
+                  "objectiveCode": "Y1T6.3",
+                  "prompt": "True or false: it is safe to look straight at the Sun.",
+                  "hint": "Think of your eyes.",
+                  "workedSolution": "False. Never look straight at the Sun.",
+                  "correctFeedback": "Correct!",
+                  "answer": false,
+                  "id": "y1ll-q6"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "y1ll-q1",
+            "y1ll-q2",
+            "y1ll-q3",
+            "y1ll-q4",
+            "y1ll-q5",
+            "y1ll-q6"
           ]
         }
       ]

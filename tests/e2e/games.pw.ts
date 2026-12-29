@@ -93,6 +93,7 @@ const lessons: readonly (readonly [GameId, string, number])[] = [
     'year-1/science/materials/y1-travelling-workshop',
     768,
   ],
+  ['lighthouse-letter', 'year-1/science/light-dark/y1-lighthouse-letter', 390],
 ];
 
 async function open(page: Page, path: string): Promise<Locator> {

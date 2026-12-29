@@ -173,9 +173,9 @@ Problem-solving mission (stage 5). Skill: Shadows and sundials. ID: `sk-shadow`.
 - **Lamp angle above the ground:** 15 to 85° in steps of 5
 - **Post height:** 10 cm / 20 cm / 30 cm
 
-**Starting setup:** Lamp angle above the ground: 60°; Post height: undefined
+**Starting setup:** Lamp angle above the ground: 60°; Post height: 30 cm
 
-**A correct setup:** Lamp angle above the ground: 30°; Post height: undefined
+**A correct setup:** Lamp angle above the ground: 30°; Post height: 20 cm
 
 **When it works:** At 30° the shadow is 34.6 cm. When the same lamp is lower, the post makes a longer shadow.
 
@@ -305,9 +305,9 @@ Challenge (stage 4). Skill: Shadows and sundials. ID: `sk-shadows-review`.
 - **Lamp angle above the ground:** 15 to 85° in steps of 5
 - **Post height:** 10 cm / 20 cm / 30 cm
 
-**Starting setup:** Lamp angle above the ground: 30°; Post height: undefined
+**Starting setup:** Lamp angle above the ground: 30°; Post height: 10 cm
 
-**A correct setup:** Lamp angle above the ground: 60°; Post height: undefined
+**A correct setup:** Lamp angle above the ground: 60°; Post height: 20 cm
 
 **When it works:** At 60° the shadow is 11.5 cm. A higher light source makes a shorter shadow.
 

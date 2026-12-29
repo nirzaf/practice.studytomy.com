@@ -23,6 +23,7 @@ import { skykeepers } from './skykeepers';
 import { lightkeepers } from './lightkeepers';
 import { gardenOfDiscovery } from './garden-of-discovery';
 import { travellingWorkshop } from './travelling-workshop';
+import { lighthouseLetter } from './lighthouse-letter';
 
 /** Every game, for tests and specifications. The app loads one at a time. */
 export const games: Readonly<Record<GameId, GameDefinition>> = {
@@ -49,4 +50,5 @@ export const games: Readonly<Record<GameId, GameDefinition>> = {
   lightkeepers,
   'garden-of-discovery': gardenOfDiscovery,
   'travelling-workshop': travellingWorkshop,
+  'lighthouse-letter': lighthouseLetter,
 };
