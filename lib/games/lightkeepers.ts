@@ -270,7 +270,7 @@ export const lightkeepers: GameDefinition = {
       {
         id: 'lk-final',
         stage: 7,
-        name: 'The Reflection Rescue',
+        name: 'The Periscope Rescue',
         story:
           'The last exhibit, a lit sculpture, is hidden behind a wall. Visitors must see it through a periscope with two mirrors.',
         task: 'Tilt the top and bottom mirrors, then explain how the light reaches the eye.',

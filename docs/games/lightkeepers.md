@@ -216,7 +216,7 @@ Advanced mission (stage 6). Skill: Shadows and visibility. ID: `lk-visibility`.
 
 **Another way to picture it:** Which needs light shining on it first: the strip, or the headlights?
 
-### The Reflection Rescue
+### The Periscope Rescue
 
 Final challenge (stage 7). Skill: Mirrors and reflection. ID: `lk-final`.
 

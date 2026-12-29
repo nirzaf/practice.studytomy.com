@@ -136,6 +136,22 @@ for (const game of all) {
 
 const game = games['plank-bridge'];
 
+test('every level name can be found on its own, apart from the title and other levels', () => {
+  for (const game of all) {
+    const names = [...game.levels, game.bonus].map((level) => level.name);
+    for (const name of names) {
+      const clashes = [game.title, 'Mission complete!', ...names].filter(
+        (text) => text.includes(name),
+      );
+      assert.equal(
+        clashes.length,
+        1,
+        `${game.id}: “${name}” matches ${clashes.join(', ')}`,
+      );
+    }
+  }
+});
+
 test('repeating the same test is not counted again, and mistakes never cost points', () => {
   let session = play(game, newSession, { type: 'start' }, { type: 'test' });
   assert.equal(session.outcome, 'try-again');
