@@ -1,4 +1,9 @@
-import type { CurriculumBoard, Lesson, ScienceStrand } from './schema';
+import type {
+  CurriculumBoard,
+  GradeLevel,
+  Lesson,
+  ScienceStrand,
+} from './schema';
 
 type Block = Lesson['blocks'][number];
 export type ReadableBlock = Exclude<
@@ -14,7 +19,7 @@ export function projectLessonViewer(
   context?: {
     board?: CurriculumBoard;
     frameworkVersion?: string;
-    gradeLevel?: 4 | 5;
+    gradeLevel?: GradeLevel;
     subjectId?: string;
     strand?: ScienceStrand;
   },

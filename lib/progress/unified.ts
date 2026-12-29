@@ -3,6 +3,7 @@ import {
   CURRICULUM_BOARDS,
   SCIENCE_STRANDS,
   type CurriculumBoard,
+  type GradeLevel,
   type ScienceStrand,
 } from '../iprimary/schema';
 import { isContentId } from '../iprimary/validation';
@@ -19,7 +20,7 @@ export const MASTERY_STORAGE_KEY = 'studytomy.mastery.v1';
 export interface LearningMasteryRecord {
   readonly lessonId: string;
   readonly board: CurriculumBoard;
-  readonly gradeLevel?: 4 | 5;
+  readonly gradeLevel?: GradeLevel;
   readonly subjectId?: string;
   readonly strand?: ScienceStrand;
   readonly canonicalTopicId?: string;
@@ -93,7 +94,7 @@ export function decodeMasteryState(raw: unknown): CrossBoardMasteryState {
       lessonId,
       board: item.board,
       gradeLevel:
-        item.gradeLevel === 4 || item.gradeLevel === 5
+        item.gradeLevel === 1 || item.gradeLevel === 4 || item.gradeLevel === 5
           ? item.gradeLevel
           : undefined,
       subjectId: isContentId(item.subjectId) ? item.subjectId : undefined,

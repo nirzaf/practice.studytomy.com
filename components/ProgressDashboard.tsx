@@ -60,7 +60,9 @@ export function ProgressDashboard() {
   const [boardFilter, setBoardFilter] = useState<CurriculumBoard | 'all'>(
     'all',
   );
-  const [gradeFilter, setGradeFilter] = useState<'all' | '4' | '5'>('all');
+  const [gradeFilter, setGradeFilter] = useState<'all' | '1' | '4' | '5'>(
+    'all',
+  );
   const [subjectFilter, setSubjectFilter] = useState<
     'all' | 'maths' | 'science'
   >('all');
@@ -265,11 +267,12 @@ export function ProgressDashboard() {
           <select
             value={gradeFilter}
             onChange={(e) =>
-              setGradeFilter(e.currentTarget.value as 'all' | '4' | '5')
+              setGradeFilter(e.currentTarget.value as 'all' | '1' | '4' | '5')
             }
             className="min-h-11 rounded-lg border border-slate-300 bg-white px-2.5 text-sm font-medium text-slate-900"
           >
-            <option value="all">All Grades (4 & 5)</option>
+            <option value="all">All Grades</option>
+            <option value="1">Grade 1 (Year 1)</option>
             <option value="4">Grade 4 (Year 4 / Stage 4)</option>
             <option value="5">Grade 5 (Year 5 / Stage 5)</option>
           </select>

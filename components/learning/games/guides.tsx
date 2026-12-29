@@ -295,6 +295,14 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
       <path d="M38 40h4" stroke="#172b3a" strokeWidth="2" />
     </g>
   ),
+  'garden-of-discovery': (
+    <g>
+      <path d="M40 4c10 6 10 14 0 16c-10-2-10-10 0-16z" fill="#3f9b57" />
+      <path d="M40 20V14" stroke="#2c6e3f" strokeWidth="3" />
+      <ellipse cx="40" cy="48" rx="26" ry="30" fill="#c98b5e" />
+      <ellipse cx="40" cy="44" rx="18" ry="16" fill="#f2dcc0" />
+    </g>
+  ),
 };
 /** Characters with a beak rather than a smile. */
 const beaks: Partial<Record<GameId, string>> = {

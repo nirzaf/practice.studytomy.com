@@ -87,6 +87,7 @@ const lessons: readonly (readonly [GameId, string, number])[] = [
   ],
   ['skykeepers', 'year-5/science/earth-and-space/y5-skykeepers', 1024],
   ['lightkeepers', 'year-5/science/seeing-reflecting/y5-lightkeepers', 360],
+  ['garden-of-discovery', 'year-1/science/plants/y1-garden-of-discovery', 390],
 ];
 
 async function open(page: Page, path: string): Promise<Locator> {

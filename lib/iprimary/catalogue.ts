@@ -2,6 +2,7 @@ import {
   CURRICULUM_BOARDS,
   parseContentDocument,
   type CurriculumBoard,
+  type GradeLevel,
   type Lesson,
   type ScienceStrand,
   type Subject,
@@ -26,7 +27,7 @@ export interface LessonAddress {
 export interface CatalogLessonEntry {
   readonly board: CurriculumBoard;
   readonly frameworkVersion?: string;
-  readonly gradeLevel?: 4 | 5;
+  readonly gradeLevel?: GradeLevel;
   readonly yearId: string;
   readonly subjectId: string;
   readonly unitId: string;
@@ -43,7 +44,7 @@ export interface LearningCatalogue {
   subjectsForYear(yearId: string, board?: CurriculumBoard): readonly Subject[];
   subjectsForBoard(
     board: CurriculumBoard,
-    gradeLevel?: 4 | 5,
+    gradeLevel?: GradeLevel,
   ): readonly Subject[];
   allLessons(): readonly CatalogLessonEntry[];
   lessonsByCanonicalTopic(
@@ -86,10 +87,11 @@ export interface LearningProgressRepository {
 }
 
 export function inferGradeLevel(
-  explicit: 4 | 5 | undefined,
+  explicit: GradeLevel | undefined,
   id: string,
-): 4 | 5 | undefined {
-  if (explicit === 4 || explicit === 5) return explicit;
+): GradeLevel | undefined {
+  if (explicit === 1 || explicit === 4 || explicit === 5) return explicit;
+  if (/(?:^|-)1$/.test(id)) return 1;
   if (/(?:^|-)4$/.test(id)) return 4;
   if (/(?:^|-)5$/.test(id)) return 5;
   return undefined;

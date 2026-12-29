@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 1,
+  "kind": "subject",
+  "id": "science",
+  "yearId": "year-1",
+  "title": "Science",
+  "order": 1,
+  "board": "edexcel-iprimary",
+  "frameworkVersion": "Pearson International Primary Science Year 1 (2023)",
+  "gradeLevel": 1,
+  "accent": "orange",
+  "icon": "flask",
+  "status": "available",
+  "units": [
+    {
+      "id": "plants",
+      "title": "Plants",
+      "order": 4,
+      "strand": "biology",
+      "canonicalTopicId": "plants-parts-growth",
+      "lessons": [
+        {
+          "id": "y1-garden-of-discovery",
+          "title": "Plants: parts, leaves, flowers and seeds",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "edexcel-iprimary",
+          "frameworkVersion": "Pearson International Primary Science Year 1 (2023)",
+          "gradeLevel": 1,
+          "strand": "biology",
+          "canonicalTopicId": "plants-parts-growth",
+          "objectiveCodes": ["Y1T4.1", "Y1T4.2", "Y1T4.3"],
+          "objectives": [
+            {
+              "id": "parts",
+              "text": "Name the roots, stem and leaves of a plant and say what each part does."
+            },
+            {
+              "id": "grow",
+              "text": "Say what seeds and plants need to grow, and help plan a fair test."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "Roots grow under the soil. They hold the plant in the ground and take in water."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "A seed can grow into a new plant. It needs water and warmth to start growing. A root grows first, then a shoot and leaves."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "Plants take in water through their roots, but they make their food in their leaves, using light."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "game",
+              "title": "The Garden of Discovery",
+              "gameId": "garden-of-discovery",
+              "summary": "Help Pip open a garden: build a plant, follow a leaf key, count petals, grow seeds and plan a fair test."
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Parts of a plant",
+              "paragraphs": [
+                "Roots grow under the soil. They hold the plant in the ground and take in water.",
+                "The stem holds the plant up. Leaves catch light so the plant can make its food. Trees have a strong woody stem called a trunk."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Seeds and growing",
+              "paragraphs": [
+                "A seed can grow into a new plant. It needs water and warmth to start growing. A root grows first, then a shoot and leaves.",
+                "Plants need water, air and light. They grow towards the light."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Water is not plant food",
+              "tone": "watch_out",
+              "text": "Plants take in water through their roots, but they make their food in their leaves, using light."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "A fair seed test",
+              "prompt": "Do seeds need water to start growing?",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "1. Two dishes",
+                  "explanation": "Put the same number of the same seeds in two dishes."
+                },
+                {
+                  "id": "st2",
+                  "title": "2. Change one thing",
+                  "explanation": "Give water to one dish only. Keep everything else the same."
+                },
+                {
+                  "id": "st3",
+                  "title": "3. Look and count",
+                  "explanation": "Count how many seeds sprout in each dish."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "root",
+                  "term": "Root",
+                  "definition": "The part of a plant under the soil. It holds the plant and takes in water."
+                },
+                {
+                  "id": "stem",
+                  "term": "Stem",
+                  "definition": "The part that holds the plant up."
+                },
+                {
+                  "id": "petal",
+                  "term": "Petal",
+                  "definition": "One of the coloured parts of a flower."
+                },
+                {
+                  "id": "seed",
+                  "term": "Seed",
+                  "definition": "A small part of a plant that can grow into a new plant."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "kind": "matching",
+                  "objectiveCode": "Y1T4.1",
+                  "prompt": "Match each part to its job.",
+                  "hint": "Where is each part on the plant?",
+                  "workedSolution": "Roots take in water, the stem holds the plant up and leaves catch light.",
+                  "correctFeedback": "Well done!",
+                  "left": [
+                    {
+                      "id": "roots",
+                      "label": "Roots"
+                    },
+                    {
+                      "id": "stem",
+                      "label": "Stem"
+                    },
+                    {
+                      "id": "leaves",
+                      "label": "Leaves"
+                    }
+                  ],
+                  "right": [
+                    {
+                      "id": "light",
+                      "label": "Catch light"
+                    },
+                    {
+                      "id": "water",
+                      "label": "Take in water"
+                    },
+                    {
+                      "id": "hold",
+                      "label": "Hold the plant up"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "leftId": "roots",
+                      "rightId": "water"
+                    },
+                    {
+                      "leftId": "stem",
+                      "rightId": "hold"
+                    },
+                    {
+                      "leftId": "leaves",
+                      "rightId": "light"
+                    }
+                  ],
+                  "id": "y1gd-q1"
+                },
+                {
+                  "kind": "multiple_choice",
+                  "objectiveCode": "Y1T4.1",
+                  "prompt": "Where do roots grow?",
+                  "hint": "Look at the bottom of the plant.",
+                  "workedSolution": "Roots grow under the soil.",
+                  "correctFeedback": "Yes!",
+                  "options": [
+                    {
+                      "id": "under",
+                      "label": "Under the soil"
+                    },
+                    {
+                      "id": "top",
+                      "label": "At the top of the plant",
+                      "feedback": "That is where flowers and leaves are."
+                    },
+                    {
+                      "id": "air",
+                      "label": "In the air",
+                      "feedback": "Roots need to be in the soil."
+                    }
+                  ],
+                  "answerId": "under",
+                  "id": "y1gd-q2"
+                },
+                {
+                  "kind": "true_false",
+                  "objectiveCode": "Y1T4.2",
+                  "prompt": "True or false: a cherry flower has 5 petals.",
+                  "hint": "Count them one by one.",
+                  "workedSolution": "True. The cherry flower has 5 petals.",
+                  "correctFeedback": "Good counting!",
+                  "answer": true,
+                  "id": "y1gd-q3"
+                },
+                {
+                  "kind": "classify_sort",
+                  "objectiveCode": "Y1T4.2",
+                  "prompt": "Sort these into living flowers and made flowers.",
+                  "hint": "Did it grow on a plant?",
+                  "workedSolution": "A blossom and a daisy grew on plants. A paper flower and a keyring were made by people.",
+                  "correctFeedback": "Great sorting!",
+                  "buckets": [
+                    {
+                      "id": "living",
+                      "label": "Grew on a plant"
+                    },
+                    {
+                      "id": "made",
+                      "label": "Made by people"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "id": "blossom",
+                      "label": "Pink blossom"
+                    },
+                    {
+                      "id": "paper",
+                      "label": "Paper flower"
+                    },
+                    {
+                      "id": "daisy",
+                      "label": "Daisy"
+                    },
+                    {
+                      "id": "keyring",
+                      "label": "Flower keyring"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "itemId": "blossom",
+                      "bucketId": "living"
+                    },
+                    {
+                      "itemId": "paper",
+                      "bucketId": "made"
+                    },
+                    {
+                      "itemId": "daisy",
+                      "bucketId": "living"
+                    },
+                    {
+                      "itemId": "keyring",
+                      "bucketId": "made"
+                    }
+                  ],
+                  "id": "y1gd-q4"
+                },
+                {
+                  "kind": "sequence_order",
+                  "objectiveCode": "Y1T4.3",
+                  "prompt": "Put the seed’s growth in order.",
+                  "hint": "What comes out of the seed first?",
+                  "workedSolution": "Seed, then root, then shoot and leaves.",
+                  "correctFeedback": "That is how a seed grows!",
+                  "items": [
+                    {
+                      "id": "leaves",
+                      "label": "Shoot and leaves"
+                    },
+                    {
+                      "id": "seed",
+                      "label": "Seed"
+                    },
+                    {
+                      "id": "root",
+                      "label": "Root"
+                    }
+                  ],
+                  "answerIds": ["seed", "root", "leaves"],
+                  "id": "y1gd-q5"
+                },
+                {
+                  "kind": "multiple_choice",
+                  "objectiveCode": "Y1T4.3",
+                  "prompt": "A plant is drooping and its soil is dry. What does it need?",
+                  "hint": "Feel the soil.",
+                  "workedSolution": "It needs water.",
+                  "correctFeedback": "Yes, water!",
+                  "options": [
+                    {
+                      "id": "water",
+                      "label": "Water"
+                    },
+                    {
+                      "id": "dark",
+                      "label": "A dark cupboard",
+                      "feedback": "Plants need light."
+                    },
+                    {
+                      "id": "cold",
+                      "label": "Cold air",
+                      "feedback": "The soil is dry, so it needs water."
+                    }
+                  ],
+                  "answerId": "water",
+                  "id": "y1gd-q6"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "y1gd-q1",
+            "y1gd-q2",
+            "y1gd-q3",
+            "y1gd-q4",
+            "y1gd-q5",
+            "y1gd-q6"
+          ]
+        }
+      ]
+    }
+  ]
+}

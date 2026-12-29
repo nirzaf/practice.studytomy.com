@@ -145,6 +145,7 @@ function BoardGradeSelector({
         {(
           [
             ['all', 'All Grades'],
+            ['1', 'Grade 1'],
             ['4', 'Grade 4'],
             ['5', 'Grade 5'],
           ] as const

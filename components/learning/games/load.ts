@@ -139,6 +139,13 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('@/lib/games/lightkeepers').then((m) => m.lightkeepers),
       import('./scenes/lightkeepers'),
     ),
+  'garden-of-discovery': () =>
+    with3D(
+      import('@/lib/games/garden-of-discovery').then(
+        (m) => m.gardenOfDiscovery,
+      ),
+      import('./scenes/garden-of-discovery'),
+    ),
 };
 
 const loaded = new Map<GameId, Promise<LoadedGame>>();

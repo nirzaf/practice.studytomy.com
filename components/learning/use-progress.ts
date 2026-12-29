@@ -5,7 +5,11 @@ import {
   progressFor,
 } from '@/lib/iprimary/local-progress';
 import type { LessonProgressKey } from '@/lib/iprimary/catalogue';
-import type { CurriculumBoard, ScienceStrand } from '@/lib/iprimary/schema';
+import type {
+  CurriculumBoard,
+  GradeLevel,
+  ScienceStrand,
+} from '@/lib/iprimary/schema';
 import {
   createCrossBoardMasteryStore,
   createEmptyMasteryState,
@@ -68,7 +72,7 @@ export function useCrossBoardMastery() {
 
 export interface LessonProgressMetadata {
   readonly board?: CurriculumBoard;
-  readonly gradeLevel?: 4 | 5;
+  readonly gradeLevel?: GradeLevel;
   readonly subjectId?: string;
   readonly strand?: ScienceStrand;
   readonly canonicalTopicId?: string;

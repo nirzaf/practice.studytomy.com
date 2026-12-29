@@ -12,6 +12,8 @@ import {
   type ScienceStrand,
   type Subject,
   type Year,
+  GRADE_LEVELS,
+  type GradeLevel,
 } from './schema';
 import { isContentId, MAX_CONTENT_ID_LENGTH } from './validation';
 
@@ -20,7 +22,7 @@ export const MAX_LEARNING_PATH_LENGTH =
   MAX_SEGMENTS * MAX_CONTENT_ID_LENGTH + MAX_SEGMENTS - 1;
 
 export type BoardFilter = CurriculumBoard | 'combined';
-export type GradeFilter = '4' | '5' | 'all';
+export type GradeFilter = '1' | '4' | '5' | 'all';
 
 export interface LearningNavigationOptions {
   readonly board?: BoardFilter;
@@ -30,7 +32,7 @@ export interface LearningNavigationOptions {
 export interface LearningMetadata {
   readonly board?: CurriculumBoard;
   readonly frameworkVersion?: string;
-  readonly gradeLevel?: 4 | 5;
+  readonly gradeLevel?: GradeLevel;
   readonly strand?: ScienceStrand;
   readonly objectiveCodes?: readonly string[];
   readonly canonicalTopicId?: string;
@@ -94,17 +96,18 @@ function isBoardSlug(part: string): part is CurriculumBoard {
   return (CURRICULUM_BOARDS as readonly string[]).includes(part);
 }
 
-function parseGradeSlug(part: string): 4 | 5 | undefined {
+function parseGradeSlug(part: string): GradeLevel | undefined {
+  if (part === 'grade-1' || part === 'year-1' || part === 'stage-1') return 1;
   if (part === 'grade-4' || part === 'year-4' || part === 'stage-4') return 4;
   if (part === 'grade-5' || part === 'year-5' || part === 'stage-5') return 5;
   return undefined;
 }
 
-function gradeSlugForBoard(board: CurriculumBoard, grade: 4 | 5): string {
+function gradeSlugForBoard(board: CurriculumBoard, grade: GradeLevel): string {
   return board === 'cambridge-primary' ? `stage-${grade}` : `grade-${grade}`;
 }
 
-function gradeLabelForBoard(board: CurriculumBoard, grade: 4 | 5): string {
+function gradeLabelForBoard(board: CurriculumBoard, grade: GradeLevel): string {
   return board === 'cambridge-primary'
     ? `Stage ${grade} (Grade ${grade})`
     : `Year ${grade} (Grade ${grade})`;
@@ -113,7 +116,7 @@ function gradeLabelForBoard(board: CurriculumBoard, grade: 4 | 5): string {
 function resolveYearForBoardGrade(
   catalogue: LearningCatalogue,
   board: CurriculumBoard,
-  grade: 4 | 5,
+  grade: GradeLevel,
 ): Year | undefined {
   return catalogue.years.find((year) => {
     const yearGrade = inferGradeLevel(year.gradeLevel, year.id);
@@ -384,7 +387,7 @@ export function buildLearningNavigation(
       { path: board, label: BOARD_LABELS[board] },
     ];
     if (!gradeSlug) {
-      const grades: (4 | 5)[] = ([4, 5] as const).filter(
+      const grades: GradeLevel[] = [...GRADE_LEVELS].filter(
         (g) =>
           (gradeFilter === 'all' || String(g) === gradeFilter) &&
           resolveYearForBoardGrade(catalogue, board, g) !== undefined,

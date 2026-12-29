@@ -25,13 +25,15 @@ export function validateLearnSearch(
       : undefined;
   const rawGrade = search.grade;
   const grade =
-    rawGrade === '4' || rawGrade === 4
-      ? '4'
-      : rawGrade === '5' || rawGrade === 5
-        ? '5'
-        : rawGrade === 'all'
-          ? 'all'
-          : undefined;
+    rawGrade === '1' || rawGrade === 1
+      ? '1'
+      : rawGrade === '4' || rawGrade === 4
+        ? '4'
+        : rawGrade === '5' || rawGrade === 5
+          ? '5'
+          : rawGrade === 'all'
+            ? 'all'
+            : undefined;
   return {
     ...(board ? { board } : {}),
     ...(grade ? { grade } : {}),
