@@ -19,5 +19,6 @@ export const GAME_IDS = [
   'sky-sea-rescue',
   'orbit-station',
   'mixture-mission',
+  'skykeepers',
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];

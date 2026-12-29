@@ -263,6 +263,14 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
       />
     </g>
   ),
+  skykeepers: (
+    <g>
+      <path d="M12 80q28-26 56 0z" fill="#01304c" />
+      <circle cx="40" cy="42" r="26" fill="#8d5a3b" />
+      <path d="M14 40q0-30 26-30t26 30q-6-14-26-14T14 40z" fill="#1f1b2e" />
+      <path d="M58 14l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z" fill="#ffd166" />
+    </g>
+  ),
 };
 /** Characters with a beak rather than a smile. */
 const beaks: Partial<Record<GameId, string>> = {

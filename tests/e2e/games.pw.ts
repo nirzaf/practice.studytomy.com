@@ -85,6 +85,7 @@ const lessons: readonly (readonly [GameId, string, number])[] = [
     'year-5/science/mixing-separating/y5-mixture-mission',
     390,
   ],
+  ['skykeepers', 'year-5/science/earth-and-space/y5-skykeepers', 1024],
 ];
 
 async function open(page: Page, path: string): Promise<Locator> {

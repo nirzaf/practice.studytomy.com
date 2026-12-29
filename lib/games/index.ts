@@ -19,6 +19,7 @@ import { undoMachine } from './undo-machine';
 import { skySeaRescue } from './sky-sea-rescue';
 import { orbitStation } from './orbit-station';
 import { mixtureMission } from './mixture-mission';
+import { skykeepers } from './skykeepers';
 
 /** Every game, for tests and specifications. The app loads one at a time. */
 export const games: Readonly<Record<GameId, GameDefinition>> = {
@@ -41,4 +42,5 @@ export const games: Readonly<Record<GameId, GameDefinition>> = {
   'sky-sea-rescue': skySeaRescue,
   'orbit-station': orbitStation,
   'mixture-mission': mixtureMission,
+  skykeepers,
 };

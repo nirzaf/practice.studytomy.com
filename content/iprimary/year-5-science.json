@@ -2855,6 +2855,312 @@
             "y5sp-q5",
             "y5sp-q6"
           ]
+        },
+        {
+          "id": "y5-skykeepers",
+          "title": "Planets, day and night, and shadows",
+          "order": 2,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "edexcel-iprimary",
+          "frameworkVersion": "Edexcel iPrimary Science (2018)",
+          "gradeLevel": 5,
+          "strand": "earth-and-space",
+          "canonicalTopicId": "earth-orbit-seasons-moon-phases",
+          "objectiveCodes": ["P5.2A", "P5.2B", "P5.2C"],
+          "manipulativeIds": ["earth-orbit-and-layers", "ray-and-shadow-lab"],
+          "objectives": [
+            {
+              "id": "solar-system",
+              "text": "Describe the Sun as a star, order the eight planets and link moons to the planets they orbit."
+            },
+            {
+              "id": "day-shadows",
+              "text": "Explain day and night by Earth’s spin, and how the angle of the light changes a shadow’s length."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "The Sun is a star: it gives out its own light. Eight planets orbit it: Mercury, Venus, Earth and Mars are small and rocky; Jupiter, Saturn, Uranus and Neptune are outer giants."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "Earth spins on its axis once in about 24 hours. The half facing the Sun has day and the other half has night. Earth orbits the Sun once in about 365 days."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "The Sun keeps shining all the time. Night comes when your part of Earth has turned to face away from it."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "game",
+              "title": "Skykeepers: Restore the Solar Observatory",
+              "gameId": "skykeepers",
+              "summary": "Repair an observatory: order the planets, link moons to planets, turn Earth for day and night, and measure shadows."
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Our Solar System",
+              "paragraphs": [
+                "The Sun is a star: it gives out its own light. Eight planets orbit it: Mercury, Venus, Earth and Mars are small and rocky; Jupiter, Saturn, Uranus and Neptune are outer giants.",
+                "The Moon reflects sunlight and orbits Earth in about 27 to 28 days. Other planets have moons too: Mars has Phobos and Deimos, and Jupiter has Io, Europa, Ganymede, Callisto and many more."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Day, night and shadows",
+              "paragraphs": [
+                "Earth spins on its axis once in about 24 hours. The half facing the Sun has day and the other half has night. Earth orbits the Sun once in about 365 days.",
+                "An opaque object blocks light and makes a shadow on the side away from the light. The lower the light source, the longer the shadow, which is why a sundial’s shadow changes during the day."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Night is not the Sun switching off",
+              "tone": "watch_out",
+              "text": "The Sun keeps shining all the time. Night comes when your part of Earth has turned to face away from it."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Measuring a shadow fairly",
+              "prompt": "Find out how the lamp angle changes the shadow of a 20 cm post.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "1. Keep the post the same",
+                  "explanation": "Use the same 20 cm post in the same place every time."
+                },
+                {
+                  "id": "st2",
+                  "title": "2. Change one thing",
+                  "explanation": "Set the lamp to 30°, 45° and 60° above the ground."
+                },
+                {
+                  "id": "st3",
+                  "title": "3. Measure and compare",
+                  "explanation": "The shadows are about 34.6 cm, 20 cm and 11.5 cm: the lower the lamp, the longer the shadow."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "star",
+                  "term": "Star",
+                  "definition": "A huge ball of hot gas that gives out its own light, such as the Sun."
+                },
+                {
+                  "id": "orbit",
+                  "term": "Orbit",
+                  "definition": "The path one object takes around another, such as Earth around the Sun."
+                },
+                {
+                  "id": "rotation",
+                  "term": "Rotation",
+                  "definition": "Spinning on an axis. One rotation of Earth takes about 24 hours."
+                },
+                {
+                  "id": "gnomon",
+                  "term": "Gnomon",
+                  "definition": "The stick on a sundial that casts the shadow."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "kind": "multiple_choice",
+                  "objectiveCode": "P5.2A",
+                  "prompt": "Why does the Moon look bright at night?",
+                  "hint": "Does the Moon make its own light?",
+                  "workedSolution": "The Moon reflects light from the Sun.",
+                  "correctFeedback": "Yes, it reflects sunlight.",
+                  "options": [
+                    {
+                      "id": "reflects",
+                      "label": "It reflects sunlight"
+                    },
+                    {
+                      "id": "own",
+                      "label": "It makes its own light",
+                      "feedback": "Only stars, like the Sun, make their own light."
+                    },
+                    {
+                      "id": "earth",
+                      "label": "Earth lights it up with its own light",
+                      "feedback": "Earth is a planet: it does not make its own light."
+                    }
+                  ],
+                  "answerId": "reflects",
+                  "id": "y5sk-q1"
+                },
+                {
+                  "kind": "sequence_order",
+                  "objectiveCode": "P5.2C",
+                  "prompt": "Put these planets in order, nearest the Sun first.",
+                  "hint": "Mercury is first, and Earth is third.",
+                  "workedSolution": "Mercury, Venus, Earth, Mars, Jupiter.",
+                  "correctFeedback": "Correct order!",
+                  "items": [
+                    {
+                      "id": "jupiter",
+                      "label": "Jupiter"
+                    },
+                    {
+                      "id": "venus",
+                      "label": "Venus"
+                    },
+                    {
+                      "id": "mars",
+                      "label": "Mars"
+                    },
+                    {
+                      "id": "mercury",
+                      "label": "Mercury"
+                    },
+                    {
+                      "id": "earth",
+                      "label": "Earth"
+                    }
+                  ],
+                  "answerIds": ["mercury", "venus", "earth", "mars", "jupiter"],
+                  "id": "y5sk-q2"
+                },
+                {
+                  "kind": "matching",
+                  "objectiveCode": "P5.2B",
+                  "prompt": "Match each moon to the planet it orbits.",
+                  "hint": "Phobos and Deimos belong to the red planet.",
+                  "workedSolution": "The Moon orbits Earth, Phobos orbits Mars and Ganymede orbits Jupiter.",
+                  "correctFeedback": "All moons matched!",
+                  "left": [
+                    {
+                      "id": "moon",
+                      "label": "The Moon"
+                    },
+                    {
+                      "id": "phobos",
+                      "label": "Phobos"
+                    },
+                    {
+                      "id": "ganymede",
+                      "label": "Ganymede"
+                    }
+                  ],
+                  "right": [
+                    {
+                      "id": "jupiter",
+                      "label": "Jupiter"
+                    },
+                    {
+                      "id": "earth",
+                      "label": "Earth"
+                    },
+                    {
+                      "id": "mars",
+                      "label": "Mars"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "leftId": "moon",
+                      "rightId": "earth"
+                    },
+                    {
+                      "leftId": "phobos",
+                      "rightId": "mars"
+                    },
+                    {
+                      "leftId": "ganymede",
+                      "rightId": "jupiter"
+                    }
+                  ],
+                  "id": "y5sk-q3"
+                },
+                {
+                  "kind": "true_false",
+                  "objectiveCode": "P5.2B",
+                  "prompt": "True or false: we have night because the Sun goes out.",
+                  "hint": "Is the Sun still shining on the other side of Earth?",
+                  "workedSolution": "False. Earth spins, so our side turns away from the Sun.",
+                  "correctFeedback": "Correct: Earth’s spin causes night.",
+                  "answer": false,
+                  "id": "y5sk-q4"
+                },
+                {
+                  "kind": "multiple_choice",
+                  "objectiveCode": "P5.2B",
+                  "prompt": "A lamp is moved lower, closer to the ground. What happens to the shadow of a post?",
+                  "hint": "Think of your shadow early in the morning.",
+                  "workedSolution": "A lower light source makes a longer shadow.",
+                  "correctFeedback": "Yes, it gets longer.",
+                  "options": [
+                    {
+                      "id": "longer",
+                      "label": "It gets longer"
+                    },
+                    {
+                      "id": "shorter",
+                      "label": "It gets shorter",
+                      "feedback": "That happens when the lamp is raised."
+                    },
+                    {
+                      "id": "same",
+                      "label": "It stays the same",
+                      "feedback": "The angle of the light changes the shadow."
+                    }
+                  ],
+                  "answerId": "longer",
+                  "id": "y5sk-q5"
+                },
+                {
+                  "kind": "fill_blank",
+                  "objectiveCode": "P5.2B",
+                  "prompt": "Earth takes about ____ hours to spin once on its axis.",
+                  "hint": "One spin gives one day and one night.",
+                  "workedSolution": "Earth spins once in about 24 hours.",
+                  "correctFeedback": "Yes, about 24 hours.",
+                  "acceptedAnswers": ["24", "twenty-four", "twenty four"],
+                  "comparison": "case_insensitive_text",
+                  "id": "y5sk-q6"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "y5sk-q1",
+            "y5sk-q2",
+            "y5sk-q3",
+            "y5sk-q4",
+            "y5sk-q5",
+            "y5sk-q6"
+          ]
         }
       ]
     }

@@ -536,6 +536,26 @@
         "angle",
         "clouds"
       ]
+    },
+    {
+      "lesson": "y5-skykeepers",
+      "id": "y5sk-q1",
+      "answer": "reflects",
+      "options": [
+        "reflects",
+        "own",
+        "earth"
+      ]
+    },
+    {
+      "lesson": "y5-skykeepers",
+      "id": "y5sk-q5",
+      "answer": "longer",
+      "options": [
+        "longer",
+        "shorter",
+        "same"
+      ]
     }
   ]
 }

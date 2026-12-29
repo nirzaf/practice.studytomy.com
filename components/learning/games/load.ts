@@ -129,6 +129,11 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('@/lib/games/mixture-mission').then((m) => m.mixtureMission),
       import('./scenes/mixture-mission'),
     ),
+  skykeepers: () =>
+    with3D(
+      import('@/lib/games/skykeepers').then((m) => m.skykeepers),
+      import('./scenes/skykeepers'),
+    ),
 };
 
 const loaded = new Map<GameId, Promise<LoadedGame>>();
