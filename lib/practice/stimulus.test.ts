@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import { test } from 'bun:test';
 import { getLesson } from '../curriculum/registry';
 import { generatedLessonSummaries } from '../curriculum/index.generated';
 import { ensureAllGenerators, generateQuestion } from './registry';

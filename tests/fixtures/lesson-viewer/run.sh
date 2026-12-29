@@ -21,7 +21,7 @@ A complete path has no gaps.
 00:00:12.000 --> 00:00:18.000
 Trace the line to its end.
 VTT
-node --input-type=module - "$fixture" <<'JS'
+bun run - "$fixture" <<'JS'
 import { readFileSync, writeFileSync } from 'node:fs';
 const subject = JSON.parse(readFileSync('tests/fixtures/learning-navigation/subject.json', 'utf8'));
 subject.id = 'viewer-fixture';
