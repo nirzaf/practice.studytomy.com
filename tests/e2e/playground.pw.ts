@@ -162,9 +162,10 @@ for (const width of [1280, 390]) {
       await nav.getByRole('link', { name, exact: true }).click();
       await expect(page).toHaveURL(url);
       await expect(page.locator('main h1').first()).toBeVisible();
-      await expect(
-        nav.getByRole('link', { name, exact: true }),
-      ).toHaveAttribute('aria-current', 'page');
+      // On a phone the closed menu hides its links, so look them up by their markup.
+      await expect(page.locator('#play-nav a[aria-current="page"]')).toHaveText(
+        name,
+      );
     }
     for (const [name, id] of [
       ['Subjects', 'subjects'],
