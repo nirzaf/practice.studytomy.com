@@ -11,12 +11,13 @@ CREATE TABLE profiles (
 );
 CREATE TABLE records (
   owner text REFERENCES profiles ON DELETE CASCADE,
+  device uuid NOT NULL,
   kind text NOT NULL CHECK (kind IN ('lesson','objective','attempt','practice','assessment',
     'preferences','library','check','mastery','continuation')),
   id text NOT NULL CHECK (length(id) BETWEEN 1 AND 256),
   data jsonb NOT NULL CHECK (jsonb_typeof(data) = 'object'),
   updated_at timestamptz NOT NULL DEFAULT now(),
-  PRIMARY KEY (owner, kind, id)
+  PRIMARY KEY (owner, device, kind, id)
 );
 ALTER TABLE profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE records ENABLE ROW LEVEL SECURITY;

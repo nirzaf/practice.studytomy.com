@@ -3,14 +3,6 @@ practice.studytomy.com {
     encode zstd gzip
     header X-Studytomy-Service practice-vps
     header X-Content-Type-Options nosniff
-    handle /api/records {
-        request_body {
-            max_size 4194304
-        }
-        reverse_proxy practice-records-api:8080 {
-            header_up X-Practice-Client {remote_host}
-        }
-    }
     request_body /api/tts {
         max_size 2048
     }

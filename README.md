@@ -75,17 +75,26 @@ The automated release never replaces them.
 
 ## Practice records
 
-On the VPS, **My progress → Enable online saving** creates a browser profile.
-The browser continues to support local use. PostgreSQL stores the current
-projection of lessons, attempts, objectives, sessions, assessments, preferences,
-library activity, checks, continuation and mastery. DuckDB computes the online
-summary in memory from the current profile's measures. The server never needs
-learner names, answer text, question prompts or an account password.
+Guests can practise locally. **My progress → Sign in with Studytomy LMS**
+returns the learner to Practice. **Enable online saving** requires a valid
+LMS login and permission to include existing progress on this browser.
+The browser calls `https://lms.studytomy.com/api/practice/records` with
+credentials. Install `records/lms.caddy` inside the existing LMS site block.
+Only the access cookie is forwarded to the records service, which checks
+the portal's internal `/api/v1/auth/me` on every request. The Practice site
+does not receive either LMS token. An expired login requires signing in again.
 
-This is an optional reporting copy. Keep JSON exports for recovery. Deleting
-the browser cookie loses access to the profile. Use **Turn off and delete
-online records** first to remove the online copy. Activity resets propagate
-when the next save succeeds.
+PostgreSQL stores the current projection of lessons, attempts, objectives,
+sessions, assessments, preferences, library activity, checks, continuation
+and mastery. Row policies isolate accounts. Writes replace only this browser's
+records. DuckDB computes the account summary in memory using the most
+recent row for each kind and ID across browsers. Typed answers, drafts and
+question text stay local. Use separate browser profiles for shared devices.
+
+Keep JSON exports for recovery. The online summary does not restore local
+sessions. **Pause on this browser** preserves the online copy. **Delete all
+online Practice records** removes the account's records across devices and
+requires re-enabling saving. Local records remain in the browser.
 
 The isolated Compose project lives at `/opt/studytomy-practice/records`.
 Database files use the `practice-records_data` volume. PostgreSQL has no

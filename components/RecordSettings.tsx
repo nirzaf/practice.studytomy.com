@@ -14,7 +14,10 @@ type Summary = {
 };
 type Status = {
   enabled: boolean;
+  account?: string;
+  revision?: number;
   summary?: Summary;
+  signedOut?: boolean;
   error?: boolean;
   busy?: boolean;
 };
@@ -23,54 +26,82 @@ function show(next: Status) {
   status = next;
   window.dispatchEvent(new Event(update));
 }
-async function request(method: string, body?: unknown) {
-  const response = await fetch('/api/records', {
-    method,
-    headers: { 'X-Practice': '1', 'Content-Type': 'application/json' },
-    body: body === undefined ? undefined : JSON.stringify(body),
-    cache: 'no-store',
-    signal: AbortSignal.timeout(15000),
-  });
-  if (response.status === 404) return { enabled: false, revision: 0 };
+
+async function request(
+  method: string,
+  account?: string,
+  body?: unknown,
+): Promise<Status> {
+  const deviceKey = 'studytomy.records.device';
+  let device = localStorage.getItem(deviceKey);
+  if (!device) {
+    device = crypto.randomUUID();
+    localStorage.setItem(deviceKey, device);
+  }
+  const response = await fetch(
+    'https://lms.studytomy.com/api/practice/records',
+    {
+      method,
+      credentials: 'include',
+      redirect: 'error',
+      headers: {
+        'X-Practice': device,
+        ...(account ? { 'X-Practice-Account': account } : {}),
+        ...(body ? { 'Content-Type': 'application/json' } : {}),
+      },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      cache: 'no-store',
+      signal: AbortSignal.timeout(15000),
+    },
+  );
+  if (response.status === 401) return { enabled: false, signedOut: true };
   if (!response.ok) throw new Error('Records unavailable');
-  return (await response.json()) as Status & { revision: number };
+  return (await response.json()) as Status;
 }
 
 let pending = Promise.resolve();
 function run(action: 'enable' | 'save' | 'delete' | 'read') {
+  const confirmedAccount = status.account;
   async function execute() {
     try {
-      const active = localStorage.getItem(key) === 'yes';
+      const active = localStorage.getItem(key);
       if (action === 'save' && !active) return;
-      show({ ...status, busy: true });
+      if (action !== 'save') show({ ...status, busy: true });
+      const current = await request('GET');
+      if (!current.account) {
+        show(current);
+        return;
+      }
+      if (active && (active !== current.account || !current.enabled))
+        localStorage.removeItem(key);
+      if (
+        action === 'read' ||
+        (action === 'save' && (!current.enabled || active !== current.account))
+      ) {
+        show({
+          ...current,
+          enabled: current.enabled && active === current.account,
+        });
+        return;
+      }
+      if (action !== 'save' && confirmedAccount !== current.account) {
+        show({ ...current, enabled: false });
+        return;
+      }
       if (action === 'delete') {
         localStorage.removeItem(key);
-        await request('DELETE');
-        show({ enabled: false });
+        show(await request('DELETE', current.account));
         return;
       }
-      const current = await request(action === 'enable' ? 'POST' : 'GET');
-      if (!current.enabled) {
-        localStorage.removeItem(key);
-        show({ enabled: false, error: action === 'save' });
-        return;
-      }
-      if (action === 'read') {
-        show({ ...current, error: !active });
-        return;
-      }
-      if (action === 'enable') {
-        show({ ...current, busy: true });
-        localStorage.setItem(key, 'yes');
-      }
-      const saved = await request('PUT', {
+      const saved = await request('PUT', current.account, {
         revision: current.revision,
         rows: collectRecords(localStorage),
+        enable: action === 'enable',
       });
-      if (!saved.enabled) throw new Error('Cookie unavailable');
+      if (saved.enabled) localStorage.setItem(key, current.account);
       show(saved);
     } catch {
-      show({ ...status, busy: false, error: true });
+      show({ enabled: false, error: true });
     }
   }
   pending = pending
@@ -78,7 +109,7 @@ function run(action: 'enable' | 'save' | 'delete' | 'read') {
       if (navigator.locks) await navigator.locks.request(key, execute);
       else await execute();
     })
-    .catch(() => show({ ...status, busy: false, error: true }));
+    .catch(() => show({ enabled: false, error: true }));
   return pending;
 }
 
@@ -125,8 +156,15 @@ export function RecordSettings() {
     if (!import.meta.env.VITE_PRACTICE_RECORDS) return;
     const listener = () => setCurrent(status);
     window.addEventListener(update, listener);
+    function refresh() {
+      void run('read');
+    }
+    window.addEventListener('focus', refresh);
     void run('read');
-    return () => window.removeEventListener(update, listener);
+    return () => {
+      window.removeEventListener(update, listener);
+      window.removeEventListener('focus', refresh);
+    };
   }, []);
   if (!import.meta.env.VITE_PRACTICE_RECORDS) return null;
   const s = current.summary;
@@ -134,38 +172,71 @@ export function RecordSettings() {
     <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
       <h2 className="font-display text-lg font-bold">Save progress online</h2>
       <p className="text-sm text-slate-600">
-        With permission, this browser sends existing and new lesson activity,
-        scores, attempts, mastery and preferences to Studytomy. Typed answers
-        and drafts stay here. The online summary uses a browser cookie and
-        cannot restore your work on another device.
+        Practice works without an account. When you enable saving, existing and
+        new lesson activity, scores, attempts, mastery and preferences from this
+        browser are added to your signed-in LMS account. Only enable this on
+        your own browser. Typed answers and drafts stay here.
       </p>
       <div role="status" className="text-sm font-medium text-slate-800">
-        {current.error ? (
-          'Online saving is unavailable. Check your connection and cookies, then retry.'
-        ) : current.busy ? (
-          'Checking saved progress…'
-        ) : current.enabled && s ? (
-          <p>
-            Saved online · {s.correct} correct out of {s.attempts} maths
-            attempts · {s.mastered} objectives mastered · {s.assessments}{' '}
-            assessments submitted · {s.completed} library lessons completed
+        {current.error
+          ? 'Could not reach the LMS. Your local progress is still available.'
+          : current.busy
+            ? 'Checking your LMS session�'
+            : current.signedOut
+              ? 'Sign in to your LMS account to save online.'
+              : current.enabled
+                ? 'Online saving is on for this browser.'
+                : 'Online saving is off for this browser.'}
+        {s && (
+          <p className="mt-2">
+            LMS summary � {s.correct} correct out of {s.attempts} maths attempts
+            � {s.mastered} objectives mastered � {s.assessments} assessments
+            submitted � {s.completed} library lessons completed
           </p>
-        ) : (
-          'Progress stays in this browser.'
         )}
       </div>
       <div className="flex flex-wrap gap-3">
-        {(!current.enabled || current.error) && (
+        {current.signedOut && (
+          <a
+            className="rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white"
+            href="https://lms.studytomy.com/login?next=%2Fpractice-return"
+          >
+            Sign in with Studytomy LMS
+          </a>
+        )}
+        {current.error && (
+          <button
+            type="button"
+            className="px-4 py-3 font-semibold"
+            onClick={() => void run('read')}
+          >
+            Retry LMS connection
+          </button>
+        )}
+        {current.account && !current.enabled && (
           <button
             type="button"
             disabled={current.busy}
             className="rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white"
             onClick={() => void run('enable')}
           >
-            {current.error ? 'Retry online saving' : 'Enable online saving'}
+            Enable online saving
           </button>
         )}
         {current.enabled && (
+          <button
+            type="button"
+            disabled={current.busy}
+            className="rounded-xl border px-4 py-3 text-sm font-semibold"
+            onClick={() => {
+              localStorage.removeItem(key);
+              void run('read');
+            }}
+          >
+            Pause on this browser
+          </button>
+        )}
+        {current.account && s && (
           <button
             type="button"
             disabled={current.busy}
@@ -179,8 +250,8 @@ export function RecordSettings() {
             }}
           >
             {confirm
-              ? 'Confirm deletion of online records'
-              : 'Turn off and delete online records'}
+              ? 'Confirm deletion across all devices'
+              : 'Delete all online Practice records'}
           </button>
         )}
         {confirm && (

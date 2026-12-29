@@ -1,10 +1,10 @@
-"""Browser-scoped progress records. No learner identity or answer text."""
+"""LMS account-scoped progress records. No learner identity or answer text."""
 from collections import OrderedDict
 from hashlib import sha256
 import json
 from pathlib import Path
 import re
-import secrets
+from http.client import HTTPConnection
 import time
 
 import duckdb
@@ -14,7 +14,7 @@ from psycopg.types.json import Jsonb
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 4 * 1024**2
-COOKIE = "__Host-practice-records"
+LMS = "lms.studytomy.com"
 ORIGIN = "https://practice.studytomy.com"
 PASSWORD = Path("/run/secrets/writer").read_text().strip()
 FIELDS = {
@@ -65,7 +65,7 @@ def summary(db):
     measures = db.execute("""
         SELECT coalesce(json_agg(json_build_object(
           'kind', kind, 'state', coalesce(data->>'state',data->>'status',data->>'outcome')
-        )), '[]')::text FROM records
+        )), '[]')::text FROM (SELECT DISTINCT ON (kind,id) kind,id,data FROM records ORDER BY kind,id,updated_at DESC) AS latest
     """).fetchone()[0]
     with duckdb.connect(config={"threads": 1, "memory_limit": "96MB",
                                 "enable_external_access": False}) as analytics:
@@ -82,32 +82,66 @@ def summary(db):
     return dict(zip(("attempts", "correct", "completed", "assessments", "mastered", "records"), counts))
 
 
+def lms_user():
+    # Only the LMS host receives this request. Validate the current session
+    # on the private network, ignoring bearer tokens and caller-supplied IDs.
+    token = request.cookies.get("LH_access", "")
+    if not re.fullmatch(r"[A-Za-z0-9_.-]{20,8192}", token):
+        abort(401)
+    connection = HTTPConnection("portal", 80, timeout=5)
+    try:
+        connection.request("GET", "/api/v1/auth/me", headers={
+            "Host": LMS, "Cookie": "LH_access=" + token,
+            "X-Forwarded-Proto": "https",
+        })
+        response = connection.getresponse()
+        if response.status in (401, 403):
+            abort(401)
+        if response.status != 200:
+            abort(503)
+        identity = json.loads(response.read(16384))
+    except (OSError, ValueError):
+        abort(503)
+    finally:
+        connection.close()
+    user = identity.get("user_uuid")
+    if not user or identity.get("is_api_token") is not False:
+        abort(401)
+    return user
+
+
 @app.after_request
 def private(response):
     response.headers["Cache-Control"] = "private, no-store"
+    response.headers["Vary"] = "Origin"
+    if request.headers.get("Origin") == ORIGIN:
+        response.headers["Access-Control-Allow-Origin"] = ORIGIN
+        response.headers["Access-Control-Allow-Credentials"] = "true"
+        response.headers["Access-Control-Allow-Headers"] = "Content-Type, X-Practice, X-Practice-Account"
+        response.headers["Access-Control-Allow-Methods"] = "GET, PUT, DELETE, OPTIONS"
+        response.headers["Access-Control-Max-Age"] = "600"
     return response
 
 
-@app.route("/api/records", methods=["GET", "POST", "PUT", "DELETE"])
+@app.route("/api/practice/records", methods=["GET", "PUT", "DELETE", "OPTIONS"])
 def records():
-    if request.headers.get("X-Practice") != "1" or (
-        request.method != "GET" and request.headers.get("Origin") != ORIGIN
-    ):
+    if request.host != LMS or request.headers.get("Origin") != ORIGIN:
         abort(403)
-    # Caddy replaces this header with its client address.
-    now = int(time.monotonic() / 60)
-    key = (request.headers.get("X-Practice-Client"), now)
+    if request.method == "OPTIONS":
+        return "", 204
+    device = request.headers.get("X-Practice", "")
+    if not re.fullmatch("[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}", device):
+        abort(400)
+    owner = sha256(("practice:" + lms_user()).encode()).hexdigest()
+    binding = sha256((owner + device).encode()).hexdigest()
+    if request.method != "GET" and request.headers.get("X-Practice-Account") != binding:
+        abort(403)
+    key = (owner, int(time.monotonic() / 60))
     rates[key] = rates.get(key, 0) + 1
-    if rates[key] > 150:
+    if rates[key] > 120:
         abort(429)
     if len(rates) > 4096:
         rates.popitem(last=False)
-    token = request.cookies.get(COOKIE, "")
-    if not re.fullmatch("[0-9a-f]{64}", token):
-        if request.method != "POST":
-            return jsonify(enabled=False), 404
-        token = secrets.token_hex(32)
-    owner = sha256(token.encode()).hexdigest()
     if request.method == "PUT":
         body = request.get_json()
         if not isinstance(body, dict) or type(body.get("revision")) is not int:
@@ -120,35 +154,37 @@ def records():
         db.execute("SELECT set_config('practice.owner', %s, true)", (owner,))
         if request.method == "DELETE":
             db.execute("DELETE FROM profiles WHERE owner=%s", (owner,))
-            result = jsonify(enabled=False)
-            result.delete_cookie(COOKIE, secure=True, httponly=True, samesite="Strict")
-            return result
-        if request.method == "POST":
+            return jsonify(enabled=False, account=binding)
+        if request.method == "PUT" and body.get("enable") is True:
             db.execute("INSERT INTO profiles(owner) VALUES (%s) ON CONFLICT DO NOTHING", (owner,))
         profile = db.execute("SELECT revision FROM profiles WHERE owner=%s FOR UPDATE",
                              (owner,)).fetchone()
         if not profile:
-            return jsonify(enabled=False), 404
+            if request.method != "GET":
+                abort(409)
+            return jsonify(enabled=False, account=binding, revision=0)
         revision = profile[0]
+        enabled = db.execute("SELECT EXISTS(SELECT FROM records WHERE device=%s)",
+                             (device,)).fetchone()[0]
         if request.method == "PUT":
+            if not enabled and body.get("enable") is not True:
+                abort(409)
             if body["revision"] != revision:
                 return jsonify(revision=revision), 409
             db.execute("""
                 WITH incoming AS (
                   SELECT * FROM jsonb_to_recordset(%s) AS r(kind text,id text,data jsonb)
                 ), removed AS (
-                  DELETE FROM records r WHERE r.owner=%s AND NOT EXISTS
+                  DELETE FROM records r WHERE r.owner=%s AND r.device=%s AND NOT EXISTS
                     (SELECT FROM incoming i WHERE (i.kind,i.id)=(r.kind,r.id))
                 )
-                INSERT INTO records(owner,kind,id,data)
-                  SELECT %s,kind,id,data FROM incoming
-                ON CONFLICT (owner,kind,id) DO UPDATE SET data=excluded.data,updated_at=now()
+                INSERT INTO records(owner,device,kind,id,data)
+                  SELECT %s,%s,kind,id,data FROM incoming
+                ON CONFLICT (owner,device,kind,id) DO UPDATE SET data=excluded.data,updated_at=now()
                 WHERE records.data IS DISTINCT FROM excluded.data
-            """, (Jsonb(rows), owner, owner))
+            """, (Jsonb(rows), owner, device, owner, device))
             revision += 1
+            enabled = bool(rows)
             db.execute("UPDATE profiles SET updated_at=now(),revision=%s WHERE owner=%s",
                        (revision, owner))
-        result = jsonify(enabled=True, revision=revision, summary=summary(db))
-        result.set_cookie(COOKIE, token, max_age=365*86400, secure=True,
-                          httponly=True, samesite="Strict")
-        return result
+        return jsonify(enabled=enabled, account=binding, revision=revision, summary=summary(db))
