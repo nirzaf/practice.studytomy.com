@@ -43,6 +43,7 @@ export function buildLlmsTxt(catalogue: LearningCatalogue): string {
   lines.push(
     '',
     '## Primary Learning Library (Year 4 & Year 5 Science and Maths)',
+    `- [Practice search](${SITE_ORIGIN}/): Search interactive questions, assessments and educational games. No sign-in required.`,
     `- [Learning Library Home](${SITE_ORIGIN}/learn): Browse Year 4 and Year 5 subjects and units.`,
   );
 

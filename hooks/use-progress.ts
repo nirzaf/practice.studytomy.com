@@ -1,5 +1,6 @@
 'use client';
 
+import { tab } from '@/lib/progress/tab';
 import { useCallback, useEffect, useState } from 'react';
 import type {
   AssessmentSession,
@@ -115,7 +116,7 @@ export function useProgress() {
     const res = importProgressJson(raw);
     if (res.ok) {
       try {
-        window.localStorage.setItem(EPOCH_KEY, res.state.resetEpoch);
+        tab.setItem(EPOCH_KEY, res.state.resetEpoch);
       } catch {
         // ignore
       }

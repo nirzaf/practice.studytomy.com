@@ -33,18 +33,27 @@ export function createPracticeSession(
   lesson: LessonDefinition,
   seed: number,
   mode: Exclude<LearningMode, 'assessment'>,
-  options: { sessionId?: string; nowIso?: string } = {},
+  options: {
+    sessionId?: string;
+    nowIso?: string;
+    count?: number;
+    mix?: LessonDefinition;
+  } = {},
 ): PracticeSession {
   const objectives = lesson.objectives;
   if (objectives.length === 0) {
     throw new RangeError(`Lesson ${lesson.id} has no objectives.`);
   }
   const questions: QuestionItem[] = [];
-  const totalQuestions = 12;
+  const totalQuestions = options.count ?? 12;
   const difficulty = difficultyForMode(mode);
 
   for (let i = 0; i < totalQuestions; i += 1) {
-    const obj = objectives[i % objectives.length];
+    const source = options.mix && i % 2 === 1 ? options.mix : lesson;
+    const obj =
+      source.objectives[
+        (options.mix ? Math.floor(i / 2) : i) % source.objectives.length
+      ];
     const cycle = Math.floor(i / objectives.length);
     const demand =
       difficulty === 'challenge'
@@ -53,7 +62,7 @@ export function createPracticeSession(
     const q = generateQuestion(obj.generatorId, {
       seed,
       index: i + 1,
-      contentVersion: lesson.contentVersion,
+      contentVersion: source.contentVersion,
       mode,
       difficulty,
       demand,

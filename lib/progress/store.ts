@@ -1,3 +1,4 @@
+import { tab } from '@/lib/progress/tab';
 import type {
   AssessmentSession,
   AttemptRecord,
@@ -48,7 +49,7 @@ export interface ProgressLoadResult {
 function getBrowserStorage(): StorageLike | null {
   if (typeof window === 'undefined') return null;
   try {
-    return window.localStorage;
+    return tab;
   } catch {
     return null;
   }
@@ -495,7 +496,7 @@ export function importProgressJson(
 
 /**
  * Tab-ownership lease for mutable practice/assessment sessions:
- * uses navigator.locks when available, or a localStorage lease with 15s expiry.
+ * uses navigator.locks when available, or a tab storage lease with 15s expiry.
  */
 export function acquireSessionLease(
   sessionId: string,

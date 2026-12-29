@@ -1,3 +1,5 @@
+import { PlayNav } from '@/components/PlayNav';
+import '../styles/play.css';
 import '@fontsource-variable/outfit';
 import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource/ibm-plex-mono/400.css';
@@ -14,6 +16,11 @@ import {
 
 import { organizationJsonLd, websiteJsonLd } from '@/lib/seo/jsonld';
 import { SITE_ORIGIN } from '@/lib/seo/metadata';
+import { useProfile } from '@/lib/progress/account';
+function ActivityOutlet() {
+  const p = useProfile();
+  return <Outlet key={p.enabled ? p.account : 'guest'} />;
+}
 import { RecordSync } from '@/components/RecordSettings';
 
 const pageTitle = 'Studytomy | Year 5 Maths & Primary Learning Library';
@@ -69,45 +76,12 @@ function RootDocument() {
           >
             Skip to main content
           </a>
-          <header className="study-header z-30 border-b border-white/15 lg:sticky lg:top-0">
-            <div className="mx-auto flex max-w-[1440px] flex-col gap-1 px-4 py-2 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
-              <Link
-                to="/learn"
-                className="inline-flex w-fit items-center gap-3 font-display text-xl font-bold tracking-tight"
-              >
-                <img
-                  src="/studytomy-logo.png"
-                  alt=""
-                  width={40}
-                  height={40}
-                  fetchPriority="high"
-                  className="size-10 shrink-0 rounded-lg bg-white object-contain"
-                />
-                Studytomy
-              </Link>
-              <nav
-                aria-label="Primary navigation"
-                className="study-navigation grid grid-cols-2 gap-1 text-sm font-semibold sm:flex sm:flex-wrap"
-              >
-                <Link to="/learn">Learning library</Link>
-                <Link to="/" activeOptions={{ exact: true }}>
-                  Maths curriculum
-                </Link>
-                <Link
-                  to="/assessment/$unitId"
-                  params={{ unitId: 'diagnostic' }}
-                >
-                  Assessments
-                </Link>
-                <Link to="/progress">My progress</Link>
-              </nav>
-            </div>
-          </header>
+          <PlayNav />
           <main
             id="main-content"
             className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 sm:py-7"
           >
-            <Outlet />
+            <ActivityOutlet />
           </main>
         </div>
         <RecordSync />

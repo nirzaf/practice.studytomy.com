@@ -1,3 +1,4 @@
+import { useProfile } from '@/lib/progress/account';
 import {
   createFileRoute,
   Link,
@@ -16,6 +17,11 @@ const registry = createCurriculumRegistry();
 
 export const Route = createFileRoute('/practice/$lessonId')({
   validateSearch: (search: Record<string, unknown>) => ({
+    ...(typeof search.round === 'string' ? { round: search.round } : {}),
+    ...(typeof search.mix === 'string' && isLessonId(search.mix)
+      ? { mix: search.mix }
+      : {}),
+    ...(typeof search.resume === 'string' ? { resume: search.resume } : {}),
     ...(typeof search.mode === 'string' ? { mode: search.mode } : {}),
   }),
   beforeLoad: ({ params, search }) => {
@@ -37,7 +43,12 @@ export const Route = createFileRoute('/practice/$lessonId')({
       throw notFound();
     }
   },
-  loader: async ({ params }) => {
+  loaderDeps: ({ search }) => ({
+    mix: search.mix,
+    round: search.round,
+    mode: parsePracticeSearch(search).mode,
+  }),
+  loader: async ({ params, deps }) => {
     if (!isLessonId(params.lessonId)) {
       throw notFound();
     }
@@ -45,8 +56,15 @@ export const Route = createFileRoute('/practice/$lessonId')({
     try {
       const lesson = await registry.getLesson(params.lessonId);
       await ensureUnitGenerators(lesson.unitId);
-      const initialSession = createPracticeSession(lesson, 101, 'guided');
-      return { lesson, summary, initialSession };
+      const mix = deps.mix ? await registry.getLesson(deps.mix) : undefined;
+      if (mix) await ensureUnitGenerators(mix.unitId);
+      const count =
+        deps.round === 'quick' ? 5 : deps.round === 'standard' || mix ? 10 : 12;
+      const initialSession = createPracticeSession(lesson, 101, deps.mode, {
+        count,
+        mix,
+      });
+      return { lesson, summary, initialSession, mix, count };
     } catch {
       return { lesson: null, summary, initialSession: undefined };
     }
@@ -72,7 +90,8 @@ export const Route = createFileRoute('/practice/$lessonId')({
 });
 
 function PracticeIdRoutePage() {
-  const { lesson, summary, initialSession } = Route.useLoaderData();
+  const profile = useProfile();
+  const { lesson, summary, initialSession, mix, count } = Route.useLoaderData();
   const search = Route.useSearch();
   const { mode } = parsePracticeSearch(search);
 
@@ -95,11 +114,32 @@ function PracticeIdRoutePage() {
     );
   }
 
+  const saved = profile.rows.find(
+    (r) =>
+      r.kind === 'practice' &&
+      r.id === search.resume &&
+      r.data.lessonId === lesson.id,
+  );
+  if (search.resume && !saved)
+    return (
+      <p className="play-panel">
+        Checking saved activity… <a href="/progress">Return to My progress</a>
+      </p>
+    );
+  const selected = saved ? parsePracticeSearch(saved.data).mode : mode;
   return (
     <PracticeLab
       lesson={lesson}
-      mode={mode}
-      initialSession={mode === 'guided' ? initialSession : undefined}
+      key={[lesson.id, selected, search.round, search.mix, search.resume].join(
+        ':',
+      )}
+      mode={selected}
+      mix={mix}
+      count={count}
+      round={search.round}
+      resume={saved}
+      initialSeed={Number(saved?.data.seed ?? 101)}
+      initialSession={saved ? undefined : initialSession}
     />
   );
 }

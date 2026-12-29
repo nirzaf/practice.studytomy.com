@@ -1,17 +1,32 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
-import { ExploreLibrary } from '@/components/ExploreLibrary';
+import { Playground } from '@/components/Playground';
 import { curriculumManifest } from '@/lib/curriculum/manifest';
 import { resolveLegacyHomeRedirect } from '@/lib/routes';
 import { itemListJsonLd } from '@/lib/seo/jsonld';
 import { seo } from '@/lib/seo/metadata';
 import { loadHomeTopics } from '@/src/server/home-topics.functions';
 
-const homeTitle = 'Year 5 Maths Learning Studio | Studytomy';
+const homeTitle = 'Free Maths and Science Practice & Games | Studytomy';
 const homeDescription =
-  'Explore 16 Year 5 Maths units, 48 interactive lessons, and practice across 8 primary strands on Studytomy.';
+  'Search Year 4 and 5 questions, practise maths, investigate science and play free educational games.';
 
 export const Route = createFileRoute('/')({
   validateSearch: (search: Record<string, unknown>) => ({
+    ...Object.fromEntries(
+      [
+        'q',
+        'subject',
+        'year',
+        'board',
+        'topic',
+        'type',
+        'format',
+        'difficulty',
+        'duration',
+      ].flatMap((k) =>
+        search[k] ? [[k, String(search[k]).slice(0, 100)]] : [],
+      ),
+    ),
     ...(typeof search.lesson === 'string' ? { lesson: search.lesson } : {}),
     ...(typeof search.scene === 'string' || typeof search.scene === 'number'
       ? { scene: String(search.scene) }
@@ -59,5 +74,7 @@ export const Route = createFileRoute('/')({
 
 function HomeRoutePage() {
   const { libraryTopics } = Route.useLoaderData();
-  return <ExploreLibrary libraryTopics={libraryTopics} />;
+  return (
+    <Playground libraryTopics={libraryTopics} initial={Route.useSearch()} />
+  );
 }

@@ -127,26 +127,13 @@ The automated release never replaces them.
 
 ## Practice records
 
-Guests can practise locally. **My progress → Sign in with Studytomy LMS**
-returns the learner to Practice. **Enable online saving** requires a valid
-LMS login and permission to include existing progress on this browser.
-The browser calls `https://lms.studytomy.com/api/practice/records` with
-credentials. Install `records/lms.caddy` inside the existing LMS site block.
-Only the access cookie is forwarded to the records service, which checks
-the portal's internal `/api/v1/auth/me` on every request. The Practice site
-does not receive either LMS token. An expired login requires signing in again.
+See the [release review](docs/practice-release.md) for verification, diagrams and outstanding checks.
 
-PostgreSQL stores the current projection of lessons, attempts, objectives,
-sessions, assessments, preferences, library activity, checks, continuation
-and mastery. Row policies isolate accounts. Writes replace only this browser's
-records. DuckDB computes the account summary in memory using the most
-recent row for each kind and ID across browsers. Typed answers, drafts and
-question text stay local. Use separate browser profiles for shared devices.
+Guests can practise without signing in. Recovery uses session storage with a rolling 30-minute expiry. Older browser records are imported only on request. A signed-in learner can choose to save a single result or enable future saves for this tab. Pausing clears the active recovery. Delete all online Practice records removes the account profile, history and rewards across devices. This does not sign out of the LMS.
 
-Keep JSON exports for recovery. The online summary does not restore local
-sessions. **Pause on this browser** preserves the online copy. **Delete all
-online Practice records** removes the account's records across devices and
-requires re-enabling saving. Local records remain in the browser.
+The Hostinger build calls `https://lms.studytomy.com/api/practice/records?v=2` with credentials. Keep `records/lms.caddy` inside the existing LMS site block. The service forwards only the access cookie to the internal portal identity endpoint. Practice never reads LMS tokens. PostgreSQL applies account policies. DuckDB summarises the most recent projections. The service also stores immutable attempts and verified daily awards. Free text and draft answers stay in the tab.
+
+Existing databases require a reviewed backup and the transactional `records/002_history.sql` migration as database owner before updating the API. Fresh Compose volumes apply both scripts automatically. Verify the API before shipping the client. Regenerate the daily answer key with `bun scripts/build-daily.ts` after changing eligible content. Validation checks for drift.
 
 The isolated Compose project lives at `/opt/studytomy-practice/records`.
 Database files use the `practice-records_data` volume. PostgreSQL has no
@@ -193,7 +180,7 @@ Keep the credential values in GitHub Secrets; never put them in the repository.
 - `/lesson/$lessonId`: animated 9-scene Maths lesson (`L01`–`L48`), with full screen and WebM export
 - `/practice/$lessonId`: Maths Practice Lab (`guided`, `independent`, `mastery`) with interactive models
 - `/assessment/$unitId`: Maths assessments (`U01`–`U16`, `diagnostic`, `term-1`, `term-2`, `term-3` and `year`)
-- `/progress`: mastery dashboard, JSON export and import, online saving and local reset
+- `/progress`: account dashboard, older browser import, signed-in tab backups, online saving and deletion
 - `/lessons/$slug`: redirects for older topic addresses
 
 ## Add or change a library lesson

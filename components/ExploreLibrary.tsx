@@ -137,7 +137,7 @@ export function ExploreLibrary({ libraryTopics = [] }: ExploreLibraryProps) {
       selectedScienceStrand === 'all'
         ? scienceTopics
         : scienceTopics.filter((t) => t.strand === selectedScienceStrand);
-    return matches.slice(0, 8);
+    return matches;
   }, [scienceTopics, selectedScienceStrand]);
 
   const totalObjectives = useMemo(
@@ -378,7 +378,7 @@ export function ExploreLibrary({ libraryTopics = [] }: ExploreLibraryProps) {
                 Science &amp; Learning Library Matches
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                {matchingLibraryTopics.slice(0, 12).map((topic) => (
+                {matchingLibraryTopics.map((topic) => (
                   <Link
                     key={`${topic.board}-${topic.id}-${topic.path}`}
                     to="/learn/$"

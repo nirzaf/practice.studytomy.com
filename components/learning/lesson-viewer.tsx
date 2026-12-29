@@ -61,6 +61,10 @@ export function LessonViewer({
     objectiveCodes: data.objectiveCodes,
   });
   const [selected, setMode] = useState<LessonMode>();
+  useEffect(() => {
+    if (location.hash === '#play') setMode('watch');
+    if (location.hash === '#practise') setMode('practise');
+  }, [path]);
   const mode = selected ?? progress.mode;
   const [visited, setVisited] = useState<ReadonlySet<LessonMode>>(
     () => new Set(['read']),

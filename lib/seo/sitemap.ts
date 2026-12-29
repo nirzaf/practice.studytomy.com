@@ -1,3 +1,5 @@
+import { describe } from '@/src/server/topics.server';
+import { activities, groups } from '@/lib/discover';
 import { curriculumManifest } from '@/lib/curriculum/manifest';
 import type { LearningCatalogue } from '@/lib/iprimary/catalogue';
 import { publicLibraryUrls } from '@/lib/iprimary/discovery';
@@ -25,7 +27,10 @@ export function allPublicIndexableUrls(catalogue: LearningCatalogue): string[] {
     url.startsWith('http') ? url : `${SITE_ORIGIN}${url}`,
   );
 
-  return [...new Set([...mathsUrls, ...learningLibraryUrls])];
+  const discovery = [...groups(activities(describe(catalogue))).keys()].map(
+    (path) => absoluteUrl(path),
+  );
+  return [...new Set([...mathsUrls, ...learningLibraryUrls, ...discovery])];
 }
 
 export function buildSiteSitemap(catalogue: LearningCatalogue): string {

@@ -9,6 +9,7 @@ services:
     secrets: [admin, writer]
     volumes:
       - data:/var/lib/postgresql
+      - ./002_history.sql:/docker-entrypoint-initdb.d/02.sql:ro
       - ./init.sql:/docker-entrypoint-initdb.d/01.sql:ro
     networks: [private]
     mem_limit: 1g

@@ -195,7 +195,7 @@ export function createCrossBoardMasteryStore(
     try {
       const storage = getStorage();
       const raw = storage?.getItem(MASTERY_STORAGE_KEY);
-      if (!raw) return memory;
+      if (!raw) return storage ? createEmptyMasteryState() : memory;
       memory = decodeMasteryState(JSON.parse(raw));
       return memory;
     } catch {

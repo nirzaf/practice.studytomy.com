@@ -1,8 +1,9 @@
+import { tab } from '@/lib/progress/tab';
 import type { GameId } from './ids';
 import type { GameDefinition } from './types';
 import { earnedBadges, sessionXp, skillStatus, type Session } from './engine';
 
-/** Kept on this device only. It never changes lesson completion. */
+/** Saved in the tab and optionally projected to the signed-in profile. It never changes lesson completion. */
 export interface GameSave {
   readonly schemaVersion: 1;
   readonly bestXp: number;
@@ -65,10 +66,7 @@ export function finishGame(
 
 export function loadSave(game: GameDefinition): GameSave {
   try {
-    return decodeSave(
-      JSON.parse(window.localStorage.getItem(key(game.id)) ?? 'null'),
-      game,
-    );
+    return decodeSave(JSON.parse(tab.getItem(key(game.id)) ?? 'null'), game);
   } catch {
     return emptySave;
   }
@@ -77,7 +75,8 @@ export function loadSave(game: GameDefinition): GameSave {
 /** Returns false when the browser will not store anything. */
 export function storeSave(id: GameId, save: GameSave): boolean {
   try {
-    window.localStorage.setItem(key(id), JSON.stringify(save));
+    tab.setItem(key(id), JSON.stringify(save));
+    window.dispatchEvent(new Event('studytomy-progress-write'));
     return true;
   } catch {
     return false;

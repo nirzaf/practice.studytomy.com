@@ -28,7 +28,7 @@ test.describe('Resilience & failure-mode behaviour', () => {
 
     await page.goto('/progress');
     await expect(
-      page.getByRole('heading', { name: /Mastery & Progress Dashboard/i }),
+      page.getByRole('heading', { name: /My progress/i }),
     ).toBeVisible();
 
     await page.goto('/lesson/L01');

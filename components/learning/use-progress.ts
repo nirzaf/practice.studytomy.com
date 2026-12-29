@@ -1,3 +1,4 @@
+import { tab } from '@/lib/progress/tab';
 import { useEffect, useSyncExternalStore } from 'react';
 import {
   createLocalLearningProgress,
@@ -11,12 +12,8 @@ import {
   MASTERY_STORAGE_KEY,
 } from '@/lib/progress/unified';
 
-export const learningProgress = createLocalLearningProgress(
-  () => window.localStorage,
-);
-export const crossBoardMastery = createCrossBoardMasteryStore(
-  () => window.localStorage,
-);
+export const learningProgress = createLocalLearningProgress(() => tab);
+export const crossBoardMastery = createCrossBoardMasteryStore(() => tab);
 
 const serverRevision = () => 0;
 const emptyMastery = createEmptyMasteryState();
@@ -119,7 +116,16 @@ export function useLessonProgress(
   ]);
   return {
     ready,
-    persistent: !ready || learningProgress.hasStorage(),
+    persistent:
+      !ready ||
+      (learningProgress.hasStorage() &&
+        (() => {
+          try {
+            return !!window.sessionStorage;
+          } catch {
+            return false;
+          }
+        })()),
     progress: progressFor(
       ready ? learningProgress.readLesson(lessonId) : undefined,
       key,

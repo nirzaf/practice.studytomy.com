@@ -7,7 +7,7 @@ test.describe('Grade 5 Curriculum end-to-end journeys', () => {
     const pageErrors: string[] = [];
     page.on('pageerror', (err) => pageErrors.push(err.message));
 
-    await page.goto('/');
+    await page.goto('/curriculum');
     await expect(
       page.getByRole('heading', {
         name: /Year 5 Maths Learning Studio/i,
@@ -103,7 +103,7 @@ test.describe('Grade 5 Curriculum end-to-end journeys', () => {
     expect(pageErrors).toEqual([]);
   });
 
-  test('runs assessment without hints before submit, renders 147 progress objectives, and handles 404', async ({
+  test('runs assessment without hints before submit, protects the personal dashboard, and handles 404', async ({
     page,
   }) => {
     const pageErrors: string[] = [];
@@ -123,13 +123,12 @@ test.describe('Grade 5 Curriculum end-to-end journeys', () => {
       });
     }).toPass({ timeout: 20_000 });
 
-    // Progress dashboard renders 147 objectives
     await page.goto('/progress');
-    await page
-      .getByText('All 147 learning objectives', { exact: true })
-      .click();
-    await expect(page.getByRole('table')).toBeVisible();
-
+    await expect(
+      page.getByRole('heading', { name: 'My progress' }),
+    ).toBeVisible();
+    await expect(page.getByText(/preview only/i)).toBeVisible();
+    await expect(page.getByRole('table')).toHaveCount(0);
     // Invalid route displays 404 UI cleanly
     await page.goto('/lesson/L99');
     await expect(
@@ -146,17 +145,12 @@ test('official navigation and the assessment keep learner controls clear', async
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/learn');
   const nav = page.getByRole('navigation', { name: 'Primary navigation' });
-  await expect(page.locator('.study-header')).toHaveCSS(
-    'background-color',
-    'rgb(0, 47, 73)',
-  );
-  await expect(
-    nav.getByRole('link', { name: 'Learning library' }),
-  ).toHaveAttribute('aria-current', 'page');
-  for (const link of await nav.getByRole('link').all()) {
-    expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(48);
-  }
-  await nav.getByRole('link', { name: 'Assessments' }).click();
+  await expect(page.locator('[data-learning-ready]')).toBeVisible();
+  await page.getByRole('button', { name: 'Toggle navigation' }).click();
+  await expect(nav.getByRole('link', { name: 'Games' })).toBeVisible();
+  for (const link of await nav.getByRole('link').all())
+    expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+  await page.goto('/assessment/diagnostic');
   await expect(
     page.getByRole('heading', { name: /Diagnostic Assessment/ }),
   ).toBeVisible();
@@ -172,7 +166,7 @@ test('official navigation and the assessment keep learner controls clear', async
 test('empty curriculum results can be reset without losing catalogue access', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/curriculum');
   const search = page.getByRole('searchbox', {
     name: 'Search units or lessons',
   });

@@ -1,5 +1,8 @@
 'use client';
 
+import { tally } from '@/lib/progress/insights';
+import type { SavedRow } from '@/lib/progress/account';
+import { Completion } from './Completion';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   CheckCircle2,
@@ -39,6 +42,10 @@ export interface PracticeLabProps {
   mode?: PracticeMode;
   initialSeed?: number;
   initialSession?: PracticeSession;
+  count?: number;
+  mix?: LessonDefinition;
+  round?: string;
+  resume?: SavedRow;
 }
 
 const MODE_LABELS: Readonly<Record<PracticeMode, string>> = {
@@ -51,10 +58,12 @@ function tryCreateSession(
   lesson: LessonDefinition,
   seed: number,
   mode: PracticeMode,
+  count: number,
+  mix?: LessonDefinition,
 ): { session: PracticeSession | null; error: string | null } {
   try {
     return {
-      session: createPracticeSession(lesson, seed, mode),
+      session: createPracticeSession(lesson, seed, mode, { count, mix }),
       error: null,
     };
   } catch (err) {
@@ -71,11 +80,16 @@ export function PracticeLab({
   mode: initialMode = 'guided',
   initialSeed = 101,
   initialSession,
+  count = 12,
+  mix,
+  round,
+  resume,
 }: PracticeLabProps) {
   const {
     hydrated,
     state: progressState,
     addAttempt,
+    setPreferences,
     savePracticeSession,
   } = useProgress();
 
@@ -89,7 +103,7 @@ export function PracticeLab({
     initialSession.lessonId === lesson.id &&
     initialSession.mode === initialMode
       ? { session: initialSession, error: null }
-      : tryCreateSession(lesson, initialSeed, initialMode),
+      : tryCreateSession(lesson, initialSeed, initialMode, count, mix),
   );
   const [lastFeedback, setLastFeedback] = useState<GradeResult | null>(null);
   const [isExploring, setIsExploring] = useState(false);
@@ -124,12 +138,15 @@ export function PracticeLab({
   );
 
   useEffect(() => {
-    void ensureUnitGenerators(lesson.unitId).then(() => {
+    void Promise.all([
+      ensureUnitGenerators(lesson.unitId),
+      mix && ensureUnitGenerators(mix.unitId),
+    ]).then(() => {
       setSessionState((prev) =>
-        prev.session ? prev : tryCreateSession(lesson, seed, mode),
+        prev.session ? prev : tryCreateSession(lesson, seed, mode, count, mix),
       );
     });
-  }, [lesson, seed, mode]);
+  }, [lesson, seed, mode, count, mix]);
 
   useEffect(() => {
     setMode(initialMode);
@@ -144,7 +161,14 @@ export function PracticeLab({
     setHydratedKey(key);
     const existing = progressState.practiceSessions.find(
       (s) =>
-        s.lessonId === lesson.id && s.mode === mode && s.state !== 'completed',
+        s.lessonId === lesson.id &&
+        s.mode === mode &&
+        s.questions.length === count &&
+        s.questions.some((q) => q.lessonId !== lesson.id) === !!mix &&
+        (!mix || s.questions.some((q) => q.lessonId === mix.id)) &&
+        (resume
+          ? s.id === resume.id
+          : s.state !== 'completed' || location.hash === '#results'),
     );
     const cur = sessionRef.current;
     const curDirty =
@@ -164,8 +188,31 @@ export function PracticeLab({
       }
       savePracticeSession(target);
     } else {
-      void ensureUnitGenerators(lesson.unitId).then(() => {
-        const created = tryCreateSession(lesson, seed, mode);
+      void Promise.all([
+        ensureUnitGenerators(lesson.unitId),
+        mix && ensureUnitGenerators(mix.unitId),
+      ]).then(() => {
+        const created = tryCreateSession(lesson, seed, mode, count, mix);
+        if (resume && created.session) {
+          const data = resume.data;
+          created.session = {
+            ...created.session,
+            id: resume.id,
+            currentIndex: Math.min(count - 1, Number(data.currentIndex ?? 0)),
+            startedAt: String(data.startedAt),
+            state: data.state === 'completed' ? 'completed' : 'answering',
+            attemptIds: Array.isArray(data.attemptIds) ? data.attemptIds : [],
+            revealedQuestionIds: Array.isArray(data.revealedQuestionIds)
+              ? data.revealedQuestionIds
+              : [],
+            exploredQuestionIds: Array.isArray(data.exploredQuestionIds)
+              ? data.exploredQuestionIds
+              : [],
+            submittedQuestionIds: Array.isArray(data.submittedQuestionIds)
+              ? data.submittedQuestionIds
+              : [],
+          };
+        }
         setSessionState(created);
         if (created.session) {
           savePracticeSession(created.session);
@@ -175,6 +222,9 @@ export function PracticeLab({
   }, [
     hydrated,
     hydratedKey,
+    count,
+    mix,
+    resume,
     lesson,
     mode,
     seed,
@@ -197,7 +247,7 @@ export function PracticeLab({
     setLastFeedback(null);
     setIsExploring(false);
     setHydratedKey(`${lesson.id}:${nextMode}`);
-    const created = tryCreateSession(lesson, nextSeed, nextMode);
+    const created = tryCreateSession(lesson, nextSeed, nextMode, count, mix);
     setSessionState(created);
     if (created.session && hydrated) {
       savePracticeSession(created.session);
@@ -237,6 +287,7 @@ export function PracticeLab({
     ? session.revealedQuestionIds.includes(currentQuestion.id)
     : false;
 
+  const score = tally(session, progressState.attempts);
   const handleSubmit = () => {
     if (!currentQuestion || isExploring) return;
     const res = submitPracticeAnswer(session, draft);
@@ -267,7 +318,10 @@ export function PracticeLab({
   const handleAdvance = () => {
     setLastFeedback(null);
     setIsExploring(false);
-    updateAndPersist(advancePracticeSession(session));
+    const next = advancePracticeSession(session);
+    updateAndPersist(next);
+    if (round === 'unlimited' && next.state === 'completed')
+      handleRestart(mode);
   };
 
   return (
@@ -317,6 +371,57 @@ export function PracticeLab({
         </div>
       </div>
 
+      <div className="play-actions">
+        <strong aria-live="polite">★ {score.xp} session XP</strong>
+        <a href={'/practice/' + lesson.id + '?mode=independent&round=quick'}>
+          Quick 5
+        </a>
+        <a href={'/practice/' + lesson.id + '?mode=independent&round=standard'}>
+          Standard 10
+        </a>
+        <a
+          href={'/practice/' + lesson.id + '?mode=independent&round=unlimited'}
+        >
+          Unlimited
+        </a>
+        <button
+          aria-pressed={progressState.preferences.soundEffects}
+          onClick={() =>
+            setPreferences({
+              soundEffects: !progressState.preferences.soundEffects,
+            })
+          }
+        >
+          Sound {progressState.preferences.soundEffects ? 'on' : 'off'}
+        </button>
+        <button
+          aria-pressed={progressState.preferences.reducedMotion === 'on'}
+          onClick={() =>
+            setPreferences({
+              reducedMotion:
+                progressState.preferences.reducedMotion === 'on'
+                  ? 'system'
+                  : 'on',
+            })
+          }
+        >
+          Reduce motion
+        </button>
+        <a href="/">Exit</a>
+        {score.attempted > 0 && session.state !== 'completed' && (
+          <button
+            onClick={() =>
+              updateAndPersist({
+                ...session,
+                state: 'completed',
+                completedAt: new Date().toISOString(),
+              })
+            }
+          >
+            Finish now
+          </button>
+        )}
+      </div>
       {session.state === 'completed' ? (
         <section
           aria-label="Practice session summary"
@@ -330,12 +435,59 @@ export function PracticeLab({
                 Practice Set Complete
               </h2>
               <p className="text-sm text-slate-600">
-                Finished {session.questions.length} questions in{' '}
-                {MODE_LABELS[mode]}.
+                Finished {score.attempted} questions in {MODE_LABELS[mode]}.
               </p>
             </div>
           </div>
 
+          <div className="play-panel">
+            <h3>
+              {score.solved} solved · {score.xp} session XP
+            </h3>
+            <p>
+              First try{' '}
+              {Math.round((100 * score.first) / Math.max(score.attempted, 1))}%
+              · {score.assisted} with help · {score.attempted - score.solved}{' '}
+              still to solve
+            </p>
+            <div className="play-actions">
+              {score.badges.map((b) => (
+                <strong key={String(b)}>✦ {b}</strong>
+              ))}
+            </div>
+            {session.questions
+              .filter((q) => session.submittedQuestionIds.includes(q.id))
+              .map((q) => (
+                <details key={q.id}>
+                  <summary>
+                    {score.mistakes.includes(q) ? 'Review · ' : ''}
+                    {q.prompt}
+                  </summary>
+                  {q.solution.map((step, i) => (
+                    <p key={i}>
+                      {step.text} {step.equation}
+                    </p>
+                  ))}
+                </details>
+              ))}
+            <div className="play-actions">
+              <button onClick={() => handleRestart()}>Practise again</button>
+              {score.mistakes.length > 0 && (
+                <button
+                  onClick={() => {
+                    const fresh = createPracticeSession(lesson, seed, mode);
+                    setLastFeedback(null);
+                    updateAndPersist({ ...fresh, questions: score.mistakes });
+                  }}
+                >
+                  Review mistakes
+                </button>
+              )}
+              <a href="/daily">Try another challenge</a>
+              <a href="/">Explore more topics</a>
+            </div>
+            <Completion id={session.id} title={lesson.title} />
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {lesson.objectives.map((obj) => {
               const objProg = progressState.objectives[obj.id];

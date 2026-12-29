@@ -2,6 +2,8 @@
 from collections import OrderedDict
 from hashlib import sha256
 import json
+import os
+from history import history, persist, valid
 from pathlib import Path
 import re
 from http.client import HTTPConnection
@@ -16,12 +18,13 @@ app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 4 * 1024**2
 LMS = "lms.studytomy.com"
 ORIGIN = "https://practice.studytomy.com"
-PASSWORD = Path("/run/secrets/writer").read_text().strip()
+PASSWORD = Path(os.getenv("PRACTICE_PASSWORD_FILE","/run/secrets/writer")).read_text().strip()
 FIELDS = {
     "lesson": "contentVersion lastBaseTimeMs visitedSceneIds completedGateIds lastVisitedAt",
     "objective": "status correct eligible lastAttemptAt evidenceAttemptIds",
-    "attempt": "sessionId recordedAt outcome earnedMarks hintsUsed solutionViewed firstSubmission exploredModel lessonId objectiveId questionId",
-    "practice": "lessonId mode state currentIndex attemptIds startedAt completedAt submittedQuestionIds revealedQuestionIds exploredQuestionIds",
+    "game":"bestXp finishes badges revise", "daily":"day choices", "bookmark":"active",
+    "attempt": "seed index mode difficulty demand contentVersion sessionId recordedAt outcome earnedMarks hintsUsed solutionViewed firstSubmission exploredModel lessonId objectiveId questionId",
+    "practice": "lessonIds count seed lessonId mode state currentIndex attemptIds startedAt completedAt submittedQuestionIds revealedQuestionIds exploredQuestionIds",
     "assessment": "assessmentId state currentIndex startedAt submittedAt earnedMarks",
     "preferences": "captions reducedMotion voiceEngine voice speed music soundEffects",
     "library": "contentVersion assessmentVersion state mode correctRequiredCheckIds audioMs videoMs",
@@ -45,6 +48,8 @@ def validate(rows):
                 or (kind, key) in seen or not isinstance(data, dict)
                 or not data or data.keys() - set(FIELDS[kind].split())):
             abort(400)
+        if not valid(kind,key,data):
+            abort(400)
         seen.add((kind, key))
         for value in data.values():
             values = value if isinstance(value, list) else [value]
@@ -61,7 +66,7 @@ def validate(rows):
 
 
 def summary(db):
-    # RLS limits the result to this browser. Only non-identifying measures enter DuckDB.
+    # RLS limits the result to this LMS account. Only non-identifying measures enter DuckDB.
     measures = db.execute("""
         SELECT coalesce(json_agg(json_build_object(
           'kind', kind, 'state', coalesce(data->>'state',data->>'status',data->>'outcome')
@@ -146,9 +151,11 @@ def records():
         body = request.get_json()
         if not isinstance(body, dict) or type(body.get("revision")) is not int:
             abort(400)
+        if body.keys()-{"enable","revision","rows"} or type(body.get("enable", False)) is not bool:
+            abort(400)
         rows = body.get("rows")
         validate(rows)
-    with psycopg.connect(host="postgres", dbname="practice", user="practice_writer",
+    with psycopg.connect(host=os.getenv("PRACTICE_DB_HOST","postgres"), dbname="practice", user="practice_writer",
                          password=PASSWORD, connect_timeout=4,
                          options="-c statement_timeout=8000 -c lock_timeout=3000") as db:
         db.execute("SELECT set_config('practice.owner', %s, true)", (owner,))
@@ -164,6 +171,7 @@ def records():
                 abort(409)
             return jsonify(enabled=False, account=binding, revision=0)
         revision = profile[0]
+        detailed=request.args.get("v")=="2"
         enabled = db.execute("SELECT EXISTS(SELECT FROM records WHERE device=%s)",
                              (device,)).fetchone()[0]
         if request.method == "PUT":
@@ -171,20 +179,18 @@ def records():
                 abort(409)
             if body["revision"] != revision:
                 return jsonify(revision=revision), 409
+            persist(db,owner,rows)
             db.execute("""
                 WITH incoming AS (
                   SELECT * FROM jsonb_to_recordset(%s) AS r(kind text,id text,data jsonb)
-                ), removed AS (
-                  DELETE FROM records r WHERE r.owner=%s AND r.device=%s AND NOT EXISTS
-                    (SELECT FROM incoming i WHERE (i.kind,i.id)=(r.kind,r.id))
                 )
                 INSERT INTO records(owner,device,kind,id,data)
                   SELECT %s,%s,kind,id,data FROM incoming
                 ON CONFLICT (owner,device,kind,id) DO UPDATE SET data=excluded.data,updated_at=now()
                 WHERE records.data IS DISTINCT FROM excluded.data
-            """, (Jsonb(rows), owner, device, owner, device))
+            """, (Jsonb(rows), owner, device))
             revision += 1
             enabled = bool(rows)
             db.execute("UPDATE profiles SET updated_at=now(),revision=%s WHERE owner=%s",
                        (revision, owner))
-        return jsonify(enabled=enabled, account=binding, revision=revision, summary=summary(db))
+        return jsonify(enabled=enabled, account=binding, revision=revision, summary=summary(db),**(history(db) if detailed else {}))

@@ -33,7 +33,7 @@ test('public search discovery works without running client JavaScript', async ({
     } else if (/^\/learn(?:\/|$)/.test(path)) {
       sawLibraryUrl = true;
     } else {
-      throw new Error(`Unexpected sitemap path: ${path}`);
+      expect(path).toMatch(/^\/discover\/[a-z0-9-]+$/);
     }
     expect(path).not.toMatch(/^\/(?:progress|practice|assessment|api)(?:\/|$)/);
     const page = await request.get(path);

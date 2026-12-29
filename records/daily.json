@@ -1,0 +1,521 @@
+{
+  "rewards": {
+    "independent": 10,
+    "guided": 5,
+    "retry": 5,
+    "complete": 20,
+    "perfect": 25,
+    "daily": 15,
+    "levels": [
+      "Curious Explorer",
+      "Knowledge Seeker",
+      "Problem Solver",
+      "Skill Builder",
+      "Challenge Champion",
+      "Learning Adventurer",
+      "Knowledge Master",
+      "Super Scholar"
+    ],
+    "step": 100
+  },
+  "questions": [
+    {
+      "lesson": "s4-cambridge-skeleton-muscles",
+      "id": "s4sk-q3",
+      "answer": "pull-only",
+      "options": [
+        "pull-only",
+        "spare"
+      ]
+    },
+    {
+      "lesson": "s4-cambridge-skeleton-muscles",
+      "id": "s4sk-q6",
+      "answer": "jaw",
+      "options": [
+        "jaw",
+        "rib"
+      ]
+    },
+    {
+      "lesson": "s4-cambridge-vertebrates-keys",
+      "id": "s4k-q3",
+      "answer": "newt",
+      "options": [
+        "newt",
+        "lizard"
+      ]
+    },
+    {
+      "lesson": "s4-cambridge-health-diseases-energy",
+      "id": "s4lp-q1",
+      "answer": "adult-dose",
+      "options": [
+        "adult-dose",
+        "share"
+      ]
+    },
+    {
+      "lesson": "s4-cambridge-health-diseases-energy",
+      "id": "s4lp-q2",
+      "answer": "prevent",
+      "options": [
+        "prevent",
+        "food"
+      ]
+    },
+    {
+      "lesson": "s4-cambridge-health-diseases-energy",
+      "id": "s4lp-q5",
+      "answer": "strong",
+      "options": [
+        "strong",
+        "no-water"
+      ]
+    },
+    {
+      "lesson": "s4-cambridge-ecosystems-food-webs",
+      "id": "s4ec-q3",
+      "answer": "insul",
+      "options": [
+        "insul",
+        "thin"
+      ]
+    },
+    {
+      "lesson": "s4-cambridge-particle-model-states",
+      "id": "s4pm-q2",
+      "answer": "vibrate",
+      "options": [
+        "vibrate",
+        "still"
+      ]
+    },
+    {
+      "lesson": "s4-cambridge-particle-model-states",
+      "id": "s4pm-q3",
+      "answer": "grains",
+      "options": [
+        "grains",
+        "melts"
+      ]
+    },
+    {
+      "lesson": "s4-cambridge-melting-chemical-changes",
+      "id": "s4cc-q3",
+      "answer": "slide",
+      "options": [
+        "slide",
+        "disappear"
+      ]
+    },
+    {
+      "lesson": "s4-cambridge-energy-transfer",
+      "id": "s4en-q1",
+      "answer": "conserved",
+      "options": [
+        "conserved",
+        "used-up"
+      ]
+    },
+    {
+      "lesson": "s4-cambridge-energy-transfer",
+      "id": "s4en-q2",
+      "answer": "sound-heat",
+      "options": [
+        "sound-heat",
+        "vanished"
+      ]
+    },
+    {
+      "lesson": "s4-cambridge-light-reflection",
+      "id": "s4lt-q4",
+      "answer": "straight-away",
+      "options": [
+        "straight-away",
+        "curvy"
+      ]
+    },
+    {
+      "lesson": "s4-cambridge-circuits-conductors",
+      "id": "s4el-q3",
+      "answer": "brighter",
+      "options": [
+        "brighter",
+        "same"
+      ]
+    },
+    {
+      "lesson": "s4-cambridge-circuits-conductors",
+      "id": "s4el-q5",
+      "answer": "break",
+      "options": [
+        "break",
+        "wrong-color"
+      ]
+    },
+    {
+      "lesson": "s4-cambridge-earth-layers-volcanoes",
+      "id": "s4elayer-q3",
+      "answer": "crust-move",
+      "options": [
+        "crust-move",
+        "wind"
+      ]
+    },
+    {
+      "lesson": "s4-cambridge-earth-layers-volcanoes",
+      "id": "s4elayer-q4",
+      "answer": "breaks",
+      "options": [
+        "breaks",
+        "poles"
+      ]
+    },
+    {
+      "lesson": "s4-cambridge-earth-in-space",
+      "id": "s4es-q3",
+      "answer": "away",
+      "options": [
+        "away",
+        "moon-blocks"
+      ]
+    },
+    {
+      "lesson": "y4-compare-fractions",
+      "id": "find-longer",
+      "answer": "five-sixths",
+      "options": [
+        "four-sixths",
+        "five-sixths",
+        "same-length"
+      ]
+    },
+    {
+      "lesson": "y4-edexcel-variation-keys",
+      "id": "y4v-q2",
+      "answer": "ferns-moss",
+      "options": [
+        "ferns-moss",
+        "grass-fern",
+        "oak-rose"
+      ]
+    },
+    {
+      "lesson": "y4-edexcel-variation-keys",
+      "id": "y4v-q3",
+      "answer": "feathers",
+      "options": [
+        "feathers",
+        "pretty",
+        "fast"
+      ]
+    },
+    {
+      "lesson": "y4-edexcel-skeleton-muscles",
+      "id": "y4s-q2",
+      "answer": "biceps-c",
+      "options": [
+        "biceps-c",
+        "both-c",
+        "triceps-c"
+      ]
+    },
+    {
+      "lesson": "y4-edexcel-skeleton-muscles",
+      "id": "y4s-q6",
+      "answer": "diet-ex",
+      "options": [
+        "diet-ex",
+        "rest-only",
+        "sugar-only"
+      ]
+    },
+    {
+      "lesson": "y4-edexcel-growing-plants",
+      "id": "y4p-q5",
+      "answer": "minerals",
+      "options": [
+        "minerals",
+        "light"
+      ]
+    },
+    {
+      "lesson": "y4-edexcel-food-chains-habitats",
+      "id": "y4f-q4",
+      "answer": "energy",
+      "options": [
+        "energy",
+        "size"
+      ]
+    },
+    {
+      "lesson": "y4-water-states",
+      "id": "identify-melting",
+      "answer": "melting",
+      "options": [
+        "freezing",
+        "melting",
+        "condensation"
+      ]
+    },
+    {
+      "lesson": "y4-edexcel-solids-liquids-gases",
+      "id": "y4slg-q4",
+      "answer": "spaces",
+      "options": [
+        "spaces",
+        "heavier"
+      ]
+    },
+    {
+      "lesson": "y4-edexcel-electricity-circuits",
+      "id": "y4e-q3",
+      "answer": "dimmer",
+      "options": [
+        "dimmer",
+        "brighter",
+        "first-only"
+      ]
+    },
+    {
+      "lesson": "y4-edexcel-electricity-circuits",
+      "id": "y4e-q4",
+      "answer": "fan",
+      "options": [
+        "fan",
+        "kettle",
+        "torch"
+      ]
+    },
+    {
+      "lesson": "y4-edexcel-sound-vibrations",
+      "id": "y4snd-q2",
+      "answer": "louder",
+      "options": [
+        "louder",
+        "higher"
+      ]
+    },
+    {
+      "lesson": "s5-cambridge-flowers-life-cycle",
+      "id": "s5fl-q4",
+      "answer": "connect",
+      "options": [
+        "connect",
+        "pollen"
+      ]
+    },
+    {
+      "lesson": "s5-cambridge-digestion-balanced-diet",
+      "id": "s5dg-q4",
+      "answer": "transport",
+      "options": [
+        "transport",
+        "bone-only"
+      ]
+    },
+    {
+      "lesson": "s5-cambridge-adaptations-predator-prey",
+      "id": "s5ad-q3",
+      "answer": "shed",
+      "options": [
+        "shed",
+        "store-snow"
+      ]
+    },
+    {
+      "lesson": "s5-cambridge-gases-water-points",
+      "id": "s5gw-q3",
+      "answer": "has-mass",
+      "options": [
+        "has-mass",
+        "no-mass"
+      ]
+    },
+    {
+      "lesson": "s5-cambridge-gases-water-points",
+      "id": "s5gw-q5",
+      "answer": "surface-vs-all",
+      "options": [
+        "surface-vs-all",
+        "same"
+      ]
+    },
+    {
+      "lesson": "s5-cambridge-dissolving-separating",
+      "id": "s5ds-q2",
+      "answer": "mix",
+      "options": [
+        "mix",
+        "destroy"
+      ]
+    },
+    {
+      "lesson": "s5-cambridge-forces-diagrams",
+      "id": "s5fd-q3",
+      "answer": "both",
+      "options": [
+        "both",
+        "none"
+      ]
+    },
+    {
+      "lesson": "s5-cambridge-forces-diagrams",
+      "id": "s5fd-q5",
+      "answer": "steady",
+      "options": [
+        "steady",
+        "stops-instantly"
+      ]
+    },
+    {
+      "lesson": "s5-cambridge-sound-pitch-volume",
+      "id": "s5sn-q4",
+      "answer": "vacuum",
+      "options": [
+        "vacuum",
+        "cold"
+      ]
+    },
+    {
+      "lesson": "s5-cambridge-magnets-poles",
+      "id": "s5mg-q2",
+      "answer": "repel",
+      "options": [
+        "repel",
+        "attract-only"
+      ]
+    },
+    {
+      "lesson": "s5-cambridge-atmosphere-water-cycle",
+      "id": "s5aw-q3",
+      "answer": "nitrogen",
+      "options": [
+        "nitrogen",
+        "oxygen",
+        "co2"
+      ]
+    },
+    {
+      "lesson": "s5-cambridge-atmosphere-water-cycle",
+      "id": "s5aw-q5",
+      "answer": "turn-off",
+      "options": [
+        "turn-off",
+        "hose"
+      ]
+    },
+    {
+      "lesson": "s5-cambridge-orbit-seasons-satellites",
+      "id": "s5os-q2",
+      "answer": "tilt",
+      "options": [
+        "tilt",
+        "distance"
+      ]
+    },
+    {
+      "lesson": "s5-cambridge-orbit-seasons-satellites",
+      "id": "s5os-q5",
+      "answer": "ellipse",
+      "options": [
+        "ellipse",
+        "narrow"
+      ]
+    },
+    {
+      "lesson": "y5-measuring-angles",
+      "id": "read-the-matching-scale",
+      "answer": "acute",
+      "options": [
+        "obtuse",
+        "acute",
+        "right"
+      ]
+    },
+    {
+      "lesson": "y5-plant-adaptations",
+      "id": "spot-habitat",
+      "answer": "pond",
+      "options": [
+        "pond",
+        "stem",
+        "leaf"
+      ]
+    },
+    {
+      "lesson": "y5-edexcel-flower-reproduction",
+      "id": "y5fl-q4",
+      "answer": "compete",
+      "options": [
+        "compete",
+        "warmth"
+      ]
+    },
+    {
+      "lesson": "y5-edexcel-animal-human-lifecycles",
+      "id": "y5ah-q3",
+      "answer": "gills",
+      "options": [
+        "gills",
+        "dry-lungs"
+      ]
+    },
+    {
+      "lesson": "y5-edexcel-mixing-separating",
+      "id": "y5ms-q3",
+      "answer": "162",
+      "options": [
+        "162",
+        "150"
+      ]
+    },
+    {
+      "lesson": "y5-edexcel-reversible-irreversible",
+      "id": "y5rv-q3",
+      "answer": "new-sub",
+      "options": [
+        "new-sub",
+        "paint"
+      ]
+    },
+    {
+      "lesson": "y5-edexcel-reversible-irreversible",
+      "id": "y5rv-q4",
+      "answer": "evap",
+      "options": [
+        "evap",
+        "freeze-filter"
+      ]
+    },
+    {
+      "lesson": "y5-friction",
+      "id": "friction-direction",
+      "answer": "left",
+      "options": [
+        "right",
+        "left",
+        "up"
+      ]
+    },
+    {
+      "lesson": "y5-edexcel-forces-resistance-upthrust",
+      "id": "y5fo-q3",
+      "answer": "nm",
+      "options": [
+        "nm",
+        "ruler"
+      ]
+    },
+    {
+      "lesson": "y5-edexcel-earth-and-space",
+      "id": "y5sp-q3",
+      "answer": "angle",
+      "options": [
+        "angle",
+        "clouds"
+      ]
+    }
+  ]
+}

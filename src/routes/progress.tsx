@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { ProgressDashboard } from '@/components/ProgressDashboard';
+import { LearnerHome } from '@/components/LearnerHome';
+import { loadHomeTopics } from '@/src/server/home-topics.functions';
 import { seo } from '@/lib/seo/metadata';
 
 export const Route = createFileRoute('/progress')({
@@ -7,10 +8,13 @@ export const Route = createFileRoute('/progress')({
     seo({
       title: 'Mastery & Progress – Year 5 Maths | Studytomy',
       description:
-        'View your local Year 5 Maths and Science mastery progress on Studytomy.',
+        'Sign in to track your Year 5 Maths and Science mastery progress on Studytomy.',
       path: '/progress',
       noindex: true,
       nofollow: true,
     }),
-  component: ProgressDashboard,
+  loader: () => loadHomeTopics(),
+  component: function ProgressPage() {
+    return <LearnerHome topics={Route.useLoaderData()} />;
+  },
 });

@@ -55,7 +55,7 @@ export function collectRecords(storage: StorageLike): ProgressRow[] {
     });
   }
   for (const item of Object.values(state.objectives)) {
-    if (!item) continue;
+    if (!item || item.status === 'not-started') continue;
     const {
       objectiveId,
       status,
@@ -96,11 +96,19 @@ export function collectRecords(storage: StorageLike): ProgressRow[] {
       lessonId: question.lessonId,
       objectiveId: question.objectiveId,
       questionId: question.id,
+      seed: question.seed,
+      index: question.index,
+      mode: question.mode,
+      difficulty: question.difficulty,
+      demand: question.demand,
+      contentVersion: question.contentVersion,
     });
   }
   for (const {
     id,
     lessonId,
+    seed,
+    questions,
     mode,
     state: status,
     currentIndex,
@@ -113,6 +121,9 @@ export function collectRecords(storage: StorageLike): ProgressRow[] {
   } of state.practiceSessions) {
     add('practice', id, {
       lessonId,
+      seed,
+      count: questions.length,
+      lessonIds: questions.map((q) => q.lessonId),
       mode,
       state: status,
       currentIndex,
@@ -171,9 +182,13 @@ export function collectRecords(storage: StorageLike): ProgressRow[] {
   const latest = JSON.parse(storage.getItem(prefix + 'latest') ?? 'null');
   if (
     typeof latest?.path === 'string' &&
-    /^\/learn\/[a-z0-9/-]+$/i.test(latest.path)
+    /^(?:\/learn\/)?[a-z0-9/-]+$/i.test(latest.path)
   )
-    add('continuation', 'latest', { path: latest.path });
+    add('continuation', 'latest', {
+      path: latest.path.startsWith('/learn/')
+        ? latest.path
+        : '/learn/' + latest.path,
+    });
   for (let i = 0; i < storage.length; i++) {
     const key = storage.key(i);
     if (!key?.startsWith(prefix + 'lesson.')) continue;
@@ -210,5 +225,55 @@ export function collectRecords(storage: StorageLike): ProgressRow[] {
       });
     }
   }
+  for (let i = 0; i < storage.length; i++) {
+    const k = storage.key(i) ?? '';
+    if (k.startsWith('studytomy.games.v1.')) {
+      const { finishes, bestXp, badges, revise } = JSON.parse(
+        storage.getItem(k) ?? '{}',
+      );
+      add('game', k.slice('studytomy.games.v1.'.length), {
+        finishes,
+        bestXp,
+        badges,
+        revise,
+      });
+    }
+    if (k.startsWith('star:'))
+      add('bookmark', k.slice(5), { active: storage.getItem(k) === 'yes' });
+  }
   return rows;
+}
+
+export function restoreLibrary(rows: ProgressRow[], storage: StorageLike) {
+  const checks = new Map<string, Map<string, unknown>>();
+  for (const { kind, data } of rows) {
+    if (kind !== 'check') continue;
+    const id = String(data.lessonId);
+    if (!checks.has(id)) checks.set(id, new Map());
+    checks
+      .get(id)
+      ?.set(String(data.questionId), { wrong: data.wrong, last: data.last });
+  }
+  for (const { kind, id, data } of rows) {
+    if (kind === 'library') {
+      const key = 'studytomy.iprimary.progress.v1.lesson.' + id;
+      if (storage.getItem(key)) continue;
+      const item = decodeProgress(
+        {
+          ...data,
+          schemaVersion: 1,
+          lessonId: id,
+          position: { audioMs: data.audioMs },
+          checks: Object.fromEntries(checks.get(id) ?? []),
+        },
+        id,
+      );
+      if (item) storage.setItem(key, JSON.stringify(item));
+    }
+    if (kind === 'game') {
+      const key = 'studytomy.games.v1.' + id;
+      if (!storage.getItem(key))
+        storage.setItem(key, JSON.stringify({ ...data, schemaVersion: 1 }));
+    }
+  }
 }

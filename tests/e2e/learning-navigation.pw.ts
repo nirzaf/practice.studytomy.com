@@ -7,10 +7,7 @@ test('learn is discoverable, works with keyboard, and preserves Grade 5 Maths', 
   await page.goto('/');
   const main = page.getByRole('main');
   await expect(main.getByRole('heading', { level: 1 })).toBeVisible();
-  await page
-    .getByRole('navigation', { name: 'Primary navigation' })
-    .getByRole('link', { name: 'Learning library' })
-    .click();
+  await main.getByRole('link', { name: 'Learning library' }).click();
   await expect(
     main.getByRole('heading', { name: 'Learning library' }),
   ).toBeVisible();

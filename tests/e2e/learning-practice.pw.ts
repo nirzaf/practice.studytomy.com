@@ -150,9 +150,10 @@ test('video resumes at saved position without autoplay', async ({ page }) => {
   await expect
     .poll(() =>
       page.evaluate(() => {
-        const state = localStorage.getItem(
-          'studytomy.iprimary.progress.v1.lesson.viewer-recorded',
-        );
+        const state = new Map<string, string>(
+          JSON.parse(sessionStorage.getItem('practice.recovery.v3') ?? '{}')
+            .entries,
+        ).get('studytomy.iprimary.progress.v1.lesson.viewer-recorded');
         return state ? JSON.parse(state).position.videoMsByBlock.watch : null;
       }),
     )
@@ -178,7 +179,7 @@ test('storage denial leaves practice working with a visible warning', async ({
   page,
 }) => {
   await page.addInitScript(() =>
-    Object.defineProperty(window, 'localStorage', {
+    Object.defineProperty(window, 'sessionStorage', {
       get() {
         throw new DOMException('Denied', 'SecurityError');
       },

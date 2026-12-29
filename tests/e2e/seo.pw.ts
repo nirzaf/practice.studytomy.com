@@ -164,7 +164,9 @@ test('interactive navigation has descriptive links and clean single H1 in browse
   await page.goto('/');
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(
-    page.getByRole('heading', { name: /Year 5 Maths Learning Studio/i }),
+    page.getByRole('heading', {
+      name: /What would you like to practise today/i,
+    }),
   ).toBeVisible();
 
   await page.goto('/lesson/L01');
@@ -181,25 +183,30 @@ test('homepage search finds Science and Maths topics across boards cleanly', asy
   page,
 }) => {
   await page.goto('/');
-  const search = page.getByRole('searchbox', {
-    name: 'Search units or lessons',
+  const search = page.getByRole('combobox', {
+    name: 'Search topics, games and objectives',
   });
   await expect(search).toBeEnabled();
   await search.fill('electricity');
   await expect(
     page.getByRole('heading', {
-      name: /Science & Learning Library Matches/i,
+      name: /activities found/i,
     }),
   ).toBeVisible();
   const scienceMatch = page
-    .locator('a[href^="/learn/"]')
+    .locator('a[href^="/discover/"]')
     .filter({ hasText: /electricity|circuits/i })
     .first();
   await expect(scienceMatch).toBeVisible();
 
-  await page.getByRole('button', { name: 'Clear', exact: true }).click();
+  await page
+    .getByRole('button', { name: 'Clear search and filters', exact: true })
+    .click();
   await expect(search).toHaveValue('');
   await expect(
-    page.getByRole('link', { name: 'Whole numbers', exact: true }),
+    page.getByRole('link', {
+      name: 'Year 5 Maths Learning Studio',
+      exact: true,
+    }),
   ).toBeVisible();
 });

@@ -1,5 +1,6 @@
 'use client';
 
+import { Completion } from './Completion';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   CheckCircle2,
@@ -357,6 +358,7 @@ export function AssessmentPlayer({
         </section>
       )}
 
+      {isSubmitted && <Completion id={session.id} title={spec.title} />}
       {!isSubmitted && currentQuestion && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-8 rounded-2xl border border-slate-200 bg-white p-6 space-y-5 shadow-xs">

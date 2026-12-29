@@ -3,5 +3,5 @@ WORKDIR /service
 ENV PYTHONDONTWRITEBYTECODE=1 HOME=/tmp
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-COPY app.py test_records.py ./
+COPY app.py history.py daily.json test_records.py ./
 CMD ["gunicorn", "--bind=0.0.0.0:8080", "--no-control-socket", "--workers=2", "--timeout=30", "app:app"]

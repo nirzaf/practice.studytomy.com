@@ -51,3 +51,43 @@ class RecordTests(unittest.TestCase):
                 login.return_value = user
                 self.assertEqual(client.delete(path, **kw).status_code, 200)
                 self.assertFalse(client.get(path, **kw).json["enabled"])
+
+    def test_history_replay_and_verified_daily_awards(self):
+        from datetime import datetime, timezone
+        from history import catalogue, points
+        now=datetime.now(timezone.utc)
+        start=int(now.timestamp())//86400*5 % len(catalogue)
+        day=now.date().isoformat()
+        choices=[catalogue[(start+i)%len(catalogue)]["answer"] for i in range(5)]
+        row=dict(kind="daily",id=day,data=dict(day=day,choices=choices))
+        attempt=dict(kind="attempt",id="a1",data={"outcome":"correct"})
+        path="/api/practice/records?v=2"
+        client=app.test_client()
+        headers={"Origin":ORIGIN,"X-Practice":str(uuid.uuid4())}
+        kw=dict(base_url="https://"+LMS,headers=headers)
+        with patch("app.lms_user",return_value="test_"+str(uuid.uuid4())):
+            headers["X-Practice-Account"]=client.get(path,**kw).json["account"]
+            def put(revision,rows,enable=False):
+                return client.put(path,json=dict(revision=revision,enable=enable,rows=rows),**kw)
+            try:
+                self.assertEqual(put(0,[dict(kind="daily",id=day,data=dict(day=day,choices=choices,xp=500))],True).status_code,400)
+                self.assertEqual(put(0,[dict(kind="game",id="test",data=dict(finishes="7",bestXp=8))],True).status_code,400)
+                first=put(0,[row,attempt],True).json
+                self.assertEqual(first["xp"],5*points["guided"]+points["daily"]+points["complete"])
+                self.assertNotIn("choices",str(first["rows"]))
+                replay=put(1,[row,attempt]).json
+                self.assertEqual(replay["xp"],first["xp"])
+                self.assertEqual(len(replay["rows"]),2)
+                self.assertEqual(put(2,[dict(kind="attempt",id="a1",data=dict(outcome="incorrect"))]).status_code,409)
+                self.assertEqual(put(2,[dict(kind="bookmark",id="game-test",data=dict(active=True))]).status_code,200)
+                headers["X-Practice"]=str(uuid.uuid4())
+                other=client.get(path,**kw).json
+                self.assertFalse(other["enabled"])
+                self.assertEqual(len(other["rows"]),3)
+                self.assertEqual(other["xp"],first["xp"])
+                headers["X-Practice-Account"]=other["account"]
+                self.assertEqual(client.delete(path,**kw).status_code,200)
+                self.assertEqual(put(3,[attempt]).status_code,409)
+                self.assertNotIn("rows",client.get(path,**kw).json)
+            finally:
+                client.delete(path,**kw)
