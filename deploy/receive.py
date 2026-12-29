@@ -56,7 +56,7 @@ def switch(release):
 def healthy(revision):
     for _ in range(15):
         for path, marker in [("/healthz", revision), ("/", "Studytomy"),
-                             ("/learn", "Learning Library")]:
+                             ("/games", "Science and maths games")]:
             result = subprocess.run(
                 ["curl", "-kfs", "--max-time", "5", "--resolve", f"{HOST}:443:127.0.0.1",
                  f"https://{HOST}{path}"], capture_output=True)
