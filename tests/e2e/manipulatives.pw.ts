@@ -483,30 +483,28 @@ test('every registered manipulative changes its mathematical SVG model in a real
         } else if (target.action === 'solid') {
           const view = controls.getByLabel('View');
           await view.selectOption('solid');
-          const solidFace = svgModel.locator('polygon').first();
-          if (await solidFace.count()) {
-            const faceBefore = await solidFace.getAttribute('points');
-            const faceBox = await solidFace.boundingBox();
-            if (!faceBox) throw new Error('Solid face is not visible.');
-            await page.mouse.move(
-              faceBox.x + faceBox.width / 2,
-              faceBox.y + faceBox.height / 2,
-            );
-            await page.mouse.down();
-            await page.mouse.move(
-              faceBox.x + faceBox.width / 2 + 54,
-              faceBox.y + faceBox.height / 2,
-              { steps: 5 },
-            );
-            await page.mouse.up();
-            await expect
-              .poll(() => solidFace.getAttribute('points'))
-              .not.toBe(faceBefore);
-          }
-          const rotate = page.getByRole('button', {
+          // A folding net also has polygons but does not accept rotation.
+          // Wait for the interactive solid, then bring its face into the viewport.
+          const rotate = svgModel.getByRole('button', {
             name: 'Rotate solid 15 degrees',
           });
-          if (await rotate.count()) await rotate.click();
+          await expect(rotate).toBeVisible();
+          const solidFace = rotate.locator('..').locator('polygon').first();
+          await solidFace.scrollIntoViewIfNeeded();
+          await expect(solidFace).toBeInViewport({ ratio: 0.9 });
+          const faceBefore = await solidFace.getAttribute('points');
+          const faceBox = await solidFace.boundingBox();
+          if (!faceBox) throw new Error('Solid face is not visible.');
+          const x = faceBox.x + faceBox.width / 2;
+          const y = faceBox.y + faceBox.height / 2;
+          await page.mouse.move(x, y);
+          await page.mouse.down();
+          await page.mouse.move(x + 54, y, { steps: 5 });
+          await page.mouse.up();
+          await expect
+            .poll(() => solidFace.getAttribute('points'))
+            .not.toBe(faceBefore);
+          await rotate.click();
           const height = controls.getByLabel('Height in cubes');
           const initialHeight = Number(await height.inputValue());
           if (initialHeight < Number(await height.getAttribute('max'))) {
