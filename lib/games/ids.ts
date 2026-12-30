@@ -34,5 +34,11 @@ export const GAME_IDS = [
   'shadow-archive',
   'lotus-bend',
   'glowstep-crew',
+  'lantern-arcade',
+  'windseed-park',
+  'courtyard-press',
+  'robot-games',
+  'floating-gallery',
+  'moon-dial',
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];

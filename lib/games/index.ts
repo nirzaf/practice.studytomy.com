@@ -34,6 +34,12 @@ import { ribbonLoom } from './ribbon-loom';
 import { shadowArchive } from './shadow-archive';
 import { lotusBend } from './lotus-bend';
 import { glowstepCrew } from './glowstep-crew';
+import { lanternArcade } from './lantern-arcade';
+import { windseedPark } from './windseed-park';
+import { courtyardPress } from './courtyard-press';
+import { robotGames } from './robot-games';
+import { floatingGallery } from './floating-gallery';
+import { moonDial } from './moon-dial';
 
 /** Every game, for tests and specifications. The app loads one at a time. */
 export const games: Readonly<Record<GameId, GameDefinition>> = {
@@ -71,4 +77,10 @@ export const games: Readonly<Record<GameId, GameDefinition>> = {
   'shadow-archive': shadowArchive,
   'lotus-bend': lotusBend,
   'glowstep-crew': glowstepCrew,
+  'lantern-arcade': lanternArcade,
+  'windseed-park': windseedPark,
+  'courtyard-press': courtyardPress,
+  'robot-games': robotGames,
+  'floating-gallery': floatingGallery,
+  'moon-dial': moonDial,
 };
