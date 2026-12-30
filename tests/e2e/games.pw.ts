@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { games } from '../../lib/games';
 import { levelById } from '../../lib/games/engine';
+import { successLine } from '../../lib/games/ending';
 import type { GameId } from '../../lib/games/ids';
 import type { GameDefinition, Level, Setup } from '../../lib/games/types';
 
@@ -138,6 +139,25 @@ const lessons: readonly (readonly [GameId, string, number])[] = [
     1280,
   ],
   ['moon-dial', 'lk-grade-8/science/moon-phases/lk8-moon-dial', 1440],
+  ['bitwing-cinema', 'lk-grade-9/maths/binary-numbers/lk9-bitwing-cinema', 320],
+  [
+    'rainwhale-atlas',
+    'lk-grade-9/maths/loci-and-constructions/lk9-rainwhale-atlas',
+    390,
+  ],
+  ['walking-grove', 'lk-grade-9/maths/sets/lk9-walking-grove', 768],
+  [
+    'paper-rainmakers',
+    'lk-grade-9/english/adverbials/lk9-paper-rainmakers',
+    1024,
+  ],
+  [
+    'vanishing-carriage',
+    'lk-grade-9/english/reported-speech/lk9-vanishing-carriage',
+    1280,
+  ],
+  ['clayback-parade', 'lk-grade-9/science/pressure/lk9-clayback-parade', 390],
+  ['glass-reef', 'lk-grade-9/science/reflection/lk9-glass-reef', 768],
   [
     'sugarwing-studio',
     'lk-grade-10/maths/perimeter/lk10-sugarwing-studio',
@@ -238,7 +258,9 @@ for (const [id, path, width] of lessons) {
       if (index > 0) await expect(heading).toBeFocused();
       await arrange(viewer, game, level, level.solution);
       await viewer.getByRole('button', { name: game.testLabel }).click();
-      await expect(viewer.getByText(level.success)).toBeVisible();
+      await expect(
+        viewer.getByText(successLine(game, level, level.solution)),
+      ).toBeVisible();
       if (index === 0 || index === 4) await accessible();
       await viewer
         .getByRole('button', { name: /^(Next level|Finish the mission)$/ })
@@ -252,7 +274,9 @@ for (const [id, path, width] of lessons) {
     await viewer.getByRole('button', { name: 'Try the bonus mission' }).click();
     await arrange(viewer, game, game.bonus, game.bonus.solution);
     await viewer.getByRole('button', { name: game.testLabel }).click();
-    await expect(viewer.getByText(game.bonus.success)).toBeVisible();
+    await expect(
+      viewer.getByText(successLine(game, game.bonus, game.bonus.solution)),
+    ).toBeVisible();
     await viewer.getByRole('button', { name: 'Finish the mission' }).click();
     await page.reload();
     await expect(
@@ -343,6 +367,39 @@ test('a game with a 3D model can switch views and falls back to the flat picture
   expect(errors).toEqual([]);
 });
 
+test('the other ending is a practice copy that leaves the results alone', async ({
+  page,
+}) => {
+  const game = games['bitwing-cinema'];
+  const ending = game.ending;
+  if (!ending) throw new Error('Bitwing Cinema offers a second ending');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const viewer = await open(
+    page,
+    'lk-grade-9/maths/binary-numbers/lk9-bitwing-cinema',
+  );
+  for (const level of game.levels) {
+    await arrange(viewer, game, level, level.solution);
+    await viewer.getByRole('button', { name: game.testLabel }).click();
+    await viewer
+      .getByRole('button', { name: /^(Next level|Finish the mission)$/ })
+      .click();
+  }
+  const finale = game.levels[game.levels.length - 1];
+  await expect(viewer.getByText('You earned 240 XP')).toBeVisible();
+  await expect(
+    viewer.getByText(successLine(game, finale, finale.solution)),
+  ).toBeVisible();
+  await viewer.getByRole('button', { name: ending.label }).click();
+  await expect(viewer.getByText(ending.invite)).toBeVisible();
+  await viewer.getByRole('button', { name: 'Show me' }).click();
+  await expect(viewer.getByText('Practice copy · not scored')).toBeVisible();
+  await viewer.getByRole('button', { name: game.testLabel }).click();
+  await expect(viewer.getByText('Good test. Let’s look closer.')).toBeVisible();
+  await viewer.getByRole('button', { name: 'Back to results' }).first().click();
+  await expect(viewer.getByText('You earned 240 XP')).toBeVisible();
+});
+
 test('Compare endings explores the other L8 reveal without changing XP or badges', async ({
   page,
 }) => {
@@ -356,7 +413,9 @@ test('Compare endings explores the other L8 reveal without changing XP or badges
   for (const level of game.levels) {
     await arrange(viewer, game, level, level.solution);
     await viewer.getByRole('button', { name: game.testLabel }).click();
-    await expect(viewer.getByText(level.success)).toBeVisible();
+    await expect(
+      viewer.getByText(successLine(game, level, level.solution)),
+    ).toBeVisible();
     await viewer
       .getByRole('button', { name: /^(Next level|Finish the mission)$/ })
       .click();

@@ -1,15 +1,5 @@
-import {
-  Suspense,
-  lazy,
-  use,
-  useEffect,
-  useId,
-  useMemo,
-  useReducer,
-  useRef,
-  useState,
-} from 'react';
-import { Award, Lightbulb, Minus, Plus, Volume2, VolumeX } from 'lucide-react';
+import { use, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import { Award, Lightbulb, Volume2, VolumeX } from 'lucide-react';
 import type { GameId } from '@/lib/games/ids';
 import {
   SUPPORT_AFTER,
@@ -24,25 +14,18 @@ import {
   type Session,
   type SkillStatus,
 } from '@/lib/games/engine';
+import { capturedEnding, successLine } from '@/lib/games/ending';
 import { finishGame, loadSave, storeSave } from '@/lib/games/save';
-import {
-  STAGE_NAMES,
-  type Control,
-  type Setup,
-  type Value,
-} from '@/lib/games/types';
+import { STAGE_NAMES, type Setup, type Value } from '@/lib/games/types';
 import { LearningButton, LearningCallout, LearningCard } from '../primitives';
 import { useLocalSpeech } from '../local-speech';
 import { GuidePicture } from './guides';
 import { loadGame, type LoadedGame } from './load';
 import { playNote, playTone } from './sound';
-import { canShow3D } from './can-show-3d';
+import { ControlInput, SceneFigure, use3DView } from './player-parts';
+import { EndingOffer, EndingPractice } from './ending-practice';
 import { useGuideTask } from '../../guide/guide-provider';
 import { audienceForGame } from '@/lib/guide/copy';
-
-const Stage3D = lazy(() =>
-  import('./stage-3d').then(({ Stage3D }) => ({ default: Stage3D })),
-);
 import './game.css';
 
 const statusLabels: Record<SkillStatus, string> = {
@@ -50,81 +33,6 @@ const statusLabels: Record<SkillStatus, string> = {
   growing: 'Growing: we will practise this again next time',
   secure: 'Secure: you did this by yourself more than once',
 };
-
-function ControlInput({
-  control,
-  value,
-  disabled,
-  onSet,
-}: {
-  control: Control;
-  value: Value;
-  disabled: boolean;
-  onSet: (value: Value) => void;
-}) {
-  const label = useId();
-  if (control.kind === 'choice')
-    return (
-      <div className="ls-game-control" role="group" aria-labelledby={label}>
-        <strong id={label}>{control.label}</strong>
-        <div className="ls-viewer-controls">
-          {control.options.map((option) => (
-            <LearningButton
-              key={option.value}
-              variant="secondary"
-              aria-pressed={value === option.value}
-              disabled={disabled}
-              onClick={() => onSet(option.value)}
-            >
-              {option.label}
-            </LearningButton>
-          ))}
-        </div>
-      </div>
-    );
-  const current = Number(value);
-  const move = (by: number) =>
-    onSet(Math.min(control.max, Math.max(control.min, current + by)));
-  return (
-    <div className="ls-game-control">
-      <label htmlFor={label}>
-        <strong>
-          {control.label}: {current}
-          {control.unit}
-        </strong>
-      </label>
-      <div className="ls-game-range">
-        <LearningButton
-          variant="secondary"
-          aria-label={`${control.label}: less`}
-          disabled={disabled || current <= control.min}
-          onClick={() => move(-control.step)}
-        >
-          <Minus size={20} aria-hidden="true" />
-        </LearningButton>
-        <input
-          id={label}
-          type="range"
-          min={control.min}
-          max={control.max}
-          step={control.step}
-          value={current}
-          aria-valuetext={`${current}${control.unit}`}
-          disabled={disabled}
-          onChange={(event) => onSet(Number(event.currentTarget.value))}
-        />
-        <LearningButton
-          variant="secondary"
-          aria-label={`${control.label}: more`}
-          disabled={disabled || current >= control.max}
-          onClick={() => move(control.step)}
-        >
-          <Plus size={20} aria-hidden="true" />
-        </LearningButton>
-      </div>
-    </div>
-  );
-}
 
 interface PlayerProps {
   /** False while another learning mode is on screen. */
@@ -140,39 +48,6 @@ export function GamePlayer({
   return (
     <LoadedPlayer game={game} Scene={Scene} model={model} active={active} />
   );
-}
-
-const VIEW_KEY = 'studytomy:game-view';
-
-/** Remembers whether the learner prefers the 3D view, where it is offered. */
-function use3DView(offered: boolean) {
-  const [state, setState] = useState<{
-    possible: boolean;
-    on: boolean;
-    problem: string | null;
-  }>({ possible: false, on: false, problem: null });
-  useEffect(() => {
-    if (!offered || !canShow3D()) return;
-    let on = false;
-    try {
-      on = localStorage.getItem(VIEW_KEY) === '3d';
-    } catch {
-      on = false;
-    }
-    // The browser is only known after the first render.
-    setState({ possible: true, on, problem: null });
-  }, [offered]);
-  const choose = (on: boolean) => {
-    try {
-      localStorage.setItem(VIEW_KEY, on ? '3d' : 'flat');
-    } catch {
-      // The choice still applies to this visit.
-    }
-    setState((now) => ({ ...now, on, problem: null }));
-  };
-  const fail = (problem: string) =>
-    setState((now) => ({ ...now, on: false, problem }));
-  return { ...state, choose, fail };
 }
 
 function LoadedPlayer({
@@ -201,13 +76,13 @@ function LoadedPlayer({
   const level = currentLevel(game, session);
   const finaleLevel = game.levels.find((item) => item.stage === 7);
   const view = use3DView(!!model);
-  const shape = useMemo(
-    () =>
-      model && level
-        ? model({ level, setup: session.setup, outcome: session.outcome })
-        : null,
-    [model, level, session.setup, session.outcome],
+  // The learner's own solved finale, for the unscored ending comparison at
+  // recap. It lives in memory for this run only.
+  const [ending, setEnding] = useState<Setup | null>(null);
+  const [comparing, setComparing] = useState<'offer' | 'open' | 'closed'>(
+    'offer',
   );
+  const lastComparing = useRef(comparing);
   const place = `${session.phase}-${session.index}-${compare.active}`;
   const lastPlace = useRef(place);
   const controlsRef = useRef<HTMLDivElement>(null);
@@ -268,8 +143,32 @@ function LoadedPlayer({
     if (!active) stop();
   }, [active, stop]);
 
+  // Coming back from the ending practice, or closing its offer, returns
+  // focus to the results.
+  useEffect(() => {
+    if (lastComparing.current === comparing) return;
+    lastComparing.current = comparing;
+    if (comparing !== 'open') heading.current?.focus();
+  }, [comparing]);
+
+  const start = () => {
+    setEnding(null);
+    setComparing('offer');
+    setFinaleSetup(null);
+    setCompare({
+      active: false,
+      setup: {},
+      outcome: 'none',
+      misconception: null,
+    });
+    dispatch({ type: 'start', revise: save.revise });
+  };
+
   const test = () => {
     const next = reduce(game, session, { type: 'test' });
+    // Keep the actual ending now, before a later review replaces the scene.
+    const solvedEnding = capturedEnding(game, session, next);
+    if (solvedEnding) setEnding(solvedEnding);
     if (sound && (next.outcome === 'solved' || next.outcome === 'try-again')) {
       const note = level && game.tone?.(level, session.setup);
       if (note) playNote(note.frequency, note.volume);
@@ -279,16 +178,6 @@ function LoadedPlayer({
       setFinaleSetup(session.setup);
     }
     dispatch({ type: 'test' });
-  };
-  const restart = () => {
-    setFinaleSetup(null);
-    setCompare({
-      active: false,
-      setup: {},
-      outcome: 'none',
-      misconception: null,
-    });
-    dispatch({ type: 'start', revise: save.revise });
   };
   const next = () => {
     const after = reduce(game, session, { type: 'next' });
@@ -347,12 +236,26 @@ function LoadedPlayer({
         )}
         {game.invitation && <p className="ls-game-invite">{game.invitation}</p>}
         <div className="ls-viewer-controls">
-          <LearningButton onClick={restart}>Start the game</LearningButton>
+          <LearningButton onClick={start}>Start the game</LearningButton>
           {listen([...game.intro, game.mission].join(' '))}
         </div>
       </LearningCard>
     );
   }
+
+  if (!level && ending && game.ending && comparing === 'open')
+    return (
+      <EndingPractice
+        game={game}
+        Scene={Scene}
+        model={model}
+        view={view}
+        solved={ending}
+        sound={sound}
+        active={active}
+        onBack={() => setComparing('offer')}
+      />
+    );
 
   if (!level) {
     const compareConfig = game.compareEndings;
@@ -551,6 +454,15 @@ function LoadedPlayer({
             </span>
           ))}
         </div>
+        {ending && game.ending && comparing === 'offer' && (
+          <EndingOffer
+            game={game}
+            Scene={Scene}
+            solved={ending}
+            onCompare={() => setComparing('open')}
+            onFinish={() => setComparing('closed')}
+          />
+        )}
         <strong>Your skills</strong>
         <ul className="ls-game-list">
           {game.skills.map((skill) => (
@@ -583,7 +495,7 @@ function LoadedPlayer({
               {compareConfig.buttonLabel}
             </LearningButton>
           )}
-          <LearningButton variant="secondary" onClick={restart}>
+          <LearningButton variant="secondary" onClick={start}>
             Play again
           </LearningButton>
         </div>
@@ -650,60 +562,19 @@ function LoadedPlayer({
         </div>
       </div>
       <p className="ls-game-task">{level.task}</p>
-      <figure>
-        {view.possible && (
-          <div className="ls-game-view" role="group" aria-label="Picture">
-            <LearningButton
-              variant="secondary"
-              aria-pressed={!view.on}
-              onClick={() => view.choose(false)}
-            >
-              Flat picture
-            </LearningButton>
-            <LearningButton
-              variant="secondary"
-              aria-pressed={view.on}
-              onClick={() => view.choose(true)}
-            >
-              3D model
-            </LearningButton>
-          </div>
-        )}
-        {view.problem && (
-          <p className="ls-game-3d-status" role="status">
-            {view.problem} Showing the flat picture instead.
-          </p>
-        )}
-        {view.on && shape && (
-          <Suspense
-            fallback={<p className="ls-game-3d-status">Loading the 3D view…</p>}
-          >
-            <Stage3D
-              model={shape}
-              label={game.describe(level, session.setup)}
-              onFail={view.fail}
-            />
-          </Suspense>
-        )}
-        <svg
-          key={level.id}
-          viewBox="0 0 480 260"
-          className="ls-game-scene"
-          aria-hidden="true"
-          style={view.on && shape ? { display: 'none' } : undefined}
-        >
-          <Scene
-            level={level}
-            setup={session.setup}
-            outcome={session.outcome}
-            misconception={session.misconception}
-            onSet={(key, value) => dispatch({ type: 'set', key, value })}
-            supported={supported}
-            runs={session.runs}
-          />
-        </svg>
-        <figcaption>{game.describe(level, session.setup)}</figcaption>
-      </figure>
+      <SceneFigure
+        game={game}
+        Scene={Scene}
+        model={model}
+        view={view}
+        level={level}
+        setup={session.setup}
+        outcome={session.outcome}
+        misconception={session.misconception}
+        supported={supported}
+        runs={session.runs}
+        onSet={(key, value) => dispatch({ type: 'set', key, value })}
+      />
       <div className="ls-game-controls" ref={controlsRef}>
         {game.controls(level, session.setup).map((control) => (
           <ControlInput
@@ -720,9 +591,7 @@ function LoadedPlayer({
       <div role="status" className="ls-viewer-stack">
         {solved && (
           <LearningCallout tone="success" title="It works!">
-            {game.successLine
-              ? game.successLine(level, session.setup)
-              : level.success}
+            {successLine(game, level, session.setup)}
           </LearningCallout>
         )}
         {session.outcome === 'try-again' && session.misconception && (

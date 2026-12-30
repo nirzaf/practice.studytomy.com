@@ -65,7 +65,7 @@ export function ProgressDashboard() {
     'all',
   );
   const [gradeFilter, setGradeFilter] = useState<
-    'all' | '1' | '4' | '5' | '6' | '7' | '8' | '10'
+    'all' | '1' | '4' | '5' | '6' | '7' | '8' | '9' | '10'
   >('all');
   const [subjectFilter, setSubjectFilter] = useState<
     'all' | 'maths' | 'science' | 'english'
@@ -246,8 +246,8 @@ export function ProgressDashboard() {
             Mastery & Progress Dashboard
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            Track Year 5 Maths mastery alongside Grade 1, 4, 5, 6, 7, 8 &amp; 10
-            multi-board Maths, Science and English (Pearson Edexcel iPrimary,
+            Track Year 5 Maths mastery alongside Grade 1, 4, 5, 6, 7, 8, 9 &amp;
+            10 multi-board Maths, Science and English (Pearson Edexcel iPrimary,
             Cambridge Primary 0097 &amp; Sri Lankan National Syllabus).
           </p>
         </div>
@@ -282,7 +282,7 @@ export function ProgressDashboard() {
             onChange={(e) =>
               setGradeFilter(
                 e.currentTarget.value as
-                  'all' | '1' | '4' | '5' | '6' | '7' | '8' | '10',
+                  'all' | '1' | '4' | '5' | '6' | '7' | '8' | '9' | '10',
               )
             }
             className="min-h-11 rounded-lg border border-slate-300 bg-white px-2.5 text-sm font-medium text-slate-900"
@@ -294,6 +294,7 @@ export function ProgressDashboard() {
             <option value="6">Grade 6 (Sri Lanka)</option>
             <option value="7">Grade 7 (Sri Lanka)</option>
             <option value="8">Grade 8 (Sri Lanka)</option>
+            <option value="9">Grade 9 (Sri Lanka)</option>
             <option value="10">Grade 10 (Sri Lanka)</option>
           </select>
         </label>

@@ -99,6 +99,7 @@ export function inferGradeLevel(
     explicit === 6 ||
     explicit === 7 ||
     explicit === 8 ||
+    explicit === 9 ||
     explicit === 10
   )
     return explicit;
@@ -109,6 +110,7 @@ export function inferGradeLevel(
   if (/(?:^|-)6$/.test(id)) return 6;
   if (/(?:^|-)7$/.test(id)) return 7;
   if (/(?:^|-)8$/.test(id)) return 8;
+  if (/(?:^|-)9$/.test(id)) return 9;
   return undefined;
 }
 

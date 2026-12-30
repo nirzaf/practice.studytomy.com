@@ -40,6 +40,13 @@ import { courtyardPress } from './courtyard-press';
 import { robotGames } from './robot-games';
 import { floatingGallery } from './floating-gallery';
 import { moonDial } from './moon-dial';
+import { bitwingCinema } from './bitwing-cinema';
+import { rainwhaleAtlas } from './rainwhale-atlas';
+import { walkingGrove } from './walking-grove';
+import { paperRainmakers } from './paper-rainmakers';
+import { vanishingCarriage } from './vanishing-carriage';
+import { claybackParade } from './clayback-parade';
+import { glassReef } from './glass-reef';
 import { sugarwingStudio } from './sugarwing-studio';
 import { cityInADrop } from './city-in-a-drop';
 import { rainGraffitiClub } from './rain-graffiti-club';
@@ -91,6 +98,13 @@ export const games: Readonly<Record<GameId, GameDefinition>> = {
   'robot-games': robotGames,
   'floating-gallery': floatingGallery,
   'moon-dial': moonDial,
+  'bitwing-cinema': bitwingCinema,
+  'rainwhale-atlas': rainwhaleAtlas,
+  'walking-grove': walkingGrove,
+  'paper-rainmakers': paperRainmakers,
+  'vanishing-carriage': vanishingCarriage,
+  'clayback-parade': claybackParade,
+  'glass-reef': glassReef,
   'sugarwing-studio': sugarwingStudio,
   'city-in-a-drop': cityInADrop,
   'rain-graffiti-club': rainGraffitiClub,
