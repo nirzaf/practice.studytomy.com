@@ -47,9 +47,26 @@ export const FULL_HINT_GAMES: ReadonlySet<GameId> = new Set<GameId>([
   'glass-reef',
 ]);
 
+/**
+ * Games whose lines are not recorded yet. Tomy reads them with the device
+ * voice until `bun run tomy:record` adds their clips; remove a game from
+ * this set once its clips are recorded and committed.
+ */
+export const UNRECORDED_GAMES: ReadonlySet<GameId> = new Set<GameId>([
+  'hollow-sea',
+  'afterimage-harbour',
+  'foldaway-sky',
+  'borrowed-minute',
+  'tandem-drift',
+  'parcel-zero',
+  'neon-ravine',
+  'hush-line',
+  'last-green-roof',
+]);
+
 /** The levels whose hints Tomy speaks from recordings, for one game. */
 export function recordedLevels(game: GameDefinition) {
-  return allLevels(game);
+  return UNRECORDED_GAMES.has(game.id) ? [] : allLevels(game);
 }
 
 /** Hints that are fixed, or that come up often. */
@@ -93,21 +110,8 @@ export async function tomyLines(): Promise<readonly string[]> {
     for (let number = 1; number <= total; number += 1)
       for (const audience of AUDIENCES)
         lines.add(clueTitle(audience, number, total));
-  // Grade 11 lines are not recorded yet: Tomy reads them with the device
-  // voice until `bun run tomy:record` adds their clips, then remove them here.
-  const unrecorded = new Set([
-    'hollow-sea',
-    'afterimage-harbour',
-    'foldaway-sky',
-    'borrowed-minute',
-    'tandem-drift',
-    'parcel-zero',
-    'neon-ravine',
-    'hush-line',
-    'last-green-roof',
-  ]);
   for (const game of Object.values(games)) {
-    if (unrecorded.has(game.id)) continue;
+    if (UNRECORDED_GAMES.has(game.id)) continue;
     add(audienceForGame(game.id), 'game', game.testLabel);
     for (const level of recordedLevels(game))
       for (const hint of level.hints) lines.add(hint);

@@ -4,6 +4,7 @@ import { test } from 'bun:test';
 import { games } from '../games';
 import {
   FULL_HINT_GAMES,
+  UNRECORDED_GAMES,
   recordedLevels,
   tomyLines,
 } from '../../scripts/tomy-lines';
@@ -26,12 +27,19 @@ test('every game (including Grade 9) records core, review and bonus hints', asyn
   const lines = new Set(await tomyLines());
   for (const game of Object.values(games)) {
     const levels = recordedLevels(game);
+    if (UNRECORDED_GAMES.has(game.id)) {
+      // Not recorded yet: Tomy reads these hints with the device voice.
+      assert.deepEqual(levels, [], game.id);
+      continue;
+    }
     assert.deepEqual(levels, [...game.levels, ...game.reviews, game.bonus]);
     for (const level of levels)
       for (const hint of level.hints) assert.ok(lines.has(hint), hint);
   }
   assert.equal(FULL_HINT_GAMES.size, 7);
   for (const id of FULL_HINT_GAMES) assert.ok(id in games, id);
+  assert.equal(UNRECORDED_GAMES.size, 9);
+  for (const id of UNRECORDED_GAMES) assert.ok(id in games, id);
 });
 
 test('recordings and local speech pronounce Tomy and maths prompts aloud', () => {
