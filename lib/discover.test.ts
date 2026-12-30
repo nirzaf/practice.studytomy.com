@@ -106,10 +106,11 @@ test('discovery filters and groups support Edexcel, Cambridge, and Sri Lankan Na
     type: 'Game',
   });
 
-  expect(sriLankaGames).toHaveLength(36);
+  expect(sriLankaGames).toHaveLength(44);
   expect(cambridgeGames).toHaveLength(24);
   expect(combinedGames).toHaveLength(GAME_IDS.length);
   expect(titles('sri lankan').length).toBeGreaterThan(0);
+  expect(parseQuery('grade 10 logarithms').year).toBe('Year 10');
 
   const collections = groups(rows);
   expect(

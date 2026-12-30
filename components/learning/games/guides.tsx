@@ -764,6 +764,193 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
       />
     </g>
   ),
+  'sugarwing-studio': (
+    <g>
+      <ellipse cx="40" cy="46" rx="24" ry="25" fill="#d9a176" />
+      <path
+        d="M16 32q4-20 24-20t24 20z"
+        fill="#fffaf0"
+        stroke="#c79563"
+        strokeWidth="2"
+      />
+      <rect x="18" y="29" width="44" height="7" rx="3" fill="#f7e7cc" />
+      <path d="M14 58l14 14h24l14-14" fill="#ea8696" opacity="0.28" />
+    </g>
+  ),
+  'city-in-a-drop': (
+    <g>
+      <ellipse cx="40" cy="45" rx="24" ry="26" fill="#c9936d" />
+      <path d="M16 39q2-24 24-24t24 24q-6-12-24-12t-24 12z" fill="#1e2d3d" />
+      <circle
+        cx="29"
+        cy="40"
+        r="8"
+        fill="#7dd3fc"
+        fillOpacity="0.28"
+        stroke="#d4a353"
+        strokeWidth="2.5"
+      />
+      <circle
+        cx="51"
+        cy="40"
+        r="8"
+        fill="#7dd3fc"
+        fillOpacity="0.28"
+        stroke="#d4a353"
+        strokeWidth="2.5"
+      />
+      <line
+        x1="37"
+        y1="40"
+        x2="43"
+        y2="40"
+        stroke="#d4a353"
+        strokeWidth="2.5"
+      />
+    </g>
+  ),
+  'rain-graffiti-club': (
+    <g>
+      <ellipse cx="40" cy="45" rx="24" ry="26" fill="#b87e55" />
+      <path
+        d="M13 38q4-26 27-26t27 26q-10-12-27-12t-27 12z"
+        fill="#f4c430"
+        stroke="#8a6b0d"
+        strokeWidth="2"
+      />
+      <path d="M16 62l12 10h24l12-10" fill="#f4c430" />
+      <circle cx="14" cy="42" r="4" fill="#7dd3fc" />
+    </g>
+  ),
+  'verb-foundry': (
+    <g>
+      <ellipse cx="40" cy="45" rx="24" ry="26" fill="#a87049" />
+      <path d="M16 37q4-22 24-22t24 22q-4-12-24-12t-24 12z" fill="#2b1e16" />
+      <rect x="20" y="21" width="40" height="8" rx="4" fill="#d4a353" />
+      <circle
+        cx="64"
+        cy="60"
+        r="5"
+        fill="#f5b041"
+        stroke="#472d12"
+        strokeWidth="1.5"
+      />
+    </g>
+  ),
+  'tomorrow-has-two-doors': (
+    <g>
+      <ellipse cx="40" cy="45" rx="24" ry="26" fill="#d49e76" />
+      <path d="M14 42q0-28 26-28t26 28q-6-15-26-15t-26 15z" fill="#3a2820" />
+      <circle
+        cx="64"
+        cy="54"
+        r="6"
+        fill="none"
+        stroke="#f5c04e"
+        strokeWidth="2.5"
+      />
+      <line
+        x1="64"
+        y1="60"
+        x2="64"
+        y2="70"
+        stroke="#f5c04e"
+        strokeWidth="2.5"
+      />
+    </g>
+  ),
+  'ten-shirt-derby': (
+    <g>
+      <ellipse cx="40" cy="45" rx="24" ry="26" fill="#c0885c" />
+      <path d="M16 36q4-20 24-20t24 20q-8-10-24-10t-24 10z" fill="#1e2421" />
+      <path d="M16 32h48" stroke="#1f6340" strokeWidth="5" />
+      <path
+        d="M18 62l22 12 22-12"
+        fill="#e0f2fe"
+        stroke="#0c4a6e"
+        strokeWidth="1.5"
+      />
+    </g>
+  ),
+  'brass-menagerie': (
+    <g>
+      <ellipse cx="40" cy="45" rx="24" ry="26" fill="#b37850" />
+      <path d="M16 40q0-26 24-26t24 26q-4-14-24-14t-24 14z" fill="#231c18" />
+      <circle
+        cx="24"
+        cy="24"
+        r="7"
+        fill="#d4a353"
+        fillOpacity="0.4"
+        stroke="#5b3e12"
+        strokeWidth="2"
+      />
+      <circle
+        cx="56"
+        cy="24"
+        r="7"
+        fill="#d4a353"
+        fillOpacity="0.4"
+        stroke="#5b3e12"
+        strokeWidth="2"
+      />
+    </g>
+  ),
+  'echo-shells': (
+    <g>
+      <circle
+        cx="40"
+        cy="21"
+        r="16"
+        fill="#d9c6a8"
+        stroke="#1d5c63"
+        strokeWidth="2.5"
+      />
+      <path
+        d="M31 23a9 9 0 1 1 18-1a6 6 0 1 1-12-1"
+        fill="none"
+        stroke="#1d5c63"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M29 14l-5 14M44 10l-2 17"
+        stroke="#c97e38"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      <line
+        x1="28"
+        y1="30"
+        x2="22"
+        y2="18"
+        stroke="#7c5d3f"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+      <line
+        x1="52"
+        y1="30"
+        x2="58"
+        y2="18"
+        stroke="#7c5d3f"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+      <circle cx="22" cy="17" r="3" fill="#1d5c63" />
+      <circle cx="58" cy="17" r="3" fill="#1d5c63" />
+      <ellipse
+        cx="40"
+        cy="48"
+        rx="23"
+        ry="20"
+        fill="#f2e6d0"
+        stroke="#7c5d3f"
+        strokeWidth="2"
+      />
+      <path d="M18 59q22 10 44 0" fill="#e2d0b4" opacity="0.7" />
+    </g>
+  ),
 };
 /** Characters with a beak rather than a smile. */
 const beaks: Partial<Record<GameId, string>> = {

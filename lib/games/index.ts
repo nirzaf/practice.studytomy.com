@@ -40,6 +40,14 @@ import { courtyardPress } from './courtyard-press';
 import { robotGames } from './robot-games';
 import { floatingGallery } from './floating-gallery';
 import { moonDial } from './moon-dial';
+import { sugarwingStudio } from './sugarwing-studio';
+import { cityInADrop } from './city-in-a-drop';
+import { rainGraffitiClub } from './rain-graffiti-club';
+import { verbFoundry } from './verb-foundry';
+import { tomorrowHasTwoDoors } from './tomorrow-has-two-doors';
+import { tenShirtDerby } from './ten-shirt-derby';
+import { brassMenagerie } from './brass-menagerie';
+import { echoShells } from './echo-shells';
 
 /** Every game, for tests and specifications. The app loads one at a time. */
 export const games: Readonly<Record<GameId, GameDefinition>> = {
@@ -83,4 +91,12 @@ export const games: Readonly<Record<GameId, GameDefinition>> = {
   'robot-games': robotGames,
   'floating-gallery': floatingGallery,
   'moon-dial': moonDial,
+  'sugarwing-studio': sugarwingStudio,
+  'city-in-a-drop': cityInADrop,
+  'rain-graffiti-club': rainGraffitiClub,
+  'verb-foundry': verbFoundry,
+  'tomorrow-has-two-doors': tomorrowHasTwoDoors,
+  'ten-shirt-derby': tenShirtDerby,
+  'brass-menagerie': brassMenagerie,
+  'echo-shells': echoShells,
 };

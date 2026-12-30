@@ -138,6 +138,34 @@ const lessons: readonly (readonly [GameId, string, number])[] = [
     1280,
   ],
   ['moon-dial', 'lk-grade-8/science/moon-phases/lk8-moon-dial', 1440],
+  [
+    'sugarwing-studio',
+    'lk-grade-10/maths/perimeter/lk10-sugarwing-studio',
+    320,
+  ],
+  ['city-in-a-drop', 'lk-grade-10/maths/logarithms/lk10-city-in-a-drop', 390],
+  [
+    'rain-graffiti-club',
+    'lk-grade-10/maths/algebraic-inequalities/lk10-rain-graffiti-club',
+    768,
+  ],
+  ['verb-foundry', 'lk-grade-10/english/affixes/lk10-verb-foundry', 1024],
+  [
+    'tomorrow-has-two-doors',
+    'lk-grade-10/english/conditionals/lk10-tomorrow-has-two-doors',
+    1280,
+  ],
+  [
+    'ten-shirt-derby',
+    'lk-grade-10/science/structure-of-matter/lk10-ten-shirt-derby',
+    390,
+  ],
+  [
+    'brass-menagerie',
+    'lk-grade-10/science/turning-effect/lk10-brass-menagerie',
+    768,
+  ],
+  ['echo-shells', 'lk-grade-10/science/inheritance/lk10-echo-shells', 1440],
 ];
 
 /** Opens a game's page. Each game lives at /games/<id>; the path is its lesson in the content. */
@@ -313,4 +341,44 @@ test('a game with a 3D model can switch views and falls back to the flat picture
   await picture.getByRole('button', { name: 'Flat picture' }).click();
   await expect(viewer.locator('svg.ls-game-scene')).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test('Compare endings explores the other L8 reveal without changing XP or badges', async ({
+  page,
+}) => {
+  const game = games['sugarwing-studio'];
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1280, height: 960 });
+  const viewer = await open(
+    page,
+    'lk-grade-10/maths/perimeter/lk10-sugarwing-studio',
+  );
+  for (const level of game.levels) {
+    await arrange(viewer, game, level, level.solution);
+    await viewer.getByRole('button', { name: game.testLabel }).click();
+    await expect(viewer.getByText(level.success)).toBeVisible();
+    await viewer
+      .getByRole('button', { name: /^(Next level|Finish the mission)$/ })
+      .click();
+  }
+  await expect(viewer.getByText('You earned 240 XP')).toBeVisible();
+  await viewer.getByRole('button', { name: 'Slide the wings again' }).click();
+  await expect(viewer.getByText('Unscored exploration')).toBeVisible();
+  // Flip from flush to offset kept curved=8, straight=0; test reveals offset mismatch feedback
+  await viewer.getByRole('button', { name: game.testLabel }).click();
+  await expect(
+    viewer.getByText(game.misconceptions['straight-short']),
+  ).toBeVisible();
+  // Solve offset ending (4 batons)
+  await viewer
+    .getByRole('slider', { name: 'Straight batons (7 cm each)' })
+    .fill('4');
+  await viewer.getByRole('button', { name: game.testLabel }).click();
+  await expect(viewer.getByText('Second valid ending found')).toBeVisible();
+  await expect(viewer.getByText('Your first ending')).toBeVisible();
+  await expect(viewer.getByText('Another valid ending')).toBeVisible();
+  await expect(viewer.getByText(game.compareEndings!.reflection)).toBeVisible();
+  await viewer.getByRole('button', { name: 'Back to summary' }).click();
+  await expect(viewer.getByText('You earned 240 XP')).toBeVisible();
+  await expect(viewer.getByText('Your personal best is 240 XP.')).toBeVisible();
 });

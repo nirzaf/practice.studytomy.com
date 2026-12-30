@@ -31,6 +31,9 @@ test('every game has one page, grouped by year then subject, Grade 1 first', asy
     'Sri Lanka · Grade 8 English',
     'Sri Lanka · Grade 8 Maths',
     'Sri Lanka · Grade 8 Science',
+    'Sri Lanka · Grade 10 English',
+    'Sri Lanka · Grade 10 Maths',
+    'Sri Lanka · Grade 10 Science',
   ]);
   expect(
     pages.filter((page) => page.gradeLevel === 1).map((page) => page.title),
@@ -58,7 +61,7 @@ test('games can be filtered by Edexcel, Cambridge, and Sri Lankan National Sylla
 
   expect(edexcel).toHaveLength(25);
   expect(cambridge).toHaveLength(24);
-  expect(sriLanka).toHaveLength(36);
+  expect(sriLanka).toHaveLength(44);
   expect(cambridge.some((page) => page.gameId === 'life-nursery')).toBe(false);
   expect(sriLanka.some((page) => page.gameId === 'key-keepers')).toBe(false);
   expect(sriLanka.some((page) => page.gameId === 'life-nursery')).toBe(true);
@@ -69,7 +72,7 @@ test('games can be filtered by Edexcel, Cambridge, and Sri Lankan National Sylla
     'cambridge-primary',
     'sri-lanka-national',
   ]);
-  expect(combined).toHaveLength(40);
+  expect(combined).toHaveLength(48);
 });
 
 test('the Grade 7 games sit under their own board, apart from other grades', async () => {
@@ -144,6 +147,33 @@ test('the Grade 8 games sit under their own board, apart from other grades', asy
     )?.gameId,
   ).toBe('lantern-arcade');
   for (const page of grade8) {
+    const lesson = catalogue
+      .allLessons()
+      .find((entry) => page.path.endsWith('/' + entry.lesson.id))?.lesson;
+    expect(lesson?.mapping).toBe('needs_review');
+    expect(lesson?.requiredChecks).toContain(`${lesson?.id}-check`);
+    const block = lesson?.blocks.find((b) => b.kind === 'game');
+    expect(block?.title).toBe(page.title);
+  }
+});
+
+test('the Grade 10 games sit under their own board with alias routes and review checks', async () => {
+  const catalogue = await fileLearningRepository(
+    'content/iprimary',
+    'public',
+  ).load();
+  const grade10 = gamePages(catalogue).filter((page) => page.gradeLevel === 10);
+  expect(grade10).toHaveLength(8);
+  expect(new Set(grade10.map((page) => page.board))).toEqual(
+    new Set(['sri-lanka-national']),
+  );
+  expect(
+    gamePageForPath(
+      catalogue,
+      'sri-lanka-national/grade-10/maths/perimeter/lk10-sugarwing-studio',
+    )?.gameId,
+  ).toBe('sugarwing-studio');
+  for (const page of grade10) {
     const lesson = catalogue
       .allLessons()
       .find((entry) => page.path.endsWith('/' + entry.lesson.id))?.lesson;
