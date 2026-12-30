@@ -1,52 +1,106 @@
-// Devi pins offcuts in a pinwheel and keeps the measuring tape near.
+/*
+ * Devi, the kinetic fabric designer of Carbon Tailor: sculpted dark hair in
+ * a studio bun fastened with a brass basting pin, an indigo linen smock with
+ * cream sashiko running stitches, a draped saffron measuring tape around her
+ * shoulders, and a brass snap-fastener clasp. Drawn inside an 80 × 80 box;
+ * GuidePicture adds the eyes at (29, 40) and (51, 40) and the smile.
+ */
 export const portrait = (
   <g>
-    <circle cx="40" cy="40" r="39" fill="#fae2bd" />
-    <path d="M10 53Q6 8 40 8Q72 7 69 53L60 64H21Z" fill="#20203b" />
-    <path d="M14 71Q22 56 40 56Q62 57 66 71Q41 87 14 71Z" fill="#33458a" />
-    <path d="M23 61L28 75M57 61L52 75" stroke="#f8c05b" strokeWidth="8" />
+    {/* Indigo linen atelier smock and collar. */}
+    <path d="M8 80q3-17 18-21h28q15 4 18 21z" fill="#1e355c" />
+    {/* Subtle sashiko running stitches along the shoulders. */}
     <path
-      d="M23 61L28 75M57 61L52 75"
-      stroke="#252452"
-      strokeDasharray="1 3"
-      strokeWidth="5"
-    />
-    <ellipse cx="40" cy="42" rx="28" ry="8" fill="#b97757" />
-    <rect x="17" y="16" width="46" height="48" rx="20" fill="#d49365" />
-    <path d="M13 41Q7 11 40 10T67 39Q50 32 44 20Q34 30 13 41Z" fill="#22223d" />
-    <path d="M16 29Q41 9 64 29" fill="none" stroke="#ef794f" strokeWidth="5" />
-    <path
-      d="M16 29Q41 9 64 29"
+      d="M14 73h10M56 73h10M18 68l7 2M62 68l-7 2"
       fill="none"
-      stroke="#fff7ce"
-      strokeWidth="2"
-      strokeDasharray="3 3"
+      stroke="#f2e7d0"
+      strokeWidth="1.2"
+      strokeDasharray="2.5 2.5"
+      strokeLinecap="round"
+      opacity="0.7"
     />
-    <g transform="translate(59 18) rotate(25)">
-      {[0, 90, 180, 270].map((turn) => (
-        <path
-          key={turn}
-          d="M0 0L-11-4 0-13Z"
-          transform={'rotate(' + turn + ')'}
-          fill={turn % 180 ? '#e35343' : '#ff965c'}
-          stroke="#fff0ca"
-        />
-      ))}
-      <circle r="3" fill="#ffe69c" />
-    </g>
+    {/* Crisp cream V-collar and brass snap fastener. */}
     <path
-      d="M25 34h8m14 0h8"
-      stroke="#462c41"
-      strokeWidth="2.5"
+      d="M28 59l12 13l12-13"
+      fill="#264373"
+      stroke="#f4ebd8"
+      strokeWidth="2.2"
+      strokeLinejoin="round"
+    />
+    <circle
+      cx="40"
+      cy="74"
+      r="3.4"
+      fill="#d9a441"
+      stroke="#7d561c"
+      strokeWidth="0.9"
+    />
+    <circle cx="40" cy="74" r="1.2" fill="#f8e3a8" />
+
+    {/* Draped saffron tailor's measuring tape around the neck. */}
+    <path
+      d="M26 59c-2 7-2 15-1 21h6c-1-6-1-13 0-19"
+      fill="#e5a93c"
+      stroke="#8d5b14"
+      strokeWidth="0.9"
+    />
+    <path
+      d="M54 59c2 7 2 15 1 21h-6c1-6 1-13 0-19"
+      fill="#e5a93c"
+      stroke="#8d5b14"
+      strokeWidth="0.9"
+    />
+    <path
+      d="M25.5 64h2.8M25 69h2.8M24.8 74h2.8M51.7 64h2.8M52.2 69h2.8M52.4 74h2.8"
+      stroke="#5f3b0a"
+      strokeWidth="0.9"
+    />
+
+    {/* Hair bun behind the head and brass basting pin. */}
+    <circle cx="40" cy="14" r="9.5" fill="#1d1820" />
+    <path
+      d="M22 21L57 8"
+      stroke="#d9a441"
+      strokeWidth="2.2"
       strokeLinecap="round"
     />
-    <path
-      d="M20 48l5 2m30 0 5-2"
-      stroke="#ea765f"
-      strokeWidth="4"
-      strokeLinecap="round"
+    <circle
+      cx="58"
+      cy="7.6"
+      r="3.2"
+      fill="#325891"
+      stroke="#182a49"
+      strokeWidth="0.8"
     />
-    <circle cx="15" cy="51" r="3" fill="#ffe29e" />
-    <circle cx="65" cy="51" r="3" fill="#ffe29e" />
+    <circle cx="57" cy="6.6" r="1" fill="#b4cef2" opacity="0.85" />
+
+    {/* Neck, ears and small brass stud earrings. */}
+    <rect x="33" y="53" width="14" height="11" rx="4" fill="#9c643e" />
+    <ellipse cx="18" cy="44" rx="4" ry="5.5" fill="#9c643e" />
+    <ellipse cx="62" cy="44" rx="4" ry="5.5" fill="#9c643e" />
+    <circle cx="18" cy="49" r="1.6" fill="#e6b95c" />
+    <circle cx="62" cy="49" r="1.6" fill="#e6b95c" />
+
+    {/* Face. */}
+    <ellipse cx="40" cy="43" rx="22" ry="22.5" fill="#b87c52" />
+
+    {/* Sculpted hair framing the brow cleanly above the eyes at y=40. */}
+    <path
+      d="M18 40c0-17 10-24 22-24s22 7 22 24c-2-9-9-15-22-16c-6 3-13 5-22 16z"
+      fill="#1d1820"
+    />
+    <path
+      d="M23 30c5-7 13-10 21-8"
+      fill="none"
+      stroke="#3f364a"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      opacity="0.7"
+    />
+
+    {/* Tiny traditional bindhi dot and rosy cheeks. */}
+    <circle cx="40" cy="32.5" r="1.4" fill="#b83b2a" />
+    <circle cx="23.5" cy="48.5" r="3.2" fill="#dc8668" opacity="0.52" />
+    <circle cx="56.5" cy="48.5" r="3.2" fill="#dc8668" opacity="0.52" />
   </g>
 );

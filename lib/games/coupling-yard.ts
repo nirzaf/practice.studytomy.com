@@ -575,6 +575,8 @@ export const couplingYard: GameDefinition = {
       : level.success,
   compareEndings: {
     buttonLabel: 'Read the other edge',
+    predictionInvite:
+      'Predict which dock receives the joined map first if you swap the two approach speeds.',
     prompt:
       'Which dock will read the opposite edge? Keep the closing speed at 6 m/s and reverse the departure.',
     reflection:

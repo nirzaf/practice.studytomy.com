@@ -1,37 +1,119 @@
-// Nilu, pencil tucked behind an ear and pleated velvet at the collar.
+/*
+ * Nilu, a student set designer in the miniature conservatory theatre: warm
+ * deep-burgundy blazer with gilt lapel piping, ivory collar, dark wavy hair
+ * swept back with a brass hairpin, a sharpened pencil tucked behind one ear,
+ * and a tiny gilt proscenium arch badge on the lapel. Drawn inside an 80 × 80
+ * box; GuidePicture adds the eyes at (29, 40) and (51, 40) and the smile.
+ */
 export const portrait = (
   <g>
+    {/* Shoulders and deep burgundy studio blazer */}
+    <path d="M9 80q3-17 18-21h26q15 4 18 21z" fill="#5e162a" />
+    <path d="M27 59l-6 21h9l10-12l10 12h9l-6-21z" fill="#7d1f38" />
+    {/* Crisp ivory shirt collar */}
+    <path d="M31 59l9 13l9-13z" fill="#f7efe0" />
     <path
-      d="M15 38Q3 11 40 10Q72 5 66 42Q79 61 64 76H15Q6 70 15 38"
-      fill="#281e38"
+      d="M29 59l11 15l11-15"
+      fill="none"
+      stroke="#d4a24a"
+      strokeWidth="1.6"
+      strokeLinejoin="round"
     />
-    <circle cx="22" cy="17" r="13" fill="#301d3b" />
-    <path d="M8 80Q13 64 40 62T72 80" fill="#ad2545" />
+    {/* Lapel gilt trim */}
     <path
-      d="M17 66L25 76L32 72L40 79L48 72L55 76L63 66Q40 72 17 66"
-      fill="#fff1c7"
+      d="M25 60l8 16M55 60l-8 16"
+      fill="none"
+      stroke="#e2b961"
+      strokeWidth="1.2"
+      strokeLinecap="round"
+      opacity="0.85"
     />
-    <path d="M15 37H65Q76 44 64 50H16Q4 44 15 37" fill="#bc7b52" />
-    <ellipse cx="40" cy="42" rx="23" ry="24" fill="#e7a16c" />
-    <path
-      d="M15 46Q12 12 45 12Q68 14 64 43Q58 30 46 25Q30 35 19 34"
-      fill="#33213b"
-    />
-    <path d="M16 32Q30 12 63 24" stroke="#d43757" strokeWidth="6" fill="none" />
-    <path
-      d="M26 20Q10 -1 11 22Q12 28 26 20Q40 27 39 14Q38 7 26 20"
-      fill="#e74c5d"
-      stroke="#8d203e"
-      strokeWidth="1.5"
-    />
-    <circle cx="26" cy="20" r="3.5" fill="#ffe293" />
-    <ellipse cx="25" cy="49" rx="5" ry="2.5" fill="#df8262" />
-    <ellipse cx="55" cy="49" rx="5" ry="2.5" fill="#df8262" />
-    <g transform="translate(63 41) rotate(20)">
-      <rect width="5" height="23" y="-22" fill="#fdc449" stroke="#58283b" />
-      <path d="M0 -22L2 -29L5 -22" fill="#fff1da" stroke="#58283b" />
-      <path d="M0 -3H5" stroke="#b1374b" strokeWidth="3" />
+    {/* Tiny gilt proscenium theatre pin on left lapel */}
+    <g transform="translate(23 70)">
+      <rect
+        x="-4.2"
+        y="-3.6"
+        width="8.4"
+        height="7.2"
+        rx="1"
+        fill="#d4a24a"
+        stroke="#4f3314"
+        strokeWidth="0.6"
+      />
+      <path d="M-2.6 3V0a2.6 2.6 0 0 1 5.2 0v3z" fill="#4f1224" />
+      <circle cx="0" cy="-1.8" r="0.65" fill="#fff2c2" />
     </g>
-    <circle cx="15" cy="49" r="3.5" fill="#ffe181" />
+    {/* Back hair mass */}
+    <path
+      d="M14 44q-2-18 11-26q15-8 30 0q13 8 11 26q-2 15-8 21q-4-8-6-15h-24q-2 7-6 15q-6-6-8-21z"
+      fill="#261816"
+    />
+    {/* Pencil tucked neatly behind the right ear */}
+    <g transform="translate(61 36) rotate(-36)">
+      <rect
+        x="-2"
+        y="-15"
+        width="4"
+        height="19"
+        rx="0.8"
+        fill="#e5b34c"
+        stroke="#6a4514"
+        strokeWidth="0.6"
+      />
+      <rect x="-2" y="-15" width="4" height="3.2" fill="#c96f7a" />
+      <polygon points="-2,4 2,4 0,9" fill="#f3dfc0" />
+      <polygon points="-0.7,7.2 0.7,7.2 0,9" fill="#2b2424" />
+    </g>
+    {/* Neck, ears and face */}
+    <rect x="33" y="53" width="14" height="11" rx="4" fill="#9c6744" />
+    <path d="M33 56q7 4 14 0v-3H33z" fill="#7d4f32" opacity="0.45" />
+    <ellipse cx="18.5" cy="43" rx="3.8" ry="5.5" fill="#a26c48" />
+    <ellipse cx="61.5" cy="43" rx="3.8" ry="5.5" fill="#a26c48" />
+    <ellipse cx="40" cy="42" rx="21.5" ry="22.5" fill="#b47b54" />
+    {/* Soft cheeks */}
+    <ellipse
+      cx="25"
+      cy="47.5"
+      rx="3.8"
+      ry="2.6"
+      fill="#d98972"
+      opacity="0.45"
+    />
+    <ellipse
+      cx="55"
+      cy="47.5"
+      rx="3.8"
+      ry="2.6"
+      fill="#d98972"
+      opacity="0.45"
+    />
+    {/* Sculpted wavy dark hair sweeping above the brow */}
+    <path
+      d="M18 39q0-16 14-21q10-4 20 0q11 5 10 21q-4-11-11-14q-9-3-16 1q-8-2-17 13z"
+      fill="#261816"
+    />
+    <path
+      d="M21 31q8-11 22-11q12 0 17 10"
+      fill="none"
+      stroke="#4b3430"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+      opacity="0.7"
+    />
+    {/* Gilt stage-designer hairpin */}
+    <g transform="translate(24 23) rotate(-28)">
+      <rect x="-5" y="-1" width="10" height="2" rx="1" fill="#f0c869" />
+      <circle
+        cx="-5.2"
+        cy="0"
+        r="2.2"
+        fill="#e5b34c"
+        stroke="#78521b"
+        strokeWidth="0.6"
+      />
+    </g>
+    {/* Tiny subtle earring glints */}
+    <circle cx="17.5" cy="48.2" r="1.1" fill="#f0c869" />
+    <circle cx="62.5" cy="48.2" r="1.1" fill="#f0c869" />
   </g>
 );

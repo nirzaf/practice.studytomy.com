@@ -604,6 +604,8 @@ export const enthalpyHotel: GameDefinition = {
       : l.success,
   compareEndings: {
     buttonLabel: 'Try the other key',
+    predictionInvite:
+      'Before opening the lift, predict whether the other corridor stops above or below zero on its way to +3 kJ.',
     prompt:
       'Choose the unvisited route. Which way will the last ticket carry the lift to the garden?',
     reflection:

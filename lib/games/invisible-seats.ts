@@ -613,6 +613,8 @@ export const invisibleSeats: GameDefinition = {
       : level.success,
   compareEndings: {
     buttonLabel: 'Exchange the commission',
+    predictionInvite:
+      'Before we open the other brooch, predict where the extra electron directions sit when four visible stones lie flat in a compass.',
     prompt:
       'Can you fit the other four-stone commission? Compare the stones from above and from the side, then reveal the pads again.',
     reflection:

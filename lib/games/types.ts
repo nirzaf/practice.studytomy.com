@@ -77,6 +77,8 @@ export interface Skill {
 export interface CompareEndingsConfig {
   /** Label for the button on the recap screen, e.g. "Compare endings". */
   readonly buttonLabel: string;
+  /** Optional prediction prompt shown before the comparison controls open. */
+  readonly predictionInvite?: string;
   /** Prompt shown inside the unscored ending comparison view. */
   readonly prompt: string;
   /** Optional reflection question shown once a second valid ending is found. */

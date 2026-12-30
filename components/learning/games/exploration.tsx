@@ -209,8 +209,8 @@ export function Exploration({
           <div className="ls-ending-work">
             <strong>Make a prediction</strong>
             <p>
-              Look at your first result. What will change when you try another
-              route? What will stay the same?
+              {comparison?.predictionInvite ??
+                'Look at your first result. What will change when you try another route? What will stay the same?'}
             </p>
             <div className="ls-viewer-controls">
               <LearningButton onClick={() => setPredict(false)}>
