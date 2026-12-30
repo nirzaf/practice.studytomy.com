@@ -1,4 +1,11 @@
-import { useEffect, useState, type RefObject } from 'react';
+import type { Viewport } from './position';
+import {
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useState,
+  type RefObject,
+} from 'react';
 
 type Box = Pick<DOMRectReadOnly, 'left' | 'top' | 'width' | 'height'>;
 
@@ -48,63 +55,148 @@ export function clearance(
 }
 
 const protect =
-  'input,select,textarea,button,a[href],video,audio[controls],iframe,canvas,summary,[contenteditable="true"],[role="slider"],[role="button"],[data-tomy-avoid]';
+  'input,select,textarea,button,a[href],video,audio[controls],iframe,canvas,summary,[contenteditable="true"],[role="slider"],[role="button"],[data-tomy-avoid],[tabindex]:not([tabindex="-1"])';
 
+const homeShift = { x: 0, y: 0, flying: false };
+const scrollDelay = 160;
+interface DockOptions {
+  view?: Viewport;
+  grab: RefObject<unknown>;
+  bubble: RefObject<HTMLElement | null>;
+  anchor?: RefObject<HTMLElement | null>;
+  open: boolean;
+}
+
+/** Only a visible anchor with room for the entire panel can request a flight. */
+function flight(
+  home: Box,
+  bubble: HTMLElement,
+  spot: DOMRect,
+  blockers: Box[],
+  height: number,
+) {
+  if (spot.bottom <= 0 || spot.top >= height || !spot.height) return;
+  const right = home.left + home.width;
+  const left = right - Math.max(home.width, bubble.offsetWidth);
+  const tall = home.height + 10 + bubble.offsetHeight;
+  const base = home.top + home.height;
+  for (const bottom of [
+    spot.top + Math.min(spot.height, 240) / 2 + home.height / 2,
+    spot.top - 8,
+    spot.bottom + 8 + tall,
+  ]) {
+    const top = bottom - tall;
+    if (top < 16 || bottom > base) continue;
+    if (
+      blockers.some(
+        (b) =>
+          b.left < right &&
+          b.left + b.width > left &&
+          b.top < bottom &&
+          b.top + b.height > top,
+      )
+    )
+      continue;
+    if (base - bottom < 24) return;
+    return { x: 0, y: Math.round(bottom - base), flying: true };
+  }
+}
+
+/** The dock has one transform. Measure its untransformed layout box, never
+ * the moving button (a trick can change its bounding rectangle every frame).
+ * Wait for scrolling to settle before spending a layout pass on obstacles. */
 export function useClearance(
   ref: RefObject<HTMLButtonElement | null>,
   suspended: boolean,
+  options?: DockOptions,
 ) {
-  useEffect(() => {
+  const { view, grab, anchor, bubble, open } = options ?? {};
+  const [shift, setShift] = useState(homeShift);
+  const managed = !!options;
+  useLayoutEffect(() => {
     const button = ref.current;
-    if (
-      !button ||
-      suspended ||
-      typeof window.requestAnimationFrame !== 'function'
-    )
+    const dock = button?.parentElement;
+    if (!button || !dock || suspended || (managed && !view)) {
+      setShift(homeShift);
       return;
-    const dock = button.parentElement;
+    }
     let frame = 0,
-      dx = 0,
-      dy = 0;
+      settling = 0;
     const measure = () => {
       frame = 0;
-      if (document.hidden || !button.isConnected) return;
-      const box = button.getBoundingClientRect();
-      if (!box.width) return;
+      if (document.hidden || !button.isConnected || grab?.current || settling)
+        return;
+      const width = document.documentElement.clientWidth;
       const height = window.innerHeight;
+      const home = {
+        left: dock.offsetLeft,
+        top: dock.offsetTop,
+        width: button.offsetWidth,
+        height: button.offsetHeight,
+      };
+      if (!home.width || !home.height) return;
+      const panel = open && bubble?.current;
+      const target = panel && width >= 1024 && anchor?.current;
       const visible: Box[] = [];
-      document.querySelectorAll(protect).forEach((control) => {
-        if (dock?.contains(control)) return;
-        const rect = control.getBoundingClientRect();
-        if (rect.width && rect.height && rect.bottom > 0 && rect.top < height)
-          visible.push(rect);
-      });
-      const next = clearance(
-        {
-          left: box.left - dx,
-          top: box.top - dy,
-          width: box.width,
-          height: box.height,
-        },
-        visible,
-        document.documentElement.clientWidth,
-        height,
-      );
-      dx = next.x;
-      dy = next.y;
-      button.style.translate = dx || dy ? dx + 'px ' + dy + 'px' : '';
+      if (!panel || target) {
+        document.querySelectorAll(protect).forEach((control) => {
+          if (dock.contains(control)) return;
+          const rect = control.getBoundingClientRect();
+          if (rect.width && rect.height && rect.bottom > 0 && rect.top < height)
+            visible.push(rect);
+        });
+      }
+      if (panel) {
+        const destination =
+          target &&
+          flight(home, panel, target.getBoundingClientRect(), visible, height);
+        const minimumY = Math.min(0, panel.offsetHeight + 20 - home.top);
+        setShift((old) => {
+          // Keep an existing avoidance offset when opening help. Only move
+          // when the new panel would be clipped or the anchor calls for it.
+          const next =
+            destination ||
+            (old.flying
+              ? homeShift
+              : {
+                  x: old.x < -12 ? 12 - home.left : old.x,
+                  y: Math.min(0, Math.max(minimumY, old.y)),
+                  flying: false,
+                });
+          return sameShift(old, next) ? old : next;
+        });
+        return;
+      }
+      const next = {
+        ...clearance(home, visible, width, height),
+        flying: false,
+      };
+      if (managed) setShift((old) => (sameShift(old, next) ? old : next));
+      else
+        button.style.translate =
+          next.x || next.y ? next.x + 'px ' + next.y + 'px' : '';
     };
     const schedule = () => {
-      if (!frame) frame = window.requestAnimationFrame(measure);
+      if (!frame && !settling) frame = requestAnimationFrame(measure);
+    };
+    const scroll = (event: Event) => {
+      if (event.target instanceof Node && dock.contains(event.target)) return;
+      clearTimeout(settling);
+      settling = window.setTimeout(() => {
+        settling = 0;
+        schedule();
+      }, scrollDelay);
     };
     const observer = new ResizeObserver(schedule);
     observer.observe(document.body);
-    observer.observe(button);
-    const changes = new window.MutationObserver((entries) => {
+    if (!managed) observer.observe(button);
+    if (open && bubble?.current) observer.observe(bubble.current);
+    if (anchor?.current) observer.observe(anchor.current);
+    const changes = new MutationObserver((entries) => {
       if (
         entries.some(
           (entry) =>
-            !dock?.contains(entry.target) &&
+            !dock.contains(entry.target) &&
             [...entry.addedNodes, ...entry.removedNodes].some(
               (n) =>
                 n instanceof Element &&
@@ -115,45 +207,70 @@ export function useClearance(
         schedule();
     });
     changes.observe(document.body, { childList: true, subtree: true });
-    const events = [
-      'resize',
-      'scroll',
-      'focusin',
-      'visibilitychange',
-      'change',
-    ];
+    const events = ['focusin', 'visibilitychange', 'change'];
+    if (!managed) events.push('resize');
     events.forEach((type) => window.addEventListener(type, schedule, true));
-    schedule();
+    window.addEventListener('scroll', scroll, { capture: true, passive: true });
+    measure();
     return () => {
-      if (frame) window.cancelAnimationFrame(frame);
+      if (frame) cancelAnimationFrame(frame);
+      clearTimeout(settling);
       observer.disconnect();
       changes.disconnect();
       events.forEach((type) =>
         window.removeEventListener(type, schedule, true),
       );
-      button.style.translate = '';
+      window.removeEventListener('scroll', scroll, true);
+      if (!managed) button.style.translate = '';
     };
-  }, [ref, suspended]);
+  }, [ref, suspended, managed, view, grab, anchor, bubble, open]);
+  return shift;
 }
 
-export function useIdleTime() {
+function sameShift(a: typeof homeShift, b: typeof homeShift) {
+  return a.x === b.x && a.y === b.y && a.flying === b.flying;
+}
+
+export function useIdleTime(onActivity?: (event: Event) => void) {
   const [idle, setIdle] = useState(0);
+  const notify = useEffectEvent((event: Event) => onActivity?.(event));
   useEffect(() => {
-    let wait: number, rest: number;
-    const reset = () => {
+    let wait: number,
+      rest: number,
+      scrolled = -Infinity;
+    const reset = (event?: Event) => {
+      if (event?.type === 'scroll') {
+        const now = Date.now();
+        if (now - scrolled < 500) return;
+        scrolled = now;
+      }
+      if (event) notify(event);
       clearTimeout(wait);
       clearTimeout(rest);
       setIdle(0);
+      if (document.hidden) return;
       wait = window.setTimeout(() => setIdle(21000), 21000);
       rest = window.setTimeout(() => setIdle(61000), 61000);
     };
-    const events = ['keydown', 'pointerdown', 'visibilitychange'];
-    events.forEach((type) => document.addEventListener(type, reset, true));
+    const events = [
+      'keydown',
+      'input',
+      'pointerdown',
+      'pointerup',
+      'pointercancel',
+      'visibilitychange',
+      'scroll',
+    ];
+    events.forEach((type) =>
+      document.addEventListener(type, reset, { capture: true, passive: true }),
+    );
+    window.addEventListener('blur', reset);
     reset();
     return () => {
       clearTimeout(wait);
       clearTimeout(rest);
       events.forEach((type) => document.removeEventListener(type, reset, true));
+      window.removeEventListener('blur', reset);
     };
   }, []);
   return idle;

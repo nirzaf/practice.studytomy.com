@@ -10,15 +10,18 @@ const hasClips = (lines: readonly string[]) =>
   lines.length > 0 && lines.every((line) => recorded.has(clipName(line)));
 export function useTomyVoice(on: boolean) {
   const voice = useNarrator(import.meta.env.VITE_TOMY_NEURAL === '1');
-  const { unlock } = voice;
+  const { unlock, silence } = voice;
   useEffect(() => {
-    if (!on) return;
+    if (!on) {
+      silence();
+      return;
+    }
     const enable = () => {
       unlock();
     };
     document.addEventListener('click', enable, { once: true, capture: true });
     return () => document.removeEventListener('click', enable, true);
-  }, [on, unlock]);
+  }, [on, unlock, silence]);
   function say(lines: readonly string[]) {
     const clips = hasClips(lines)
       ? lines.map((line) => ({ line, path: clipUrl(line) }))
@@ -29,16 +32,17 @@ export function useTomyVoice(on: boolean) {
     ...voice,
     available: (lines: readonly string[]) =>
       voice.neural ||
-      !!localVoice(window.speechSynthesis?.getVoices() ?? []) ||
-      (typeof AudioContext === 'function' && hasClips(lines)),
+      (typeof AudioContext === 'function' && hasClips(lines)) ||
+      !!localVoice(window.speechSynthesis?.getVoices() ?? []),
     react: (trick: Trick) => {
-      if (on) voice.react(trick);
+      if (on && !busyReading()) voice.react(trick);
     },
     say,
-    sayUnprompted: (lines: readonly string[], asked: boolean) => {
+    sayUnprompted: (lines: readonly string[]) => {
       if (
+        !on ||
         navigator.userActivation?.hasBeenActive === false ||
-        (!asked && busyReading())
+        busyReading()
       )
         return;
       say(lines);

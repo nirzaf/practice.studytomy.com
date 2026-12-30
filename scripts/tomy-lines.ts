@@ -14,11 +14,10 @@ import {
   audienceForGame,
   clueTitle,
   greetLine,
-  idleHelpLine,
+  dialogueLines,
   noCluesLine,
   nudgeLine,
   offerClueLine,
-  praiseLines,
   type ActivityKind,
   type Audience,
 } from '../lib/guide/copy';
@@ -93,7 +92,7 @@ async function fixedPracticeHints() {
 }
 
 export async function tomyLines(): Promise<readonly string[]> {
-  const lines = new Set<string>([idleHelpLine]);
+  const lines = new Set<string>(dialogueLines());
   const add = (audience: Audience, kind: ActivityKind, action: string) => {
     for (const afterMistake of [false, true])
       lines.add(nudgeLine({ audience, kind, action, afterMistake }));
@@ -103,7 +102,6 @@ export async function tomyLines(): Promise<readonly string[]> {
     lines.add(greetLine(audience));
     for (const stuck of [false, true])
       lines.add(offerClueLine(audience, stuck));
-    for (const line of praiseLines[audience]) lines.add(line);
   }
   for (const audience of AUDIENCES) add(audience, 'question', '');
   for (const total of [1, 2, 3])

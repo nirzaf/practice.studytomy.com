@@ -1,4 +1,5 @@
 import {
+  useCallback,
   useLayoutEffect,
   useRef,
   useState,
@@ -24,6 +25,9 @@ interface Grab {
   start: Position;
   left: number;
   top: number;
+  preview?: Position;
+  frame?: number;
+  flights: Animation[];
 }
 
 export function useTomyPosition(
@@ -39,29 +43,54 @@ export function useTomyPosition(
     }
   });
   const [view, setView] = useState<Viewport>();
-  const [dragging, setDragging] = useState(false);
+  // A cancelled pointer must never change a saved position, even in memory.
+  const [preview, setPreview] = useState<Position | null>(null);
   const grab = useRef<Grab | null>(null);
   const moved = useRef(false);
+  const finish = useCallback(() => {
+    const hold = grab.current;
+    if (!hold) return;
+    grab.current = null;
+    if (hold.frame !== undefined) cancelAnimationFrame(hold.frame);
+    for (const flight of hold.flights)
+      if (flight.playState === 'paused') flight.play();
+    setPreview(null);
+  }, []);
 
   useLayoutEffect(() => {
     const button = avatar.current;
     if (!button || hidden) return;
-    const measure = () =>
-      setView({
-        width: document.documentElement.clientWidth,
-        height: window.innerHeight,
-        size: button.offsetWidth,
-      });
+    let previous: Viewport | undefined;
+    const measure = () => {
+      const width = document.documentElement.clientWidth;
+      const height = window.innerHeight;
+      const size = button.offsetWidth;
+      if (
+        !size ||
+        (width === previous?.width &&
+          height === previous.height &&
+          size === previous.size)
+      )
+        return;
+      if (previous) finish();
+      previous = { width, height, size };
+      setView(previous);
+    };
     measure();
     const resize = new ResizeObserver(measure);
     resize.observe(button);
     resize.observe(document.documentElement);
     window.addEventListener('resize', measure);
+    window.addEventListener('blur', finish);
+    document.addEventListener('visibilitychange', finish);
     return () => {
       window.removeEventListener('resize', measure);
+      window.removeEventListener('blur', finish);
+      document.removeEventListener('visibilitychange', finish);
       resize.disconnect();
+      finish();
     };
-  }, [avatar, hidden]);
+  }, [avatar, hidden, finish]);
 
   function remember(next: Position | null) {
     setPosition(next);
@@ -75,16 +104,24 @@ export function useTomyPosition(
   }
 
   function start(event: PointerEvent<HTMLButtonElement>) {
-    if (!event.isPrimary || event.button !== 0 || !view) return;
-    const { left, top } = event.currentTarget.getBoundingClientRect();
+    if (!event.isPrimary || event.button !== 0 || !view || grab.current) return;
+    const button = event.currentTarget;
+    // A trick scales/rotates the button. The parent is the actual moving box.
+    const dock = button.parentElement ?? button;
+    const flights = dock
+      .getAnimations()
+      .filter((a) => 'transitionProperty' in a && a.playState === 'running');
+    for (const flight of flights) flight.pause();
+    const { left, top } = dock.getBoundingClientRect();
     grab.current = {
       pointer: event.pointerId,
       start: { x: event.clientX, y: event.clientY },
       left,
       top,
+      flights,
     };
     moved.current = false;
-    event.currentTarget.setPointerCapture(event.pointerId);
+    button.setPointerCapture(event.pointerId);
   }
 
   function move(event: PointerEvent<HTMLButtonElement>) {
@@ -94,15 +131,17 @@ export function useTomyPosition(
       dy = event.clientY - hold.start.y;
     if (!moved.current && Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
     moved.current = true;
-    setDragging(true);
-    setPosition(relativePosition(hold.left + dx, hold.top + dy, view));
+    hold.preview = relativePosition(hold.left + dx, hold.top + dy, view);
+    if (hold.frame !== undefined) return;
+    hold.frame = requestAnimationFrame(() => {
+      hold.frame = undefined;
+      if (hold.preview && grab.current === hold) setPreview(hold.preview);
+    });
   }
 
   function end(event: PointerEvent<HTMLButtonElement>) {
     const hold = grab.current;
     if (!hold || event.pointerId !== hold.pointer) return;
-    grab.current = null;
-    setDragging(false);
     if (moved.current && view && event.type === 'pointerup') {
       remember(
         relativePosition(
@@ -112,11 +151,24 @@ export function useTomyPosition(
         ),
       );
     }
+    finish();
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
     if (!view || event.ctrlKey || event.metaKey || event.altKey) return;
-    const { left, top } = event.currentTarget.getBoundingClientRect();
+    if (event.key === 'Escape') return finish();
+    if (
+      grab.current ||
+      !['Home', 'ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown'].includes(
+        event.key,
+      )
+    )
+      return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.key === 'Home') return remember(null);
+    const dock = event.currentTarget.parentElement ?? event.currentTarget;
+    const { left, top } = dock.getBoundingClientRect();
     const step = event.shiftKey ? STEP * 3 : STEP;
     let x = left,
       y = top;
@@ -133,22 +185,22 @@ export function useTomyPosition(
       case 'ArrowDown':
         y += step;
         break;
-      case 'Home':
-        break;
-      default:
-        return;
     }
-    event.preventDefault();
-    event.stopPropagation();
-    remember(event.key === 'Home' ? null : relativePosition(x, y, view));
+    remember(relativePosition(x, y, view));
   }
+  const current = preview ?? position;
   return {
+    view,
+    grab,
     width: !persist && view ? bubbleWidth(view.width) : undefined,
     pinned:
-      position && view ? placement(position, view, persist ? 320 : 352) : null,
-    dragging,
+      current && view ? placement(current, view, persist ? 320 : 352) : null,
+    dragging: !!preview,
     wasDragged: () => moved.current,
-    reset: () => remember(null),
+    reset: () => {
+      finish();
+      remember(null);
+    },
     controls: {
       onPointerDown: start,
       onPointerMove: move,

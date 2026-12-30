@@ -37,11 +37,16 @@ const effects: Record<Trick, readonly Glide[]> = {
   ],
 };
 
-export function playEffect(output: AudioContext, trick: Trick) {
+export function playEffect(
+  output: AudioContext,
+  trick: Trick,
+  done?: () => void,
+) {
   const bus = output.createGain();
   bus.connect(output.destination);
   const now = output.currentTime;
   const seconds = TRICK_MS / 1000;
+  let remaining = effects[trick].length;
   const sources = effects[trick].map(([offset, duration, from, to]) => {
     const start = now + offset * seconds;
     const end = start + duration * seconds;
@@ -54,14 +59,23 @@ export function playEffect(output: AudioContext, trick: Trick) {
     envelope.gain.linearRampToValueAtTime(0.064, start + 0.009);
     envelope.gain.exponentialRampToValueAtTime(0.0001, end);
     osc.connect(envelope).connect(bus);
+    osc.onended = () => {
+      osc.onended = null;
+      osc.disconnect();
+      envelope.disconnect();
+      if (--remaining === 0) {
+        bus.disconnect();
+        done?.();
+      }
+    };
     osc.start(start);
     osc.stop(end + 0.005);
     return osc;
   });
-  sources[sources.length - 1].onended = () => bus.disconnect();
   return () => {
+    if (!remaining) return;
     const at = output.currentTime;
     bus.gain.setTargetAtTime(0, at, 0.004);
-    for (const osc of sources) osc.stop(at + 0.02);
+    for (const osc of sources) if (osc.onended) osc.stop(at + 0.02);
   };
 }

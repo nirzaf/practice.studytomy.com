@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { trickPose, type Reaction } from './reaction';
 import { easePose, responsePose, type GuideMood } from './pose';
 import type { TomyRenderer } from './tomy-gl';
@@ -13,7 +13,7 @@ const SLOW_FRAME_MS = 70;
  * Tomy in 3D where WebGL works, and flat everywhere else. With reduced
  * motion, Tomy changes pose but never moves on its own.
  */
-export function TomyFigure({
+export const TomyFigure = memo(function TomyFigure({
   active = true,
   mood,
   dir,
@@ -56,10 +56,21 @@ export function TomyFigure({
         let priorMood = wanted.current.mood;
         let entered = performance.now();
         let pose = responsePose(priorMood, 0, 0, wanted.current);
+        let painted = pose;
         let frame = 0;
-        let last = performance.now();
-        let lastDraw = 0;
+        let last = entered;
+        let lastDraw = entered;
         let slow = 0;
+        let failed = false;
+        const stop = () => {
+          if (frame) cancelAnimationFrame(frame);
+          frame = 0;
+        };
+        const fallback = () => {
+          failed = true;
+          stop();
+          setFlat(true);
+        };
         const draw = (now: number) => {
           const { mood, dir, still, mouth, speaking, reaction } =
             wanted.current;
@@ -73,22 +84,25 @@ export function TomyFigure({
             (now - entered) / 1_000,
             { dir, still },
           );
-          pose = still ? target : easePose(pose, target, (now - last) / 1_000);
+          // Calm poses skip frames. Ease from the last actual draw and limit
+          // the step when the main thread stalls or a tab has been asleep.
+          const dt = Math.min(now - lastDraw, SLOW_FRAME_MS) / 1_000;
+          pose = still ? target : easePose(pose, target, dt);
           // Match the recording's actual loudness, including pauses between words.
           if (!still) {
             const level = speaking ? mouth() : 0;
             if (level !== null && (speaking || mood !== 'celebrate'))
               pose = { ...pose, mouth: level };
           }
-          renderer.draw(
-            !still && reaction ? trickPose(pose, reaction, now) : pose,
-          );
+          painted = !still && reaction ? trickPose(pose, reaction, now) : pose;
+          renderer.draw(painted);
           lastDraw = now;
         };
         const loop = (now: number) => {
           frame = 0;
           const gap = now - last;
-          if (wanted.current.still) return;
+          if (disposed || failed || document.hidden || wanted.current.still)
+            return;
           if (
             wanted.current.reaction ||
             !CALM.includes(wanted.current.mood) ||
@@ -97,42 +111,40 @@ export function TomyFigure({
             draw(now);
             // Count long gaps between frames; many in a row means a slow device.
             slow = gap > SLOW_FRAME_MS ? slow + 1 : Math.max(0, slow - 1);
-            if (slow > 24 && !document.hidden) {
-              setFlat(true);
-              return;
-            }
+            if (slow > 24) return fallback();
           }
           last = now;
           frame = requestAnimationFrame(loop);
         };
-        const start = () => {
-          if (frame || document.hidden) return;
-          last = performance.now();
-          if (wanted.current.still) draw(last);
-          else frame = requestAnimationFrame(loop);
-        };
-        const stop = () => {
-          if (frame) cancelAnimationFrame(frame);
-          frame = 0;
-        };
         redraw.current = () => {
-          renderer.resize();
-          if (wanted.current.still) draw(performance.now());
-          else start();
+          if (disposed || failed || document.hidden) return;
+          if (wanted.current.still) {
+            stop();
+            draw(performance.now());
+          } else if (!frame) {
+            last = performance.now();
+            frame = requestAnimationFrame(loop);
+          }
         };
-        const onVisibility = () => (document.hidden ? stop() : start());
+        const onVisibility = () => {
+          if (document.hidden) return stop();
+          if (disposed || failed) return;
+          slow = 0;
+          renderer.resize();
+          draw(performance.now());
+          setReady(true);
+          if (!wanted.current.still) redraw.current();
+        };
         const onLost = (event: Event) => {
           event.preventDefault();
-          stop();
-          setFlat(true);
+          fallback();
         };
-        const resize = new ResizeObserver(() => redraw.current());
-        resize.observe(element);
-        element.addEventListener('webglcontextlost', onLost);
-        document.addEventListener('visibilitychange', onVisibility);
-        draw(performance.now());
-        setReady(true);
-        start();
+        const resize = new ResizeObserver(([entry]) => {
+          if (disposed || failed || document.hidden) return;
+          // Changing canvas dimensions clears its buffer. Restore the same
+          // pose before paint, even if the next animation frame is skipped.
+          if (renderer.resize(entry.contentRect)) renderer.draw(painted);
+        });
         release = () => {
           stop();
           resize.disconnect();
@@ -141,6 +153,10 @@ export function TomyFigure({
           redraw.current = () => {};
           renderer.destroy();
         };
+        resize.observe(element);
+        element.addEventListener('webglcontextlost', onLost);
+        document.addEventListener('visibilitychange', onVisibility);
+        onVisibility();
       })
       .catch(() => {
         if (!disposed) setFlat(true);
@@ -164,4 +180,4 @@ export function TomyFigure({
       {(!active || flat || !ready) && <TomySvg mood={mood} dir={dir} />}
     </span>
   );
-}
+});

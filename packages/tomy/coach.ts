@@ -38,9 +38,10 @@ export interface CoachState {
   readonly solved: boolean;
   readonly lastInteraction: number;
   readonly lastPrompt: number;
-  /** 0 nothing said, 1 nudged, 2 clue offered after quiet time. */
+  /** 0 nothing said, 1 nudged, 2 finished offering help for this pause. */
   readonly step: 0 | 1 | 2;
-  /** The streak of mistakes at which a clue was last offered. */
+  readonly cluesLeft: number;
+  /** Number of misses when a clue was last offered or opened. */
   readonly offeredAtWrong: number;
   readonly dismissals: number;
 }
@@ -75,6 +76,7 @@ export function startCoach(at: number): CoachState {
     lastInteraction: at,
     lastPrompt: Number.NEGATIVE_INFINITY,
     step: 0,
+    cluesLeft: 0,
     offeredAtWrong: 0,
     dismissals: 0,
   };
@@ -102,11 +104,37 @@ export function coach(state: CoachState, event: CoachEvent): CoachResult {
           ...startCoach(at),
           key: task.key,
           solved: task.solved,
+          cluesLeft: task.cluesLeft,
           lastPrompt: state.lastPrompt,
         });
       if (task.solved && !state.solved)
-        return { state: { ...state, solved: true }, prompt: 'praise' };
-      return quiet({ ...state, solved: task.solved });
+        return {
+          state: {
+            ...state,
+            solved: true,
+            lastPrompt: at,
+            cluesLeft: task.cluesLeft,
+          },
+          prompt: 'praise',
+        };
+      // Reading a hint in the activity should cancel any pending offer
+      // from those same attempts, just like opening the hint via Tomy.
+      if (task.cluesLeft < state.cluesLeft)
+        return quiet({
+          ...state,
+          solved: task.solved,
+          cluesLeft: task.cluesLeft,
+          lastInteraction: at,
+          offeredAtWrong: task.wrongStreak,
+          step: 2,
+        });
+      if (state.solved === task.solved && state.cluesLeft === task.cluesLeft)
+        return quiet(state);
+      return quiet({
+        ...state,
+        solved: task.solved,
+        cluesLeft: task.cluesLeft,
+      });
     }
     case 'tick':
       return tick(state, event);
@@ -136,7 +164,12 @@ function tick(
     task.wrongStreak >= state.offeredAtWrong + GUIDE_TIMING.wrongBeforeClue
   )
     return {
-      state: { ...state, offeredAtWrong: task.wrongStreak, lastPrompt: at },
+      state: {
+        ...state,
+        offeredAtWrong: task.wrongStreak,
+        step: 2,
+        lastPrompt: at,
+      },
       prompt: 'offer-clue',
     };
 

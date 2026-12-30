@@ -13,11 +13,11 @@ import {
   audienceFor,
   buttonLabels,
   clueTitle,
+  createDialogue,
   greetLine,
   noCluesLine,
   nudgeLine,
   offerClueLine,
-  praiseLine,
 } from './copy';
 import { decodePrefs, defaultPrefs, loadPrefs, storePrefs } from './prefs';
 import { easePose, poseAt, restingPose, type GuideMood } from './pose';
@@ -96,6 +96,36 @@ test('two unsuccessful tests offer a clue straight away, then every two more', (
   assert.deepEqual(said, ['offer-clue', 'offer-clue']);
 });
 
+test('a clue offer after mistakes does not restart the idle prompts', () => {
+  const missed = task({ wrongStreak: 2 });
+  const { said } = run([
+    { type: 'task', task: missed, at: 0 },
+    tick(1_000, missed),
+    tick(60_000, missed),
+    tick(90_000, missed),
+    tick(100_000, task({ wrongStreak: 4 })),
+  ]);
+  assert.deepEqual(said, ['offer-clue', 'offer-clue']);
+});
+
+test('opening a hint in the activity cancels an offer based on the same attempts', () => {
+  const opened = task({ wrongStreak: 2, cluesLeft: 2 });
+  const { said } = run([
+    { type: 'task', task: task(), at: 0 },
+    { type: 'task', task: opened, at: 500 },
+    tick(4_000, opened),
+    tick(60_000, opened),
+    tick(90_000, { ...opened, wrongStreak: 3 }),
+  ]);
+  assert.deepEqual(said, []);
+  const { said: next } = run([
+    { type: 'task', task: task(), at: 0 },
+    { type: 'task', task: opened, at: 500 },
+    tick(5_000, { ...opened, wrongStreak: 4 }),
+  ]);
+  assert.deepEqual(next, ['offer-clue']);
+});
+
 test('no clue is offered when the activity has none left', () => {
   const { said } = run([
     { type: 'task', task: task({ cluesLeft: 0 }), at: 0 },
@@ -129,6 +159,52 @@ test('solving a task earns one cheer, and a solved task gets no nudges', () => {
   assert.deepEqual(said, ['praise']);
 });
 
+const game = {
+  kind: 'game',
+  audience: 'older',
+  action: 'Test',
+  afterMistake: false,
+  wrongStreak: 0,
+  cluesShown: 0,
+} as const;
+
+test('the guide varies replies per visit and preserves the first nudge', () => {
+  const dialogue = createDialogue();
+  const first = dialogue.nudge(game);
+  assert.equal(first, nudgeLine(game));
+  assert.notEqual(dialogue.nudge(game), first);
+  assert.equal(createDialogue().nudge(game), first);
+  for (const reply of [
+    () => dialogue.help(),
+    () => dialogue.offer(game),
+    () => dialogue.noClues(game),
+    () => dialogue.praise(game),
+    () => dialogue.nudge({ ...game, wrongStreak: 1 }),
+  ]) {
+    const turns = Array.from({ length: 8 }, reply);
+    for (let i = 1; i < turns.length; i++)
+      assert.notEqual(turns[i], turns[i - 1]);
+  }
+});
+
+test('replies recognise experiments, persistence and clues without assuming a first try', () => {
+  const dialogue = createDialogue();
+  const retried = { ...game, wrongStreak: 2 };
+  assert.match(dialogue.nudge(retried), /last test/);
+  assert.match(dialogue.offer(retried), /small clue/);
+  assert.match(dialogue.praise(retried), /changed/);
+  assert.match(dialogue.praise({ ...retried, kind: 'question' }), /tricky/);
+  assert.match(dialogue.praise({ ...game, cluesShown: 1 }), /clue/);
+  assert.match(
+    dialogue.noClues({
+      ...retried,
+      kind: 'question',
+      support: { daily: true },
+    }),
+    /explanation/,
+  );
+});
+
 test('Year 1 wording is short and simple', () => {
   assert.equal(audienceFor(1), 'young');
   assert.equal(audienceFor(4), 'older');
@@ -155,8 +231,27 @@ test('Year 1 wording is short and simple', () => {
     offerClueLine('young', true),
     noCluesLine('young', 'Test'),
     greetLine('young'),
-    praiseLine('young', 'a'),
   ];
+  const dialogue = createDialogue();
+  for (const kind of ['game', 'question'] as const) {
+    for (const wrongStreak of [0, 2]) {
+      const current = {
+        ...game,
+        kind,
+        audience: 'young' as const,
+        wrongStreak,
+      };
+      for (let i = 0; i < 4; i++) {
+        young.push(
+          dialogue.nudge(current),
+          dialogue.offer(current),
+          dialogue.noClues(current),
+          dialogue.praise(current),
+          dialogue.praise({ ...current, cluesShown: 1 }),
+        );
+      }
+    }
+  }
   for (const line of young) {
     for (const sentence of line.split(/[.!?]\s*/).filter(Boolean))
       assert.ok(
@@ -167,7 +262,6 @@ test('Year 1 wording is short and simple', () => {
   assert.equal(clueTitle('young', 2, 3), 'Clue 2');
   assert.equal(clueTitle('older', 2, 3), 'Clue 2 of 3');
   assert.equal(buttonLabels('young').showClue, 'Yes, a clue');
-  assert.equal(praiseLine('older', 'x'), praiseLine('older', 'x'));
 });
 
 test('the guide settings survive bad storage', () => {

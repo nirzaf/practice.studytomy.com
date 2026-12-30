@@ -1,10 +1,11 @@
 import {
+  memo,
   useEffect,
   useEffectEvent,
   useId,
-  useLayoutEffect,
   useRef,
   useState,
+  type CSSProperties,
 } from 'react';
 import {
   Bell,
@@ -31,18 +32,15 @@ import type { GuideDockProps } from './guide-provider';
 import { TomyFigure } from './tomy-figure';
 import { NarrationTools, SpokenText } from '@/packages/tomy/narration';
 import { NextIdeas } from './guide-next';
-import { useClearance, useIdleTime } from '@/packages/tomy/clearance';
+import { useClearance } from '@/packages/tomy/clearance';
 import { register, expression, moods } from '@/packages/tomy/core';
 import './guide.css';
 
 const FLIGHT_MS = 700;
-/** Tomy never lands on anything a learner could press, type in or drag. */
-const INTERACTIVE =
-  'a[href], button, input, select, textarea, [role="slider"], [tabindex]:not([tabindex="-1"])';
-const EDGE = 16;
-
 function useReducedMotion() {
-  const [reduced, setReduced] = useState(false);
+  const [reduced, setReduced] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
     const update = () => setReduced(query.matches);
@@ -53,64 +51,11 @@ function useReducedMotion() {
   return reduced;
 }
 
-interface Flight {
-  readonly x: number;
-  readonly y: number;
-  readonly dir: -1 | 1;
-}
-
-/**
- * Finds a spot up the right-hand side of the screen, level with the activity,
- * where Tomy and its message cover nothing the learner might use. Returns
- * null when the best spot is home.
- */
-function flightTarget(
-  anchor: HTMLElement,
-  dock: HTMLElement,
-  avatar: HTMLElement,
-  bubble: HTMLElement | null,
-): Flight | null {
-  if (window.innerWidth < 1024) return null;
-  const spot = anchor.getBoundingClientRect();
-  if (spot.bottom < 0 || spot.top > window.innerHeight) return null;
-  const size = avatar.offsetWidth;
-  const width = Math.max(size, bubble?.offsetWidth ?? 0);
-  const height = size + 8 + (bubble?.offsetHeight ?? 0);
-  const home = window.innerHeight - EDGE;
-  const right = window.innerWidth - EDGE;
-  const blockers = [...document.querySelectorAll(INTERACTIVE)]
-    .filter((element) => !dock.contains(element))
-    .map((element) => element.getBoundingClientRect())
-    .filter((box) => box.width > 0 && box.height > 0);
-  // Candidate places for the bottom of Tomy: level with the activity's
-  // middle, just above it, then just below it.
-  const bottoms = [
-    spot.top + Math.min(spot.height, 240) / 2 + size / 2,
-    spot.top - 8,
-    spot.bottom + 8 + height,
-  ];
-  for (const bottom of bottoms) {
-    const top = bottom - height;
-    if (top < EDGE || bottom > home) continue;
-    const covers = blockers.some(
-      (box) =>
-        box.left < right &&
-        box.right > right - width &&
-        box.top < bottom &&
-        box.bottom > top,
-    );
-    if (covers) continue;
-    return Math.abs(bottom - home) < 24
-      ? null
-      : { x: 0, y: bottom - home, dir: -1 };
-  }
-  return null;
-}
-
-export default function GuideDock({
+function GuideDock({
   task,
   message,
   cheers,
+  idleMs,
   prefs,
   dockRef,
   onTap,
@@ -124,11 +69,14 @@ export default function GuideDock({
   const moveId = useId();
   const position = useTomyPosition(avatar, prefs.hidden);
   const pinned = !!position.pinned;
-  useClearance(
-    avatar,
-    pinned || prefs.hidden || !!message || position.dragging,
-  );
-  const idleMs = useIdleTime();
+  const bubble = useRef<HTMLDivElement>(null);
+  const shift = useClearance(avatar, pinned || prefs.hidden, {
+    view: position.view,
+    grab: position.grab,
+    bubble,
+    open: !!message,
+    anchor: !reduced && message?.anchored ? task?.anchor : undefined,
+  });
   const [reaction, setReaction] = useState<Reaction | null>(null);
   const lastTrick = useRef<Trick | undefined>(undefined);
   useEffect(() => {
@@ -143,7 +91,6 @@ export default function GuideDock({
       ? [message.title, message.text]
       : [message.text]
     : [];
-  const [flight, setFlight] = useState<Flight | null>(null);
   const [moving, setMoving] = useState(false);
   const [cheering, setCheering] = useState(false);
   const labels = buttonLabels(message?.audience ?? task?.audience ?? 'older');
@@ -158,52 +105,25 @@ export default function GuideDock({
     return () => window.clearTimeout(timer);
   }, [cheers]);
 
-  // Flies up beside the activity to point at it, then comes home.
-  const anchor = !pinned && message?.anchored ? task?.anchor?.current : null;
-  const bubble = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    const button = avatar.current;
-    const dock = dockRef.current;
-    if (!anchor || !button || !dock || reduced) {
-      setFlight(null);
+  // A new clue at the same landing spot does not restart the gesture.
+  useEffect(() => {
+    if (!shift.flying || pinned || reduced) {
       setMoving(false);
       return;
     }
-    const target = flightTarget(anchor, dock, button, bubble.current);
-    setFlight(target);
-    // Tomy shuffles toward the activity even when it has no room to fly.
     setMoving(true);
     const timer = window.setTimeout(() => setMoving(false), FLIGHT_MS);
     return () => window.clearTimeout(timer);
-  }, [anchor, message?.id, reduced, dockRef]);
-
-  // Scrolling or resizing sends Tomy home, so it never covers the page.
-  useEffect(() => {
-    if (!flight) return;
-    const home = () => setFlight(null);
-    window.addEventListener('scroll', home, { passive: true });
-    window.addEventListener('resize', home);
-    return () => {
-      window.removeEventListener('scroll', home);
-      window.removeEventListener('resize', home);
-    };
-  }, [flight]);
+  }, [shift.flying, pinned, reduced]);
 
   // Auto-read each new message once, even if the device voice list changes.
   const readMessage = useEffectEvent(() => {
     if (message && !prefs.muted && !prefs.hidden && !document.hidden)
-      voice.sayUnprompted(lines, message.asked);
+      voice.sayUnprompted(lines);
   });
   useEffect(() => {
     readMessage();
-    const hide = () => {
-      if (document.hidden) stop();
-    };
-    document.addEventListener('visibilitychange', hide);
-    return () => {
-      document.removeEventListener('visibilitychange', hide);
-      stop();
-    };
+    return stop;
   }, [message?.id, prefs.muted, prefs.hidden, stop]);
 
   // Keep greetings and cheers open during a replay.
@@ -222,8 +142,9 @@ export default function GuideDock({
     return () => window.clearTimeout(timer);
   }, [message, speaking, onClose]);
 
+  const open = !!message;
   useEffect(() => {
-    if (!message) return;
+    if (!open) return;
     const escape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
     };
@@ -240,7 +161,7 @@ export default function GuideDock({
       document.removeEventListener('keydown', escape);
       document.removeEventListener('focusin', outside);
     };
-  }, [message, onClose, dockRef]);
+  }, [open, onClose, dockRef]);
 
   if (prefs.hidden)
     return (
@@ -259,25 +180,28 @@ export default function GuideDock({
   const dir: -1 | 1 =
     position.pinned && position.pinned.dock.left < window.innerWidth / 2
       ? 1
-      : (flight?.dir ?? -1);
+      : -1;
   const hintAction = {
     capability: 'hint' as const,
     label: message?.clueLabel ?? 'Hint',
     disabled: !task || task.solved || !message?.offerClue,
     run: onClue,
   };
-  const guide = register(
-    {
-      platform: 'practice',
-      role: 'visitor',
-      assessment: false,
-      page: task?.support?.daily ? 'daily' : (task?.kind ?? 'landing'),
-      hintsLeft: task ? task.clues.length - task.cluesShown : 0,
-    },
-    [hintAction],
-  );
+  const requestClue = () => {
+    const guide = register(
+      {
+        platform: 'practice',
+        role: 'visitor',
+        assessment: false,
+        page: task?.support?.daily ? 'daily' : (task?.kind ?? 'landing'),
+        hintsLeft: task ? task.clues.length - task.cluesShown : 0,
+      },
+      [hintAction],
+    );
+    guide.select(hintAction);
+  };
   const state = expression({
-    talking: speaking && !voice.paused,
+    talking: voice.talking,
     loading: voice.loading,
     cheer: cheering,
     help: message?.kind === 'clue',
@@ -296,23 +220,22 @@ export default function GuideDock({
           ? 'celebrate'
           : moods[state];
   const spoken = lines.join('. ');
+  const autoPosition: CSSProperties & Record<'--tg-x' | '--tg-y', string> = {
+    '--tg-x': shift.x + 'px',
+    '--tg-y': shift.y + 'px',
+  };
 
   return (
     <div
       className="tg-dock"
       data-clarity-mask="true"
       data-expression={state}
-      data-speaking={speaking}
+      data-speaking={voice.talking}
       ref={dockRef}
-      data-flying={!!flight && !pinned}
+      data-flying={shift.flying && !pinned}
       data-pinned={pinned}
       data-dragging={position.dragging}
-      style={
-        position.pinned?.dock ??
-        (flight
-          ? { transform: `translate(${flight.x}px, ${flight.y}px)` }
-          : undefined)
-      }
+      style={position.pinned?.dock ?? autoPosition}
     >
       <button
         ref={avatar}
@@ -341,8 +264,8 @@ export default function GuideDock({
           still={reduced}
           active={!reduced}
           mouth={voice.mouth}
-          speaking={speaking && !voice.paused}
-          reaction={reaction}
+          speaking={voice.talking}
+          reaction={reduced ? null : reaction}
         />
         {reaction && !reduced && (
           <span className="tg-sparks" aria-hidden="true" key={reaction.trick}>
@@ -357,7 +280,10 @@ export default function GuideDock({
         Drag or use the arrow keys to move Tomy. Press Home to reset.
       </span>
       <div
-        style={position.pinned?.bubble}
+        style={
+          position.pinned?.bubble ??
+          (shift.x < -12 ? { left: 0, right: 'auto' } : undefined)
+        }
         ref={bubble}
         id={bubbleId}
         className="tg-bubble"
@@ -410,7 +336,7 @@ export default function GuideDock({
                 <button
                   type="button"
                   className="tg-button tg-primary"
-                  onClick={() => guide.select(hintAction)}
+                  onClick={requestClue}
                 >
                   <Lightbulb size={18} aria-hidden="true" />
                   {message.clueLabel}
@@ -475,3 +401,5 @@ export default function GuideDock({
     </div>
   );
 }
+
+export default memo(GuideDock);

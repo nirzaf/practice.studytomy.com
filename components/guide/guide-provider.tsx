@@ -1,3 +1,4 @@
+import { useIdleTime } from '@/packages/tomy/clearance';
 import { useRouterState } from '@tanstack/react-router';
 import {
   Suspense,
@@ -25,11 +26,7 @@ import {
   buttonLabels,
   clueTitle,
   greetLine,
-  idleHelpLine,
-  noCluesLine,
-  nudgeLine,
-  offerClueLine,
-  praiseLine,
+  createDialogue,
   type ActivityKind,
   type Audience,
 } from '@/lib/guide/copy';
@@ -86,6 +83,7 @@ export interface GuideDockProps {
   readonly message: GuideMessage | null;
   /** Counts up each time a task is solved, to play a cheer. */
   readonly cheers: number;
+  readonly idleMs: number;
   readonly prefs: GuidePrefs;
   readonly dockRef: RefObject<HTMLDivElement | null>;
   readonly onTap: () => void;
@@ -141,6 +139,7 @@ function isTyping(target: EventTarget | null) {
 export function GuideProvider({ children }: { children: ReactNode }) {
   const path = useRouterState({ select: (s) => s.location.pathname });
   const restricted = /^\/assessment(?:\/|$)/i.test(path);
+  const [dialogue] = useState(createDialogue);
   const tasks = useRef(new Map<string, GuideTask>());
   const [task, setTask] = useState<GuideTask | null>(null);
   const [message, setMessage] = useState<GuideMessage | null>(null);
@@ -152,7 +151,7 @@ export function GuideProvider({ children }: { children: ReactNode }) {
   const messageRef = useRef<GuideMessage | null>(null);
   const prefsRef = useRef(prefs);
   const dockRef = useRef<HTMLDivElement>(null);
-  const busy = useRef({ pointer: false, until: 0 });
+  const busy = useRef({ pointers: new Set<number>(), until: 0 });
   const nextId = useRef(1);
   taskRef.current = task;
   messageRef.current = message;
@@ -160,11 +159,13 @@ export function GuideProvider({ children }: { children: ReactNode }) {
 
   const api = useMemo<GuideApi>(() => {
     const refresh = () => {
-      const all = [...tasks.current.values()];
-      setTask(all.length ? all[all.length - 1] : null);
+      let current: GuideTask | null = null;
+      for (const value of tasks.current.values()) current = value;
+      setTask(current);
     };
     return {
       register(owner, next) {
+        if (tasks.current.get(owner) === next) return;
         tasks.current.set(owner, next);
         refresh();
       },
@@ -206,29 +207,25 @@ export function GuideProvider({ children }: { children: ReactNode }) {
       const left = current.clues.length - current.cluesShown;
       if (prompt === 'praise') {
         setCheers((n) => n + 1);
-        if (!prefsRef.current.quiet && !prefsRef.current.hidden)
-          say('praise', praiseLine(current.audience, current.key));
+        if (
+          !prefsRef.current.quiet &&
+          !prefsRef.current.hidden &&
+          !document.hidden
+        )
+          say('praise', dialogue.praise(current));
         return;
       }
       if (prompt === 'nudge')
-        return say('nudge', nudgeLine(current), { offerClue: left > 0 });
-      say(
-        'offer-clue',
-        offerClueLine(
-          current.audience,
-          current.wrongStreak >= GUIDE_TIMING.wrongBeforeClue,
-        ),
-        { offerClue: true },
-      );
+        return say('nudge', dialogue.nudge(current), { offerClue: left > 0 });
+      say('offer-clue', dialogue.offer(current), { offerClue: true });
     },
-    [say],
+    [say, dialogue],
   );
 
-  // Settings and the lazy dock wait until the page has loaded.
+  // Hydrate with the saved settings before the lazy dock first appears.
   useEffect(() => {
     setPrefs(loadPrefs(safeStorage('localStorage')));
-    const timer = window.setTimeout(() => setMounted(true), 800);
-    return () => window.clearTimeout(timer);
+    setMounted(true);
   }, []);
 
   useEffect(() => {
@@ -251,7 +248,16 @@ export function GuideProvider({ children }: { children: ReactNode }) {
   // The first activity of a visit gets a short hello.
   const taskKind = task ? task.audience : null;
   useEffect(() => {
-    if (!taskKind || prefs.quiet || prefs.hidden || !mounted) return;
+    if (
+      !taskKind ||
+      prefs.quiet ||
+      prefs.hidden ||
+      !mounted ||
+      restricted ||
+      taskRef.current?.solved ||
+      messageRef.current
+    )
+      return;
     const storage = safeStorage('sessionStorage');
     try {
       if (storage?.getItem(GREETED_KEY)) return;
@@ -260,71 +266,53 @@ export function GuideProvider({ children }: { children: ReactNode }) {
       return;
     }
     say('greet', greetLine(taskKind));
-  }, [taskKind, prefs.quiet, prefs.hidden, mounted, say]);
+  }, [taskKind, prefs.quiet, prefs.hidden, mounted, restricted, say]);
 
   // Notices activity, so Tomy waits while the learner is working.
-  useEffect(() => {
-    const interact = (event: Event) => {
-      const now = Date.now();
-      coachState.current = coach(coachState.current, {
-        type: 'interact',
-        at: now,
-      }).state;
-      if (event.type === 'pointerdown') busy.current.pointer = true;
-      if (event.type === 'pointerup' || event.type === 'pointercancel') {
-        busy.current.pointer = false;
+  const idleMs = useIdleTime((event) => {
+    const now = Date.now();
+    coachState.current = coach(coachState.current, {
+      type: 'interact',
+      at: now,
+    }).state;
+    const { pointers } = busy.current;
+    if (event instanceof PointerEvent) {
+      if (event.type === 'pointerdown') pointers.add(event.pointerId);
+      else {
+        pointers.delete(event.pointerId);
         busy.current.until = now + GUIDE_TIMING.busyGraceMs;
       }
-      if (
-        (event.type === 'keydown' || event.type === 'input') &&
-        isTyping(event.target)
-      )
-        busy.current.until = now + GUIDE_TIMING.busyGraceMs;
-      // Unasked messages make way once the learner gets going again.
-      const shown = messageRef.current;
-      if (
-        shown &&
-        !shown.asked &&
-        shown.kind !== 'praise' &&
-        now - shown.at > 2_000 &&
-        event.type === 'pointerdown' &&
-        !dockRef.current?.contains(event.target as Node)
-      )
-        setMessage(null);
-    };
-    const events = [
-      'pointerdown',
-      'pointerup',
-      'pointercancel',
-      'keydown',
-      'input',
-    ];
-    for (const type of events)
-      document.addEventListener(type, interact, {
-        capture: true,
-        passive: true,
-      });
-    let scrolled = 0;
-    const scroll = (event: Event) => {
-      if (Date.now() - scrolled < 500) return;
-      scrolled = Date.now();
-      interact(event);
-    };
-    window.addEventListener('scroll', scroll, { passive: true });
-    const visible = () => {
-      if (!document.hidden) interact(new Event('visible'));
-    };
-    document.addEventListener('visibilitychange', visible);
-    return () => {
-      for (const type of events)
-        document.removeEventListener(type, interact, { capture: true });
-      window.removeEventListener('scroll', scroll);
-      document.removeEventListener('visibilitychange', visible);
-    };
-  }, []);
+    } else if (event.type === 'blur' || event.type === 'visibilitychange') {
+      pointers.clear();
+      busy.current.until = now + GUIDE_TIMING.busyGraceMs;
+    } else if (event.type === 'scroll')
+      busy.current.until = now + GUIDE_TIMING.busyGraceMs;
+    if (
+      (event.type === 'keydown' || event.type === 'input') &&
+      isTyping(event.target)
+    )
+      busy.current.until = now + GUIDE_TIMING.busyGraceMs;
+    // Unasked messages make way once the learner gets going again.
+    const shown = messageRef.current;
+    if (
+      shown &&
+      !shown.asked &&
+      shown.kind !== 'praise' &&
+      now - shown.at > 2_000 &&
+      event.type === 'pointerdown' &&
+      !dockRef.current?.contains(event.target as Node)
+    )
+      setMessage(null);
+  });
 
   // Checks once a second whether a learner might be stuck.
-  const active = !restricted && !!task && !prefs.hidden;
+  const active =
+    !restricted &&
+    !!task &&
+    !task.solved &&
+    !prefs.hidden &&
+    !prefs.quiet &&
+    !(task.support?.daily && task.wrongStreak);
   useEffect(() => {
     if (!active) return;
     const timer = window.setInterval(() => {
@@ -335,7 +323,7 @@ export function GuideProvider({ children }: { children: ReactNode }) {
         type: 'tick',
         at: now,
         task: viewOf(current),
-        busy: busy.current.pointer || now < busy.current.until,
+        busy: busy.current.pointers.size > 0 || now < busy.current.until,
         quiet: prefsRef.current.quiet || !!messageRef.current,
       });
       coachState.current = result.state;
@@ -362,18 +350,18 @@ export function GuideProvider({ children }: { children: ReactNode }) {
   const onTap = useCallback(() => {
     if (messageRef.current) return onClose();
     const current = taskRef.current;
-    if (!current) return say('help', idleHelpLine, { asked: true });
+    if (!current) return say('help', dialogue.help(), { asked: true });
     const left = current.clues.length - current.cluesShown;
     if (current.solved)
-      return say('praise', praiseLine(current.audience, current.key), {
+      return say('praise', dialogue.praise(current), {
         asked: true,
       });
     if (left > 0)
       return say(
         current.cluesShown > 0 ? 'offer-clue' : 'nudge',
         current.cluesShown > 0
-          ? offerClueLine(current.audience, current.afterMistake)
-          : nudgeLine(current),
+          ? dialogue.offer(current)
+          : dialogue.nudge(current),
         { offerClue: true, asked: true },
       );
     // On a return visit replay the learner’s own last clue. Never spend
@@ -388,14 +376,10 @@ export function GuideProvider({ children }: { children: ReactNode }) {
         ),
         asked: true,
       });
-    say(
-      'no-clues',
-      noCluesLine(current.audience, current.action, current.kind),
-      {
-        asked: true,
-      },
-    );
-  }, [onClose, say]);
+    say('no-clues', dialogue.noClues(current), {
+      asked: true,
+    });
+  }, [onClose, say, dialogue]);
 
   const onClue = useCallback(() => {
     const current = taskRef.current;
@@ -422,7 +406,8 @@ export function GuideProvider({ children }: { children: ReactNode }) {
   const onPrefs = useCallback((next: GuidePrefs) => {
     setPrefs(next);
     storePrefs(safeStorage('localStorage'), next);
-    if (next.hidden) setMessage(null);
+    if (next.hidden || (next.quiet && !messageRef.current?.asked))
+      setMessage(null);
   }, []);
 
   return (
@@ -434,6 +419,7 @@ export function GuideProvider({ children }: { children: ReactNode }) {
             task={task}
             message={message}
             cheers={cheers}
+            idleMs={idleMs}
             prefs={prefs}
             dockRef={dockRef}
             onTap={onTap}

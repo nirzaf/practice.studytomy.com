@@ -195,8 +195,8 @@ const UNIFORMS = [
 
 export interface TomyRenderer {
   draw(_pose: Pose): void;
-  /** Matches the drawing buffer to the canvas's size on screen. */
-  resize(): void;
+  /** True if resizing cleared the drawing buffer and it needs repainting. */
+  resize(_box?: DOMRectReadOnly): boolean;
   destroy(): void;
 }
 
@@ -233,16 +233,30 @@ export function createTomyRenderer(
   const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
   const fragment = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT);
   const program = gl.createProgram();
-  if (!vertex || !fragment || !program) return null;
+  const texture = gl.createTexture();
+  const buffer = gl.createBuffer();
+  const context = gl;
+  const destroy = () => {
+    context.useProgram(null);
+    context.deleteTexture(texture);
+    context.deleteBuffer(buffer);
+    context.deleteProgram(program);
+    context.deleteShader(vertex);
+    context.deleteShader(fragment);
+  };
+  const fail = () => {
+    destroy();
+    return null;
+  };
+  if (!vertex || !fragment || !program || !texture || !buffer) return fail();
   gl.attachShader(program, vertex);
   gl.attachShader(program, fragment);
   gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return fail();
   gl.useProgram(program);
 
   const paint = crownPaint();
-  const texture = gl.createTexture();
-  if (!paint || !texture) return null;
+  if (!paint) return fail();
   gl.bindTexture(gl.TEXTURE_2D, texture);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, paint);
   gl.generateMipmap(gl.TEXTURE_2D);
@@ -253,7 +267,6 @@ export function createTomyRenderer(
   );
   gl.uniform1i(gl.getUniformLocation(program, 'uPaint'), 0);
 
-  const buffer = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
   gl.bufferData(
     gl.ARRAY_BUFFER,
@@ -268,24 +281,32 @@ export function createTomyRenderer(
     UNIFORMS.map((name) => [name, gl.getUniformLocation(program, name)]),
   ) as Record<(typeof UNIFORMS)[number], WebGLUniformLocation | null>;
 
-  const context = gl;
-  const resize = () => {
+  let sized = false;
+  const resize = (box?: DOMRectReadOnly) => {
     const ratio = Math.min(2, Math.max(1.5, window.devicePixelRatio || 1));
-    const width = Math.max(1, Math.round(canvas.clientWidth * ratio));
-    const height = Math.max(1, Math.round(canvas.clientHeight * ratio));
-    if (canvas.width !== width || canvas.height !== height) {
-      canvas.width = width;
-      canvas.height = height;
-    }
+    // Use the observer's measurement when available. Round CSS pixels the
+    // same way as clientWidth and clientHeight on the first draw.
+    const w = box ? Math.round(box.width) : canvas.clientWidth;
+    const h = box ? Math.round(box.height) : canvas.clientHeight;
+    const width = Math.max(1, Math.round(w * ratio));
+    const height = Math.max(1, Math.round(h * ratio));
+    if (sized && canvas.width === width && canvas.height === height)
+      return false;
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
     context.viewport(0, 0, width, height);
+    context.uniform2f(at.uRes, width, height);
+    sized = true;
+    return true;
   };
-  resize();
+  context.clearColor(0, 0, 0, 0);
 
   return {
     resize,
+    destroy,
     draw(pose) {
       if (context.isContextLost()) return;
-      context.uniform2f(at.uRes, canvas.width, canvas.height);
+      if (!sized) resize();
       context.uniform1f(at.uYaw, pose.yaw);
       context.uniform1f(at.uLean, pose.lean);
       context.uniform1f(at.uBob, pose.bob);
@@ -297,16 +318,8 @@ export function createTomyRenderer(
       context.uniform1f(at.uMouth, pose.mouth);
       context.uniform1f(at.uGlow, pose.glow);
       context.uniform2f(at.uLook, pose.lookX, pose.lookY);
-      context.clearColor(0, 0, 0, 0);
       context.clear(context.COLOR_BUFFER_BIT);
       context.drawArrays(context.TRIANGLES, 0, 3);
-    },
-    destroy() {
-      context.deleteTexture(texture);
-      context.deleteBuffer(buffer);
-      context.deleteProgram(program);
-      context.deleteShader(vertex);
-      context.deleteShader(fragment);
     },
   };
 }

@@ -52,39 +52,52 @@ export function supportsNeural() {
 
 /** A worker exists only for one explicitly enabled reading. Termination also cancels inference. */
 export function synthesiser(signal: AbortSignal) {
+  signal.throwIfAborted();
   const worker = new Worker('/tomy-worker-v1.mjs', {
     type: 'module',
     credentials: 'omit',
   });
-  signal.addEventListener('abort', () => worker.terminate(), { once: true });
+  // Only one line is generated at a time. Keep one cancellation handler for
+  // the worker, including the gaps between successive lines.
+  let pending: (() => void) | undefined;
+  const terminate = () => {
+    signal.removeEventListener('abort', terminate);
+    worker.terminate();
+    pending?.();
+  };
+  signal.addEventListener('abort', terminate, { once: true });
   return (line: string) =>
     new Promise<Float32Array>((resolve, reject) => {
       if (signal.aborted) {
         reject(signal.reason);
         return;
       }
-      const fail = () => {
+      pending = () => {
         cleanup();
-        worker.terminate();
-        reject(new Error('Voice unavailable'));
+        reject(signal.reason ?? new Error('Voice unavailable'));
       };
-      const timer = setTimeout(fail, 45000);
+      const timer = setTimeout(terminate, 45000);
       function cleanup() {
         clearTimeout(timer);
         worker.onmessage = null;
         worker.onerror = null;
-        signal.removeEventListener('abort', fail);
+        worker.onmessageerror = null;
+        pending = undefined;
       }
-      signal.addEventListener('abort', fail, { once: true });
-      worker.onerror = fail;
+      worker.onerror = terminate;
+      worker.onmessageerror = terminate;
       worker.onmessage = (event) => {
         const samples = event.data?.samples;
         if (!(samples instanceof Float32Array) || !samples.length)
-          return fail();
+          return terminate();
         cleanup();
         resolve(samples);
       };
-      worker.postMessage(line);
+      try {
+        worker.postMessage(line);
+      } catch {
+        terminate();
+      }
     });
 }
 

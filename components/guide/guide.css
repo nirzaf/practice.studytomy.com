@@ -1,11 +1,24 @@
 /* Tomy, the site's guide: a corner companion that can rise to help. */
+/* Clamp the interpolated position, including the spring's overshoot and
+   frames before a resize observer has reported the new viewport. */
+@property --tg-x {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tg-y {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
 .tg-dock {
+  --tg-edge: 16px;
   --tg-size: clamp(112px, 9vw, 132px);
   --tg-ink: var(--studytomy-primary, #01304c);
   --tg-orange: var(--studytomy-orange, #e85e23);
   position: fixed;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: max(16px, env(safe-area-inset-bottom));
+  right: max(var(--tg-edge), env(safe-area-inset-right));
+  bottom: max(var(--tg-edge), env(safe-area-inset-bottom));
   z-index: 40;
   display: flex;
   flex-direction: column-reverse;
@@ -13,15 +26,35 @@
   gap: 8px;
   max-inline-size: calc(100vw - 32px);
   pointer-events: none;
-  transition: transform 700ms cubic-bezier(0.34, 1.3, 0.64, 1);
+  transition:
+    --tg-x 700ms cubic-bezier(0.34, 1.3, 0.64, 1),
+    --tg-y 700ms cubic-bezier(0.34, 1.3, 0.64, 1);
   font-family: var(--font-sans, system-ui, sans-serif);
+}
+
+.tg-dock[data-pinned='false'] {
+  transform: translate(
+    clamp(
+      calc(
+        100% - 100vw + max(var(--tg-edge), env(safe-area-inset-right)) + 12px
+      ),
+      var(--tg-x, 0px),
+      4px
+    ),
+    clamp(
+      calc(
+        100% - 100dvh + max(var(--tg-edge), env(safe-area-inset-bottom)) + 12px
+      ),
+      var(--tg-y, 0px),
+      4px
+    )
+  );
 }
 
 @media (max-width: 639px) {
   .tg-dock {
     --tg-size: 94px;
-    right: max(10px, env(safe-area-inset-right));
-    bottom: max(10px, env(safe-area-inset-bottom));
+    --tg-edge: 10px;
   }
   .tg-dock .tg-bubble {
     padding: 12px 14px 8px;

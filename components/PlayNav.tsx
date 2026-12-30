@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useRouterState } from '@tanstack/react-router';
+import { Link, useRouterState } from '@tanstack/react-router';
 import { Menu, Search, X } from 'lucide-react';
 import { useProfile, login } from '@/lib/progress/account';
 
@@ -71,10 +71,18 @@ export function PlayNav() {
   return (
     <header className="play-head">
       <div>
-        <a href="/" className="play-brand" aria-label="Studytomy home">
+        <Link
+          to="/"
+          onClick={() => {
+            set(false);
+            search(false);
+          }}
+          className="play-brand"
+          aria-label="Studytomy home"
+        >
           <img src="/studytomy-logo.png" width="40" height="40" alt="" />
           Studytomy
-        </a>
+        </Link>
         {!home && (
           <form
             id="play-head-search"
@@ -131,17 +139,31 @@ export function PlayNav() {
           </button>
         </span>
         <nav id="play-nav" aria-label="Primary navigation" data-open={open}>
-          {NAV_LINKS.map(({ href, label }) => (
-            <a
-              key={href}
-              href={href}
-              aria-current={current === href ? 'page' : undefined}
-              // A link to a section of this page does not reload, so close the menu.
-              onClick={() => set(false)}
-            >
-              {label}
-            </a>
-          ))}
+          {NAV_LINKS.map(({ href, label }) =>
+            href === '/games' || href === '/progress' ? (
+              <Link
+                key={href}
+                to={href}
+                aria-current={current === href ? 'page' : undefined}
+                onClick={() => {
+                  set(false);
+                  search(false);
+                }}
+              >
+                {label}
+              </Link>
+            ) : (
+              <a
+                key={href}
+                href={href}
+                aria-current={current === href ? 'page' : undefined}
+                // A link to a section of this page does not reload, so close the menu.
+                onClick={() => set(false)}
+              >
+                {label}
+              </a>
+            ),
+          )}
           {p.account ? (
             <details>
               <summary>

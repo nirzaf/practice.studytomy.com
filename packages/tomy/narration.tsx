@@ -14,12 +14,17 @@ interface Reading {
   cancel: AbortController;
   native: boolean;
   paused: boolean;
+  change?: Promise<void>;
+  follow?: () => void;
 }
 const speeds = [0.75, 1, 1.25, 1.5];
 const speakingEvent = 'studytomy:reading';
 
 export function useNarrator(enableWorker: boolean) {
+  // A reading can be stopped while it is still downloading or decoding.
+  // Only move the mouth once the sound has actually started.
   const [speaking, setSpeaking] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [paused, setPaused] = useState(false);
   const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -46,16 +51,26 @@ export function useNarrator(enableWorker: boolean) {
     }
     meter.current = null;
     setPaused(false);
+    setPlaying(false);
     setSpeaking(false);
     setLoading(false);
     setWord(-1);
     setFailed(false);
   }, []);
+  const stopEffect = useCallback(() => {
+    effect.current?.();
+    effect.current = null;
+  }, []);
+  const silence = useCallback(() => {
+    stop();
+    stopEffect();
+  }, [stop, stopEffect]);
   const unlock = useCallback(() => {
     if (typeof AudioContext === 'undefined') return null;
     try {
       const output = (context.current ??= new AudioContext());
-      if (!reader.current?.paused) void output.resume().catch(() => {});
+      if (!reader.current?.paused && output.state !== 'running')
+        void output.resume().catch(() => {});
       return output;
     } catch {
       return null;
@@ -63,19 +78,18 @@ export function useNarrator(enableWorker: boolean) {
   }, []);
   const react = useCallback(
     (trick: Trick) => {
+      if (document.hidden || reader.current?.paused) return;
       const output = unlock();
-      if (!output || document.hidden) return;
-      effect.current?.();
-      effect.current = playEffect(output, trick);
+      if (!output) return;
+      stopEffect();
+      const cancel = playEffect(output, trick, () => {
+        if (effect.current === cancel) effect.current = null;
+      });
+      effect.current = cancel;
     },
-    [unlock],
+    [unlock, stopEffect],
   );
   useEffect(() => {
-    const silence = () => {
-      stop();
-      effect.current?.();
-      effect.current = null;
-    };
     const hide = () => {
       if (document.hidden) silence();
     };
@@ -96,13 +110,15 @@ export function useNarrator(enableWorker: boolean) {
       context.current = null;
       last.current = null;
     };
-  }, [stop]);
+  }, [silence]);
 
   const pause = useCallback(() => {
     const current = reader.current;
     if (!current) return;
     current.paused = !current.paused;
     setPaused(current.paused);
+    if (current.paused) stopEffect();
+    current.follow?.();
     if (current.native) {
       const synth = window.speechSynthesis;
       try {
@@ -113,10 +129,16 @@ export function useNarrator(enableWorker: boolean) {
       }
     } else {
       const output = context.current;
-      if (output)
-        void (current.paused ? output.suspend() : output.resume()).catch(stop);
+      if (output) {
+        const change = current.paused ? output.suspend() : output.resume();
+        current.change = change;
+        void change.catch(() => {
+          // A pause can fail after resume or after another hint starts.
+          if (reader.current === current && current.change === change) stop();
+        });
+      }
     }
-  }, [stop]);
+  }, [stop, stopEffect]);
 
   const say = useCallback(
     async (text: string, clips: readonly Clip[] = []) => {
@@ -155,8 +177,11 @@ export function useNarrator(enableWorker: boolean) {
         utterance.voice = voice;
         utterance.lang = voice.lang;
         utterance.rate = 0.9 * rate;
+        utterance.onstart = () => {
+          if (!signal.aborted) setPlaying(true);
+        };
         utterance.onboundary = (e) => {
-          if (!signal.aborted && highlight)
+          if (!signal.aborted && !current.paused && highlight)
             setWord((text.slice(0, e.charIndex).match(/\S+/g) ?? []).length);
         };
         utterance.onend = () => end();
@@ -186,55 +211,67 @@ export function useNarrator(enableWorker: boolean) {
         source.playbackRate.value = rate;
         analyser.fftSize = 512;
         const samples = new Uint8Array(analyser.fftSize);
+        source.connect(analyser).connect(output.destination);
+        const from = output.currentTime;
+        try {
+          source.start(0, start, duration);
+        } catch (error) {
+          source.disconnect();
+          analyser.disconnect();
+          throw error;
+        }
+        setLoading(false);
         meter.current = () => {
           analyser.getByteTimeDomainData(samples);
           let peak = 0;
           for (const n of samples) peak = Math.max(peak, Math.abs(n - 128));
           return Math.min(1, peak / 54);
         };
-        const from = output.currentTime;
         const count = (line.match(/\S+/g) ?? []).length;
-        const follow = () => {
-          if (!signal.aborted)
-            setWord(
-              offset +
-                Math.min(
-                  count - 1,
-                  Math.floor(
-                    (((output.currentTime - from) * rate) / duration) * count,
-                  ),
-                ),
-            );
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        if (highlight && count && duration > 0) {
+          const perWord = duration / (rate * count);
+          current.follow = function follow() {
+            clearTimeout(timer);
+            if (signal.aborted || current.paused || output.state !== 'running')
+              return;
+            const elapsed = output.currentTime - from;
+            const index = Math.min(count - 1, Math.floor(elapsed / perWord));
+            setWord(offset + index);
+            // Wake at the next word, rather than polling throughout a pause.
+            if (index < count - 1)
+              timer = setTimeout(
+                follow,
+                Math.max(16, ((index + 1) * perWord - elapsed) * 1000),
+              );
+          };
+        }
+        const syncPlayback = () => {
+          setPlaying(output.state === 'running');
+          current.follow?.();
         };
-        const interval = highlight ? setInterval(follow, 72) : undefined;
-        setLoading(false);
-        source.connect(analyser).connect(output.destination);
+        output.addEventListener('statechange', syncPlayback);
+        syncPlayback();
         return new Promise<void>((resolve) => {
           const cancel = () => {
             source.stop();
             cleanup();
           };
-          function cleanup() {
+          const cleanup = () => {
             signal.removeEventListener('abort', cancel);
-            clearInterval(interval);
+            output.removeEventListener('statechange', syncPlayback);
+            clearTimeout(timer);
+            current.follow = undefined;
+            meter.current = null;
+            setPlaying(false);
             source.onended = null;
             source.disconnect();
             analyser.disconnect();
             offset += count;
             resolve();
-          }
+          };
           source.onended = cleanup;
           signal.addEventListener('abort', cancel, { once: true });
-          try {
-            source.start(0, start, duration);
-          } catch (error) {
-            signal.removeEventListener('abort', cancel);
-            clearInterval(interval);
-            source.disconnect();
-            analyser.disconnect();
-            meter.current = null;
-            throw error;
-          }
         });
       }
       try {
@@ -253,9 +290,9 @@ export function useNarrator(enableWorker: boolean) {
                 redirect: 'error',
               });
               if (!response.ok) throw Error('Recording missing');
-              const audio = await output.decodeAudioData(
-                await response.arrayBuffer(),
-              );
+              const bytes = await response.arrayBuffer();
+              if (signal.aborted) return;
+              const audio = await output.decodeAudioData(bytes);
               if (signal.aborted) return;
               last.current = { path: clip.path, audio };
             }
@@ -295,9 +332,11 @@ export function useNarrator(enableWorker: boolean) {
   return {
     say,
     stop,
+    silence,
     pause,
     paused,
     speaking,
+    talking: playing && !paused,
     loading,
     failed,
     mouth,

@@ -77,8 +77,11 @@ test('Tomy can pause, resume, follow words and change speed without a model down
   await page.goto('/');
   const dock = page.locator('.tg-dock');
   await dock.locator('.tg-avatar').click();
+  await expect(dock).toHaveAttribute('data-speaking', 'true');
   await dock.getByRole('button', { name: 'Pause', exact: true }).click();
+  await expect(dock).toHaveAttribute('data-speaking', 'false');
   await dock.getByRole('button', { name: 'Resume', exact: true }).click();
+  await expect(dock).toHaveAttribute('data-speaking', 'true');
   await dock.getByText('Voice settings').click();
   await dock.getByLabel('Narration speed').selectOption('0.75');
   await dock.getByLabel(/Follow words/).check();
@@ -87,4 +90,78 @@ test('Tomy can pause, resume, follow words and change speed without a model down
   await page.keyboard.press('Escape');
   await expect(dock).toHaveAttribute('data-speaking', 'false');
   expect(assets).toEqual([]);
+});
+
+test('a slow clip stays silent when lesson narration interrupts it, and replay yields to video', async ({
+  page,
+}) => {
+  let release!: () => void;
+  const delayed = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route(
+    '**/audio/tomy/*.mp3',
+    async (route) => {
+      await delayed;
+      await route.continue();
+    },
+    { times: 1 },
+  );
+  await page.goto('/');
+  const dock = page.locator('.tg-dock');
+  const requested = page.waitForRequest('**/audio/tomy/*.mp3');
+  await dock.locator('.tg-avatar').click();
+  await requested;
+  await expect(
+    dock.getByRole('button', { name: 'Stop', exact: true }),
+  ).toBeVisible();
+  await expect(dock).toHaveAttribute('data-speaking', 'false');
+  await page.evaluate(() =>
+    window.dispatchEvent(new Event('studytomy:reading')),
+  );
+  const replay = dock.getByRole('button', { name: 'Read to me' });
+  await expect(replay).toBeVisible();
+  release();
+  await replay.click();
+  await expect(dock).toHaveAttribute('data-speaking', 'true');
+  await page.evaluate(() => {
+    const video = document.body.appendChild(document.createElement('video'));
+    video.dispatchEvent(new Event('play'));
+    video.remove();
+  });
+  await expect(dock).toHaveAttribute('data-speaking', 'false');
+  await expect(replay).toBeVisible();
+  await expect(dock).toContainText(idleHelpLine);
+});
+
+test('a rejected pause from an old reading cannot cancel a replay', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    AudioContext.prototype.suspend = () =>
+      new Promise<void>((_, reject) => {
+        window.addEventListener(
+          'reject-pause',
+          () => reject(new Error('Late pause')),
+          { once: true },
+        );
+      });
+  });
+  await page.goto('/');
+  const dock = page.locator('.tg-dock');
+  await dock.locator('.tg-avatar').click();
+  await expect(dock).toHaveAttribute('data-speaking', 'true');
+  await dock.getByRole('button', { name: 'Pause', exact: true }).click();
+  await dock.getByRole('button', { name: 'Stop', exact: true }).click();
+  await dock.getByRole('button', { name: 'Read to me' }).click();
+  await expect(dock).toHaveAttribute('data-speaking', 'true');
+  await page.evaluate(async () => {
+    window.dispatchEvent(new Event('reject-pause'));
+    await new Promise((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve)),
+    );
+  });
+  await expect(dock).toHaveAttribute('data-speaking', 'true');
+  await page.keyboard.press('Escape');
+  await expect(dock).toHaveAttribute('data-speaking', 'false');
 });
