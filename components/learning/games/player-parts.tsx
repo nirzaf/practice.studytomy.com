@@ -320,7 +320,7 @@ export function SceneFigure({
       )}
       <svg
         key={level.id}
-        viewBox="0 0 480 260"
+        viewBox={game.sceneViewBox ?? '0 0 480 260'}
         className="ls-game-scene"
         data-tomy-avoid=""
         aria-hidden="true"

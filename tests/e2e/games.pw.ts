@@ -290,6 +290,11 @@ const lessons: readonly (readonly [GameId, string, number])[] = [
   ['hedgerow-homes', 'year-2/science/living-things/y2-habitats', 390],
   ['sprout-station', 'year-2/science/living-things/y2-seeds-and-growing', 768],
   ['season-wheel', 'year-2/science/seasons/y2-seasons-and-weather', 1024],
+  [
+    'meridian-relay',
+    'lk-grade-13/maths/straight-lines/lk13-meridian-relay',
+    390,
+  ],
 ];
 
 /** Opens a game's page. Each game lives at /games/<id>; the path is its lesson in the content. */

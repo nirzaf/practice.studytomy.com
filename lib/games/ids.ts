@@ -90,6 +90,7 @@ export const GAME_IDS = [
   'hedgerow-homes',
   'sprout-station',
   'season-wheel',
+  'meridian-relay',
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];
 

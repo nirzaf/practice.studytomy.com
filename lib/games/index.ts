@@ -8,6 +8,7 @@ import { carbonTailor } from './carbon-tailor';
 import { colourOfAsh } from './colour-of-ash';
 import { midnightLeaf } from './midnight-leaf';
 import { roomInWords } from './room-in-words';
+import { meridianRelay } from './meridian-relay';
 import { tensHarbour } from './tens-harbour';
 import { marketChange } from './market-change';
 import { arrayOrchard } from './array-orchard';
@@ -183,4 +184,5 @@ export const games: Readonly<Record<GameId, GameDefinition>> = {
   'hedgerow-homes': hedgerowHomes,
   'sprout-station': sproutStation,
   'season-wheel': seasonWheel,
+  'meridian-relay': meridianRelay,
 };

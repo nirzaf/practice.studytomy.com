@@ -245,9 +245,9 @@ export function ProgressDashboard() {
             Mastery & Progress Dashboard
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            Track Year 5 Maths mastery alongside Grade 1, 4, 5, 6, 7, 8, 9, 10
-            &amp; 12 multi-board Maths, Science and English (Pearson Edexcel
-            iPrimary, Cambridge Primary 0097 &amp; Sri Lankan National
+            Track Year 5 Maths mastery alongside Grade 1, 2, 4, 5, 6, 7, 8, 9,
+            10 11, 12 &amp; 13 multi-board Maths, Science and English (Pearson
+            Edexcel iPrimary, Cambridge Primary 0097 &amp; Sri Lankan National
             Syllabus).
           </p>
         </div>
@@ -286,6 +286,7 @@ export function ProgressDashboard() {
           >
             <option value="all">All Grades</option>
             <option value="1">Grade 1 (Year 1)</option>
+            <option value="2">Year 2</option>
             <option value="4">Grade 4 (Year 4 / Stage 4)</option>
             <option value="5">Grade 5 (Year 5 / Stage 5)</option>
             <option value="6">Grade 6 (Sri Lanka)</option>
@@ -295,6 +296,7 @@ export function ProgressDashboard() {
             <option value="10">Grade 10 (Sri Lanka)</option>
             <option value="11">Grade 11 (Sri Lanka)</option>
             <option value="12">Grade 12 (Sri Lanka)</option>
+            <option value="13">Grade 13 (Sri Lanka)</option>
           </select>
         </label>
         <label className="flex flex-col gap-1 text-xs font-semibold text-slate-700">
