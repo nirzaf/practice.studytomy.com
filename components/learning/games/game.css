@@ -218,3 +218,73 @@ ol.ls-game-list {
 .ls-game-3d[data-ready='false'] .ls-game-3d-canvas {
   opacity: 0.4;
 }
+/* The unscored ending comparison at recap. */
+.ls-ending-offer {
+  display: grid;
+  gap: var(--ls-space-3);
+  padding: var(--ls-space-4);
+  border: 2px solid var(--ls-border);
+  border-radius: var(--ls-radius-card);
+  background: #f7fafc;
+}
+.ls-ending-choices > .ls-button {
+  flex: 1 1 12rem;
+}
+.ls-ending-still {
+  display: grid;
+  gap: var(--ls-space-2);
+  align-content: start;
+  min-inline-size: 0;
+}
+.ls-ending-still h5 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ls-space-2);
+  color: var(--ls-ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.ls-ending-still svg {
+  max-inline-size: 32rem;
+  pointer-events: none;
+}
+.ls-ending-name,
+.ls-ending-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--ls-space-1) var(--ls-space-3);
+  border-radius: 999px;
+  background: var(--studytomy-accent-soft, #fff0e8);
+  color: var(--ls-ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.ls-ending-tag {
+  background: #e5edf2;
+}
+.ls-ending-grid {
+  display: grid;
+  gap: var(--ls-space-4);
+}
+.ls-ending-grid > .ls-ending-still {
+  padding: var(--ls-space-3);
+  border: 1px solid var(--ls-border);
+  border-radius: var(--ls-radius-card);
+  background: #f7fafc;
+}
+.ls-ending-work {
+  display: grid;
+  gap: var(--ls-space-4);
+  min-inline-size: 0;
+}
+@media (min-width: 60rem) {
+  .ls-ending-grid {
+    grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr);
+    align-items: start;
+  }
+  .ls-ending-grid > .ls-ending-still {
+    position: sticky;
+    inset-block-start: var(--ls-space-4);
+  }
+}

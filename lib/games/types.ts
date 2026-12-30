@@ -111,6 +111,29 @@ export interface GameDefinition {
   ) => { readonly frequency: number; readonly volume: number } | null;
   /** Keeps linked controls consistent, such as pieces used and pieces cut. */
   readonly settle?: (level: Level, setup: Setup) => Setup;
+  /**
+   * The success line for a solved setup, for levels with more than one
+   * ending (such as a finale with two valid routes). Defaults to the
+   * level's own success line.
+   */
+  readonly successFor?: (level: Level, setup: Setup) => string;
+  /**
+   * An optional, unscored look at the finale's other ending from the recap.
+   * It opens a practice copy of the final core level and never changes the
+   * run's score, badges, reviews or saved progress.
+   */
+  readonly ending?: {
+    /** Button label at recap, such as “Change the ending”. */
+    readonly label: string;
+    /** Invites a prediction before the other ending is shown. */
+    readonly invite: string;
+    /** Connects the two results once both have been seen. */
+    readonly question: string;
+    /** The practice copy's starting setup, given the learner's solved finale. */
+    readonly alternate: (solved: Setup) => Setup;
+    /** A short name for the ending a solved setup makes, such as “Arch”. */
+    readonly name: (level: Level, setup: Setup) => string;
+  };
 }
 
 export const yes: Verdict = { ok: true };

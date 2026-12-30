@@ -228,7 +228,7 @@ export function distance(a: string, b: string, limit = 2): number {
 export function parseQuery(raw: string) {
   let q = norm(raw.slice(0, 100));
   let year: string | undefined;
-  const found = /\b(?:year|y|grade)\s*([1-7])\b/.exec(q);
+  const found = /\b(?:year|y|grade)\s*([1-79])\b/.exec(q);
   if (found) {
     year = 'Year ' + found[1];
     q = (q.slice(0, found.index) + ' ' + q.slice(found.index + found[0].length))

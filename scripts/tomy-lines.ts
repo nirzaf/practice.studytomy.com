@@ -7,6 +7,8 @@
  */
 import { pathToFileURL } from 'node:url';
 import { games } from '../lib/games';
+import type { GameId } from '../lib/games/ids';
+import type { GameDefinition } from '../lib/games/types';
 import {
   audienceForGame,
   clueTitle,
@@ -29,6 +31,28 @@ import { learningRepository } from '../src/server/learning-catalogue.server';
 const AUDIENCES: readonly Audience[] = ['young', 'older'];
 const DEMANDS = ['fluency', 'application', 'reasoning'] as const;
 const SAMPLES = 12;
+
+/**
+ * Games whose scripts ask for Tomy's review and bonus hints to be recorded
+ * too. Other games keep their core-level clips only, so their sets stay as
+ * they were recorded.
+ */
+export const FULL_HINT_GAMES: ReadonlySet<GameId> = new Set<GameId>([
+  'bitwing-cinema',
+  'rainwhale-atlas',
+  'walking-grove',
+  'paper-rainmakers',
+  'vanishing-carriage',
+  'clayback-parade',
+  'glass-reef',
+]);
+
+/** The levels whose hints Tomy speaks from recordings, for one game. */
+export function recordedLevels(game: GameDefinition) {
+  return FULL_HINT_GAMES.has(game.id)
+    ? [...game.levels, ...game.reviews, game.bonus]
+    : game.levels;
+}
 
 /** Hints that are fixed, or that come up often. */
 async function fixedPracticeHints() {
@@ -73,7 +97,7 @@ export async function tomyLines(): Promise<readonly string[]> {
         lines.add(clueTitle(audience, number, total));
   for (const game of Object.values(games)) {
     add(audienceForGame(game.id), 'game', game.testLabel);
-    for (const level of game.levels)
+    for (const level of recordedLevels(game))
       for (const hint of level.hints) lines.add(hint);
   }
   const catalogue = await learningRepository.load();

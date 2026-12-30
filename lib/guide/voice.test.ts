@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { test } from 'bun:test';
-import { tomyLines } from '../../scripts/tomy-lines';
+import { games } from '../games';
+import {
+  FULL_HINT_GAMES,
+  recordedLevels,
+  tomyLines,
+} from '../../scripts/tomy-lines';
 import { CLIPS } from './clips.generated';
 import { greetLine } from './copy';
 import { clipName, clipUrl, spokenForm } from './voice';
@@ -15,6 +20,20 @@ test('each recorded message maps to one MP3 and the browser index is current', a
   );
   for (const name of names) assert.ok(files.has(`${name}.mp3`), name);
   assert.equal(clipUrl(greetLine('young')), '/audio/tomy/3542fc0e.mp3');
+});
+
+test('the Grade 9 games record review and bonus hints too; others keep core hints', async () => {
+  const lines = new Set(await tomyLines());
+  for (const game of Object.values(games)) {
+    const levels = recordedLevels(game);
+    if (FULL_HINT_GAMES.has(game.id))
+      assert.deepEqual(levels, [...game.levels, ...game.reviews, game.bonus]);
+    else assert.deepEqual(levels, game.levels);
+    for (const level of levels)
+      for (const hint of level.hints) assert.ok(lines.has(hint), hint);
+  }
+  assert.equal(FULL_HINT_GAMES.size, 7);
+  for (const id of FULL_HINT_GAMES) assert.ok(id in games, id);
 });
 
 test('recordings and local speech pronounce Tomy and maths prompts aloud', () => {
