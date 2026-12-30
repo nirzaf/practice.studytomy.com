@@ -100,9 +100,11 @@ export function inferGradeLevel(
     explicit === 7 ||
     explicit === 8 ||
     explicit === 9 ||
-    explicit === 10
+    explicit === 10 ||
+    explicit === 11
   )
     return explicit;
+  if (/(?:^|-)11$/.test(id)) return 11;
   if (/(?:^|-)10$/.test(id)) return 10;
   if (/(?:^|-)1$/.test(id)) return 1;
   if (/(?:^|-)4$/.test(id)) return 4;

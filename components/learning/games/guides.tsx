@@ -630,6 +630,27 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
       />
     </g>
   ),
+  'hollow-sea': (
+    <g>
+      <ellipse cx="40" cy="46" rx="24" ry="26" fill="#8a5a3b" />
+      <path d="M16 40q-2-26 24-26t24 26q-12-10-24-10t-24 10z" fill="#123a4d" />
+      <path
+        d="M14 30q26-14 52 0"
+        fill="none"
+        stroke="#37c8d9"
+        strokeWidth="3"
+      />
+      <circle cx="63" cy="18" r="5" fill="#37c8d9" />
+      <path d="M63 23v10" stroke="#37c8d9" strokeWidth="2.5" />
+      <path
+        d="M24 68q8-6 16 0t16 0"
+        fill="none"
+        stroke="#37c8d9"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+    </g>
+  ),
   'windseed-park': (
     <g>
       <ellipse cx="40" cy="45" rx="24" ry="26" fill="#a5704a" />
@@ -643,6 +664,42 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
         stroke="#3f7cc4"
         strokeWidth="4"
         fill="none"
+        strokeLinecap="round"
+      />
+    </g>
+  ),
+  'afterimage-harbour': (
+    <g>
+      <ellipse cx="40" cy="46" rx="24" ry="26" fill="#c48c62" />
+      <path d="M15 38q0-24 25-24t25 24l-6-4q-19-10-38 0z" fill="#1b1f3a" />
+      <path
+        d="M12 30q28-18 56 0"
+        fill="none"
+        stroke="#ffd166"
+        strokeWidth="3"
+        strokeDasharray="5 4"
+      />
+      <circle cx="68" cy="16" r="4" fill="#ffd166" />
+      <rect x="56" y="56" width="16" height="11" rx="2" fill="#2b2f4a" />
+      <circle cx="64" cy="61" r="3.5" fill="#9fd8e8" />
+    </g>
+  ),
+  'foldaway-sky': (
+    <g>
+      <ellipse cx="40" cy="46" rx="24" ry="26" fill="#a5704a" />
+      <path d="M16 36q2-22 24-22t24 22q-24-12-48 0z" fill="#3a2b4d" />
+      <path
+        d="M10 22l22-10M70 22L48 12"
+        stroke="#e0b13c"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      <circle cx="10" cy="22" r="3.5" fill="#ffd166" />
+      <circle cx="70" cy="22" r="3.5" fill="#9fd8e8" />
+      <path
+        d="M28 70h24"
+        stroke="#e0b13c"
+        strokeWidth="3"
         strokeLinecap="round"
       />
     </g>
@@ -873,6 +930,119 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
       />
     </g>
   ),
+  'borrowed-minute': (
+    <g>
+      <ellipse cx="40" cy="46" rx="24" ry="26" fill="#7a4a2b" />
+      <path d="M15 40q-4-28 25-28t25 28q-6-16-25-16t-25 16z" fill="#241a12" />
+      <circle
+        cx="40"
+        cy="14"
+        r="7"
+        fill="#f4efe3"
+        stroke="#c0392b"
+        strokeWidth="2.5"
+      />
+      <path
+        d="M40 10v4l3 2"
+        stroke="#c0392b"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M58 58l12 8"
+        stroke="#f2a900"
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+    </g>
+  ),
+  'tandem-drift': (
+    <g>
+      <ellipse cx="40" cy="46" rx="24" ry="26" fill="#8f5a36" />
+      <path d="M14 34a26 20 0 0 1 52 0z" fill="#e4572e" />
+      <rect x="12" y="32" width="56" height="6" rx="3" fill="#b23a17" />
+      <path d="M20 26q20-10 40 0" fill="none" stroke="#fff" strokeWidth="3" />
+      <circle
+        cx="18"
+        cy="66"
+        r="7"
+        fill="none"
+        stroke="#172b3a"
+        strokeWidth="3"
+      />
+      <circle
+        cx="62"
+        cy="66"
+        r="7"
+        fill="none"
+        stroke="#172b3a"
+        strokeWidth="3"
+      />
+    </g>
+  ),
+  'parcel-zero': (
+    <g>
+      <ellipse cx="40" cy="46" rx="24" ry="26" fill="#c48c62" />
+      <path d="M13 32h54l-6-14H19z" fill="#334155" />
+      <rect x="11" y="30" width="58" height="6" rx="3" fill="#1e293b" />
+      <rect x="56" y="54" width="17" height="14" rx="2" fill="#d9a441" />
+      <path d="M56 61h17M64 54v14" stroke="#8a5a1d" strokeWidth="2" />
+      <circle
+        cx="18"
+        cy="58"
+        r="6"
+        fill="none"
+        stroke="#9fd8e8"
+        strokeWidth="3"
+      />
+      <path
+        d="M22 62l6 6"
+        stroke="#9fd8e8"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+    </g>
+  ),
+  'neon-ravine': (
+    <g>
+      <ellipse cx="40" cy="46" rx="24" ry="26" fill="#a5704a" />
+      <path d="M15 38q0-24 25-24t25 24q-12-10-25-10t-25 10z" fill="#14102e" />
+      <path
+        d="M8 24q10-8 18 0t18 0 18 0 12-4"
+        fill="none"
+        stroke="#ff4fd8"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      <path
+        d="M8 30q10-8 18 0t18 0 18 0 12-4"
+        fill="none"
+        stroke="#37c8d9"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+      <circle cx="64" cy="62" r="4" fill="#ff4fd8" />
+    </g>
+  ),
+  'hush-line': (
+    <g>
+      <ellipse cx="40" cy="46" rx="24" ry="26" fill="#8a5a3b" />
+      <path d="M16 36q2-22 24-22t24 22q-24-12-48 0z" fill="#20242c" />
+      <path
+        d="M56 52v14M56 66h12M68 66V52"
+        fill="none"
+        stroke="#c0392b"
+        strokeWidth="6"
+      />
+      <path d="M56 52h6M62 52h6" stroke="#e8e8e8" strokeWidth="6" />
+      <path
+        d="M14 64q6-8 12 0t12 0"
+        fill="none"
+        stroke="#37c8d9"
+        strokeWidth="2.5"
+      />
+    </g>
+  ),
   'ten-shirt-derby': (
     <g>
       <ellipse cx="40" cy="45" rx="24" ry="26" fill="#c0885c" />
@@ -963,6 +1133,24 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
         strokeWidth="2"
       />
       <path d="M18 59q22 10 44 0" fill="#e2d0b4" opacity="0.7" />
+    </g>
+  ),
+  'last-green-roof': (
+    <g>
+      <ellipse cx="40" cy="46" rx="24" ry="26" fill="#7a4a2b" />
+      <path d="M15 40q-4-26 25-26t25 26q-8-14-25-14t-25 14z" fill="#1d2b16" />
+      <path
+        d="M40 16q-2-10-12-12 0 10 12 12zM40 16q2-10 12-12 0 10-12 12z"
+        fill="#3f9b57"
+      />
+      <circle cx="64" cy="20" r="4" fill="#ffd166" />
+      <path
+        d="M22 70q6-8 12 0M46 70q6-8 12 0"
+        fill="none"
+        stroke="#3f9b57"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
     </g>
   ),
 };

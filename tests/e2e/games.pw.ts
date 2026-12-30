@@ -186,6 +186,35 @@ const lessons: readonly (readonly [GameId, string, number])[] = [
     768,
   ],
   ['echo-shells', 'lk-grade-10/science/inheritance/lk10-echo-shells', 1440],
+  ['hollow-sea', 'lk-grade-11/maths/volume-of-solids/lk11-hollow-sea', 390],
+  [
+    'afterimage-harbour',
+    'lk-grade-11/maths/quadratic-graphs/lk11-afterimage-harbour',
+    1280,
+  ],
+  ['foldaway-sky', 'lk-grade-11/maths/matrices/lk11-foldaway-sky', 320],
+  [
+    'borrowed-minute',
+    'lk-grade-11/english/time-idioms/lk11-borrowed-minute',
+    768,
+  ],
+  ['tandem-drift', 'lk-grade-11/english/conjunctions/lk11-tandem-drift', 390],
+  [
+    'parcel-zero',
+    'lk-grade-11/english/modal-deductions/lk11-parcel-zero',
+    1024,
+  ],
+  ['neon-ravine', 'lk-grade-11/science/waves/lk11-neon-ravine', 390],
+  [
+    'hush-line',
+    'lk-grade-11/science/electromagnetic-induction/lk11-hush-line',
+    1280,
+  ],
+  [
+    'last-green-roof',
+    'lk-grade-11/science/biosphere/lk11-last-green-roof',
+    320,
+  ],
 ];
 
 /** Opens a game's page. Each game lives at /games/<id>; the path is its lesson in the content. */
@@ -259,7 +288,11 @@ for (const [id, path, width] of lessons) {
       await arrange(viewer, game, level, level.solution);
       await viewer.getByRole('button', { name: game.testLabel }).click();
       await expect(
-        viewer.getByText(successLine(game, level, level.solution)),
+        viewer
+          .getByText(successLine(game, level, level.solution), {
+            exact: true,
+          })
+          .first(),
       ).toBeVisible();
       if (index === 0 || index === 4) await accessible();
       await viewer
@@ -275,7 +308,11 @@ for (const [id, path, width] of lessons) {
     await arrange(viewer, game, game.bonus, game.bonus.solution);
     await viewer.getByRole('button', { name: game.testLabel }).click();
     await expect(
-      viewer.getByText(successLine(game, game.bonus, game.bonus.solution)),
+      viewer
+        .getByText(successLine(game, game.bonus, game.bonus.solution), {
+          exact: true,
+        })
+        .first(),
     ).toBeVisible();
     await viewer.getByRole('button', { name: 'Finish the mission' }).click();
     await page.reload();
@@ -315,7 +352,11 @@ test('mistakes get specific feedback, extra support and one review level', async
   await viewer.getByRole('button', { name: 'Pieces to lay: less' }).focus();
   await page.keyboard.press('Enter');
   await test.click();
-  await expect(viewer.getByText(level.success)).toBeVisible();
+  await expect(
+    viewer.getByText(
+      game.successLine?.(level, level.solution) ?? level.success,
+    ),
+  ).toBeVisible();
   await expect(viewer.getByLabel('Progress map')).toContainText(
     levelById(game, 'pb-compare-review').name,
   );

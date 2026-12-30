@@ -55,5 +55,14 @@ export const GAME_IDS = [
   'ten-shirt-derby',
   'brass-menagerie',
   'echo-shells',
+  'hollow-sea',
+  'afterimage-harbour',
+  'foldaway-sky',
+  'borrowed-minute',
+  'tandem-drift',
+  'parcel-zero',
+  'neon-ravine',
+  'hush-line',
+  'last-green-roof',
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];

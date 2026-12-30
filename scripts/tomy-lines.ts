@@ -93,14 +93,28 @@ export async function tomyLines(): Promise<readonly string[]> {
     for (let number = 1; number <= total; number += 1)
       for (const audience of AUDIENCES)
         lines.add(clueTitle(audience, number, total));
+  // Grade 11 lines are not recorded yet: Tomy reads them with the device
+  // voice until `bun run tomy:record` adds their clips, then remove them here.
+  const unrecorded = new Set([
+    'hollow-sea',
+    'afterimage-harbour',
+    'foldaway-sky',
+    'borrowed-minute',
+    'tandem-drift',
+    'parcel-zero',
+    'neon-ravine',
+    'hush-line',
+    'last-green-roof',
+  ]);
   for (const game of Object.values(games)) {
+    if (unrecorded.has(game.id)) continue;
     add(audienceForGame(game.id), 'game', game.testLabel);
     for (const level of recordedLevels(game))
       for (const hint of level.hints) lines.add(hint);
   }
   const catalogue = await learningRepository.load();
   for (const { lesson, gradeLevel } of catalogue.allLessons())
-    if (gradeLevel !== 1)
+    if (gradeLevel !== 1 && gradeLevel !== 11)
       for (const block of lesson.blocks)
         if (block.kind === 'practice')
           for (const question of block.questions)
