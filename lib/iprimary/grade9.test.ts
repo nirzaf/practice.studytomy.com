@@ -22,9 +22,9 @@ test('Grade 9 is a grade level, inferred from an explicit level or a -9 suffix',
   expect(inferGradeLevel(9, 'anything')).toBe(9);
   expect(inferGradeLevel(undefined, 'lk-grade-9')).toBe(9);
   expect(inferGradeLevel(undefined, 'lk-grade-7')).toBe(7);
-  // Other numbers are still not grades.
-  expect(inferGradeLevel(undefined, 'lk-grade-8')).toBeUndefined();
-  expect(inferGradeLevel(undefined, 'lk-grade-19')).toBeUndefined();
+  // Grades 8 and 10 are now present too; other numbers are still not grades.
+  expect(inferGradeLevel(undefined, 'lk-grade-8')).toBe(8);
+  expect(inferGradeLevel(undefined, 'lk-grade-11')).toBeUndefined();
 });
 
 test('the Grade 9 year document matches the Grade 7 one', () => {
@@ -56,13 +56,14 @@ test('board addresses resolve grade-9 to the Grade 9 year', () => {
     ),
   ).toEqual(['lk-grade-9']);
   expect(buildLearningNavigation(catalogue, '')?.eyebrow).toContain(
-    'Grades 1, 4, 5, 6, 7 and 9',
+    'Grades 1, 4, 5, 6, 7, 8, 9 and 10',
   );
 });
 
 test('search and saved progress accept Grade 9', () => {
   expect(parseQuery('grade 9 binary').year).toBe('Year 9');
-  expect(parseQuery('year 8 binary').year).toBeUndefined();
+  expect(parseQuery('year 8 binary').year).toBe('Year 8');
+  expect(parseQuery('year 11 binary').year).toBeUndefined();
   const state = decodeMasteryState({
     schemaVersion: 1,
     records: {

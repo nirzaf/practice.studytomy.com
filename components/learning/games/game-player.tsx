@@ -16,7 +16,7 @@ import {
 } from '@/lib/games/engine';
 import { capturedEnding, successLine } from '@/lib/games/ending';
 import { finishGame, loadSave, storeSave } from '@/lib/games/save';
-import { STAGE_NAMES, type Setup } from '@/lib/games/types';
+import { STAGE_NAMES, type Setup, type Value } from '@/lib/games/types';
 import { LearningButton, LearningCallout, LearningCard } from '../primitives';
 import { useLocalSpeech } from '../local-speech';
 import { GuidePicture } from './guides';
@@ -63,10 +63,18 @@ function LoadedPlayer({
   const [save, setSave] = useState(() => loadSave(game));
   const [stored, setStored] = useState(true);
   const [sound, setSound] = useState(true);
+  const [finaleSetup, setFinaleSetup] = useState<Setup | null>(null);
+  const [compare, setCompare] = useState<{
+    active: boolean;
+    setup: Setup;
+    outcome: 'none' | 'same' | 'try-again' | 'solved';
+    misconception: string | null;
+  }>({ active: false, setup: {}, outcome: 'none', misconception: null });
   const heading = useRef<HTMLHeadingElement>(null);
   const speech = useLocalSpeech();
   const { stop } = speech;
   const level = currentLevel(game, session);
+  const finaleLevel = game.levels.find((item) => item.stage === 7);
   const view = use3DView(!!model);
   // The learner's own solved finale, for the unscored ending comparison at
   // recap. It lives in memory for this run only.
@@ -75,7 +83,7 @@ function LoadedPlayer({
     'offer',
   );
   const lastComparing = useRef(comparing);
-  const place = `${session.phase}-${session.index}`;
+  const place = `${session.phase}-${session.index}-${compare.active}`;
   const lastPlace = useRef(place);
   const controlsRef = useRef<HTMLDivElement>(null);
   // Tells Tomy, the site's guide, about the level, so it can nudge and
@@ -146,6 +154,13 @@ function LoadedPlayer({
   const start = () => {
     setEnding(null);
     setComparing('offer');
+    setFinaleSetup(null);
+    setCompare({
+      active: false,
+      setup: {},
+      outcome: 'none',
+      misconception: null,
+    });
     dispatch({ type: 'start', revise: save.revise });
   };
 
@@ -158,6 +173,9 @@ function LoadedPlayer({
       const note = level && game.tone?.(level, session.setup);
       if (note) playNote(note.frequency, note.volume);
       playTone(next.outcome, note ? 0.8 : 0);
+    }
+    if (next.outcome === 'solved' && level?.stage === 7) {
+      setFinaleSetup(session.setup);
     }
     dispatch({ type: 'test' });
   };
@@ -240,11 +258,178 @@ function LoadedPlayer({
     );
 
   if (!level) {
+    const compareConfig = game.compareEndings;
+    if (compareConfig && compare.active && finaleLevel && finaleSetup) {
+      const locked = new Set(compareConfig.lockedKeys ?? []);
+      const compareControls = game.controls(finaleLevel, compare.setup);
+      const setCompareValue = (key: string, value: Value) => {
+        if (locked.has(key)) return;
+        const nextSetup = { ...compare.setup, [key]: value };
+        setCompare({
+          active: true,
+          setup: game.settle ? game.settle(finaleLevel, nextSetup) : nextSetup,
+          outcome: 'none',
+          misconception: null,
+        });
+      };
+      const testCompare = () => {
+        const verdict = game.evaluate(finaleLevel, compare.setup);
+        if (!verdict.ok) {
+          if (sound) playTone('try-again', 0);
+          setCompare((now) => ({
+            ...now,
+            outcome: 'try-again',
+            misconception: verdict.misconception,
+          }));
+          return;
+        }
+        if (!compareConfig.isDifferent(finaleSetup, compare.setup)) {
+          setCompare((now) => ({
+            ...now,
+            outcome: 'same',
+            misconception: null,
+          }));
+          return;
+        }
+        if (sound) playTone('solved', 0);
+        setCompare((now) => ({
+          ...now,
+          outcome: 'solved',
+          misconception: null,
+        }));
+      };
+      const firstSummary = compareConfig.describeEnding
+        ? compareConfig.describeEnding(finaleLevel, finaleSetup)
+        : game.successLine
+          ? game.successLine(finaleLevel, finaleSetup)
+          : game.describe(finaleLevel, finaleSetup);
+      const secondSummary = compareConfig.describeEnding
+        ? compareConfig.describeEnding(finaleLevel, compare.setup)
+        : game.successLine
+          ? game.successLine(finaleLevel, compare.setup)
+          : game.describe(finaleLevel, compare.setup);
+      return (
+        <LearningCard className="ls-game">
+          <div className="ls-game-bar">
+            <h3>{game.title}</h3>
+            <strong>Unscored exploration</strong>
+          </div>
+          <h4 ref={heading} tabIndex={-1}>
+            {compareConfig.buttonLabel}
+          </h4>
+          <p className="ls-game-task">{compareConfig.prompt}</p>
+          <figure>
+            <svg
+              key={`${finaleLevel.id}-compare`}
+              viewBox="0 0 480 260"
+              className="ls-game-scene"
+              aria-hidden="true"
+            >
+              <Scene
+                level={finaleLevel}
+                setup={compare.setup}
+                outcome={
+                  compare.outcome === 'solved'
+                    ? 'solved'
+                    : compare.outcome === 'try-again'
+                      ? 'try-again'
+                      : 'none'
+                }
+                misconception={compare.misconception}
+                onSet={setCompareValue}
+                supported={false}
+                runs={compare.outcome === 'none' ? 0 : 1}
+              />
+            </svg>
+            <figcaption>{game.describe(finaleLevel, compare.setup)}</figcaption>
+          </figure>
+          <div className="ls-game-controls">
+            {compareControls.map((control) => (
+              <ControlInput
+                key={`compare-${control.key}`}
+                control={control}
+                value={compare.setup[control.key]}
+                disabled={locked.has(control.key)}
+                onSet={(value) => setCompareValue(control.key, value)}
+              />
+            ))}
+          </div>
+          <div role="status" className="ls-viewer-stack">
+            {compare.outcome === 'solved' && (
+              <>
+                <LearningCallout
+                  tone="success"
+                  title="Second valid ending found"
+                >
+                  {game.successLine
+                    ? game.successLine(finaleLevel, compare.setup)
+                    : finaleLevel.success}
+                </LearningCallout>
+                <div className="ls-game-compare-grid">
+                  <div className="ls-game-compare-card">
+                    <strong>Your first ending</strong>
+                    <p>{firstSummary}</p>
+                  </div>
+                  <div className="ls-game-compare-card">
+                    <strong>Another valid ending</strong>
+                    <p>{secondSummary}</p>
+                  </div>
+                </div>
+                <LearningCallout title="Think about this">
+                  {compareConfig.reflection}
+                </LearningCallout>
+              </>
+            )}
+            {compare.outcome === 'same' && (
+              <LearningCallout title="Matches your first ending">
+                That setup works, and it matches the ending you already found.
+                Change the setup to find another valid ending.
+              </LearningCallout>
+            )}
+            {compare.outcome === 'try-again' && compare.misconception && (
+              <LearningCallout
+                tone="attention"
+                title="Good test. Let’s look closer."
+              >
+                {game.misconceptions[compare.misconception]}
+              </LearningCallout>
+            )}
+          </div>
+          <div className="ls-viewer-controls">
+            <LearningButton onClick={testCompare}>
+              {game.testLabel}
+            </LearningButton>
+            <LearningButton
+              variant="secondary"
+              onClick={() => setCompare((now) => ({ ...now, active: false }))}
+            >
+              Back to summary
+            </LearningButton>
+          </div>
+        </LearningCard>
+      );
+    }
+
     const badges = earnedBadges(game, session);
     const secure = badges.includes(game.badges.secure);
     const independentCore = game.levels.filter(
       ({ id }) => session.results[id]?.independent,
     ).length;
+    const openCompare = () => {
+      if (!compareConfig || !finaleLevel || !finaleSetup) return;
+      const startSetup: Record<string, Value> = compareConfig.initialSetup
+        ? { ...compareConfig.initialSetup(finaleSetup, finaleLevel) }
+        : { ...finaleLevel.start };
+      for (const key of compareConfig.lockedKeys ?? []) {
+        if (key in finaleSetup) startSetup[key] = finaleSetup[key];
+      }
+      setCompare({
+        active: true,
+        setup: startSetup,
+        outcome: 'none',
+        misconception: null,
+      });
+    };
     return (
       <LearningCard className="ls-game">
         <h3>{game.title}</h3>
@@ -303,6 +488,11 @@ function LoadedPlayer({
           {secure && !session.queue.includes(game.bonus.id) && (
             <LearningButton onClick={() => dispatch({ type: 'bonus' })}>
               Try the bonus mission
+            </LearningButton>
+          )}
+          {compareConfig && finaleLevel && finaleSetup && (
+            <LearningButton variant="secondary" onClick={openCompare}>
+              {compareConfig.buttonLabel}
             </LearningButton>
           )}
           <LearningButton variant="secondary" onClick={start}>

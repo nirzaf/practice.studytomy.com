@@ -121,6 +121,24 @@ const lessons: readonly (readonly [GameId, string, number])[] = [
     'lk-grade-7/science/force-and-motion/lk7-glowstep-crew',
     1024,
   ],
+  [
+    'lantern-arcade',
+    'lk-grade-8/maths/number-patterns/lk8-lantern-arcade',
+    320,
+  ],
+  ['windseed-park', 'lk-grade-8/maths/probability/lk8-windseed-park', 390],
+  [
+    'courtyard-press',
+    'lk-grade-8/english/plans-and-invitations/lk8-courtyard-press',
+    768,
+  ],
+  ['robot-games', 'lk-grade-8/english/passive-voice/lk8-robot-games', 1024],
+  [
+    'floating-gallery',
+    'lk-grade-8/science/properties-of-matter/lk8-floating-gallery',
+    1280,
+  ],
+  ['moon-dial', 'lk-grade-8/science/moon-phases/lk8-moon-dial', 1440],
   ['bitwing-cinema', 'lk-grade-9/maths/binary-numbers/lk9-bitwing-cinema', 320],
   [
     'rainwhale-atlas',
@@ -140,6 +158,34 @@ const lessons: readonly (readonly [GameId, string, number])[] = [
   ],
   ['clayback-parade', 'lk-grade-9/science/pressure/lk9-clayback-parade', 390],
   ['glass-reef', 'lk-grade-9/science/reflection/lk9-glass-reef', 768],
+  [
+    'sugarwing-studio',
+    'lk-grade-10/maths/perimeter/lk10-sugarwing-studio',
+    320,
+  ],
+  ['city-in-a-drop', 'lk-grade-10/maths/logarithms/lk10-city-in-a-drop', 390],
+  [
+    'rain-graffiti-club',
+    'lk-grade-10/maths/algebraic-inequalities/lk10-rain-graffiti-club',
+    768,
+  ],
+  ['verb-foundry', 'lk-grade-10/english/affixes/lk10-verb-foundry', 1024],
+  [
+    'tomorrow-has-two-doors',
+    'lk-grade-10/english/conditionals/lk10-tomorrow-has-two-doors',
+    1280,
+  ],
+  [
+    'ten-shirt-derby',
+    'lk-grade-10/science/structure-of-matter/lk10-ten-shirt-derby',
+    390,
+  ],
+  [
+    'brass-menagerie',
+    'lk-grade-10/science/turning-effect/lk10-brass-menagerie',
+    768,
+  ],
+  ['echo-shells', 'lk-grade-10/science/inheritance/lk10-echo-shells', 1440],
 ];
 
 /** Opens a game's page. Each game lives at /games/<id>; the path is its lesson in the content. */
@@ -352,4 +398,46 @@ test('the other ending is a practice copy that leaves the results alone', async 
   await expect(viewer.getByText('Good test. Let’s look closer.')).toBeVisible();
   await viewer.getByRole('button', { name: 'Back to results' }).first().click();
   await expect(viewer.getByText('You earned 240 XP')).toBeVisible();
+});
+
+test('Compare endings explores the other L8 reveal without changing XP or badges', async ({
+  page,
+}) => {
+  const game = games['sugarwing-studio'];
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1280, height: 960 });
+  const viewer = await open(
+    page,
+    'lk-grade-10/maths/perimeter/lk10-sugarwing-studio',
+  );
+  for (const level of game.levels) {
+    await arrange(viewer, game, level, level.solution);
+    await viewer.getByRole('button', { name: game.testLabel }).click();
+    await expect(
+      viewer.getByText(successLine(game, level, level.solution)),
+    ).toBeVisible();
+    await viewer
+      .getByRole('button', { name: /^(Next level|Finish the mission)$/ })
+      .click();
+  }
+  await expect(viewer.getByText('You earned 240 XP')).toBeVisible();
+  await viewer.getByRole('button', { name: 'Slide the wings again' }).click();
+  await expect(viewer.getByText('Unscored exploration')).toBeVisible();
+  // Flip from flush to offset kept curved=8, straight=0; test reveals offset mismatch feedback
+  await viewer.getByRole('button', { name: game.testLabel }).click();
+  await expect(
+    viewer.getByText(game.misconceptions['straight-short']),
+  ).toBeVisible();
+  // Solve offset ending (4 batons)
+  await viewer
+    .getByRole('slider', { name: 'Straight batons (7 cm each)' })
+    .fill('4');
+  await viewer.getByRole('button', { name: game.testLabel }).click();
+  await expect(viewer.getByText('Second valid ending found')).toBeVisible();
+  await expect(viewer.getByText('Your first ending')).toBeVisible();
+  await expect(viewer.getByText('Another valid ending')).toBeVisible();
+  await expect(viewer.getByText(game.compareEndings!.reflection)).toBeVisible();
+  await viewer.getByRole('button', { name: 'Back to summary' }).click();
+  await expect(viewer.getByText('You earned 240 XP')).toBeVisible();
+  await expect(viewer.getByText('Your personal best is 240 XP.')).toBeVisible();
 });

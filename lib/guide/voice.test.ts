@@ -22,13 +22,11 @@ test('each recorded message maps to one MP3 and the browser index is current', a
   assert.equal(clipUrl(greetLine('young')), '/audio/tomy/3542fc0e.mp3');
 });
 
-test('the Grade 9 games record review and bonus hints too; others keep core hints', async () => {
+test('every game (including Grade 9) records core, review and bonus hints', async () => {
   const lines = new Set(await tomyLines());
   for (const game of Object.values(games)) {
     const levels = recordedLevels(game);
-    if (FULL_HINT_GAMES.has(game.id))
-      assert.deepEqual(levels, [...game.levels, ...game.reviews, game.bonus]);
-    else assert.deepEqual(levels, game.levels);
+    assert.deepEqual(levels, [...game.levels, ...game.reviews, game.bonus]);
     for (const level of levels)
       for (const hint of level.hints) assert.ok(lines.has(hint), hint);
   }

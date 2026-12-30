@@ -7,6 +7,7 @@
  */
 import { pathToFileURL } from 'node:url';
 import { games } from '../lib/games';
+import { allLevels } from '../lib/games/engine';
 import type { GameId } from '../lib/games/ids';
 import type { GameDefinition } from '../lib/games/types';
 import {
@@ -33,9 +34,8 @@ const DEMANDS = ['fluency', 'application', 'reasoning'] as const;
 const SAMPLES = 12;
 
 /**
- * Games whose scripts ask for Tomy's review and bonus hints to be recorded
- * too. Other games keep their core-level clips only, so their sets stay as
- * they were recorded.
+ * Games whose scripts explicitly requested review and bonus hints to be
+ * recorded. Every game now records all core, review and bonus hints.
  */
 export const FULL_HINT_GAMES: ReadonlySet<GameId> = new Set<GameId>([
   'bitwing-cinema',
@@ -49,9 +49,7 @@ export const FULL_HINT_GAMES: ReadonlySet<GameId> = new Set<GameId>([
 
 /** The levels whose hints Tomy speaks from recordings, for one game. */
 export function recordedLevels(game: GameDefinition) {
-  return FULL_HINT_GAMES.has(game.id)
-    ? [...game.levels, ...game.reviews, game.bonus]
-    : game.levels;
+  return allLevels(game);
 }
 
 /** Hints that are fixed, or that come up often. */

@@ -314,3 +314,206 @@ test('Grade 6 script edge cases and bonus finish count protection', () => {
   assert.equal(bonusSave.finishes, 1);
   assert.equal(bonusSave.bestXp, 270);
 });
+
+test('Grade 10 domain audit matches exact specification counts (11,884 setups, 115 accepted)', () => {
+  const expected: Record<string, { setups: number; accepted: number }> = {
+    'sugarwing-studio': { setups: 1_102, accepted: 15 },
+    'city-in-a-drop': { setups: 758, accepted: 14 },
+    'rain-graffiti-club': { setups: 2_232, accepted: 14 },
+    'verb-foundry': { setups: 672, accepted: 13 },
+    'tomorrow-has-two-doors': { setups: 448, accepted: 13 },
+    'ten-shirt-derby': { setups: 3_332, accepted: 14 },
+    'brass-menagerie': { setups: 2_736, accepted: 17 },
+    'echo-shells': { setups: 604, accepted: 15 },
+  };
+  let grandTotal = 0;
+  let totalAccepted = 0;
+
+  for (const [id, want] of Object.entries(expected)) {
+    const g = games[id as keyof typeof games];
+    let gameTotal = 0;
+    let gameAccepted = 0;
+    for (const level of allLevels(g)) {
+      const setups = everySetup(g, level);
+      gameTotal += setups.length;
+      const accepted = setups.filter((s) => g.evaluate(level, s).ok).length;
+      gameAccepted += accepted;
+      assert.ok(
+        accepted / setups.length <= 0.13,
+        `${level.id} accepted share ${accepted}/${setups.length}`,
+      );
+      if (g.successLine) {
+        assert.equal(
+          g.successLine(level, level.solution),
+          level.success,
+          `${level.id} successLine matches solution`,
+        );
+      }
+    }
+    assert.equal(gameTotal, want.setups, `${id} domain total`);
+    assert.equal(gameAccepted, want.accepted, `${id} accepted total`);
+    grandTotal += gameTotal;
+    totalAccepted += gameAccepted;
+  }
+
+  assert.equal(grandTotal, 11_884);
+  assert.equal(totalAccepted, 115);
+});
+
+test('Grade 10 Section 8 edge cases and compareEndings contracts', () => {
+  // Sugarwing L3 rejects 14,135; L6 accepts both; L8 preserves curved stock
+  const sw = games['sugarwing-studio'];
+  assert.equal(
+    sw.evaluate(levelById(sw, 'sugarwing-studio-l3'), {
+      radius: '14',
+      sweep: '135',
+    }).ok,
+    false,
+  );
+  assert.equal(
+    sw.evaluate(levelById(sw, 'sugarwing-studio-l6'), {
+      radius: '21',
+      sweep: '180',
+    }).ok,
+    true,
+  );
+  assert.equal(
+    sw.evaluate(levelById(sw, 'sugarwing-studio-l6'), {
+      radius: '28',
+      sweep: '135',
+    }).ok,
+    true,
+  );
+  assert.equal(
+    sw.evaluate(levelById(sw, 'sugarwing-studio-l8'), {
+      stop: 'flush',
+      curved: 8,
+      straight: 0,
+    }).ok,
+    true,
+  );
+  assert.equal(
+    sw.evaluate(levelById(sw, 'sugarwing-studio-l8'), {
+      stop: 'offset',
+      curved: 8,
+      straight: 4,
+    }).ok,
+    true,
+  );
+
+  // City in a Drop L6 rejects wheel 5 at zero; L8 rejects Gutter with 16,-2
+  const cd = games['city-in-a-drop'];
+  assert.equal(
+    cd.evaluate(levelById(cd, 'city-in-a-drop-l6'), { wheel: '5', pin: 0 }).ok,
+    false,
+  );
+  assert.equal(
+    cd.evaluate(levelById(cd, 'city-in-a-drop-l8'), {
+      route: 'gutter',
+      lens: '4',
+      pin: -2,
+    }).ok,
+    false,
+  );
+
+  // Rain Graffiti Club L8 rejects wet diagonal
+  const rg = games['rain-graffiti-club'];
+  assert.equal(
+    rg.evaluate(levelById(rg, 'rain-graffiti-club-l8'), {
+      stop: -1,
+      side: 'high',
+      clip: 'in',
+      diagSide: 'above',
+      diagClip: 'in',
+    }).ok,
+    false,
+  );
+
+  // Verb Foundry L8 rejects crossed pairs; L6 accepts bare lock
+  const vf = games['verb-foundry'];
+  assert.deepEqual(
+    vf.evaluate(levelById(vf, 'verb-foundry-l8'), {
+      op: 'pack',
+      prefix: 'un',
+      trade: 'paint',
+      suffix: 'er',
+    }),
+    { ok: false, misconception: 'l8-crossed' },
+  );
+  assert.equal(
+    vf.evaluate(levelById(vf, 'verb-foundry-l6'), {
+      op: 'lock',
+      prefix: 'bare',
+    }).ok,
+    true,
+  );
+
+  // Tomorrow Has Two Doors L6/L7 have no comma before if
+  const td = games['tomorrow-has-two-doors'];
+  assert.ok(
+    !td
+      .describe(levelById(td, 'tomorrow-has-two-doors-l6'), {
+        plaque: 'lever',
+        form: 'present',
+        aux: 'will',
+        dest: 'lobby',
+      })
+      .includes(', if'),
+  );
+  assert.ok(
+    !td
+      .describe(levelById(td, 'tomorrow-has-two-doors-l7'), {
+        plaque: 'alphabet',
+        form: 'past',
+        aux: 'would',
+        dest: 'inscription',
+      })
+      .includes(', if'),
+  );
+
+  // Ten-Shirt Derby L5 rejects O-18
+  const ts = games['ten-shirt-derby'];
+  assert.deepEqual(
+    ts.evaluate(levelById(ts, 'ten-shirt-derby-l5'), {
+      sub: 'O-18',
+      dir: 'left',
+      count: 2,
+      flag: 2,
+    }),
+    { ok: false, misconception: 'l5-extra-n' },
+  );
+
+  // Brass Menagerie L8 (4,6,5) fails upper bar only
+  const bm = games['brass-menagerie'];
+  assert.deepEqual(
+    bm.evaluate(levelById(bm, 'brass-menagerie-l8'), { ll: 4, lr: 6, ur: 5 }),
+    { ok: false, misconception: 'upper-right' },
+  );
+
+  // Echo Shells L3 rejects matching tally in wrong positions
+  const es = games['echo-shells'];
+  assert.deepEqual(
+    es.evaluate(levelById(es, 'echo-shells-l3'), {
+      tl: 'Ss',
+      tr: 'ss',
+      bl: 'Ss',
+      br: 'ss',
+    }),
+    { ok: false, misconception: 'l3-tally' },
+  );
+  assert.ok(es.compareEndings);
+  assert.equal(
+    es.compareEndings.isDifferent(
+      { left: 'ss', right: 'SS', forecast: 4 },
+      { left: 'ss', right: 'Ss', forecast: 2 },
+    ),
+    true,
+  );
+  assert.equal(
+    es.compareEndings.isDifferent(
+      { left: 'ss', right: 'SS', forecast: 4 },
+      { left: 'ss', right: 'SS', forecast: 4 },
+    ),
+    false,
+  );
+});

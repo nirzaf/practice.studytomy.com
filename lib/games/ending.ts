@@ -18,7 +18,11 @@ export function successLine(
   level: Level,
   setup: Setup,
 ): string {
-  return game.successFor?.(level, setup) ?? level.success;
+  return (
+    game.successFor?.(level, setup) ??
+    game.successLine?.(level, setup) ??
+    level.success
+  );
 }
 
 /**

@@ -98,14 +98,18 @@ export function inferGradeLevel(
     explicit === 5 ||
     explicit === 6 ||
     explicit === 7 ||
-    explicit === 9
+    explicit === 8 ||
+    explicit === 9 ||
+    explicit === 10
   )
     return explicit;
+  if (/(?:^|-)10$/.test(id)) return 10;
   if (/(?:^|-)1$/.test(id)) return 1;
   if (/(?:^|-)4$/.test(id)) return 4;
   if (/(?:^|-)5$/.test(id)) return 5;
   if (/(?:^|-)6$/.test(id)) return 6;
   if (/(?:^|-)7$/.test(id)) return 7;
+  if (/(?:^|-)8$/.test(id)) return 8;
   if (/(?:^|-)9$/.test(id)) return 9;
   return undefined;
 }
