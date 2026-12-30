@@ -797,46 +797,24 @@ test('place-value digits drag between columns and model changes support undo and
   const model = page.locator('[data-manipulative="place-value"]');
   const number = controls.getByLabel('Change the number');
   const originalValue = await number.inputValue();
-  const columns = await model
-    .locator('[data-place-exponent]')
-    .evaluateAll((elements) =>
-      elements.map((element) => ({
-        exponent: element.getAttribute('data-place-exponent'),
-        digit: element.querySelectorAll('text')[1]?.textContent?.trim(),
-      })),
-    );
-  const pair = columns.find((column, index) =>
-    columns.slice(index + 1).some((other) => other.digit !== column.digit),
+  const columns = model.locator('[data-place-exponent]');
+  const digits = await columns.evaluateAll((elements) =>
+    elements.map((element) =>
+      element.querySelectorAll('text')[1].textContent.trim(),
+    ),
   );
-  if (!pair) throw new Error('Place-value model has no distinct digits.');
-  const source = model.locator(`[data-place-exponent="${pair.exponent}"]`);
-  const sourceIndex = columns.findIndex(
-    (column) => column.exponent === pair.exponent,
+  // The model swaps as soon as the pointer enters a different column.
+  const index = digits.findIndex(
+    (digit, i) => i + 1 < digits.length && digit !== digits[i + 1],
   );
-  const destinationData = columns
-    .slice(sourceIndex + 1)
-    .find((other) => other.digit !== pair.digit);
-  if (!destinationData)
-    throw new Error('No place-value destination has a different digit.');
-  const destination = model.locator(
-    `[data-place-exponent="${destinationData.exponent}"]`,
-  );
-  const sourceBox = await source.boundingBox();
-  const destinationBox = await destination.boundingBox();
-  if (!sourceBox || !destinationBox)
-    throw new Error('Place-value columns are not visible.');
-
-  await page.mouse.move(
-    sourceBox.x + sourceBox.width / 2,
-    sourceBox.y + sourceBox.height / 2,
-  );
-  await page.mouse.down();
-  await page.mouse.move(
-    destinationBox.x + destinationBox.width / 2,
-    destinationBox.y + destinationBox.height / 2,
-    { steps: 6 },
-  );
-  await page.mouse.up();
+  if (index < 0) throw new Error('Place-value model has no distinct digits.');
+  const source = columns.nth(index);
+  const destination = columns.nth(index + 1);
+  // Let the page settle before Playwright measures either drag target.
+  await model.scrollIntoViewIfNeeded();
+  await source.dragTo(destination);
+  await expect(source.locator('text').nth(1)).toHaveText(digits[index + 1]);
+  await expect(destination.locator('text').nth(1)).toHaveText(digits[index]);
   await expect(number).not.toHaveValue(originalValue);
 
   await page.getByRole('button', { name: 'Undo model' }).click();

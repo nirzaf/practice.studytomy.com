@@ -26,6 +26,8 @@ export function GameCover({
           alt=""
           width={960}
           height={540}
+          /* Constrain the server-rendered image even before the CSS arrives. */
+          style={{ maxWidth: '100%', height: 'auto' }}
           src={gameCover(game)}
           srcSet={`/game-covers/${game}-480.webp 480w, ${gameCover(game)} 960w`}
           sizes={

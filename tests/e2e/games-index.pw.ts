@@ -2,6 +2,18 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { GAME_IDS } from '../../lib/games/ids';
 
+test('game covers fit phone search results before styles load', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route(/\.css(?:\?|$)/, (route) => route.abort());
+  await page.goto('/?q=light');
+  await expect(page.locator('.activity .game-cover img').first()).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+});
+
 test('each catalogue title links its own illustration to the game and its sharing preview', async ({
   page,
 }) => {

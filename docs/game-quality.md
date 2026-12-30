@@ -153,6 +153,16 @@ Both reviews covered all 74 games, including 56 optional 3D models. The table re
 
 Both resolutions of every cover matched the recorded hashes. All 148 game and discovery pages returned HTTP 200 locally and included the correct hero image, Open Graph image and Twitter image. The guest checks cover local XP, recovery paths and endings. They do not verify signed-in LMS synchronisation. Official board mapping is still marked `needs_review`.
 
+## Mobile search during rollout
+
+The [catalogue release](https://github.com/nirzaf/practice.studytomy.com/actions/runs/52793537244) exposed a loading issue outside the playable scenes. The top bar search test passed on retry after initially reporting a document width of 968 px at a 390 px viewport. With stylesheets unavailable, the browser used the image’s 960 px width plus the default body margin. The new test reproduced the exact overflow. The server-rendered image now constrains its width to the container and preserves its aspect ratio while styles load. Neither the WebP files nor the game rules changed.
+
+The new test and the original top bar search each passed six times in the rebuilt app without retries. A separate Chrome check of the seven illustrated search results for “light” measured a 390 px document with the stylesheets blocked, immediately after mobile search and after the fonts settled.
+
+The first built run with the new test passed 166 tests and exposed a separate place-value drag measured while the page was scrolling. The test now waits for the model, drags between adjacent unequal digits, checks both destinations and still verifies undo and reset. It passed 12 focused runs. The final local run passed 709 unit tests, eight design tests, 167 built-site tests without retries and 296 extended browser checks without retries. All 3,660 client files matched across the built and extended suites.
+
+On the [first release](https://github.com/nirzaf/practice.studytomy.com/actions/runs/52793537244), the VPS rejected the archive before switching revisions. After a backup, the receiver accepted a maximum compressed size of 96 MiB and retained its extraction, checksum and path checks. The deployment job then passed. Production checks matched all 148 WebP hashes and all 148 page previews. The records API had an older 28-question catalogue. Its replacement loaded the 101 questions shared by both site revisions. The API suite passed on an isolated PostgreSQL 19 database. The public unauthenticated GET returned 401 and the preflight returned 204.
+
 ## Reference register
 
 - [Pearson iPrimary mathematics](https://qualifications.pearson.com/content/dam/pdf/International-Primary-Curriculum/Mathematics/2018/SpecificationandSampleAssessments/iPrimary-Mathematics-Curriculum_Overview.pdf) and the [English national curriculum maths programme](https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study) inform fraction comparison, measuring angles and interpreting turns. The latter is a cross-check for the mathematics.
