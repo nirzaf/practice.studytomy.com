@@ -69,24 +69,21 @@ test.describe('Grade 5 Curriculum end-to-end journeys', () => {
         name: /Practice Lab: Read, write and partition whole numbers/i,
       }),
     ).toBeVisible();
-    await expect(page.getByTestId('practice-lab')).toHaveAttribute(
-      'data-hydrated',
-      'true',
-      { timeout: 25_000 },
-    );
-    const answerBox = page.getByLabel('Your answer');
+    const lab = page.getByTestId('practice-lab');
+    await expect(lab).toHaveAttribute('data-hydrated', 'true', {
+      timeout: 25_000,
+    });
+    const answerBox = lab.getByLabel('Your answer');
     if (await answerBox.isVisible()) {
       await answerBox.fill('42');
       await expect(answerBox).toHaveValue('42');
-      await page.getByRole('button', { name: /Check Answer/i }).click();
-      await expect(page.getByRole('status')).toBeVisible();
+      await lab.getByRole('button', { name: /Check Answer/i }).click();
+      await expect(lab.getByRole('status')).toBeVisible();
       await page.reload();
-      await expect(page.getByTestId('practice-lab')).toHaveAttribute(
-        'data-hydrated',
-        'true',
-        { timeout: 25_000 },
-      );
-      await expect(page.getByLabel('Your answer')).toHaveValue('42');
+      await expect(lab).toHaveAttribute('data-hydrated', 'true', {
+        timeout: 25_000,
+      });
+      await expect(answerBox).toHaveValue('42');
     }
 
     // Preserved L35 legacy experience & redirects
