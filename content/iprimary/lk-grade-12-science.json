@@ -1,0 +1,1203 @@
+{
+  "schemaVersion": 1,
+  "kind": "subject",
+  "id": "science",
+  "yearId": "lk-grade-12",
+  "title": "Science",
+  "order": 2,
+  "board": "sri-lanka-national",
+  "boards": [
+    "sri-lanka-national"
+  ],
+  "frameworkVersion": "Sri Lanka National Curriculum, Grade 12 (English medium)",
+  "gradeLevel": 12,
+  "accent": "orange",
+  "icon": "flask",
+  "status": "available",
+  "units": [
+    {
+      "id": "momentum",
+      "title": "Momentum and impulse",
+      "order": 1,
+      "canonicalTopicId": "lk12-momentum",
+      "strand": "physics",
+      "lessons": [
+        {
+          "id": "lk12-coupling-yard",
+          "title": "Physics · Momentum and impulse",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "sri-lanka-national",
+          "boards": [
+            "sri-lanka-national"
+          ],
+          "frameworkVersion": "Sri Lanka National Curriculum, Grade 12 (English medium)",
+          "gradeLevel": 12,
+          "canonicalTopicId": "lk12-momentum",
+          "objectives": [
+            {
+              "id": "momentum",
+              "text": "Set a signed momentum."
+            },
+            {
+              "id": "impulse",
+              "text": "Change velocity."
+            },
+            {
+              "id": "couple",
+              "text": "Predict a joint departure."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 16575,
+                "text": "The river is on one edge. The road is on the other. Which will we see first? Send the maps through the yard. A rightward arrow counts as positive. Set a signed momentum. Change velocity. Predict a joint departure."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "callout-key",
+                "startMs": 16575,
+                "endMs": 25500,
+                "text": "Mass multiplies signed velocity. A force pulse changes momentum by its signed area. The latch shares the total across both masses."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "game",
+              "title": "The Coupling Yard",
+              "gameId": "coupling-yard",
+              "summary": "Shape a force pulse and couple cargo modules to open the river map or the ridge map."
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Physics · Momentum and impulse",
+              "paragraphs": [
+                "The river is on one edge. The road is on the other. Which will we see first? Send the maps through the yard. A rightward arrow counts as positive.",
+                "Set a signed momentum. Change velocity. Predict a joint departure."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Remember",
+              "tone": "remember",
+              "text": "Mass multiplies signed velocity. A force pulse changes momentum by its signed area. The latch shares the total across both masses."
+            },
+            {
+              "id": "worked-example",
+              "kind": "worked_example",
+              "title": "Work it through",
+              "prompt": "A 3 N force acts to the right for 2 s on an object with initial momentum −4 kg m/s.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Take right as positive",
+                  "explanation": "Impulse = 3 × 2 = +6 N s."
+                },
+                {
+                  "id": "st2",
+                  "title": "Add the impulse",
+                  "explanation": "Final momentum = −4 + 6 = +2 kg m/s."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "term",
+                  "term": "Impulse",
+                  "definition": "Impulse is the change in momentum."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "lk12-coupling-yard-check",
+                  "kind": "multiple_choice",
+                  "prompt": "A 2 kg module moving at +3 m/s receives −4 N s. What is its final velocity?",
+                  "hint": "Find final momentum first.",
+                  "workedSolution": "B divides +2 by 2.",
+                  "correctFeedback": "Correct. B divides +2 by 2.",
+                  "answerId": "b",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "+2 m/s",
+                      "feedback": "A is the momentum value."
+                    },
+                    {
+                      "id": "b",
+                      "label": "+1 m/s"
+                    },
+                    {
+                      "id": "c",
+                      "label": "−1 m/s",
+                      "feedback": "C reverses the direction too soon."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "lk12-coupling-yard-check"
+          ],
+          "strand": "physics"
+        }
+      ]
+    },
+    {
+      "id": "convex-lenses",
+      "title": "Convex lenses",
+      "order": 2,
+      "canonicalTopicId": "lk12-convex-lenses",
+      "strand": "physics",
+      "lessons": [
+        {
+          "id": "lk12-glass-detective",
+          "title": "Physics · Convex lenses",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "sri-lanka-national",
+          "boards": [
+            "sri-lanka-national"
+          ],
+          "frameworkVersion": "Sri Lanka National Curriculum, Grade 12 (English medium)",
+          "gradeLevel": 12,
+          "canonicalTopicId": "lk12-convex-lenses",
+          "objectives": [
+            {
+              "id": "focus",
+              "text": "Register a real image."
+            },
+            {
+              "id": "scale",
+              "text": "Predict linear magnification."
+            },
+            {
+              "id": "reverse",
+              "text": "Find conjugate positions."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 13600,
+                "text": "The seals are intact. What could the illustrator have moved? Restore the earlier projections. Watch where rays from the same point meet. Register a real image. Predict linear magnification. Find conjugate positions."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "callout-key",
+                "startMs": 13600,
+                "endMs": 23375,
+                "text": "A sharp real image inverts the plate. Its height follows the distance ratio. Exchanging the distances keeps the focus and reverses the ratio."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "game",
+              "title": "The Glass Detective",
+              "gameId": "glass-detective",
+              "summary": "Find two sharp prints of a fossil without moving the object or the screen."
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Physics · Convex lenses",
+              "paragraphs": [
+                "The seals are intact. What could the illustrator have moved? Restore the earlier projections. Watch where rays from the same point meet.",
+                "Register a real image. Predict linear magnification. Find conjugate positions."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Remember",
+              "tone": "remember",
+              "text": "A sharp real image inverts the plate. Its height follows the distance ratio. Exchanging the distances keeps the focus and reverses the ratio."
+            },
+            {
+              "id": "worked-example",
+              "kind": "worked_example",
+              "title": "Work it through",
+              "prompt": "A 3 mm object forms a sharp image. The image distance is 30 cm and the object distance is 15 cm.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Compare distances",
+                  "explanation": "The magnitude of magnification is 30 ÷ 15 = 2."
+                },
+                {
+                  "id": "st2",
+                  "title": "Scale the object",
+                  "explanation": "The image is inverted. Its height has magnitude 2 × 3 = 6 mm."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "term",
+                  "term": "magnitude of magnification",
+                  "definition": "The magnitude of magnification is image distance divided by object distance for a sharp real image."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "lk12-glass-detective-check",
+                  "kind": "multiple_choice",
+                  "prompt": "A 5 mm object forms a sharp image with object distance 30 cm and image distance 12 cm. What is the image height in magnitude?",
+                  "hint": "Which distance belongs on top?",
+                  "workedSolution": "C uses 5 × 12/30.",
+                  "correctFeedback": "Correct. C uses 5 × 12/30.",
+                  "answerId": "c",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "12.5 mm",
+                      "feedback": "A inverts the ratio."
+                    },
+                    {
+                      "id": "b",
+                      "label": "5 mm",
+                      "feedback": "B assumes equal distances."
+                    },
+                    {
+                      "id": "c",
+                      "label": "2 mm"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "lk12-glass-detective-check"
+          ],
+          "strand": "physics"
+        }
+      ]
+    },
+    {
+      "id": "expansion",
+      "title": "Thermal expansion",
+      "order": 3,
+      "canonicalTopicId": "lk12-expansion",
+      "strand": "physics",
+      "lessons": [
+        {
+          "id": "lk12-noon-gate",
+          "title": "Physics · Thermal expansion",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "sri-lanka-national",
+          "boards": [
+            "sri-lanka-national"
+          ],
+          "frameworkVersion": "Sri Lanka National Curriculum, Grade 12 (English medium)",
+          "gradeLevel": 12,
+          "canonicalTopicId": "lk12-expansion",
+          "objectives": [
+            {
+              "id": "span",
+              "text": "Control length change."
+            },
+            {
+              "id": "aperture",
+              "text": "Set clearance."
+            },
+            {
+              "id": "seam",
+              "text": "Time first contact."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 13175,
+                "text": "There is no handle. What if the day itself moves the gate? Choose each metal part, then watch its edge against the ruler. Control length change. Set clearance. Time first contact."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "callout-key",
+                "startMs": 13175,
+                "endMs": 23800,
+                "text": "Measure the temperature change. A free hole scales with the metal. Both tips close the gap, but the left tip tells us where they meet."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "game",
+              "title": "The Noon Gate",
+              "gameId": "noon-gate",
+              "summary": "Use the day’s warming to close a gate precisely over a hidden bird or shoal."
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Physics · Thermal expansion",
+              "paragraphs": [
+                "There is no handle. What if the day itself moves the gate? Choose each metal part, then watch its edge against the ruler.",
+                "Control length change. Set clearance. Time first contact."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Remember",
+              "tone": "remember",
+              "text": "Measure the temperature change. A free hole scales with the metal. Both tips close the gap, but the left tip tells us where they meet."
+            },
+            {
+              "id": "worked-example",
+              "kind": "worked_example",
+              "title": "Work it through",
+              "prompt": "A 2 m strip with linear expansion coefficient 15 × 10⁻⁶ per kelvin warms by 40 K.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Calculate the change",
+                  "explanation": "2 × 15 × 10⁻⁶ × 40 = 0.0012 m."
+                },
+                {
+                  "id": "st2",
+                  "title": "Read the scale",
+                  "explanation": "The free tip advances 1.2 mm."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "term",
+                  "term": "linear expansion coefficient",
+                  "definition": "A linear expansion coefficient gives fractional length change per kelvin."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "lk12-noon-gate-check",
+                  "kind": "multiple_choice",
+                  "prompt": "Two free ends advance 1.2 mm and 0.6 mm into a 2 mm gap. What remains?",
+                  "hint": "Both tips move into the gap.",
+                  "workedSolution": "A subtracts both advances.",
+                  "correctFeedback": "Correct. A subtracts both advances.",
+                  "answerId": "a",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "0.2 mm"
+                    },
+                    {
+                      "id": "b",
+                      "label": "1.4 mm",
+                      "feedback": "B counts only one."
+                    },
+                    {
+                      "id": "c",
+                      "label": "1.8 mm",
+                      "feedback": "C is the distance already closed."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "lk12-noon-gate-check"
+          ],
+          "strand": "physics"
+        }
+      ]
+    },
+    {
+      "id": "molecular-shape",
+      "title": "Molecular shape",
+      "order": 4,
+      "canonicalTopicId": "lk12-molecular-shape",
+      "strand": "chemistry",
+      "lessons": [
+        {
+          "id": "lk12-invisible-seats",
+          "title": "Chemistry · Molecular shape",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "sri-lanka-national",
+          "boards": [
+            "sri-lanka-national"
+          ],
+          "frameworkVersion": "Sri Lanka National Curriculum, Grade 12 (English medium)",
+          "gradeLevel": 12,
+          "canonicalTopicId": "lk12-molecular-shape",
+          "objectives": [
+            {
+              "id": "count",
+              "text": "Interpret a Lewis drawing."
+            },
+            {
+              "id": "seat",
+              "text": "Place lone pairs."
+            },
+            {
+              "id": "silhouette",
+              "text": "Predict shape."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 14875,
+                "text": "They asked me to replace the fourth stone. I think that seat is taken. Find out what takes up space even when no atom sits there. Interpret a Lewis drawing. Place lone pairs. Predict shape."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "callout-key",
+                "startMs": 14875,
+                "endMs": 19975,
+                "text": "Count directions. Place the lone pairs. Read the shape from the nuclei."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "game",
+              "title": "The Invisible Seats",
+              "gameId": "invisible-seats",
+              "summary": "Fit a kinetic brooch whose unseen electron pairs determine where four visible stones can sit."
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Chemistry · Molecular shape",
+              "paragraphs": [
+                "They asked me to replace the fourth stone. I think that seat is taken. Find out what takes up space even when no atom sits there.",
+                "Interpret a Lewis drawing. Place lone pairs. Predict shape."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Remember",
+              "tone": "remember",
+              "text": "Count directions. Place the lone pairs. Read the shape from the nuclei."
+            },
+            {
+              "id": "worked-example",
+              "kind": "worked_example",
+              "title": "Work it through",
+              "prompt": "What shape does H₂O have with two bonds and two lone pairs?",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Count all directions",
+                  "explanation": "Two bonding domains and two lone pairs give four directions around oxygen."
+                },
+                {
+                  "id": "st2",
+                  "title": "Follow the nuclei",
+                  "explanation": "The electron arrangement is tetrahedral. The three nuclei trace a bent shape."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "term",
+                  "term": "electron domain",
+                  "definition": "An electron domain is one region of electron density around the central atom."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "lk12-invisible-seats-check",
+                  "kind": "multiple_choice",
+                  "prompt": "Three single bonds and one lone pair surround a centre. What shape do the nuclei trace?",
+                  "hint": "Count the domains, then hide the lone pair.",
+                  "workedSolution": "C traces the three neighbours and the centre.",
+                  "correctFeedback": "Correct. C traces the three neighbours and the centre.",
+                  "answerId": "c",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "tetrahedral",
+                      "feedback": "A describes the domains."
+                    },
+                    {
+                      "id": "b",
+                      "label": "trigonal planar",
+                      "feedback": "B omits the fourth domain."
+                    },
+                    {
+                      "id": "c",
+                      "label": "trigonal pyramidal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "lk12-invisible-seats-check"
+          ],
+          "strand": "chemistry"
+        }
+      ]
+    },
+    {
+      "id": "energetics",
+      "title": "Energetics",
+      "order": 5,
+      "canonicalTopicId": "lk12-energetics",
+      "strand": "chemistry",
+      "lessons": [
+        {
+          "id": "lk12-enthalpy-hotel",
+          "title": "Chemistry · Energetics",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "sri-lanka-national",
+          "boards": [
+            "sri-lanka-national"
+          ],
+          "frameworkVersion": "Sri Lanka National Curriculum, Grade 12 (English medium)",
+          "gradeLevel": 12,
+          "canonicalTopicId": "lk12-energetics",
+          "objectives": [
+            {
+              "id": "reverse",
+              "text": "Reverse and scale."
+            },
+            {
+              "id": "combine",
+              "text": "Eliminate an intermediate."
+            },
+            {
+              "id": "recover",
+              "text": "Infer a missing change."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 13600,
+                "text": "My two directions disagree about the first stop. They agree about the garden. Restore the lift diagrams and test the two keys. Reverse and scale. Eliminate an intermediate. Infer a missing change."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "callout-key",
+                "startMs": 13600,
+                "endMs": 19550,
+                "text": "Reverse the sign. Scale the whole ticket. Keep the endpoints fixed when comparing paths."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "game",
+              "title": "The Enthalpy Hotel",
+              "gameId": "enthalpy-hotel",
+              "summary": "Recover a missing enthalpy change by sending a lift above or below the destination."
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Chemistry · Energetics",
+              "paragraphs": [
+                "My two directions disagree about the first stop. They agree about the garden. Restore the lift diagrams and test the two keys.",
+                "Reverse and scale. Eliminate an intermediate. Infer a missing change."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Remember",
+              "tone": "remember",
+              "text": "Reverse the sign. Scale the whole ticket. Keep the endpoints fixed when comparing paths."
+            },
+            {
+              "id": "worked-example",
+              "kind": "worked_example",
+              "title": "Work it through",
+              "prompt": "A → B costs +5 kJ and C → B costs +2 kJ. Find the change for A → C for the stated amounts.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Reverse the second ticket",
+                  "explanation": "Going from B to C changes the sign to −2 kJ."
+                },
+                {
+                  "id": "st2",
+                  "title": "Cancel the shared state",
+                  "explanation": "A → B → C gives +5 − 2 = +3 kJ."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "term",
+                  "term": "enthalpy change",
+                  "definition": "An enthalpy change reverses sign when the equation is reversed."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "lk12-enthalpy-hotel-check",
+                  "kind": "multiple_choice",
+                  "prompt": "The change P → R is −6 kJ and P → Q is +3 kJ. Find Q → R.",
+                  "hint": "Return from Q to P first.",
+                  "workedSolution": "B gives −3 − 6.",
+                  "correctFeedback": "Correct. B gives −3 − 6.",
+                  "answerId": "b",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "−3 kJ",
+                      "feedback": "A adds the first leg the wrong way."
+                    },
+                    {
+                      "id": "b",
+                      "label": "−9 kJ"
+                    },
+                    {
+                      "id": "c",
+                      "label": "+9 kJ",
+                      "feedback": "C reverses the requested journey."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "lk12-enthalpy-hotel-check"
+          ],
+          "strand": "chemistry"
+        }
+      ]
+    },
+    {
+      "id": "chain-isomers",
+      "title": "Chain isomers",
+      "order": 6,
+      "canonicalTopicId": "lk12-chain-isomers",
+      "strand": "chemistry",
+      "lessons": [
+        {
+          "id": "lk12-carbon-tailor",
+          "title": "Chemistry · Chain isomers",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "sri-lanka-national",
+          "boards": [
+            "sri-lanka-national"
+          ],
+          "frameworkVersion": "Sri Lanka National Curriculum, Grade 12 (English medium)",
+          "gradeLevel": 12,
+          "canonicalTopicId": "lk12-chain-isomers",
+          "objectives": [
+            {
+              "id": "trace",
+              "text": "Find a parent chain."
+            },
+            {
+              "id": "number",
+              "text": "Form a name."
+            },
+            {
+              "id": "reshape",
+              "text": "Distinguish chain isomers."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 15725,
+                "text": "I thought I had two designs. I had one design and a different way of hanging it. Follow the carbon connections and change where the branch belongs. Find a parent chain. Form a name. Distinguish chain isomers."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "callout-key",
+                "startMs": 15725,
+                "endMs": 22525,
+                "text": "Trace the longest chain. Use the lower branch number. Compare connections before declaring a new isomer."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "game",
+              "title": "Carbon Tailor",
+              "gameId": "carbon-tailor",
+              "summary": "Unpick a seven-carbon banner and turn its final square into a genuinely different branch."
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Chemistry · Chain isomers",
+              "paragraphs": [
+                "I thought I had two designs. I had one design and a different way of hanging it. Follow the carbon connections and change where the branch belongs.",
+                "Find a parent chain. Form a name. Distinguish chain isomers."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Remember",
+              "tone": "remember",
+              "text": "Trace the longest chain. Use the lower branch number. Compare connections before declaring a new isomer."
+            },
+            {
+              "id": "worked-example",
+              "kind": "worked_example",
+              "title": "Work it through",
+              "prompt": "A five-carbon parent carries a methyl group at position four from the left.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Count from both ends",
+                  "explanation": "The same group sits at position two from the right."
+                },
+                {
+                  "id": "st2",
+                  "title": "Choose the lower locant",
+                  "explanation": "The name is 2-methylpentane. Reversing the drawing does not make a different isomer."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "term",
+                  "term": "locant",
+                  "definition": "A locant gives a substituent’s position."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "lk12-carbon-tailor-check",
+                  "kind": "multiple_choice",
+                  "prompt": "A methyl group sits on carbon 5 of a six-carbon parent when counted from the left. Which name fits?",
+                  "hint": "Count from the nearer end.",
+                  "workedSolution": "A uses the lower locant.",
+                  "correctFeedback": "Correct. A uses the lower locant.",
+                  "answerId": "a",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "2-methylhexane"
+                    },
+                    {
+                      "id": "b",
+                      "label": "5-methylhexane",
+                      "feedback": "B retains the longer count."
+                    },
+                    {
+                      "id": "c",
+                      "label": "heptane",
+                      "feedback": "C mistakes the total for one continuous path."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "lk12-carbon-tailor-check"
+          ],
+          "strand": "chemistry"
+        }
+      ]
+    },
+    {
+      "id": "natural-selection",
+      "title": "Natural selection",
+      "order": 7,
+      "canonicalTopicId": "lk12-natural-selection",
+      "strand": "biology",
+      "lessons": [
+        {
+          "id": "lk12-colour-of-ash",
+          "title": "Biology · Natural selection",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "sri-lanka-national",
+          "boards": [
+            "sri-lanka-national"
+          ],
+          "frameworkVersion": "Sri Lanka National Curriculum, Grade 12 (English medium)",
+          "gradeLevel": 12,
+          "canonicalTopicId": "lk12-natural-selection",
+          "objectives": [
+            {
+              "id": "census",
+              "text": "Measure variation."
+            },
+            {
+              "id": "contribution",
+              "text": "Predict selection."
+            },
+            {
+              "id": "history",
+              "text": "Evaluate competing accounts."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 12325,
+                "text": "Our photographers disagree about the middle of the film. Is either of them wrong? Rebuild the evidence one generation at a time. Measure variation. Predict selection. Evaluate competing accounts."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "callout-key",
+                "startMs": 12325,
+                "endMs": 19125,
+                "text": "Count individuals once. Compare shares across generations. A last photograph can hide more than one history."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "game",
+              "title": "The Colour of Ash",
+              "gameId": "colour-of-ash",
+              "summary": "Splice two different generations into a wildlife film with identical opening and closing frames."
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Biology · Natural selection",
+              "paragraphs": [
+                "Our photographers disagree about the middle of the film. Is either of them wrong? Rebuild the evidence one generation at a time.",
+                "Measure variation. Predict selection. Evaluate competing accounts."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Remember",
+              "tone": "remember",
+              "text": "Count individuals once. Compare shares across generations. A last photograph can hide more than one history."
+            },
+            {
+              "id": "worked-example",
+              "kind": "worked_example",
+              "title": "Work it through",
+              "prompt": "Four dark and six pale founders contribute eight dark and six pale offspring in the model.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Count the founders",
+                  "explanation": "The first dark share is 4/10, or 40%."
+                },
+                {
+                  "id": "st2",
+                  "title": "Compare proportions",
+                  "explanation": "The next share is 8/14, about 57%. The denominator has changed too."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "term",
+                  "term": "relative frequency",
+                  "definition": "A relative frequency describes a form’s share of a population."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "lk12-colour-of-ash-check",
+                  "kind": "multiple_choice",
+                  "prompt": "Dark individuals increase from 3 of 6 to 4 of 10. What happens to their share?",
+                  "hint": "Compare both fractions.",
+                  "workedSolution": "C compares 50% with 40%.",
+                  "correctFeedback": "Correct. C compares 50% with 40%.",
+                  "answerId": "c",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "rises",
+                      "feedback": "A tracks the count."
+                    },
+                    {
+                      "id": "b",
+                      "label": "stays equal",
+                      "feedback": "B misses the changed denominator."
+                    },
+                    {
+                      "id": "c",
+                      "label": "falls"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "lk12-colour-of-ash-check"
+          ],
+          "strand": "biology"
+        }
+      ]
+    },
+    {
+      "id": "water-potential",
+      "title": "Water potential",
+      "order": 8,
+      "canonicalTopicId": "lk12-water-potential",
+      "strand": "biology",
+      "lessons": [
+        {
+          "id": "lk12-midnight-leaf",
+          "title": "Biology · Water potential",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "sri-lanka-national",
+          "boards": [
+            "sri-lanka-national"
+          ],
+          "frameworkVersion": "Sri Lanka National Curriculum, Grade 12 (English medium)",
+          "gradeLevel": 12,
+          "canonicalTopicId": "lk12-water-potential",
+          "objectives": [
+            {
+              "id": "total",
+              "text": "Combine components."
+            },
+            {
+              "id": "flow",
+              "text": "Predict net movement."
+            },
+            {
+              "id": "balance",
+              "text": "Build equilibrium."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 15300,
+                "text": "I want a still picture in which the water keeps moving. Can those two things happen together? Set the light levels, predict the movement and design the last cell. Combine components. Predict net movement. Build equilibrium."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "callout-key",
+                "startMs": 15300,
+                "endMs": 22950,
+                "text": "Add both components. Compare the totals to predict the net movement. Equal totals can hide very different pressures."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "game",
+              "title": "The Midnight Leaf",
+              "gameId": "midnight-leaf",
+              "summary": "Project two living cell portraits that look different while water moves equally in both directions."
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Biology · Water potential",
+              "paragraphs": [
+                "I want a still picture in which the water keeps moving. Can those two things happen together? Set the light levels, predict the movement and design the last cell.",
+                "Combine components. Predict net movement. Build equilibrium."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Remember",
+              "tone": "remember",
+              "text": "Add both components. Compare the totals to predict the net movement. Equal totals can hide very different pressures."
+            },
+            {
+              "id": "worked-example",
+              "kind": "worked_example",
+              "title": "Work it through",
+              "prompt": "A cell has solute potential −0.7 MPa and pressure potential +0.3 MPa.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Add with signs",
+                  "explanation": "The total is −0.7 + 0.3 = −0.4 MPa."
+                },
+                {
+                  "id": "st2",
+                  "title": "Compare the totals",
+                  "explanation": "Net water movement tends from higher to lower water potential. Equal totals allow crossings in both directions."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "term",
+                  "term": "Water potential",
+                  "definition": "Water potential in this model is solute potential plus pressure potential."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "lk12-midnight-leaf-check",
+                  "kind": "multiple_choice",
+                  "prompt": "Outside is −0.2 MPa and inside is −0.4 MPa. Which net direction is predicted initially?",
+                  "hint": "Locate both numbers below zero.",
+                  "workedSolution": "B starts at the higher value.",
+                  "correctFeedback": "Correct. B starts at the higher value.",
+                  "answerId": "b",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "out",
+                      "feedback": "A reverses their order."
+                    },
+                    {
+                      "id": "b",
+                      "label": "in"
+                    },
+                    {
+                      "id": "c",
+                      "label": "neither",
+                      "feedback": "C requires equality."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "lk12-midnight-leaf-check"
+          ],
+          "strand": "biology"
+        }
+      ]
+    }
+  ]
+}

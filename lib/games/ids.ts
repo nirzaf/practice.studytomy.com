@@ -64,5 +64,15 @@ export const GAME_IDS = [
   'neon-ravine',
   'hush-line',
   'last-green-roof',
+  'sideways-city',
+  'coupling-yard',
+  'glass-detective',
+  'noon-gate',
+  'invisible-seats',
+  'enthalpy-hotel',
+  'carbon-tailor',
+  'colour-of-ash',
+  'midnight-leaf',
+  'room-in-words',
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];

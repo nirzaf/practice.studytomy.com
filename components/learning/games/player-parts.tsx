@@ -33,11 +33,13 @@ export function ControlInput({
   control,
   value,
   disabled,
+  numeric,
   onSet,
 }: {
   control: Control;
   value: Value;
   disabled: boolean;
+  numeric?: boolean;
   onSet: (value: Value) => void;
 }) {
   const label = useId();
@@ -46,31 +48,63 @@ export function ControlInput({
       <div className="ls-game-control" role="group" aria-labelledby={label}>
         <strong id={label}>{control.label}</strong>
         <div className="ls-viewer-controls">
-          {control.options.map((option) => (
+          {control.options.map((option, index) => (
             <LearningButton
               key={option.value}
               variant="secondary"
               aria-pressed={value === option.value}
               disabled={disabled}
               onClick={() => onSet(option.value)}
+              onKeyDown={(event) => {
+                const by =
+                  event.key === 'ArrowLeft' || event.key === 'ArrowUp'
+                    ? -1
+                    : event.key === 'ArrowRight' || event.key === 'ArrowDown'
+                      ? 1
+                      : 0;
+                if (!by) return;
+                event.preventDefault();
+                const next =
+                  (index + by + control.options.length) %
+                  control.options.length;
+                // Move the focus and selection together, including in wrapping groups.
+                const button =
+                  event.currentTarget.parentElement?.querySelectorAll('button')[
+                    next
+                  ];
+                button?.focus();
+                button?.click();
+              }}
             >
               {option.label}
             </LearningButton>
           ))}
         </div>
+        <span className="sr-only" aria-live="polite">
+          {control.label},{' '}
+          {control.options.find((o) => o.value === value)?.label}
+        </span>
       </div>
     );
   const current = Number(value);
+  const display = control.format?.(current) ?? String(current) + control.unit;
   const move = (by: number) =>
     onSet(Math.min(control.max, Math.max(control.min, current + by)));
   return (
     <div className="ls-game-control">
       <label htmlFor={label}>
         <strong>
-          {control.label}: {current}
-          {control.unit}
+          {control.label}: {display}
         </strong>
       </label>
+      {numeric && (
+        <IntegerEntry
+          control={control}
+          value={current}
+          disabled={disabled}
+          onSet={onSet}
+        />
+      )}
       <div className="ls-game-range">
         <LearningButton
           variant="secondary"
@@ -83,11 +117,12 @@ export function ControlInput({
         <input
           id={label}
           type="range"
+          aria-label={control.label}
           min={control.min}
           max={control.max}
           step={control.step}
           value={current}
-          aria-valuetext={`${current}${control.unit}`}
+          aria-valuetext={display}
           disabled={disabled}
           onChange={(event) => onSet(Number(event.currentTarget.value))}
         />
@@ -102,6 +137,58 @@ export function ControlInput({
       </div>
     </div>
   );
+}
+
+function IntegerEntry({
+  control,
+  value,
+  disabled,
+  onSet,
+}: {
+  control: Extract<Control, { kind: 'range' }>;
+  value: number;
+  disabled: boolean;
+  onSet: (value: Value) => void;
+}) {
+  const [draft, setDraft] = useState<{ at: number; text: string }>();
+  const id = useId();
+  if (draft && draft.at !== value) setDraft(undefined);
+  return (
+    <div className="ls-number-entry">
+      <input
+        type="number"
+        inputMode="numeric"
+        min={control.min}
+        max={control.max}
+        step={control.step}
+        aria-label={control.label + ' in whole steps'}
+        disabled={disabled}
+        aria-invalid={!!draft}
+        aria-describedby={draft ? id : undefined}
+        required
+        value={draft?.text ?? value}
+        onChange={(e) => {
+          const input = e.currentTarget;
+          if (input.validity.valid && Number.isInteger(input.valueAsNumber)) {
+            setDraft(undefined);
+            onSet(input.valueAsNumber);
+          } else setDraft({ at: value, text: input.value });
+        }}
+      />
+      {draft && (
+        <span id={id} role="alert">
+          Enter {control.label} from {control.min} to {control.max} in steps of{' '}
+          {control.step}. The picture still uses {value}.
+        </span>
+      )}
+    </div>
+  );
+}
+
+export function inputsReady(container: HTMLDivElement | null) {
+  const invalid = container?.querySelector<HTMLInputElement>('input:invalid');
+  if (invalid) invalid.focus();
+  return !invalid;
 }
 
 const VIEW_KEY = 'studytomy:game-view';
@@ -143,6 +230,9 @@ export type View3D = ReturnType<typeof use3DView>;
 export function SceneFigure({
   game,
   Scene,
+  Tools,
+  previous,
+  comparison,
   model,
   view,
   level,
@@ -155,6 +245,9 @@ export function SceneFigure({
 }: {
   game: GameDefinition;
   Scene: ComponentType<SceneProps>;
+  Tools?: ComponentType<SceneProps>;
+  previous?: Setup;
+  comparison?: Setup;
   model?: (props: ModelProps) => Model3D;
   view: View3D;
   level: Level;
@@ -165,9 +258,30 @@ export function SceneFigure({
   runs: number;
   onSet: (key: string, value: Value) => void;
 }) {
+  const [inspection, setInspection] = useState<Record<string, number>>({});
+  const turn = level.id + '-' + runs;
+  const [inspected, setInspected] = useState(turn);
+  if (inspected !== turn) {
+    setInspection({});
+    setInspected(turn);
+  }
+  const props: SceneProps = {
+    level,
+    setup,
+    outcome,
+    misconception,
+    supported,
+    runs,
+    previous,
+    comparison,
+    onSet: outcome === 'solved' ? () => {} : onSet,
+    inspection,
+    onInspect: (name, value) =>
+      setInspection((now) => ({ ...now, [name]: value })),
+  };
   const shape = useMemo(
-    () => (model ? model({ level, setup, outcome }) : null),
-    [model, level, setup, outcome],
+    () => (view.on && model ? model({ level, setup, outcome }) : null),
+    [view.on, model, level, setup, outcome],
   );
   const description = game.describe(level, setup);
   return (
@@ -209,16 +323,13 @@ export function SceneFigure({
         aria-hidden="true"
         style={view.on && shape ? { display: 'none' } : undefined}
       >
-        <Scene
-          level={level}
-          setup={setup}
-          outcome={outcome}
-          misconception={misconception}
-          onSet={onSet}
-          supported={supported}
-          runs={runs}
-        />
+        <Scene {...props} />
       </svg>
+      {Tools && (
+        <div className="ls-game-tools">
+          <Tools {...props} />
+        </div>
+      )}
       <figcaption>{description}</figcaption>
     </figure>
   );

@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "kind": "subject",
+  "id": "maths",
+  "yearId": "lk-grade-12",
+  "title": "Maths",
+  "order": 0,
+  "board": "sri-lanka-national",
+  "boards": [
+    "sri-lanka-national"
+  ],
+  "frameworkVersion": "Sri Lanka National Curriculum, Grade 12 (English medium)",
+  "gradeLevel": 12,
+  "accent": "prussian",
+  "icon": "calculator",
+  "status": "available",
+  "units": [
+    {
+      "id": "vectors",
+      "title": "Vectors",
+      "order": 1,
+      "canonicalTopicId": "lk12-vectors",
+      "lessons": [
+        {
+          "id": "lk12-sideways-city",
+          "title": "Combined Mathematics · Vectors",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "sri-lanka-national",
+          "boards": [
+            "sri-lanka-national"
+          ],
+          "frameworkVersion": "Sri Lanka National Curriculum, Grade 12 (English medium)",
+          "gradeLevel": 12,
+          "canonicalTopicId": "lk12-vectors",
+          "objectives": [
+            {
+              "id": "offset",
+              "text": "Find a vector between two points."
+            },
+            {
+              "id": "steady",
+              "text": "Combine signed multiples."
+            },
+            {
+              "id": "via",
+              "text": "Separate path from displacement."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 21250,
+                "text": "Look at the paving. Now look at the bell. Which one would you call still? Use the fixed grid to plan each move. Bring the bell to the crossing and discover the picture on its far side. Find a vector between two points. Combine signed multiples. Separate path from displacement."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "callout-key",
+                "startMs": 21250,
+                "endMs": 30600,
+                "text": "Subtract the start from the destination. A negative multiplier reverses an arrow. Swapping the legs changes the stop but keeps the sum."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "game",
+              "title": "The Sideways City",
+              "gameId": "sideways-city",
+              "summary": "Slide streets beneath a parade bell. Change its route to reveal the relief on its other face."
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Combined Mathematics · Vectors",
+              "paragraphs": [
+                "Look at the paving. Now look at the bell. Which one would you call still? Use the fixed grid to plan each move. Bring the bell to the crossing and discover the picture on its far side.",
+                "Find a vector between two points. Combine signed multiples. Separate path from displacement."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Remember",
+              "tone": "remember",
+              "text": "Subtract the start from the destination. A negative multiplier reverses an arrow. Swapping the legs changes the stop but keeps the sum."
+            },
+            {
+              "id": "worked-example",
+              "kind": "worked_example",
+              "title": "Work it through",
+              "prompt": "Find the displacement from (−1, 3) to (2, 1) and its magnitude.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Subtract the start",
+                  "explanation": "The components are 2 − (−1) = 3 and 1 − 3 = −2."
+                },
+                {
+                  "id": "st2",
+                  "title": "Find the length",
+                  "explanation": "√(3² + (−2)²) = √13 tiles."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "term",
+                  "term": "displacement",
+                  "definition": "A displacement records change of position."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "lk12-sideways-city-check",
+                  "kind": "multiple_choice",
+                  "prompt": "Which movement cancels (−3, 4)?",
+                  "hint": "Make both sums zero.",
+                  "workedSolution": "A cancels both components.",
+                  "correctFeedback": "Correct. A cancels both components.",
+                  "answerId": "a",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "(3, −4)"
+                    },
+                    {
+                      "id": "b",
+                      "label": "(−3, −4)",
+                      "feedback": "B reverses only one."
+                    },
+                    {
+                      "id": "c",
+                      "label": "(4, −3)",
+                      "feedback": "C changes their order."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "lk12-sideways-city-check"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,12 @@ import type { Session } from '@/lib/games/engine';
 import type { Level, Setup, Value } from '@/lib/games/types';
 
 export interface SceneProps {
+  /** Per-demonstration view controls, separate from the scored setup. */
+  inspection?: Readonly<Record<string, number>>;
+  onInspect?: (name: string, value: number) => void;
+  previous?: Setup;
+  comparison?: Setup;
+  readOnly?: boolean;
   level: Level;
   setup: Setup;
   outcome: Session['outcome'];

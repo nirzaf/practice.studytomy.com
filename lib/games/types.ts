@@ -22,6 +22,7 @@ export type Control =
       readonly max: number;
       readonly step: number;
       readonly unit: string;
+      readonly format?: (value: number) => string;
     };
 
 /**
@@ -80,6 +81,7 @@ export interface CompareEndingsConfig {
   readonly prompt: string;
   /** Optional reflection question shown once a second valid ending is found. */
   readonly reflection: string;
+  readonly sameEnding?: string;
   /** Keys locked to the learner's solved L8 values during comparison. */
   readonly lockedKeys?: readonly string[];
   /** Rejects setups that merely match the learner's original L8 ending. */
@@ -107,6 +109,19 @@ export interface GameDefinition {
   /** One extra level per skill, used when a learner needs another go. */
   readonly reviews: readonly Level[];
   readonly bonus: Level;
+  /** A separate, never scored sandbox. Reuses the apparatus and its rules. */
+  readonly design?: Level;
+  /** Frequency in Hz, decay in seconds, noise share and impact count. */
+  readonly contact?: (
+    level: Level,
+    setup: Setup,
+  ) => readonly [number, number, number, number];
+  readonly designMisconceptions?: Readonly<Record<string, string>>;
+  readonly feedback?: (
+    level: Level,
+    setup: Setup,
+    misconception: string,
+  ) => string;
   /** What to tell the learner about each mistake the rules can detect. */
   readonly misconceptions: Readonly<Record<string, string>>;
   readonly badges: {
@@ -188,4 +203,24 @@ export function range(
   unit = '',
 ): Control {
   return { kind: 'range', key, label, min, max, step, unit };
+}
+
+export function validSetup(
+  controls: readonly Control[],
+  setup: Setup,
+): boolean {
+  return (
+    Object.keys(setup).length === controls.length &&
+    controls.every((control) => {
+      if (!Object.hasOwn(setup, control.key)) return false;
+      const value = setup[control.key];
+      return control.kind === 'choice'
+        ? control.options.some((option) => option.value === value)
+        : typeof value === 'number' &&
+            Number.isInteger(value) &&
+            value >= control.min &&
+            value <= control.max &&
+            (value - control.min) % control.step === 0;
+    })
+  );
 }

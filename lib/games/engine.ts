@@ -1,4 +1,10 @@
-import type { GameDefinition, Level, Setup, Value } from './types';
+import {
+  validSetup,
+  type GameDefinition,
+  type Level,
+  type Setup,
+  type Value,
+} from './types';
 
 export const XP = { solve: 20, independent: 10, bounceBack: 5 } as const;
 /** Unsuccessful tests on one level before the alternative explanation shows. */
@@ -24,6 +30,8 @@ export interface Session {
   readonly outcome: 'none' | 'solved' | 'try-again' | 'unchanged';
   readonly misconception: string | null;
   readonly lastTested: string | null;
+  readonly observation?: Setup;
+  readonly previous?: Setup;
   /** Increases with each real test, so the scene can replay its animation. */
   readonly runs: number;
   readonly results: Readonly<Record<string, LevelResult>>;
@@ -86,6 +94,8 @@ function enter(game: GameDefinition, session: Session, index: number): Session {
     outcome: 'none',
     misconception: null,
     lastTested: null,
+    previous: undefined,
+    observation: undefined,
   };
 }
 
@@ -117,7 +127,13 @@ export function reduce(
     return enter(game, { ...newSession, queue }, 0);
   }
   if (action.type === 'bonus') {
-    if (session.phase !== 'recap' || session.queue.includes(game.bonus.id))
+    if (
+      session.phase !== 'recap' ||
+      session.queue.includes(game.bonus.id) ||
+      !game.skills.every(
+        (skill) => skillStatus(game, session, skill.id) === 'secure',
+      )
+    )
       return session;
     const queue = [...session.queue, game.bonus.id];
     return enter(game, { ...session, queue }, queue.length - 1);
@@ -130,6 +146,11 @@ export function reduce(
     case 'set': {
       if (solved) return session;
       const changed = { ...session.setup, [action.key]: action.value };
+      if (
+        game.design &&
+        !validSetup(game.controls(level, session.setup), changed)
+      )
+        return session;
       return {
         ...session,
         setup: game.settle ? game.settle(level, changed) : changed,
@@ -142,6 +163,11 @@ export function reduce(
         : { ...session, hints: session.hints + 1 };
     case 'test': {
       if (solved) return session;
+      if (
+        game.design &&
+        !validSetup(game.controls(level, level.start), session.setup)
+      )
+        return session;
       const print = fingerprint(session.setup);
       // Testing the same setup again is not new evidence.
       if (print === session.lastTested)
@@ -150,6 +176,8 @@ export function reduce(
       const tested = {
         ...session,
         lastTested: print,
+        previous: session.observation,
+        observation: session.setup,
         runs: session.runs + 1,
       };
       if (!verdict.ok) {

@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "kind": "subject",
+  "id": "english",
+  "yearId": "lk-grade-12",
+  "title": "English",
+  "order": 1,
+  "board": "sri-lanka-national",
+  "boards": [
+    "sri-lanka-national"
+  ],
+  "frameworkVersion": "Sri Lanka National Curriculum, Grade 12 (English medium)",
+  "gradeLevel": 12,
+  "accent": "cinnabar",
+  "icon": "book",
+  "status": "available",
+  "units": [
+    {
+      "id": "descriptive-language",
+      "title": "Descriptive language",
+      "order": 1,
+      "canonicalTopicId": "lk12-descriptive-language",
+      "lessons": [
+        {
+          "id": "lk12-room-in-words",
+          "title": "General English · Descriptive language",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "sri-lanka-national",
+          "boards": [
+            "sri-lanka-national"
+          ],
+          "frameworkVersion": "Sri Lanka National Curriculum, Grade 12 (English medium)",
+          "gradeLevel": 12,
+          "canonicalTopicId": "lk12-descriptive-language",
+          "objectives": [
+            {
+              "id": "order",
+              "text": "Identify and order modifiers."
+            },
+            {
+              "id": "link",
+              "text": "Choose a relationship and complement."
+            },
+            {
+              "id": "direct",
+              "text": "Join reference and predication."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 17000,
+                "text": "Did we change the moon, or just the light? You have eight lines to build a show. Read what the audience sees and what the crew knows. Identify and order modifiers. Choose a relationship and complement. Join reference and predication."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "callout-key",
+                "startMs": 17000,
+                "endMs": 26350,
+                "text": "Put the describing words in a clear order. Choose the verb your evidence supports. Let the complement tell us about the subject."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "game",
+              "title": "A Room in Words",
+              "gameId": "room-in-words",
+              "summary": "Turn a sentence into stage directions. Change a tower into a lighthouse or keep a radio signal alive."
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "General English · Descriptive language",
+              "paragraphs": [
+                "Did we change the moon, or just the light? You have eight lines to build a show. Read what the audience sees and what the crew knows.",
+                "Identify and order modifiers. Choose a relationship and complement. Join reference and predication."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Remember",
+              "tone": "remember",
+              "text": "Put the describing words in a clear order. Choose the verb your evidence supports. Let the complement tell us about the subject."
+            },
+            {
+              "id": "worked-example",
+              "kind": "worked_example",
+              "title": "Work it through",
+              "prompt": "The narrow wooden bridge becomes a stage.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Pick out the subject",
+                  "explanation": "The narrow wooden bridge names the object on stage."
+                },
+                {
+                  "id": "st2",
+                  "title": "Read the complement",
+                  "explanation": "After the linking verb “becomes”, “a stage” identifies the bridge’s new role."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "term",
+                  "term": "subject complement",
+                  "definition": "A subject complement identifies or describes the subject after a linking verb."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "lk12-room-in-words-check",
+                  "kind": "multiple_choice",
+                  "prompt": "Sunlight makes a grey roof seem pink. Report only the impression.",
+                  "hint": "How much does the observer know?",
+                  "workedSolution": "C limits the claim to appearance.",
+                  "correctFeedback": "Correct. C limits the claim to appearance.",
+                  "answerId": "c",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "The roof is pink",
+                      "feedback": "A asserts a fact."
+                    },
+                    {
+                      "id": "b",
+                      "label": "The roof remains pink",
+                      "feedback": "B adds continuity."
+                    },
+                    {
+                      "id": "c",
+                      "label": "The roof looks pink"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "lk12-room-in-words-check"
+          ]
+        }
+      ]
+    }
+  ]
+}

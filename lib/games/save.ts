@@ -77,9 +77,9 @@ export function loadSave(game: GameDefinition): GameSave {
 /** Returns false when the browser will not store anything. */
 export function storeSave(id: GameId, save: GameSave): boolean {
   try {
-    tab.setItem(key(id), JSON.stringify(save));
+    const stored = tab.setItem(key(id), JSON.stringify(save));
     window.dispatchEvent(new Event('studytomy-progress-write'));
-    return true;
+    return stored;
   } catch {
     return false;
   }

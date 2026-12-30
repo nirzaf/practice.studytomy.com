@@ -1,6 +1,7 @@
 import { normalizeBoards } from './boards';
 import {
   CURRICULUM_BOARDS,
+  GRADE_LEVELS,
   parseContentDocument,
   type CurriculumBoard,
   type GradeLevel,
@@ -92,28 +93,11 @@ export function inferGradeLevel(
   explicit: GradeLevel | undefined,
   id: string,
 ): GradeLevel | undefined {
-  if (
-    explicit === 1 ||
-    explicit === 4 ||
-    explicit === 5 ||
-    explicit === 6 ||
-    explicit === 7 ||
-    explicit === 8 ||
-    explicit === 9 ||
-    explicit === 10 ||
-    explicit === 11
-  )
+  if (explicit !== undefined && GRADE_LEVELS.includes(explicit))
     return explicit;
-  if (/(?:^|-)11$/.test(id)) return 11;
-  if (/(?:^|-)10$/.test(id)) return 10;
-  if (/(?:^|-)1$/.test(id)) return 1;
-  if (/(?:^|-)4$/.test(id)) return 4;
-  if (/(?:^|-)5$/.test(id)) return 5;
-  if (/(?:^|-)6$/.test(id)) return 6;
-  if (/(?:^|-)7$/.test(id)) return 7;
-  if (/(?:^|-)8$/.test(id)) return 8;
-  if (/(?:^|-)9$/.test(id)) return 9;
-  return undefined;
+  return GRADE_LEVELS.find(
+    (grade) => id === String(grade) || id.endsWith('-' + grade),
+  );
 }
 
 export function resolveBoard(

@@ -917,6 +917,106 @@
         "150",
         "1500"
       ]
+    },
+    {
+      "lesson": "lk12-sideways-city",
+      "id": "lk12-sideways-city-check",
+      "answer": "a",
+      "options": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "lesson": "lk12-room-in-words",
+      "id": "lk12-room-in-words-check",
+      "answer": "c",
+      "options": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "lesson": "lk12-coupling-yard",
+      "id": "lk12-coupling-yard-check",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "lesson": "lk12-glass-detective",
+      "id": "lk12-glass-detective-check",
+      "answer": "c",
+      "options": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "lesson": "lk12-noon-gate",
+      "id": "lk12-noon-gate-check",
+      "answer": "a",
+      "options": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "lesson": "lk12-invisible-seats",
+      "id": "lk12-invisible-seats-check",
+      "answer": "c",
+      "options": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "lesson": "lk12-enthalpy-hotel",
+      "id": "lk12-enthalpy-hotel-check",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "lesson": "lk12-carbon-tailor",
+      "id": "lk12-carbon-tailor-check",
+      "answer": "a",
+      "options": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "lesson": "lk12-colour-of-ash",
+      "id": "lk12-colour-of-ash-check",
+      "answer": "c",
+      "options": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "lesson": "lk12-midnight-leaf",
+      "id": "lk12-midnight-leaf-check",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c"
+      ]
     }
   ]
 }

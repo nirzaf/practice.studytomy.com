@@ -184,14 +184,14 @@ export function ExploreLibrary({
           <div className="space-y-2.5 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-900 text-xs font-semibold">
               <Compass className="w-3.5 h-3.5" aria-hidden="true" />
-              Year 5 Maths &amp; Grade 1, 4, 5, 7, 8, 9, 10 and 11 Science
+              Year 5 Maths &amp; Grade 1, 4, 5, 7, 8, 9, 10, 11 and 12 Science
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold text-slate-950 font-display tracking-tight">
               Year 5 Maths Learning Studio
             </h1>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Search any Year 5 (Grade 5) Maths unit or Grade 1, 4, 5, 7, 8, 9
-              or 10 Science topic, open a step-by-step lesson, or launch
+              Search any Year 5 (Grade 5) Maths unit or Grade 1, 4, 5, 7, 8, 9,
+              10 or 12 Science topic, open a step-by-step lesson, or launch
               practice.
             </p>
           </div>
@@ -619,7 +619,7 @@ export function ExploreLibrary({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-xl font-bold text-slate-950 font-display">
-                  Grade 1, 4, 5, 7, 8, 9 &amp; 10 Science Topics
+                  Grade 1, 4, 5, 7, 8, 9, 10 &amp; 12 Science Topics
                 </h2>
                 <p className="text-sm text-slate-600">
                   Every Science topic here has its own game. Browse by strand,

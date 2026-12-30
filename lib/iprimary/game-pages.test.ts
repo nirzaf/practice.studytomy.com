@@ -40,6 +40,9 @@ test('every game has one page, grouped by year then subject, Grade 1 first', asy
     'Sri Lanka · Grade 11 English',
     'Sri Lanka · Grade 11 Maths',
     'Sri Lanka · Grade 11 Science',
+    'Sri Lanka · Grade 12 English',
+    'Sri Lanka · Grade 12 Maths',
+    'Sri Lanka · Grade 12 Science',
   ]);
   expect(
     pages.filter((page) => page.gradeLevel === 1).map((page) => page.title),
@@ -67,7 +70,7 @@ test('games can be filtered by Edexcel, Cambridge, and Sri Lankan National Sylla
 
   expect(edexcel).toHaveLength(25);
   expect(cambridge).toHaveLength(24);
-  expect(sriLanka).toHaveLength(60);
+  expect(sriLanka).toHaveLength(70);
   expect(cambridge.some((page) => page.gameId === 'life-nursery')).toBe(false);
   expect(sriLanka.some((page) => page.gameId === 'key-keepers')).toBe(false);
   expect(sriLanka.some((page) => page.gameId === 'life-nursery')).toBe(true);
@@ -78,7 +81,7 @@ test('games can be filtered by Edexcel, Cambridge, and Sri Lankan National Sylla
     'cambridge-primary',
     'sri-lanka-national',
   ]);
-  expect(combined).toHaveLength(64);
+  expect(combined).toHaveLength(74);
 });
 
 test('the Grade 7 games sit under their own board, apart from other grades', async () => {

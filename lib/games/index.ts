@@ -1,3 +1,13 @@
+import { sidewaysCity } from './sideways-city';
+import { couplingYard } from './coupling-yard';
+import { glassDetective } from './glass-detective';
+import { noonGate } from './noon-gate';
+import { invisibleSeats } from './invisible-seats';
+import { enthalpyHotel } from './enthalpy-hotel';
+import { carbonTailor } from './carbon-tailor';
+import { colourOfAsh } from './colour-of-ash';
+import { midnightLeaf } from './midnight-leaf';
+import { roomInWords } from './room-in-words';
 import type { GameId } from './ids';
 import type { GameDefinition } from './types';
 import { beamKeeper } from './beam-keeper';
@@ -131,4 +141,14 @@ export const games: Readonly<Record<GameId, GameDefinition>> = {
   'neon-ravine': neonRavine,
   'hush-line': hushLine,
   'last-green-roof': lastGreenRoof,
+  'sideways-city': sidewaysCity,
+  'coupling-yard': couplingYard,
+  'glass-detective': glassDetective,
+  'noon-gate': noonGate,
+  'invisible-seats': invisibleSeats,
+  'enthalpy-hotel': enthalpyHotel,
+  'carbon-tailor': carbonTailor,
+  'colour-of-ash': colourOfAsh,
+  'midnight-leaf': midnightLeaf,
+  'room-in-words': roomInWords,
 };

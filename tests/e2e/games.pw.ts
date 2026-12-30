@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { everySetup } from '../game-settings';
 import { games } from '../../lib/games';
 import { levelById } from '../../lib/games/engine';
 import { successLine } from '../../lib/games/ending';
@@ -215,6 +216,40 @@ const lessons: readonly (readonly [GameId, string, number])[] = [
     'lk-grade-11/science/biosphere/lk11-last-green-roof',
     320,
   ],
+  ['sideways-city', 'lk-grade-12/maths/vectors/lk12-sideways-city', 320],
+  ['coupling-yard', 'lk-grade-12/science/momentum/lk12-coupling-yard', 390],
+  [
+    'glass-detective',
+    'lk-grade-12/science/convex-lenses/lk12-glass-detective',
+    768,
+  ],
+  ['noon-gate', 'lk-grade-12/science/expansion/lk12-noon-gate', 1280],
+  [
+    'invisible-seats',
+    'lk-grade-12/science/molecular-shape/lk12-invisible-seats',
+    390,
+  ],
+  ['enthalpy-hotel', 'lk-grade-12/science/energetics/lk12-enthalpy-hotel', 320],
+  [
+    'carbon-tailor',
+    'lk-grade-12/science/chain-isomers/lk12-carbon-tailor',
+    768,
+  ],
+  [
+    'colour-of-ash',
+    'lk-grade-12/science/natural-selection/lk12-colour-of-ash',
+    1280,
+  ],
+  [
+    'midnight-leaf',
+    'lk-grade-12/science/water-potential/lk12-midnight-leaf',
+    390,
+  ],
+  [
+    'room-in-words',
+    'lk-grade-12/english/descriptive-language/lk12-room-in-words',
+    320,
+  ],
 ];
 
 /** Opens a game's page. Each game lives at /games/<id>; the path is its lesson in the content. */
@@ -233,10 +268,13 @@ async function arrange(
   game: GameDefinition,
   level: Level,
   setup: Setup,
+  initial: Setup = level.start,
+  locked: readonly string[] = [],
 ) {
   // Some labels follow earlier choices, so read each control as it now stands.
-  let current: Setup = level.start;
+  let current: Setup = initial;
   for (const { key } of game.controls(level, level.start)) {
+    if (locked.includes(key)) continue;
     const control = game
       .controls(level, current)
       .find((item) => item.key === key);
@@ -244,7 +282,10 @@ async function arrange(
     const value = setup[control.key];
     current = { ...current, [key]: value };
     if (control.kind === 'range') {
-      const slider = viewer.getByRole('slider', { name: control.label });
+      const slider = viewer.getByRole('slider', {
+        name: control.label,
+        exact: true,
+      });
       await slider.fill(String(value));
       await expect(slider).toHaveValue(String(value));
     } else {
@@ -289,10 +330,8 @@ for (const [id, path, width] of lessons) {
       await viewer.getByRole('button', { name: game.testLabel }).click();
       await expect(
         viewer
-          .getByText(successLine(game, level, level.solution), {
-            exact: true,
-          })
-          .first(),
+          .getByRole('status')
+          .getByText(successLine(game, level, level.solution), { exact: true }),
       ).toBeVisible();
       if (index === 0 || index === 4) await accessible();
       await viewer
@@ -302,17 +341,86 @@ for (const [id, path, width] of lessons) {
     await expect(
       viewer.getByRole('heading', { name: 'Mission complete!' }),
     ).toBeFocused();
-    await expect(viewer.getByText(game.badges.secure)).toBeVisible();
+    await expect(
+      viewer
+        .getByRole('group', { name: 'Badges earned' })
+        .getByText(game.badges.secure, { exact: true }),
+    ).toBeVisible();
     await accessible();
+
+    if (game.design && game.compareEndings) {
+      const finale = game.levels.at(-1)!;
+      const compare = game.compareEndings;
+      const first = finale.solution;
+      const other = everySetup(game, finale).find(
+        (s) => game.evaluate(finale, s).ok && compare.isDifferent(first, s),
+      );
+      if (!other) throw Error('Missing alternative for ' + id);
+      const press = (name: string) =>
+        viewer.getByRole('button', { name, exact: true }).click();
+      const save = () =>
+        page.evaluate((key) => {
+          const record = JSON.parse(
+            sessionStorage.getItem('practice.recovery.v3') ?? 'null',
+          );
+          return record?.entries.find(([k]: [string]) => k === key)?.[1];
+        }, 'studytomy.games.v1.' + id);
+      const before = await save();
+      expect(JSON.parse(before)).toMatchObject({
+        bestXp: 240,
+        finishes: 1,
+        revise: [],
+      });
+      await press(compare.buttonLabel);
+      await expect(
+        viewer.getByText('Your first ending', { exact: true }),
+      ).toBeVisible();
+      await press('Skip prediction');
+      await arrange(
+        viewer,
+        game,
+        finale,
+        other,
+        compare.initialSetup?.(first, finale) ?? finale.start,
+        compare.lockedKeys,
+      );
+      await press(game.testLabel);
+      await expect(
+        viewer.getByText('Second valid ending found', { exact: true }),
+      ).toBeVisible();
+      await expect(
+        viewer.getByText(compare.reflection, { exact: true }),
+      ).toBeVisible();
+      await accessible();
+      await press('Back to recap');
+      await press('Design your own');
+      await press('Preview');
+      await expect(
+        viewer.getByText('Look at the result', { exact: true }),
+      ).toBeVisible();
+      await arrange(viewer, game, game.design, game.design.solution);
+      await press('Preview');
+      await expect(
+        viewer.getByText('Design accepted', { exact: true }),
+      ).toBeVisible();
+      await press('Change one thing');
+      await expect(
+        viewer.getByText('Last accepted design', { exact: true }),
+      ).toBeVisible();
+      await accessible();
+      await press('Back to recap');
+      await expect(viewer.getByText('You earned 240 XP')).toBeVisible();
+      expect(await save()).toEqual(before);
+    }
     await viewer.getByRole('button', { name: 'Try the bonus mission' }).click();
     await arrange(viewer, game, game.bonus, game.bonus.solution);
     await viewer.getByRole('button', { name: game.testLabel }).click();
     await expect(
       viewer
+        .getByRole('status')
         .getByText(successLine(game, game.bonus, game.bonus.solution), {
           exact: true,
-        })
-        .first(),
+        }),
     ).toBeVisible();
     await viewer.getByRole('button', { name: 'Finish the mission' }).click();
     await page.reload();
@@ -455,7 +563,9 @@ test('Compare endings explores the other L8 reveal without changing XP or badges
     await arrange(viewer, game, level, level.solution);
     await viewer.getByRole('button', { name: game.testLabel }).click();
     await expect(
-      viewer.getByText(successLine(game, level, level.solution)),
+      viewer
+        .getByRole('status')
+        .getByText(successLine(game, level, level.solution), { exact: true }),
     ).toBeVisible();
     await viewer
       .getByRole('button', { name: /^(Next level|Finish the mission)$/ })

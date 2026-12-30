@@ -48,6 +48,22 @@ export function spokenForm(line: string): string {
   return (
     line
       .replace(/\bTomy\b/g, 'Tommy')
+      .replace(/√(\d+)/g, 'the square root of $1')
+      .replace(/\bkg m\/s\b/g, 'kilogram metres per second')
+      .replace(/\bm\/s\b/g, 'metres per second')
+      .replace(/\bN s\b/g, 'newton seconds')
+      .replace(/\bMPa\b/g, 'megapascals')
+      .replace(/\bkJ\b/g, 'kilojoules')
+      .replace(/(\d) K\b/g, '$1 kelvin')
+      .replace(
+        /\bfu\/\(u − f\)/g,
+        'f times u divided by the difference between u and f',
+      )
+      .replace(/(\d)-(?=methyl|ethyl|dimethyl)/g, '$1, ')
+      .replace(/H₂O/g, 'two hydrogen atoms and one oxygen atom')
+      .replace(/NH₃/g, 'one nitrogen atom and three hydrogen atoms')
+      .replace(/CO₂/g, 'one carbon atom and two oxygen atoms')
+      .replace(/CH₄/g, 'one carbon atom and four hydrogen atoms')
       .replace(/[“”"]/g, '')
       .replace(/’/g, "'")
       .replace(/, \.\.\./g, ' and so on')

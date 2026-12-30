@@ -113,6 +113,13 @@ export async function tomyLines(): Promise<readonly string[]> {
   for (const game of Object.values(games)) {
     if (UNRECORDED_GAMES.has(game.id)) continue;
     add(audienceForGame(game.id), 'game', game.testLabel);
+    if (game.design) {
+      for (const line of [...game.intro, game.mission]) lines.add(line);
+      for (const level of [...allLevels(game), game.design]) {
+        lines.add(level.story);
+        lines.add(level.task);
+      }
+    }
     for (const level of recordedLevels(game))
       for (const hint of level.hints) lines.add(hint);
   }

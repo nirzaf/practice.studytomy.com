@@ -23,8 +23,7 @@ export const MAX_LEARNING_PATH_LENGTH =
   MAX_SEGMENTS * MAX_CONTENT_ID_LENGTH + MAX_SEGMENTS - 1;
 
 export type BoardFilter = CurriculumBoard | 'combined';
-export type GradeFilter =
-  '1' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | 'all';
+export type GradeFilter = `${GradeLevel}` | 'all';
 
 export interface LearningNavigationOptions {
   readonly board?: BoardFilter;
@@ -105,6 +104,7 @@ function parseGradeSlug(part: string): GradeLevel | undefined {
   if (part === 'grade-9') return 9;
   if (part === 'grade-10') return 10;
   if (part === 'grade-11') return 11;
+  if (part === 'grade-12') return 12;
   return undefined;
 }
 
@@ -358,7 +358,7 @@ export function buildLearningNavigation(
       title: home.label,
       eyebrow:
         boardFilter === 'combined'
-          ? 'Studytomy · Grades 1, 4, 5, 6, 7, 8, 9, 10 and 11 (Edexcel, Cambridge & Sri Lankan National Syllabus)'
+          ? 'Studytomy · Grades 1, 4, 5, 6, 7, 8, 9, 10, 11 and 12 (Edexcel, Cambridge & Sri Lankan National Syllabus)'
           : `Studytomy · ${BOARD_LABELS[boardFilter]}`,
       introduction: 'Choose your year or stage to find a subject.',
       breadcrumbs: [home],

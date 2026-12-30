@@ -132,6 +132,11 @@ test('the home page leads to the newest games and every year group', async ({
   await expect(page).toHaveURL(/\/discover\/year-11$/);
   await expect(page.locator('main h1').first()).toBeVisible();
   await expect(page.getByRole('link', { name: 'Play now' })).toHaveCount(9);
+  await page.goto('/');
+  await years.getByRole('link', { name: 'Year 12', exact: true }).click();
+  await expect(page).toHaveURL(/\/discover\/year-12$/);
+  await expect(page.locator('main h1').first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Play now' })).toHaveCount(10);
   await page.goto('/games');
   const search = page.getByRole('banner').getByRole('searchbox', {
     name: 'Search lessons and games',

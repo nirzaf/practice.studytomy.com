@@ -1,6 +1,7 @@
 import type { ProgressState } from '../iprimary/catalogue';
 import {
   CURRICULUM_BOARDS,
+  GRADE_LEVELS,
   SCIENCE_STRANDS,
   type CurriculumBoard,
   type GradeLevel,
@@ -93,17 +94,7 @@ export function decodeMasteryState(raw: unknown): CrossBoardMasteryState {
     records[lessonId] = {
       lessonId,
       board: item.board,
-      gradeLevel:
-        item.gradeLevel === 1 ||
-        item.gradeLevel === 4 ||
-        item.gradeLevel === 5 ||
-        item.gradeLevel === 6 ||
-        item.gradeLevel === 7 ||
-        item.gradeLevel === 8 ||
-        item.gradeLevel === 9 ||
-        item.gradeLevel === 10
-          ? item.gradeLevel
-          : undefined,
+      gradeLevel: GRADE_LEVELS.find((grade) => grade === item.gradeLevel),
       subjectId: isContentId(item.subjectId) ? item.subjectId : undefined,
       strand: isStrand(item.strand) ? item.strand : undefined,
       canonicalTopicId: isContentId(item.canonicalTopicId)

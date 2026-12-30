@@ -1,3 +1,13 @@
+import { portrait as sidewaysCity } from './portraits/sideways-city';
+import { portrait as couplingYard } from './portraits/coupling-yard';
+import { portrait as glassDetective } from './portraits/glass-detective';
+import { portrait as noonGate } from './portraits/noon-gate';
+import { portrait as invisibleSeats } from './portraits/invisible-seats';
+import { portrait as enthalpyHotel } from './portraits/enthalpy-hotel';
+import { portrait as carbonTailor } from './portraits/carbon-tailor';
+import { portrait as colourOfAsh } from './portraits/colour-of-ash';
+import { portrait as midnightLeaf } from './portraits/midnight-leaf';
+import { portrait as roomInWords } from './portraits/room-in-words';
 import type { ReactNode } from 'react';
 import type { GameId } from '@/lib/games/ids';
 import { portrait as bitwingCinema } from './portraits/bitwing-cinema';
@@ -9,6 +19,16 @@ import { portrait as claybackParade } from './portraits/clayback-parade';
 import { portrait as glassReef } from './portraits/glass-reef';
 
 const pictures: Readonly<Record<GameId, ReactNode>> = {
+  'sideways-city': sidewaysCity,
+  'coupling-yard': couplingYard,
+  'glass-detective': glassDetective,
+  'noon-gate': noonGate,
+  'invisible-seats': invisibleSeats,
+  'enthalpy-hotel': enthalpyHotel,
+  'carbon-tailor': carbonTailor,
+  'colour-of-ash': colourOfAsh,
+  'midnight-leaf': midnightLeaf,
+  'room-in-words': roomInWords,
   'plank-bridge': (
     <g>
       <circle cx="20" cy="24" r="8" fill="#7a4a2b" />

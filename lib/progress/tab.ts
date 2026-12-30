@@ -13,17 +13,18 @@ export function createTab(read: () => Storage | undefined, now = Date.now) {
   function persist() {
     try {
       const target = read();
-      if (!target) return;
+      if (!target) return false;
       if (values.size === 0) {
         target.removeItem(storageKey());
-        return;
+        return true;
       }
       target.setItem(
         storageKey(),
         JSON.stringify({ until, scope, entries: [...values] }),
       );
+      return true;
     } catch {
-      /* Storage can be disabled. */
+      return false;
     }
   }
   function init() {
@@ -62,7 +63,7 @@ export function createTab(read: () => Storage | undefined, now = Date.now) {
       init();
       values.set(k, v);
       until = now() + lifetime;
-      persist();
+      return persist();
     },
     removeItem(k: string) {
       init();

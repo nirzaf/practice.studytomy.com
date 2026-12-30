@@ -6,6 +6,8 @@ import type { Model3D } from '@/lib/three-d/model';
 
 export interface LoadedGame {
   readonly game: GameDefinition;
+  readonly Opening?: ComponentType;
+  readonly Tools?: ComponentType<SceneProps>;
   readonly Scene: ComponentType<SceneProps>;
   /** Describes the same picture in 3D, for games that offer a 3D view. */
   readonly model?: (props: ModelProps) => Model3D;
@@ -22,18 +24,73 @@ const from = async (
 const with3D = async (
   rules: Promise<GameDefinition>,
   scene: Promise<{
+    Opening?: ComponentType;
+    Tools?: ComponentType<SceneProps>;
     Scene: ComponentType<SceneProps>;
     model: (props: ModelProps) => Model3D;
   }>,
 ): Promise<LoadedGame> => {
-  const [game, { Scene, model }] = await Promise.all([rules, scene]);
-  return { game, Scene, model };
+  const [game, { Scene, Opening, Tools, model }] = await Promise.all([
+    rules,
+    scene,
+  ]);
+  return { game, Scene, Opening, Tools, model };
 };
 const firstScenes = async (id: keyof typeof import('./scenes').scenes) =>
   (await import('./scenes')).scenes[id];
 
 /** Each game is fetched only when its lesson is played. */
 const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
+  'sideways-city': () =>
+    with3D(
+      import('@/lib/games/sideways-city').then((m) => m.sidewaysCity),
+      import('./scenes/sideways-city'),
+    ),
+  'coupling-yard': () =>
+    with3D(
+      import('@/lib/games/coupling-yard').then((m) => m.couplingYard),
+      import('./scenes/coupling-yard'),
+    ),
+  'glass-detective': () =>
+    with3D(
+      import('@/lib/games/glass-detective').then((m) => m.glassDetective),
+      import('./scenes/glass-detective'),
+    ),
+  'noon-gate': () =>
+    with3D(
+      import('@/lib/games/noon-gate').then((m) => m.noonGate),
+      import('./scenes/noon-gate'),
+    ),
+  'invisible-seats': () =>
+    with3D(
+      import('@/lib/games/invisible-seats').then((m) => m.invisibleSeats),
+      import('./scenes/invisible-seats'),
+    ),
+  'enthalpy-hotel': () =>
+    with3D(
+      import('@/lib/games/enthalpy-hotel').then((m) => m.enthalpyHotel),
+      import('./scenes/enthalpy-hotel'),
+    ),
+  'carbon-tailor': () =>
+    with3D(
+      import('@/lib/games/carbon-tailor').then((m) => m.carbonTailor),
+      import('./scenes/carbon-tailor'),
+    ),
+  'colour-of-ash': () =>
+    with3D(
+      import('@/lib/games/colour-of-ash').then((m) => m.colourOfAsh),
+      import('./scenes/colour-of-ash'),
+    ),
+  'midnight-leaf': () =>
+    with3D(
+      import('@/lib/games/midnight-leaf').then((m) => m.midnightLeaf),
+      import('./scenes/midnight-leaf'),
+    ),
+  'room-in-words': () =>
+    with3D(
+      import('@/lib/games/room-in-words').then((m) => m.roomInWords),
+      import('./scenes/room-in-words'),
+    ),
   'plank-bridge': () =>
     from(
       import('@/lib/games/plank-bridge').then((m) => m.plankBridge),

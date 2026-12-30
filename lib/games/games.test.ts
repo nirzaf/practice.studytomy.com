@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'bun:test';
+import { everySetup } from '../../tests/game-settings';
 import { games } from './index';
 import {
   allLevels,
@@ -14,27 +15,9 @@ import {
   type Session,
 } from './engine';
 import { decodeSave, emptySave, finishGame } from './save';
-import type { GameDefinition, Level, Setup } from './types';
+import type { GameDefinition } from './types';
 
 const all = Object.values(games);
-
-/** Every setup a learner can reach with the controls. */
-function everySetup(game: GameDefinition, level: Level): Setup[] {
-  let setups: Setup[] = [level.start];
-  for (const control of game.controls(level, level.start)) {
-    const values =
-      control.kind === 'choice'
-        ? control.options.map(({ value }) => value)
-        : Array.from(
-            { length: (control.max - control.min) / control.step + 1 },
-            (_, i) => control.min + i * control.step,
-          );
-    setups = setups.flatMap((setup) =>
-      values.map((value) => ({ ...setup, [control.key]: value })),
-    );
-  }
-  return setups.map((setup) => game.settle?.(level, setup) ?? setup);
-}
 
 function play(game: GameDefinition, session: Session, ...actions: Action[]) {
   return actions.reduce(

@@ -41,7 +41,7 @@ function levelText(game: GameDefinition, level: Level): string {
   const skill = game.skills.find(({ id }) => id === level.skill);
   return `### ${level.name}
 
-${STAGE_NAMES[level.stage]} (stage ${level.stage}). Skill: ${skill?.label}. ID: \`${level.id}\`.
+${level === game.design ? 'Unscored design challenge' : `${STAGE_NAMES[level.stage]} (stage ${level.stage})`}. Skill: ${skill?.label}. ID: \`${level.id}\`.
 
 **${game.guide.name} says:** ${level.story}
 
@@ -103,10 +103,25 @@ ${game.reviews.map((level) => levelText(game, level)).join('\n')}
 
 Unlocked when every skill is secure.
 
-${levelText(game, game.bonus)}
+${levelText(game, game.bonus)}${
+    game.design && game.compareEndings
+      ? `
+## Compare endings
+
+**${game.compareEndings.buttonLabel}** · ${game.compareEndings.prompt}
+
+${game.compareEndings.reflection}
+
+## Design your own
+
+This experiment and the ending comparison keep the original result and award no XP.
+
+${levelText(game, game.design)}`
+      : ''
+  }
 ## Feedback for each misconception
 
-${Object.entries(game.misconceptions)
+${Object.entries({ ...game.misconceptions, ...game.designMisconceptions })
   .map(([id, text]) => `- \`${id}\`: ${text}`)
   .join('\n')}
 
