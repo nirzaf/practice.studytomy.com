@@ -1,8 +1,10 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
+import { gameCover, GameCover } from '@/components/learning/games/game-cover';
+import { isGameId } from '@/lib/games/ids';
 import { Cards } from '@/components/Playground';
 import { collectionPath, land } from '@/lib/discover';
 import { loadDiscovery } from '@/src/server/discovery.functions';
-import { seo, summarizeDescription } from '@/lib/seo/metadata';
+import { absoluteUrl, seo, summarizeDescription } from '@/lib/seo/metadata';
 import {
   breadcrumbJsonLd,
   itemListJsonLd,
@@ -54,6 +56,10 @@ export const Route = createFileRoute('/discover/$slug')({
               : ' ' + detail.type.toLowerCase())
           : title) + ' | Studytomy',
       description,
+      image:
+        detail && isGameId(items[0].game)
+          ? absoluteUrl(gameCover(items[0].game))
+          : undefined,
       path,
       markdown: detail?.markdown,
       jsonLd: [
@@ -115,6 +121,11 @@ function DiscoveryPage() {
       {(!detail || detail.summary !== detail.objectives[0]) && <p>{intro}</p>}
       {detail ? (
         <div className="play-panel">
+          {isGameId(items[0].game) && (
+            <div className="discovery-cover">
+              <GameCover game={items[0].game} featured />
+            </div>
+          )}
           <div className="play-actions">
             <a className="play-primary" href={items[0].url}>
               {detail.type === 'Game'

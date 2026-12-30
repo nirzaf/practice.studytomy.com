@@ -188,8 +188,16 @@ test.describe('touch input', () => {
     const dock = page.locator('.tg-dock');
     const avatar = page.locator('.tg-avatar');
     await expect(avatar).toBeVisible();
+    // Raw CDP touches don't wait for the initial clearance flight. Hit-test
+    // the settled button without tapping it or opening help.
+    await avatar.tap({ trial: true });
     const start = await avatar.boundingBox();
-    await touch('touchStart', start!.x + 47, start!.y + 47);
+    if (!start) throw new Error('Tomy is not visible');
+    await touch(
+      'touchStart',
+      start.x + start.width / 2,
+      start.y + start.height / 2,
+    );
     await touch('touchMove', 118, 242);
     await expect(dock).toHaveAttribute('data-dragging', 'true');
     await touch('touchEnd');

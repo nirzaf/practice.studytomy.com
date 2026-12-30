@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { SyllabusSelector } from '@/components/SyllabusSelector';
-import { GuidePicture } from './games/guides';
+import { GameCover } from './games/game-cover';
 import { BOARD_SHORT_LABELS } from '@/lib/iprimary/boards';
 import {
   filterGamePagesByBoards,
@@ -12,7 +12,7 @@ import {
 import { CURRICULUM_BOARDS, type CurriculumBoard } from '@/lib/iprimary/schema';
 import { toggleSyllabus, useSyllabusPreference } from '@/lib/progress/syllabus';
 
-/** All games, grouped by year and subject, each with its guide character. */
+/** All games, grouped by year and subject, each with its cover. */
 export function GamesIndex({
   pages,
   initialBoards = [],
@@ -121,22 +121,24 @@ export function GamesIndex({
                   data-kind="Game"
                   key={page.gameId}
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="play-icon" data-art>
-                      <GuidePicture game={page.gameId} />
-                    </span>
-                    <strong>{page.unitTitle}</strong>
-                  </div>
                   <h3>
-                    <a href={gameHref(page.gameId)}>{page.title}</a>
+                    <a href={gameHref(page.gameId)}>
+                      <GameCover game={page.gameId} />
+                      <span data-tomy-avoid="label">{page.title}</span>
+                    </a>
                   </h3>
-                  <p>{page.mission}</p>
-                  <ul className="syllabus-tags" aria-label="Aligned syllabuses">
+                  <strong data-tomy-avoid>{page.unitTitle}</strong>
+                  <p data-tomy-avoid>{page.mission}</p>
+                  <ul
+                    data-tomy-avoid
+                    className="syllabus-tags"
+                    aria-label="Aligned syllabuses"
+                  >
                     {page.boards.map((board) => (
                       <li key={board}>{BOARD_SHORT_LABELS[board]}</li>
                     ))}
                   </ul>
-                  <footer>
+                  <footer data-tomy-avoid>
                     <span>{page.lessonTitle}</span>
                     <a
                       href={gameHref(page.gameId) + '#play'}

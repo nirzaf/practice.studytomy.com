@@ -5,6 +5,8 @@ import {
   type LearningNavigation,
 } from '@/lib/iprimary/navigation';
 import type { LessonViewerData } from '@/lib/iprimary/viewer';
+import type { GameId } from '@/lib/games/ids';
+import { GameCover } from './games/game-cover';
 import { LessonViewer } from './lesson-viewer';
 import { LearningState, LearningSurface } from './primitives';
 import './navigation.css';
@@ -19,6 +21,7 @@ const STRAND_LABELS: Record<string, string> = {
 };
 
 export type GameLessonView = LearningNavigation & {
+  gameId: GameId;
   viewer?: LessonViewerData;
   /** The lesson's content address, which learner progress is stored against. */
   lessonPath?: string;
@@ -57,28 +60,31 @@ export function GameLessonPage({ view }: { view: GameLessonView }) {
       )}
 
       <div className="ls-library-hero">
-        <p>{view.eyebrow}</p>
-        <h1 tabIndex={-1}>{view.title}</h1>
-        <p>{view.introduction}</p>
-        {badges && (
-          <div className="ls-meta-badges">
-            {view.metadata?.board && (
-              <span className="ls-meta-badge">
-                {BOARD_LABELS[view.metadata.board]}
-              </span>
-            )}
-            {view.metadata?.strand && (
-              <span className="ls-meta-badge">
-                {STRAND_LABELS[view.metadata.strand] ?? view.metadata.strand}
-              </span>
-            )}
-            {view.metadata?.objectiveCodes?.map((code) => (
-              <span key={code} className="ls-meta-code">
-                {code}
-              </span>
-            ))}
-          </div>
-        )}
+        <div className="ls-library-intro">
+          <p>{view.eyebrow}</p>
+          <h1 tabIndex={-1}>{view.title}</h1>
+          <p>{view.introduction}</p>
+          {badges && (
+            <div className="ls-meta-badges">
+              {view.metadata?.board && (
+                <span className="ls-meta-badge">
+                  {BOARD_LABELS[view.metadata.board]}
+                </span>
+              )}
+              {view.metadata?.strand && (
+                <span className="ls-meta-badge">
+                  {STRAND_LABELS[view.metadata.strand] ?? view.metadata.strand}
+                </span>
+              )}
+              {view.metadata?.objectiveCodes?.map((code) => (
+                <span key={code} className="ls-meta-code">
+                  {code}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+        <GameCover game={view.gameId} featured />
       </div>
 
       {view.objectives && (

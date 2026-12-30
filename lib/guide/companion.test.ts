@@ -14,6 +14,9 @@ test('keep the avatar away from controls and a full-height activity', () => {
   expect(clearance(home, [{ ...home, top: 0, height: 560 }], 320, 560)).toEqual(
     { x: 226, y: 0 },
   );
+  expect(
+    clearance(home, [{ left: 33, top: 0, width: 254, height: 560 }], 320, 560),
+  ).toEqual({ x: 0, y: 0, crowded: true });
 });
 test('a reader prefers British device voices and refuses remote speech', () => {
   const voices = [

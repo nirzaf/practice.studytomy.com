@@ -76,3 +76,7 @@ export const GAME_IDS = [
   'room-in-words',
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];
+
+export function isGameId(id?: string): id is GameId {
+  return !!id && (GAME_IDS as readonly string[]).includes(id);
+}

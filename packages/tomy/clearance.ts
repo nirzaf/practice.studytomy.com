@@ -51,13 +51,16 @@ export function clearance(
       if (!distance) return shift;
     }
   }
-  return shift;
+  return best === Infinity ? { ...shift, crowded: true } : shift;
 }
 
+// Illustrated links can protect their label separately. On a narrow screen
+// the decorative part of a cover may be the only space clear of text.
 const protect =
-  'input,select,textarea,button,a[href],video,audio[controls],iframe,canvas,summary,[contenteditable="true"],[role="slider"],[role="button"],[data-tomy-avoid],[tabindex]:not([tabindex="-1"])';
+  'input,select,textarea,button,a[href]:not(:has(> [data-tomy-avoid="label"])),video,audio[controls],iframe,canvas,summary,[contenteditable="true"],[role="slider"],[role="button"],[data-tomy-avoid],[tabindex]:not([tabindex="-1"])';
 
-const homeShift = { x: 0, y: 0, flying: false };
+type Shift = { x: number; y: number; flying: boolean; crowded?: boolean };
+const homeShift: Shift = { x: 0, y: 0, flying: false };
 const scrollDelay = 160;
 interface DockOptions {
   view?: Viewport;
@@ -227,8 +230,13 @@ export function useClearance(
   return shift;
 }
 
-function sameShift(a: typeof homeShift, b: typeof homeShift) {
-  return a.x === b.x && a.y === b.y && a.flying === b.flying;
+function sameShift(a: Shift, b: Shift) {
+  return (
+    a.x === b.x &&
+    a.y === b.y &&
+    a.flying === b.flying &&
+    a.crowded === b.crowded
+  );
 }
 
 export function useIdleTime(onActivity?: (event: Event) => void) {
@@ -252,9 +260,10 @@ export function useIdleTime(onActivity?: (event: Event) => void) {
       wait = window.setTimeout(() => setIdle(21000), 21000);
       rest = window.setTimeout(() => setIdle(61000), 61000);
     };
+    // Let React read a controlled field before an idle reset can re-render it.
+    document.addEventListener('input', reset, { passive: true });
     const events = [
       'keydown',
-      'input',
       'pointerdown',
       'pointerup',
       'pointercancel',
@@ -270,6 +279,7 @@ export function useIdleTime(onActivity?: (event: Event) => void) {
       clearTimeout(wait);
       clearTimeout(rest);
       events.forEach((type) => document.removeEventListener(type, reset, true));
+      document.removeEventListener('input', reset);
       window.removeEventListener('blur', reset);
     };
   }, []);

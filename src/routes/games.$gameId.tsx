@@ -5,8 +5,9 @@ import {
   LearningNavLoading,
 } from '@/components/learning/navigation';
 import { GameMissing } from '@/components/learning/games-index';
+import { gameCover } from '@/components/learning/games/game-cover';
 import { breadcrumbJsonLd, learningResourceJsonLd } from '@/lib/seo/jsonld';
-import { seo, summarizeDescription } from '@/lib/seo/metadata';
+import { absoluteUrl, seo, summarizeDescription } from '@/lib/seo/metadata';
 import { loadGamePage } from '@/src/server/game-pages.functions';
 
 export const Route = createFileRoute('/games/$gameId')({
@@ -29,6 +30,7 @@ export const Route = createFileRoute('/games/$gameId')({
     );
     return seo({
       title: `Play ${loaderData.gameTitle} – free ${loaderData.eyebrow} game | Studytomy`,
+      image: absoluteUrl(gameCover(loaderData.gameId)),
       description,
       path,
       jsonLd: [

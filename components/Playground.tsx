@@ -36,12 +36,9 @@ import {
 import { CURRICULUM_BOARDS, type CurriculumBoard } from '@/lib/iprimary/schema';
 import type { HomeLibraryTopic } from '@/src/server/home-topics.functions';
 import { nextSteps } from '@/lib/progress/insights';
-import { GuidePicture } from '@/components/learning/games/guides';
+import { GameCover } from '@/components/learning/games/game-cover';
 import { SyllabusSelector } from '@/components/SyllabusSelector';
-import { GAME_IDS, type GameId } from '@/lib/games/ids';
-
-const isGame = (id?: string): id is GameId =>
-  !!id && (GAME_IDS as readonly string[]).includes(id);
+import { isGameId } from '@/lib/games/ids';
 
 function Mark({ title, q }: { title: string; q: string }) {
   const i = title.toLowerCase().indexOf(q.toLowerCase());
@@ -69,22 +66,32 @@ export function Cards({ items, q = '' }: { items: Activity[]; q?: string }) {
                 ? FlaskConical
                 : Calculator;
         const id = slug(a.type + '-' + a.id);
+        const game = isGameId(a.game) ? a.game : undefined;
+        const title = (
+          <h3>
+            <a href={land(a)}>
+              {game && <GameCover game={game} />}
+              <span data-tomy-avoid={game ? 'label' : undefined}>
+                <Mark title={a.title} q={q} />
+              </span>
+            </a>
+          </h3>
+        );
         const saved = profile.rows.some(
           (r) => r.kind === 'bookmark' && r.id === id && r.data.active,
         );
         return (
           <article className="activity" key={id} data-kind={a.type}>
-            <div className="flex items-center gap-3">
-              <span
-                className="play-icon"
-                data-art={isGame(a.game) || undefined}
-              >
-                {isGame(a.game) ? (
-                  <GuidePicture game={a.game} />
-                ) : (
+            {game && title}
+            <div
+              data-tomy-avoid={game ? true : undefined}
+              className="flex items-center gap-3"
+            >
+              {!game && (
+                <span className="play-icon">
                   <Icon size={25} />
-                )}
-              </span>
+                </span>
+              )}
               <strong>
                 {a.subject} · {a.year}
               </strong>
@@ -104,17 +111,13 @@ export function Cards({ items, q = '' }: { items: Activity[]; q?: string }) {
                 </button>
               )}
             </div>
-            <h3>
-              <a href={land(a)}>
-                <Mark title={a.title} q={q} />
-              </a>
-            </h3>
-            <p>
+            {!game && title}
+            <p data-tomy-avoid={game ? true : undefined}>
               {a.boards.join(', ')} · {a.type} · {a.difficulty}
               {a.count ? ' · ' + a.count + ' questions' : ''}
               {a.duration ? ' · ' + a.duration : ''}
             </p>
-            <footer>
+            <footer data-tomy-avoid={game ? true : undefined}>
               <span>
                 <Star size={16} fill="#f5c542" />
                 {a.xp}

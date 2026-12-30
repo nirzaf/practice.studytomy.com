@@ -1,5 +1,123 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { GAME_IDS } from '../../lib/games/ids';
+
+test('each catalogue title links its own illustration to the game and its sharing preview', async ({
+  page,
+}) => {
+  await page.goto('/games');
+  const cards = page.locator('main article[data-kind="Game"]');
+  await expect(cards).toHaveCount(GAME_IDS.length);
+  const ids = await cards.evaluateAll(async (list) =>
+    Promise.all(
+      list.map(async (card) => {
+        const link = card.querySelector('h3 a');
+        const id = link?.getAttribute('href')?.split('/').at(-1);
+        const image = link?.querySelector('img');
+        if (
+          !image ||
+          !id ||
+          image.getAttribute('src') !== '/game-covers/' + id + '.webp' ||
+          image.loading !== 'lazy'
+        )
+          return null;
+        // Decode both assets without mutating the hydrating catalogue.
+        const sizes = image.srcset
+          .split(',')
+          .map((entry) => entry.trim().split(' '));
+        if (sizes.length !== 2) return null;
+        for (const [index, width] of [480, 960].entries()) {
+          const [url, descriptor] = sizes[index];
+          if (
+            url !==
+              '/game-covers/' + id + (width === 480 ? '-480' : '') + '.webp' ||
+            descriptor !== width + 'w'
+          )
+            return null;
+          const probe = new Image();
+          probe.src = url;
+          await probe.decode();
+          if (
+            probe.naturalWidth !== width ||
+            probe.naturalHeight !== (width * 9) / 16
+          )
+            return null;
+        }
+        return id;
+      }),
+    ),
+  );
+  expect(ids.sort()).toEqual([...GAME_IDS].sort());
+  await cards.locator('h3 a[href="/games/garden-of-discovery"] img').click();
+  await expect(page).toHaveURL(/\/games\/garden-of-discovery$/);
+  await expect(page.locator('.ls-library-hero img')).toHaveAttribute(
+    'src',
+    '/game-covers/garden-of-discovery.webp',
+  );
+  for (const tag of [
+    'meta[property="og:image"]',
+    'meta[name="twitter:image"]',
+  ]) {
+    await expect(page.locator(tag)).toHaveAttribute(
+      'content',
+      'https://practice.studytomy.com/game-covers/garden-of-discovery.webp',
+    );
+  }
+});
+
+test('Tomy leaves the mission and play controls readable on a small phone', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('/games');
+  const avatar = page.locator('.tg-avatar');
+  await expect(avatar).toBeVisible();
+  const card = page.locator('main article[data-kind="Game"]').first();
+  await card.evaluate(async (article) => {
+    await document.fonts.ready;
+    const text = article.querySelector('p')!.getBoundingClientRect();
+    const dock = document.querySelector('.tg-avatar')!.getBoundingClientRect();
+    window.scrollBy({ top: text.top - dock.top - 5, behavior: 'instant' });
+  });
+  await expect(card.locator('p')).toBeInViewport({ ratio: 1 });
+  await expect
+    .poll(() =>
+      card.evaluate((article) => {
+        const dock = document
+          .querySelector('.tg-avatar')!
+          .getBoundingClientRect();
+        return Array.from(
+          article.querySelectorAll('h3 a > span:last-child,strong,p,ul,footer'),
+        )
+          .filter((item) => {
+            const box = item.getBoundingClientRect();
+            return (
+              box.bottom > dock.top &&
+              box.top < dock.bottom &&
+              box.right > dock.left &&
+              box.left < dock.right
+            );
+          })
+          .map((item) => item.tagName);
+      }),
+    )
+    .toEqual([]);
+});
+
+test('a missing cover leaves the guide and game link usable', async ({
+  page,
+}) => {
+  await page.route('**/game-covers/garden-of-discovery*.webp', (route) =>
+    route.abort(),
+  );
+  await page.goto('/games');
+  const game = page.locator('h3 a[href="/games/garden-of-discovery"]');
+  await game.scrollIntoViewIfNeeded();
+  await expect(game.locator('.game-cover svg')).toBeVisible();
+  await expect(game).toHaveAccessibleName('The Garden of Discovery');
+  await game.press('Enter');
+  await expect(page).toHaveURL(/\/games\/garden-of-discovery$/);
+});
 
 test('the games page lists every game by year and opens one with the keyboard', async ({
   page,
@@ -154,7 +272,7 @@ test('learners can add Edexcel, Cambridge, or Sri Lankan National Syllabus to fi
   ).toBeNull();
 });
 
-for (const width of [320, 768, 1024, 1440]) {
+for (const width of [320, 390, 768, 1024, 1440]) {
   test(`games page layout and axe at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/games');

@@ -345,10 +345,6 @@
   height: 46px;
   border-radius: 14px;
 }
-.activity[data-kind='Game'] .play-icon {
-  background: #eee7ff;
-  color: #553fa3;
-}
 .activity footer {
   margin-top: auto;
   border-top: 1px solid #e1e9ef;
@@ -583,15 +579,69 @@
   border-radius: 3px;
 }
 
-/* Game cards show the game's own guide character. */
-.play-icon[data-art] {
-  width: 58px;
-  height: 58px;
-  padding: 4px;
+/* Keep artwork separate from the text, with space reserved before lazy loading. */
+.game-cover {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 50% 68%, #fff9dc, #dceefb);
 }
-.play-icon[data-art] svg {
+.game-cover img {
+  display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+}
+.game-cover svg {
+  width: 32%;
+  max-height: 90%;
+}
+.activity[data-kind='Game'] {
+  --cover-inset: -23px;
+}
+.activity[data-kind='Game'] h3 a {
+  display: block;
+  border-radius: 8px;
+}
+.discovery-cover {
+  float: right;
+  width: min(38%, 360px);
+  margin: 0 0 16px 24px;
+}
+.play-panel:has(> .discovery-cover) {
+  display: flow-root;
+}
+.activity[data-kind='Game'] footer > span {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.activity .game-cover {
+  margin: var(--cover-inset) var(--cover-inset) 16px;
+  border-radius: 21px 21px 0 0;
+}
+.activity h3 a:focus-visible .game-cover {
+  outline: 3px solid #01304c;
+  outline-offset: 3px;
+}
+@media (max-width: 680px) {
+  .discovery-cover {
+    float: none;
+    width: 100%;
+    margin: 0 0 16px;
+  }
+  .activity[data-kind='Game'] {
+    --cover-inset: -16px;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .activity .game-cover img {
+    transition: transform 300ms ease-out;
+  }
+  .activity h3 a:hover img {
+    transform: scale(1.045);
+  }
 }
 
 /* Filters that are switched on, each with its own remove button. */
