@@ -477,6 +477,86 @@
         "equal",
         "nodir"
       ]
+    },
+    {
+      "lesson": "lk10-sugarwing-studio",
+      "id": "lk10-sugarwing-studio-check",
+      "answer": "88-cm",
+      "options": [
+        "88-cm",
+        "94-cm",
+        "100-cm"
+      ]
+    },
+    {
+      "lesson": "lk10-city-in-a-drop",
+      "id": "lk10-city-in-a-drop-check",
+      "answer": "minus-2",
+      "options": [
+        "minus-2",
+        "plus-2",
+        "plus-6"
+      ]
+    },
+    {
+      "lesson": "lk10-rain-graffiti-club",
+      "id": "lk10-rain-graffiti-club-check",
+      "answer": "one-three",
+      "options": [
+        "one-three",
+        "one-one",
+        "minus-one-four"
+      ]
+    },
+    {
+      "lesson": "lk10-verb-foundry",
+      "id": "lk10-verb-foundry-check",
+      "answer": "rewrap-it",
+      "options": [
+        "rewrap-it",
+        "wrap-it",
+        "unwrap-it"
+      ]
+    },
+    {
+      "lesson": "lk10-tomorrow-has-two-doors",
+      "id": "lk10-tomorrow-has-two-doors-check",
+      "answer": "would-glide",
+      "options": [
+        "would-glide",
+        "will-glide",
+        "would-glided"
+      ]
+    },
+    {
+      "lesson": "lk10-ten-shirt-derby",
+      "id": "lk10-ten-shirt-derby-check",
+      "answer": "plus-2",
+      "options": [
+        "plus-2",
+        "minus-2",
+        "zero"
+      ]
+    },
+    {
+      "lesson": "lk10-brass-menagerie",
+      "id": "lk10-brass-menagerie-check",
+      "answer": "0-5-m",
+      "options": [
+        "0-5-m",
+        "0-75-m",
+        "1-5-m"
+      ]
+    },
+    {
+      "lesson": "lk10-echo-shells",
+      "id": "lk10-echo-shells-check",
+      "answer": "one-half",
+      "options": [
+        "one-half",
+        "zero",
+        "one"
+      ]
     }
   ]
 }

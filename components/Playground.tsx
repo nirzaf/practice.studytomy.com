@@ -246,7 +246,12 @@ export function Playground({
       ? CURRICULUM_BOARDS.map((board) => BOARD_SHORT_LABELS[board]).filter(
           (label) => all.some((a) => a.boards.includes(label)),
         )
-      : [...new Set(all.flatMap((a) => a[field]).filter(Boolean))].sort();
+      : [...new Set(all.flatMap((a) => a[field]).filter(Boolean))].sort(
+          field === 'year'
+            ? (a, b) =>
+                Number(a.replace(/\D+/g, '')) - Number(b.replace(/\D+/g, ''))
+            : undefined,
+        );
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = setInterval(() => rotate((v) => (v + 1) % examples.length), 4200);

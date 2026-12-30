@@ -210,6 +210,48 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('@/lib/games/glowstep-crew').then((m) => m.glowstepCrew),
       import('./scenes/glowstep-crew'),
     ),
+  'sugarwing-studio': () =>
+    with3D(
+      import('@/lib/games/sugarwing-studio').then((m) => m.sugarwingStudio),
+      import('./scenes/sugarwing-studio'),
+    ),
+  'city-in-a-drop': () =>
+    with3D(
+      import('@/lib/games/city-in-a-drop').then((m) => m.cityInADrop),
+      import('./scenes/city-in-a-drop'),
+    ),
+  'rain-graffiti-club': () =>
+    with3D(
+      import('@/lib/games/rain-graffiti-club').then((m) => m.rainGraffitiClub),
+      import('./scenes/rain-graffiti-club'),
+    ),
+  'verb-foundry': () =>
+    with3D(
+      import('@/lib/games/verb-foundry').then((m) => m.verbFoundry),
+      import('./scenes/verb-foundry'),
+    ),
+  'tomorrow-has-two-doors': () =>
+    with3D(
+      import('@/lib/games/tomorrow-has-two-doors').then(
+        (m) => m.tomorrowHasTwoDoors,
+      ),
+      import('./scenes/tomorrow-has-two-doors'),
+    ),
+  'ten-shirt-derby': () =>
+    with3D(
+      import('@/lib/games/ten-shirt-derby').then((m) => m.tenShirtDerby),
+      import('./scenes/ten-shirt-derby'),
+    ),
+  'brass-menagerie': () =>
+    with3D(
+      import('@/lib/games/brass-menagerie').then((m) => m.brassMenagerie),
+      import('./scenes/brass-menagerie'),
+    ),
+  'echo-shells': () =>
+    with3D(
+      import('@/lib/games/echo-shells').then((m) => m.echoShells),
+      import('./scenes/echo-shells'),
+    ),
 };
 
 const loaded = new Map<GameId, Promise<LoadedGame>>();

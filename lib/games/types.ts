@@ -73,6 +73,23 @@ export interface Skill {
   readonly evidence: string;
 }
 
+export interface CompareEndingsConfig {
+  /** Label for the button on the recap screen, e.g. "Compare endings". */
+  readonly buttonLabel: string;
+  /** Prompt shown inside the unscored ending comparison view. */
+  readonly prompt: string;
+  /** Optional reflection question shown once a second valid ending is found. */
+  readonly reflection: string;
+  /** Keys locked to the learner's solved L8 values during comparison. */
+  readonly lockedKeys?: readonly string[];
+  /** Rejects setups that merely match the learner's original L8 ending. */
+  readonly isDifferent: (first: Setup, second: Setup) => boolean;
+  /** Optional starting setup for the unscored comparison view. */
+  readonly initialSetup?: (first: Setup, level: Level) => Setup;
+  /** Optional custom heading/summary for each compared ending. */
+  readonly describeEnding?: (level: Level, setup: Setup) => string;
+}
+
 export interface GameDefinition {
   readonly id: GameId;
   readonly title: string;
@@ -104,6 +121,10 @@ export interface GameDefinition {
   readonly evaluate: (level: Level, setup: Setup) => Verdict;
   /** Text description of the picture, for screen readers. */
   readonly describe: (level: Level, setup: Setup) => string;
+  /** Resolves a branch-specific success message for a solved setup. */
+  readonly successLine?: (level: Level, setup: Setup) => string;
+  /** Optional unscored comparison view shown from recap after solving L8. */
+  readonly compareEndings?: CompareEndingsConfig;
   /** A short note to play when a setup is tested, for games about sound. */
   readonly tone?: (
     level: Level,
