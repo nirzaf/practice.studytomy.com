@@ -85,6 +85,12 @@ test('search understands years, spelling slips and filters that can be removed',
     'The Lighthouse Letter',
   );
   await expect(options.getByRole('option').first()).toContainText('Year 1');
+  // The list is white, inside a hero with white text.
+  await expect(options).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(options.getByRole('option').first().locator('span')).toHaveCSS(
+    'color',
+    'rgb(1, 48, 76)',
+  );
   await box.press('Escape');
   await expect(
     page.locator('.activity').filter({ hasText: 'Year 4' }),
