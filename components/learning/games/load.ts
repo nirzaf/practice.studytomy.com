@@ -210,6 +210,41 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('@/lib/games/glowstep-crew').then((m) => m.glowstepCrew),
       import('./scenes/glowstep-crew'),
     ),
+  'bitwing-cinema': () =>
+    with3D(
+      import('@/lib/games/bitwing-cinema').then((m) => m.bitwingCinema),
+      import('./scenes/bitwing-cinema'),
+    ),
+  'rainwhale-atlas': () =>
+    with3D(
+      import('@/lib/games/rainwhale-atlas').then((m) => m.rainwhaleAtlas),
+      import('./scenes/rainwhale-atlas'),
+    ),
+  'walking-grove': () =>
+    with3D(
+      import('@/lib/games/walking-grove').then((m) => m.walkingGrove),
+      import('./scenes/walking-grove'),
+    ),
+  'paper-rainmakers': () =>
+    with3D(
+      import('@/lib/games/paper-rainmakers').then((m) => m.paperRainmakers),
+      import('./scenes/paper-rainmakers'),
+    ),
+  'vanishing-carriage': () =>
+    with3D(
+      import('@/lib/games/vanishing-carriage').then((m) => m.vanishingCarriage),
+      import('./scenes/vanishing-carriage'),
+    ),
+  'clayback-parade': () =>
+    with3D(
+      import('@/lib/games/clayback-parade').then((m) => m.claybackParade),
+      import('./scenes/clayback-parade'),
+    ),
+  'glass-reef': () =>
+    with3D(
+      import('@/lib/games/glass-reef').then((m) => m.glassReef),
+      import('./scenes/glass-reef'),
+    ),
 };
 
 const loaded = new Map<GameId, Promise<LoadedGame>>();

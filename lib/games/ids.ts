@@ -34,5 +34,12 @@ export const GAME_IDS = [
   'shadow-archive',
   'lotus-bend',
   'glowstep-crew',
+  'bitwing-cinema',
+  'rainwhale-atlas',
+  'walking-grove',
+  'paper-rainmakers',
+  'vanishing-carriage',
+  'clayback-parade',
+  'glass-reef',
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];

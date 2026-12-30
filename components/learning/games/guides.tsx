@@ -1,5 +1,12 @@
 import type { ReactNode } from 'react';
 import type { GameId } from '@/lib/games/ids';
+import { portrait as bitwingCinema } from './portraits/bitwing-cinema';
+import { portrait as rainwhaleAtlas } from './portraits/rainwhale-atlas';
+import { portrait as walkingGrove } from './portraits/walking-grove';
+import { portrait as paperRainmakers } from './portraits/paper-rainmakers';
+import { portrait as vanishingCarriage } from './portraits/vanishing-carriage';
+import { portrait as claybackParade } from './portraits/clayback-parade';
+import { portrait as glassReef } from './portraits/glass-reef';
 
 const pictures: Readonly<Record<GameId, ReactNode>> = {
   'plank-bridge': (
@@ -589,6 +596,13 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
       <circle cx="31" cy="66" r="3" fill="#ffd166" />
     </g>
   ),
+  'bitwing-cinema': bitwingCinema,
+  'rainwhale-atlas': rainwhaleAtlas,
+  'walking-grove': walkingGrove,
+  'paper-rainmakers': paperRainmakers,
+  'vanishing-carriage': vanishingCarriage,
+  'clayback-parade': claybackParade,
+  'glass-reef': glassReef,
 };
 /** Characters with a beak rather than a smile. */
 const beaks: Partial<Record<GameId, string>> = {

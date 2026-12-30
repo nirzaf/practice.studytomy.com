@@ -34,6 +34,13 @@ import { ribbonLoom } from './ribbon-loom';
 import { shadowArchive } from './shadow-archive';
 import { lotusBend } from './lotus-bend';
 import { glowstepCrew } from './glowstep-crew';
+import { bitwingCinema } from './bitwing-cinema';
+import { rainwhaleAtlas } from './rainwhale-atlas';
+import { walkingGrove } from './walking-grove';
+import { paperRainmakers } from './paper-rainmakers';
+import { vanishingCarriage } from './vanishing-carriage';
+import { claybackParade } from './clayback-parade';
+import { glassReef } from './glass-reef';
 
 /** Every game, for tests and specifications. The app loads one at a time. */
 export const games: Readonly<Record<GameId, GameDefinition>> = {
@@ -71,4 +78,11 @@ export const games: Readonly<Record<GameId, GameDefinition>> = {
   'shadow-archive': shadowArchive,
   'lotus-bend': lotusBend,
   'glowstep-crew': glowstepCrew,
+  'bitwing-cinema': bitwingCinema,
+  'rainwhale-atlas': rainwhaleAtlas,
+  'walking-grove': walkingGrove,
+  'paper-rainmakers': paperRainmakers,
+  'vanishing-carriage': vanishingCarriage,
+  'clayback-parade': claybackParade,
+  'glass-reef': glassReef,
 };
