@@ -56,7 +56,7 @@ test('board addresses resolve grade-9 to the Grade 9 year', () => {
     ),
   ).toEqual(['lk-grade-9']);
   expect(buildLearningNavigation(catalogue, '')?.eyebrow).toContain(
-    'Grades 1, 4, 5, 6, 7, 8, 9, 10, 11, 12 and 13',
+    'Grades 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12 and 13',
   );
 });
 

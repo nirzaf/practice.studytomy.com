@@ -9,6 +9,22 @@ import { colourOfAsh } from './colour-of-ash';
 import { midnightLeaf } from './midnight-leaf';
 import { roomInWords } from './room-in-words';
 import { meridianRelay } from './meridian-relay';
+import { tensHarbour } from './tens-harbour';
+import { marketChange } from './market-change';
+import { arrayOrchard } from './array-orchard';
+import { picnicSharing } from './picnic-sharing';
+import { quiltQuarters } from './quilt-quarters';
+import { workshopMeasures } from './workshop-measures';
+import { turningTileYard } from './turning-tile-yard';
+import { birdwatchChart } from './birdwatch-chart';
+import { rainbowLunchbox } from './rainbow-lunchbox';
+import { healthyHabits } from './healthy-habits';
+import { growingUpHollow } from './growing-up-hollow';
+import { textureTrail } from './texture-trail';
+import { raincoatWorkshop } from './raincoat-workshop';
+import { hedgerowHomes } from './hedgerow-homes';
+import { sproutStation } from './sprout-station';
+import { seasonWheel } from './season-wheel';
 import type { GameId } from './ids';
 import type { GameDefinition } from './types';
 import { beamKeeper } from './beam-keeper';
@@ -152,5 +168,21 @@ export const games: Readonly<Record<GameId, GameDefinition>> = {
   'colour-of-ash': colourOfAsh,
   'midnight-leaf': midnightLeaf,
   'room-in-words': roomInWords,
+  'tens-harbour': tensHarbour,
+  'market-change': marketChange,
+  'array-orchard': arrayOrchard,
+  'picnic-sharing': picnicSharing,
+  'quilt-quarters': quiltQuarters,
+  'workshop-measures': workshopMeasures,
+  'turning-tile-yard': turningTileYard,
+  'birdwatch-chart': birdwatchChart,
+  'rainbow-lunchbox': rainbowLunchbox,
+  'healthy-habits': healthyHabits,
+  'growing-up-hollow': growingUpHollow,
+  'texture-trail': textureTrail,
+  'raincoat-workshop': raincoatWorkshop,
+  'hedgerow-homes': hedgerowHomes,
+  'sprout-station': sproutStation,
+  'season-wheel': seasonWheel,
   'meridian-relay': meridianRelay,
 };

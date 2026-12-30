@@ -1211,6 +1211,211 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
       />
     </g>
   ),
+  'tens-harbour': (
+    <g>
+      <ellipse cx="40" cy="46" rx="29" ry="27" fill="#8fa8b8" />
+      <ellipse cx="40" cy="56" rx="16" ry="11" fill="#e8f1f5" />
+      <path d="M14 24q26-16 52 0l-4 8H18z" fill="#01304c" />
+      <rect x="14" y="29" width="52" height="5" fill="#f2a900" />
+      <circle cx="12" cy="62" r="7" fill="#6f8b9c" />
+      <circle cx="68" cy="62" r="7" fill="#6f8b9c" />
+    </g>
+  ),
+  'market-change': (
+    <g>
+      <path d="M16 30L12 8l18 12zM64 30l4-22-18 12z" fill="#c96a2c" />
+      <circle cx="40" cy="46" r="29" fill="#e08a3c" />
+      <path d="M8 18h64l-6 10H14z" fill="#b91c1c" />
+      <path
+        d="M24 18l4 10M40 18v10M56 18l-4 10"
+        stroke="#fff"
+        strokeWidth="5"
+      />
+      <ellipse cx="40" cy="56" rx="15" ry="10" fill="#f7e3c8" />
+    </g>
+  ),
+  'array-orchard': (
+    <g>
+      <circle cx="40" cy="45" r="29" fill="#8a5a3b" />
+      <ellipse cx="40" cy="58" rx="19" ry="17" fill="#d94f30" />
+      <path d="M40 16q2-12 14-13-1 11-14 13z" fill="#3f9b57" />
+      <circle cx="66" cy="60" r="7" fill="#c1272d" />
+      <path d="M66 53q1-6 7-7" stroke="#5b3a1e" strokeWidth="3" fill="none" />
+    </g>
+  ),
+  'picnic-sharing': (
+    <g>
+      <circle cx="18" cy="24" r="13" fill="#9aa3ad" />
+      <circle cx="62" cy="24" r="13" fill="#9aa3ad" />
+      <circle cx="18" cy="24" r="7" fill="#f2b8c6" />
+      <circle cx="62" cy="24" r="7" fill="#f2b8c6" />
+      <ellipse cx="40" cy="48" rx="27" ry="26" fill="#b7bfc7" />
+      <ellipse cx="40" cy="58" rx="14" ry="10" fill="#f4f6f8" />
+      <path
+        d="M8 72h64"
+        stroke="#d94f30"
+        strokeWidth="6"
+        strokeDasharray="8 6"
+      />
+    </g>
+  ),
+  'quilt-quarters': (
+    <g>
+      <circle cx="40" cy="46" r="28" fill="#7fb3d5" />
+      <path d="M14 30a28 28 0 0 1 52 0z" fill="#e2574c" />
+      <path
+        d="M27 20h13v12H27zM40 20h13v12H40z"
+        fill="#f2b01e"
+        opacity="0.85"
+      />
+      <ellipse cx="40" cy="58" rx="16" ry="13" fill="#fdf3e3" />
+      <path d="M62 62l10 10M72 62L62 72" stroke="#b54708" strokeWidth="3" />
+    </g>
+  ),
+  'workshop-measures': (
+    <g>
+      <circle cx="16" cy="28" r="9" fill="#6b4423" />
+      <circle cx="64" cy="28" r="9" fill="#6b4423" />
+      <ellipse cx="40" cy="48" rx="29" ry="27" fill="#8a5a2b" />
+      <path d="M13 30a29 24 0 0 1 54 0z" fill="#f2a900" />
+      <rect x="10" y="28" width="60" height="6" rx="3" fill="#c98500" />
+      <ellipse cx="40" cy="58" rx="16" ry="11" fill="#e8c39a" />
+      <rect x="35" y="60" width="10" height="9" fill="#fff" stroke="#b99f77" />
+    </g>
+  ),
+  'turning-tile-yard': (
+    <g>
+      <ellipse cx="40" cy="50" rx="34" ry="26" fill="#4e7a3a" />
+      <path d="M18 42h44M26 30v40M54 30v40" stroke="#2f4d24" strokeWidth="4" />
+      <circle cx="40" cy="44" r="21" fill="#8fbf6f" />
+      <path d="M40 8l5 10h-10z" fill="#e85e23" />
+    </g>
+  ),
+  'birdwatch-chart': (
+    <g>
+      <path d="M15 34L8 6l22 14zM65 34l7-28-22 14z" fill="#c75b21" />
+      <ellipse cx="40" cy="48" rx="29" ry="27" fill="#e8772e" />
+      <path d="M18 54q22 22 44 0-6 18-22 18T18 54z" fill="#fff3e6" />
+      <rect x="18" y="64" width="16" height="12" rx="4" fill="#01304c" />
+      <rect x="46" y="64" width="16" height="12" rx="4" fill="#01304c" />
+    </g>
+  ),
+  'rainbow-lunchbox': (
+    <g>
+      <ellipse cx="14" cy="36" rx="12" ry="18" fill="#cfe6f5" opacity="0.8" />
+      <ellipse cx="66" cy="36" rx="12" ry="18" fill="#cfe6f5" opacity="0.8" />
+      <ellipse cx="40" cy="48" rx="27" ry="27" fill="#f2c230" />
+      <path
+        d="M16 56q24 10 48 0M20 68q20 8 40 0"
+        stroke="#172b3a"
+        strokeWidth="7"
+        fill="none"
+      />
+      <path
+        d="M30 24q-4-12-14-14M50 24q4-12 14-14"
+        stroke="#172b3a"
+        strokeWidth="3"
+        fill="none"
+      />
+      <circle cx="15" cy="9" r="4" fill="#172b3a" />
+      <circle cx="65" cy="9" r="4" fill="#172b3a" />
+    </g>
+  ),
+  'healthy-habits': (
+    <g>
+      <path
+        d="M10 52L4 34l12 4L10 20l14 8 2-16 12 12L48 10l6 16 14-6-4 16 12 2-10 12 8 10-16 2-4 12H24l-4-12-14-2z"
+        fill="#5a4636"
+      />
+      <ellipse cx="40" cy="50" rx="24" ry="22" fill="#d9b48c" />
+      <circle cx="40" cy="48" r="4" fill="#172b3a" />
+      <path d="M58 66q10 2 8 10" stroke="#3f9b57" strokeWidth="4" fill="none" />
+    </g>
+  ),
+  'growing-up-hollow': (
+    <g>
+      <path d="M18 26l-6-18 20 10zM62 26l6-18-20 10z" fill="#6b4a2f" />
+      <ellipse cx="40" cy="48" rx="29" ry="30" fill="#8a623d" />
+      <circle cx="29" cy="40" r="11" fill="#f3e2c7" />
+      <circle cx="51" cy="40" r="11" fill="#f3e2c7" />
+      <ellipse cx="40" cy="64" rx="15" ry="10" fill="#e8d3ae" />
+    </g>
+  ),
+  'texture-trail': (
+    <g>
+      <path
+        d="M62 70q18-6 12-34-4-18-18-20 8 12 2 24-5 10-8 18z"
+        fill="#a85f2a"
+      />
+      <path d="M20 28l-4-18 16 10zM56 28l6-18-16 10z" fill="#8a4b21" />
+      <ellipse cx="38" cy="48" rx="27" ry="27" fill="#c47a3a" />
+      <ellipse cx="38" cy="58" rx="15" ry="11" fill="#f7e3c8" />
+      <circle cx="12" cy="66" r="7" fill="#7a4a21" />
+    </g>
+  ),
+  'raincoat-workshop': (
+    <g>
+      <circle cx="40" cy="46" r="28" fill="#f7d154" />
+      <path d="M12 32a30 26 0 0 1 56 0z" fill="#e85e23" />
+      <rect x="8" y="30" width="64" height="6" rx="3" fill="#b54708" />
+      <path
+        d="M14 62q-6 8 0 12M66 62q6 8 0 12"
+        stroke="#2f86bd"
+        strokeWidth="4"
+        fill="none"
+        strokeLinecap="round"
+      />
+    </g>
+  ),
+  'hedgerow-homes': (
+    <g>
+      <circle cx="18" cy="26" r="11" fill="#a8763e" />
+      <circle cx="62" cy="26" r="11" fill="#a8763e" />
+      <ellipse cx="40" cy="49" rx="28" ry="27" fill="#c99a5b" />
+      <ellipse cx="40" cy="59" rx="15" ry="11" fill="#f3e2c7" />
+      <path
+        d="M6 70q10-12 20-4M54 66q10-8 20 4"
+        stroke="#3f9b57"
+        strokeWidth="6"
+        fill="none"
+        strokeLinecap="round"
+      />
+      <circle cx="12" cy="60" r="5" fill="#c1272d" />
+      <circle cx="68" cy="60" r="5" fill="#7a3b8f" />
+    </g>
+  ),
+  'sprout-station': (
+    <g>
+      <circle cx="58" cy="52" r="19" fill="#d9772e" />
+      <path
+        d="M58 38a14 14 0 1 1-12 20 9 9 0 1 0 10-12"
+        fill="none"
+        stroke="#8a4b12"
+        strokeWidth="4"
+      />
+      <ellipse cx="30" cy="52" rx="20" ry="22" fill="#9fbf6f" />
+      <path
+        d="M22 34q-6-16-16-20M38 34q4-16 14-20"
+        stroke="#6f9a4a"
+        strokeWidth="4"
+        fill="none"
+      />
+      <path
+        d="M30 22q-2-12-14-14 2 12 14 14zM30 22q4-12 16-12-4 12-16 12z"
+        fill="#3f9b57"
+      />
+    </g>
+  ),
+  'season-wheel': (
+    <g>
+      <path d="M15 34L8 6l22 14zM65 34l7-28-22 14z" fill="#d8dee3" />
+      <ellipse cx="40" cy="48" rx="29" ry="27" fill="#eef2f4" />
+      <path d="M18 54q22 22 44 0-6 18-22 18T18 54z" fill="#c9d4da" />
+      <circle cx="12" cy="64" r="6" fill="#3f9b57" />
+      <circle cx="68" cy="64" r="6" fill="#e85e23" />
+      <circle cx="40" cy="10" r="6" fill="#f2b01e" />
+    </g>
+  ),
 };
 /** Characters with a beak rather than a smile. */
 const beaks: Partial<Record<GameId, string>> = {
@@ -1218,6 +1423,10 @@ const beaks: Partial<Record<GameId, string>> = {
   'sliding-lab': 'M34 48h12l-6 11z',
   'sky-sea-rescue': 'M30 46h20l-6 26q-4 4-8 0z',
   'moonlit-puppet-post': 'M34 48h12l-6 10z',
+  'array-orchard': 'M34 48h12l-6 10z',
+  'quilt-quarters': 'M34 48h12l-6 10z',
+  'growing-up-hollow': 'M34 48h12l-6 10z',
+  'raincoat-workshop': 'M28 47h24q-3 10-12 10t-12-10z',
 };
 
 /** Original line-drawn characters, one for each game. */

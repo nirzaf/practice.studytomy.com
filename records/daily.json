@@ -20,6 +20,534 @@
   },
   "questions": [
     {
+      "lesson": "y2-place-value",
+      "id": "y2pv-q1",
+      "answer": "six",
+      "options": [
+        "three",
+        "six",
+        "sixty",
+        "nine"
+      ]
+    },
+    {
+      "lesson": "y2-place-value",
+      "id": "y2pv-q2",
+      "answer": "seventy-four",
+      "options": [
+        "forty-seven",
+        "seventy-four",
+        "same",
+        "cannot-tell"
+      ]
+    },
+    {
+      "lesson": "y2-place-value",
+      "id": "y2pv-q3",
+      "answer": "sixty-six",
+      "options": [
+        "fifty-seven",
+        "sixty-six",
+        "sixty-five",
+        "seventy-six"
+      ]
+    },
+    {
+      "lesson": "y2-addition-subtraction-money",
+      "id": "y2as-q1",
+      "answer": "forty-three",
+      "options": [
+        "thirty-three",
+        "forty-three",
+        "forty-two",
+        "fifty-three"
+      ]
+    },
+    {
+      "lesson": "y2-addition-subtraction-money",
+      "id": "y2as-q2",
+      "answer": "seven",
+      "options": [
+        "seven",
+        "thirty-three",
+        "seventeen",
+        "three"
+      ]
+    },
+    {
+      "lesson": "y2-addition-subtraction-money",
+      "id": "y2as-q3",
+      "answer": "sixteen",
+      "options": [
+        "twenty-four",
+        "sixteen",
+        "eighty-four",
+        "six"
+      ]
+    },
+    {
+      "lesson": "y2-multiplication-arrays",
+      "id": "y2mu-q1",
+      "answer": "sixteen",
+      "options": [
+        "ten",
+        "sixteen",
+        "eighteen",
+        "sixty-four"
+      ]
+    },
+    {
+      "lesson": "y2-multiplication-arrays",
+      "id": "y2mu-q2",
+      "answer": "fifteen",
+      "options": [
+        "eight",
+        "fifteen",
+        "thirty-five",
+        "twenty"
+      ]
+    },
+    {
+      "lesson": "y2-multiplication-arrays",
+      "id": "y2mu-q3",
+      "answer": "nine",
+      "options": [
+        "sixteen",
+        "nine",
+        "eight",
+        "thirty-six"
+      ]
+    },
+    {
+      "lesson": "y2-division-sharing",
+      "id": "y2di-q1",
+      "answer": "six",
+      "options": [
+        "ten",
+        "six",
+        "fourteen",
+        "twenty-four"
+      ]
+    },
+    {
+      "lesson": "y2-division-sharing",
+      "id": "y2di-q2",
+      "answer": "four",
+      "options": [
+        "fifteen",
+        "four",
+        "twenty-five",
+        "five"
+      ]
+    },
+    {
+      "lesson": "y2-division-sharing",
+      "id": "y2di-q3",
+      "answer": "a",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y2-fractions",
+      "id": "y2fr-q1",
+      "answer": "quarter",
+      "options": [
+        "half",
+        "quarter",
+        "third",
+        "three-quarters"
+      ]
+    },
+    {
+      "lesson": "y2-fractions",
+      "id": "y2fr-q2",
+      "answer": "two",
+      "options": [
+        "four",
+        "two",
+        "six",
+        "eight"
+      ]
+    },
+    {
+      "lesson": "y2-fractions",
+      "id": "y2fr-q3",
+      "answer": "not-halves",
+      "options": [
+        "halves",
+        "quarters",
+        "not-halves",
+        "thirds"
+      ]
+    },
+    {
+      "lesson": "y2-measuring",
+      "id": "y2me-q1",
+      "answer": "nine",
+      "options": [
+        "eight",
+        "nine",
+        "ten",
+        "ninety"
+      ]
+    },
+    {
+      "lesson": "y2-measuring",
+      "id": "y2me-q2",
+      "answer": "ribbon",
+      "options": [
+        "rope",
+        "ribbon",
+        "same",
+        "cannot-tell"
+      ]
+    },
+    {
+      "lesson": "y2-measuring",
+      "id": "y2me-q3",
+      "answer": "half-past-three",
+      "options": [
+        "three-oclock",
+        "half-past-three",
+        "half-past-six",
+        "quarter-past-three"
+      ]
+    },
+    {
+      "lesson": "y2-shapes-and-turns",
+      "id": "y2sh-q1",
+      "answer": "pentagon",
+      "options": [
+        "triangle",
+        "square",
+        "pentagon",
+        "hexagon"
+      ]
+    },
+    {
+      "lesson": "y2-shapes-and-turns",
+      "id": "y2sh-q2",
+      "answer": "sphere",
+      "options": [
+        "cube",
+        "sphere",
+        "cuboid",
+        "cone"
+      ]
+    },
+    {
+      "lesson": "y2-shapes-and-turns",
+      "id": "y2sh-q3",
+      "answer": "east",
+      "options": [
+        "west",
+        "south",
+        "east",
+        "north"
+      ]
+    },
+    {
+      "lesson": "y2-pictograms",
+      "id": "y2st-q1",
+      "answer": "thirteen",
+      "options": [
+        "eleven",
+        "thirteen",
+        "five",
+        "twenty-three"
+      ]
+    },
+    {
+      "lesson": "y2-pictograms",
+      "id": "y2st-q2",
+      "answer": "eight",
+      "options": [
+        "four",
+        "eight",
+        "six",
+        "two"
+      ]
+    },
+    {
+      "lesson": "y2-pictograms",
+      "id": "y2st-q3",
+      "answer": "four",
+      "options": [
+        "nine",
+        "fourteen",
+        "four",
+        "three"
+      ]
+    },
+    {
+      "lesson": "y2-balanced-diet",
+      "id": "y2bd-q1",
+      "answer": "egg",
+      "options": [
+        "apple",
+        "egg",
+        "bread",
+        "butter"
+      ]
+    },
+    {
+      "lesson": "y2-balanced-diet",
+      "id": "y2bd-q2",
+      "answer": "variety",
+      "options": [
+        "variety",
+        "colour",
+        "cold",
+        "small"
+      ]
+    },
+    {
+      "lesson": "y2-balanced-diet",
+      "id": "y2bd-q6",
+      "answer": "lentils",
+      "options": [
+        "banana",
+        "yoghurt",
+        "lentils",
+        "none"
+      ]
+    },
+    {
+      "lesson": "y2-exercise-hygiene-medicines",
+      "id": "y2hh-q1",
+      "answer": "faster",
+      "options": [
+        "faster",
+        "stops",
+        "slower",
+        "same"
+      ]
+    },
+    {
+      "lesson": "y2-exercise-hygiene-medicines",
+      "id": "y2hh-q2",
+      "answer": "soap",
+      "options": [
+        "water",
+        "soap",
+        "clothes",
+        "shake"
+      ]
+    },
+    {
+      "lesson": "y2-exercise-hygiene-medicines",
+      "id": "y2hh-q6",
+      "answer": "leave",
+      "options": [
+        "taste",
+        "share",
+        "leave",
+        "eat"
+      ]
+    },
+    {
+      "lesson": "y2-offspring-and-growth",
+      "id": "y2og-q1",
+      "answer": "cow",
+      "options": [
+        "sheep",
+        "cow",
+        "horse",
+        "hen"
+      ]
+    },
+    {
+      "lesson": "y2-offspring-and-growth",
+      "id": "y2og-q2",
+      "answer": "care",
+      "options": [
+        "alone",
+        "sweets",
+        "care",
+        "road"
+      ]
+    },
+    {
+      "lesson": "y2-offspring-and-growth",
+      "id": "y2og-q6",
+      "answer": "7cm",
+      "options": [
+        "5cm",
+        "7cm",
+        "17cm",
+        "112cm"
+      ]
+    },
+    {
+      "lesson": "y2-materials-properties",
+      "id": "y2mp-q1",
+      "answer": "stretchy",
+      "options": [
+        "hard",
+        "rough",
+        "stretchy",
+        "stiff"
+      ]
+    },
+    {
+      "lesson": "y2-materials-properties",
+      "id": "y2mp-q2",
+      "answer": "wood",
+      "options": [
+        "spoon",
+        "wood",
+        "soup",
+        "kitchen"
+      ]
+    },
+    {
+      "lesson": "y2-materials-properties",
+      "id": "y2mp-q6",
+      "answer": "weights",
+      "options": [
+        "colour",
+        "weights",
+        "bench",
+        "day"
+      ]
+    },
+    {
+      "lesson": "y2-choosing-materials",
+      "id": "y2cm-q1",
+      "answer": "plastic",
+      "options": [
+        "plastic",
+        "cotton",
+        "paper",
+        "wool"
+      ]
+    },
+    {
+      "lesson": "y2-choosing-materials",
+      "id": "y2cm-q2",
+      "answer": "glass",
+      "options": [
+        "glass",
+        "wood",
+        "wool",
+        "metal"
+      ]
+    },
+    {
+      "lesson": "y2-choosing-materials",
+      "id": "y2cm-q3",
+      "answer": "fair",
+      "options": [
+        "fair",
+        "more-water",
+        "same",
+        "bigger"
+      ]
+    },
+    {
+      "lesson": "y2-habitats",
+      "id": "y2ha-q1",
+      "answer": "pond",
+      "options": [
+        "pond",
+        "hedgerow",
+        "woodland",
+        "seashore"
+      ]
+    },
+    {
+      "lesson": "y2-habitats",
+      "id": "y2ha-q2",
+      "answer": "nuts-nest",
+      "options": [
+        "nuts-nest",
+        "seaweed-rock",
+        "pondweed-reeds",
+        "fish-sand"
+      ]
+    },
+    {
+      "lesson": "y2-habitats",
+      "id": "y2ha-q3",
+      "answer": "log",
+      "options": [
+        "log",
+        "path",
+        "pond",
+        "stone"
+      ]
+    },
+    {
+      "lesson": "y2-seeds-and-growing",
+      "id": "y2sg-q1",
+      "answer": "damp-warm",
+      "options": [
+        "damp-warm",
+        "dry-cold",
+        "flooded",
+        "frozen"
+      ]
+    },
+    {
+      "lesson": "y2-seeds-and-growing",
+      "id": "y2sg-q2",
+      "answer": "no-light",
+      "options": [
+        "no-light",
+        "too-much-food",
+        "too-warm",
+        "roots-first"
+      ]
+    },
+    {
+      "lesson": "y2-seeds-and-growing",
+      "id": "y2sg-q3",
+      "answer": "8cm",
+      "options": [
+        "8cm",
+        "8ml",
+        "8g",
+        "80cm"
+      ]
+    },
+    {
+      "lesson": "y2-seasons-and-weather",
+      "id": "y2se-q1",
+      "answer": "spring",
+      "options": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ]
+    },
+    {
+      "lesson": "y2-seasons-and-weather",
+      "id": "y2se-q2",
+      "answer": "june",
+      "options": [
+        "june",
+        "december",
+        "same",
+        "night"
+      ]
+    },
+    {
+      "lesson": "y2-seasons-and-weather",
+      "id": "y2se-q3",
+      "answer": "spring",
+      "options": [
+        "spring",
+        "winter",
+        "summer",
+        "autumn"
+      ]
+    },
+    {
       "lesson": "y4-compare-fractions",
       "id": "find-longer",
       "answer": "five-sixths",

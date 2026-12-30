@@ -1,13 +1,13 @@
 # Studytomy Practice
 
-Free Maths, Science and English lessons and games for Years 1, 4 and 5 and Sri Lanka Grades 6, 7, 8, 9, 10, 11, 12 and 13, live at [practice.studytomy.com](https://practice.studytomy.com). Children learn by doing: they play a game, work with a model, or answer questions that explain mistakes. No account is needed.
+Free Maths, Science and English lessons and games for Years 1, 2, 4 and 5 and Sri Lanka Grades 6, 7, 8, 9, 10, 11, 12 and 13, live at [practice.studytomy.com](https://practice.studytomy.com). Children learn by doing: they play a game, work with a model, or answer questions that explain mistakes. No account is needed.
 
 ## What it teaches
 
-| Area                         | Content                                                                                                                                                                                               |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Year 5 Maths Learning Studio | 8 strands, 16 units and 48 animated lessons, with 147 objectives, a question generator for each objective and 21 assessments                                                                          |
-| Learning games               | 75 [learning games](docs/games/README.md) at `/games` across Years 1, 4 and 5 and Sri Lanka Grades 6, 7, 8, 9, 10, 11, 12 and 13, each with a short lesson, eight levels, reviews and a bonus mission |
+| Area                         | Content                                                                                                                                                                                                  |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Year 5 Maths Learning Studio | 8 strands, 16 units and 48 animated lessons, with 147 objectives, a question generator for each objective and 21 assessments                                                                             |
+| Learning games               | 91 [learning games](docs/games/README.md) at `/games` across Years 1, 2, 4 and 5 and Sri Lanka Grades 6, 7, 8, 9, 10, 11, 12 and 13, each with a short lesson, eight levels, reviews and a bonus mission |
 
 See the [Grade 11 release notes](docs/grade-11-release.md) and the [curriculum gap register](docs/curriculum-gap-audit.md) for the Grade 13 increment, authored-objective inventory, source limits and next verified gaps.
 

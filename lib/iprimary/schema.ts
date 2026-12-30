@@ -45,7 +45,7 @@ export const SCIENCE_STRANDS = [
 export type ScienceStrand = (typeof SCIENCE_STRANDS)[number];
 
 export const boardDecoder = choice(...CURRICULUM_BOARDS);
-export const GRADE_LEVELS = [1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] as const;
+export const GRADE_LEVELS = [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] as const;
 export type GradeLevel = (typeof GRADE_LEVELS)[number];
 export const gradeLevelDecoder = choice(...GRADE_LEVELS);
 export const strandDecoder = choice(...SCIENCE_STRANDS);

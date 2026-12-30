@@ -18,6 +18,8 @@ test('every game has one page, grouped by year then subject, Grade 1 first', asy
   expect(pages.map((page) => page.gameId).sort()).toEqual([...GAME_IDS].sort());
   expect([...new Set(pages.map((page) => page.group))]).toEqual([
     'Year 1 Science',
+    'Year 2 Maths',
+    'Year 2 Science',
     'Year 4 Maths',
     'Year 4 Science',
     'Year 5 Maths',
@@ -69,9 +71,9 @@ test('games can be filtered by Edexcel, Cambridge, and Sri Lankan National Sylla
   const cambridge = filterGamePagesByBoards(pages, ['cambridge-primary']);
   const sriLanka = filterGamePagesByBoards(pages, ['sri-lanka-national']);
 
-  expect(edexcel).toHaveLength(25);
-  expect(cambridge).toHaveLength(24);
-  expect(sriLanka).toHaveLength(71);
+  expect(edexcel).toHaveLength(41);
+  expect(cambridge).toHaveLength(40);
+  expect(sriLanka).toHaveLength(87);
   expect(cambridge.some((page) => page.gameId === 'life-nursery')).toBe(false);
   expect(sriLanka.some((page) => page.gameId === 'key-keepers')).toBe(false);
   expect(sriLanka.some((page) => page.gameId === 'life-nursery')).toBe(true);
@@ -82,7 +84,7 @@ test('games can be filtered by Edexcel, Cambridge, and Sri Lankan National Sylla
     'cambridge-primary',
     'sri-lanka-national',
   ]);
-  expect(combined).toHaveLength(75);
+  expect(combined).toHaveLength(91);
 });
 
 test('the Grade 7 games sit under their own board, apart from other grades', async () => {

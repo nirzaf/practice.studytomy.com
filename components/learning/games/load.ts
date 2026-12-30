@@ -424,6 +424,86 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('@/lib/games/last-green-roof').then((m) => m.lastGreenRoof),
       import('./scenes/last-green-roof'),
     ),
+  'tens-harbour': () =>
+    from(
+      import('@/lib/games/tens-harbour').then((m) => m.tensHarbour),
+      import('./scenes/tens-harbour').then((m) => m.Scene),
+    ),
+  'market-change': () =>
+    from(
+      import('@/lib/games/market-change').then((m) => m.marketChange),
+      import('./scenes/market-change').then((m) => m.Scene),
+    ),
+  'array-orchard': () =>
+    from(
+      import('@/lib/games/array-orchard').then((m) => m.arrayOrchard),
+      import('./scenes/array-orchard').then((m) => m.Scene),
+    ),
+  'picnic-sharing': () =>
+    from(
+      import('@/lib/games/picnic-sharing').then((m) => m.picnicSharing),
+      import('./scenes/picnic-sharing').then((m) => m.Scene),
+    ),
+  'quilt-quarters': () =>
+    from(
+      import('@/lib/games/quilt-quarters').then((m) => m.quiltQuarters),
+      import('./scenes/quilt-quarters').then((m) => m.Scene),
+    ),
+  'workshop-measures': () =>
+    from(
+      import('@/lib/games/workshop-measures').then((m) => m.workshopMeasures),
+      import('./scenes/workshop-measures').then((m) => m.Scene),
+    ),
+  'turning-tile-yard': () =>
+    from(
+      import('@/lib/games/turning-tile-yard').then((m) => m.turningTileYard),
+      import('./scenes/turning-tile-yard').then((m) => m.Scene),
+    ),
+  'birdwatch-chart': () =>
+    from(
+      import('@/lib/games/birdwatch-chart').then((m) => m.birdwatchChart),
+      import('./scenes/birdwatch-chart').then((m) => m.Scene),
+    ),
+  'rainbow-lunchbox': () =>
+    from(
+      import('@/lib/games/rainbow-lunchbox').then((m) => m.rainbowLunchbox),
+      import('./scenes/rainbow-lunchbox').then((m) => m.Scene),
+    ),
+  'healthy-habits': () =>
+    from(
+      import('@/lib/games/healthy-habits').then((m) => m.healthyHabits),
+      import('./scenes/healthy-habits').then((m) => m.Scene),
+    ),
+  'growing-up-hollow': () =>
+    from(
+      import('@/lib/games/growing-up-hollow').then((m) => m.growingUpHollow),
+      import('./scenes/growing-up-hollow').then((m) => m.Scene),
+    ),
+  'texture-trail': () =>
+    from(
+      import('@/lib/games/texture-trail').then((m) => m.textureTrail),
+      import('./scenes/texture-trail').then((m) => m.Scene),
+    ),
+  'raincoat-workshop': () =>
+    from(
+      import('@/lib/games/raincoat-workshop').then((m) => m.raincoatWorkshop),
+      import('./scenes/raincoat-workshop').then((m) => m.Scene),
+    ),
+  'hedgerow-homes': () =>
+    from(
+      import('@/lib/games/hedgerow-homes').then((m) => m.hedgerowHomes),
+      import('./scenes/hedgerow-homes').then((m) => m.Scene),
+    ),
+  'sprout-station': () =>
+    from(
+      import('@/lib/games/sprout-station').then((m) => m.sproutStation),
+      import('./scenes/sprout-station').then((m) => m.Scene),
+    ),
+  'season-wheel': () =>
+    from(
+      import('@/lib/games/season-wheel').then((m) => m.seasonWheel),
+      import('./scenes/season-wheel').then((m) => m.Scene),
+    ),
 };
 
 const loaded = new Map<GameId, Promise<LoadedGame>>();

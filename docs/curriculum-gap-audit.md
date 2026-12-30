@@ -1,6 +1,6 @@
 # Curriculum gap register — increment 1
 
-Initial baseline: cloud main `3849f85` (30 December 2026). This increment was subsequently synchronised with main `6617bc5`, including the upstream visual, scoring and Tomy improvements. The baseline contained 74 distinct games; this branch adds one new game, Meridian Relay, without removing or renaming old games. Count game IDs, not levels, questions or board tags.
+Initial baseline: cloud main `3849f85` (30 December 2026). This increment was subsequently synchronised with main `a760033`, preserving upstream visual, scoring and Tomy improvements plus its separately authored 16 Year 2 games. The initial baseline contained 74 distinct games, and main subsequently added 16 Year 2 games. This branch adds one new game, Meridian Relay, to the resulting 90-game base without removing or renaming old games. Count game IDs, not levels, questions or board tags.
 
 The generated [authored-objective matrix](../records/curriculum-gap-matrix.csv) records each existing authored objective, its primary curriculum, grade, subject, unit, lesson, associated game, reference information and review status. Regenerate with `bun run scripts/build-curriculum-gap-matrix.ts` after any lesson change. The separate 147 Year 5 Maths Practice Lab objectives are included as practice-and-assessment, not counted as individual games. Official codes in the game rows are lesson-level references, not automatically one-to-one matches.
 
@@ -9,7 +9,8 @@ The generated [authored-objective matrix](../records/curriculum-gap-matrix.csv) 
 | Primary curriculum | Grade/year |       Games | Status                                                                   |
 | ------------------ | ---------- | ----------: | ------------------------------------------------------------------------ |
 | Pearson iPrimary   | 1          |           4 | Science only; partial                                                    |
-| Pearson iPrimary   | 2–3        |           0 | Missing dedicated grade content                                          |
+| Pearson iPrimary   | 2          |          16 | Maths and Science; partial                                               |
+| Pearson iPrimary   | 3          |           0 | Missing dedicated grade content                                          |
 | Pearson iPrimary   | 4          |           9 | Maths and Science; partial                                               |
 | Pearson iPrimary   | 5          |          12 | Maths and Science plus 48 separate practice lessons; partial             |
 | Pearson iPrimary   | 6          |           0 | Missing dedicated grade content                                          |
@@ -22,9 +23,9 @@ The generated [authored-objective matrix](../records/curriculum-gap-matrix.csv) 
 | Sri Lanka national | 11         |           9 | Partial                                                                  |
 | Sri Lanka national | 12         |          10 | Partial                                                                  |
 | Sri Lanka national | 13         |           1 | First game, partial                                                      |
-| Cambridge Primary  | 1–6        | 0 dedicated | 24 shared filter-tagged games; individual mappings need review           |
+| Cambridge Primary  | 1–6        | 0 dedicated | 40 shared filter-tagged games; individual mappings need review           |
 
-Totals: **75** game pages; **206** game-lesson authored objective records; **147** Year 5 practice objectives; **353** authored objective records combined. Pearson filter: 25 games; Cambridge filter: 24; Sri Lanka filter: 71. The same games can occur under multiple filters; those counts cannot be summed. All 206 game-lesson objectives are in lessons marked `needs_review`. The Year 5 practice references preserve their existing statuses. The complete official objective denominators for these curricula are not established; official coverage percentages and total official objectives must stay unknown until source inventories and mapping checks exist.
+Totals: **91** game pages; **254** game-lesson authored objective records; **147** Year 5 practice objectives; **401** authored objective records combined. Pearson filter: 41 games; Cambridge filter: 40; Sri Lanka filter: 87. The same games can occur under multiple filters; those counts cannot be summed. All 254 game-lesson objectives are in lessons marked `needs_review`. The Year 5 practice references preserve their existing statuses. The complete official objective denominators for these curricula are not established; official coverage percentages and total official objectives must stay unknown until source inventories and mapping checks exist.
 
 ## Source gate
 
@@ -49,9 +50,15 @@ The complete competency 18 is not declared complete. The original game has eight
 
 ## Next cycle priorities
 
-1. Year 2 Pearson Science, materials properties/suitability/fair comparison, official sample objectives C2.1C, C2.1F, C2.1G. Verify overlap with Year 1 sorting game and use a different experimental mechanic; do not merely reskin the Year 1 game.
+1. The parallel Year 2 release now contains Texture Trail and Raincoat Workshop, so evaluate those against public sample objectives C2.1C, C2.1F and C2.1G before adding new Year 2 materials games. Do not duplicate them; fill only documented remaining gaps.
 2. Grade 13 remaining straight-line gaps (18.3 and 18.5), then integration competency 16 and other Term I subject topics. Preserve distinct A-level subject and stream labels when adding supported subjects.
 3. Sri Lanka Grades 1–5, Pearson Years 3 and 6, and Cambridge Stages 1–6: obtain exact approved frameworks/teaching guides and verify grade-by-grade objective lists. Inventory missing subjects beyond the existing Maths, Science and English scope before claiming full coverage. Do not invent objective codes.
 4. Reconcile existing games and 147 separate Year 5 practice objectives against an approved full inventory. Reuse or adapt games only after checking individual alignment and grade-specific terminology. Extend the generated matrix with each precise source mapping and educator decision.
 
 No curriculum lane is declared complete until the authorised official objectives have been inventoried and every mapping reviewed. Each meaningful batch requires independent subject checks, exhaustive reachable setup checks, real-browser interaction, mobile and desktop visual review, regression checks and updated documentation before release.
+
+## Current verification and release boundary
+
+Meridian's rule tests independently enumerate all 117 possible settings for each scored case, check all expected accepted configurations, reject every initial configuration, verify both endings, and validate clipping and finite 3D geometry. Whole-repo unit verification against 6617bc5 passed 715 tests; both production builds passed and the earlier local SSR verified the Grade 13 route. After integrating a760033, the combined suite passed 763 of 764 tests. The remaining failure comes from the upstream Year 2 release: sixteen games have no required 480px/960px WebP covers, including Tens Harbour. Meridian has both responsive cover files. The cover validation has not been weakened and the missing upstream covers are explicitly outstanding.
+
+The local browser launch could not create its process socket in the managed execution environment. Hosted CI includes a full mobile game journey plus explicit desktop and mobile visual trace cases; their real-browser results and screenshot review remain pending. Do not label these as passed until observed. Main and production are unchanged by this feature PR.

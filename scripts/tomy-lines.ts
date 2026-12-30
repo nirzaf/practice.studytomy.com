@@ -61,6 +61,22 @@ export const UNRECORDED_GAMES: ReadonlySet<GameId> = new Set<GameId>([
   'neon-ravine',
   'hush-line',
   'last-green-roof',
+  'tens-harbour',
+  'market-change',
+  'array-orchard',
+  'picnic-sharing',
+  'quilt-quarters',
+  'workshop-measures',
+  'turning-tile-yard',
+  'birdwatch-chart',
+  'rainbow-lunchbox',
+  'healthy-habits',
+  'growing-up-hollow',
+  'texture-trail',
+  'raincoat-workshop',
+  'hedgerow-homes',
+  'sprout-station',
+  'season-wheel',
   'meridian-relay',
 ]);
 
@@ -126,6 +142,7 @@ export async function tomyLines(): Promise<readonly string[]> {
   for (const { lesson, gradeLevel } of catalogue.allLessons())
     if (
       gradeLevel !== 1 &&
+      gradeLevel !== 2 &&
       gradeLevel !== 11 &&
       !lesson.blocks.some(
         (block) => block.kind === 'game' && UNRECORDED_GAMES.has(block.gameId),
