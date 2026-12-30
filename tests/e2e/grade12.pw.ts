@@ -182,7 +182,9 @@ test('the WebGL tabletop follows the phone width and preserves an edited route',
       viewer
         .locator('.ls-game-3d[data-ready="true"]')
         .or(viewer.getByText(/Showing the flat picture instead/)),
-    ).toBeVisible();
+      // The cinematic tabletop set is heavier; allow slow software GPUs
+      // longer to load the 3D chunk and draw the first frame.
+    ).toBeVisible({ timeout: 20_000 });
     await page.setViewportSize({ width: 320, height: 800 });
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth))

@@ -57,13 +57,51 @@ function Tower({
             stroke={ink}
             strokeWidth="2"
           />
-          {signal && (
+          <g aria-hidden="true" pointerEvents="none">
+            <circle cy="-35" r="19" fill="#fde68a" opacity=".28" />
             <path
-              d="M-2 -36L-92 -57V-10L-2 -33"
-              fill="#ffe48d"
-              className="room-beam"
-              opacity=".87"
+              d="M-18 -26H18M-15 -26v-6M-7 -26v-6M1 -26v-6M9 -26v-6M16 -26v-6"
+              stroke={ink}
+              strokeWidth="1.6"
             />
+            {[-13, 0, 13].map((cy) => (
+              <rect
+                key={cy}
+                x="-2.6"
+                y={cy}
+                width="5.2"
+                height="7"
+                rx="2.4"
+                fill="#fef3c7"
+                stroke={ink}
+                strokeWidth=".8"
+              />
+            ))}
+            <path
+              d="M-13 38Q0 31 13 38"
+              stroke="#78350f"
+              strokeWidth="2"
+              fill="none"
+              opacity=".55"
+            />
+          </g>
+          {signal && (
+            <>
+              <path
+                d="M-2 -36L-104 -68V2L-2 -32"
+                fill="#fef3c7"
+                className="room-beam"
+                opacity=".34"
+                aria-hidden="true"
+                pointerEvents="none"
+              />
+              <path
+                d="M-2 -36L-92 -57V-10L-2 -33"
+                fill="#ffe48d"
+                className="room-beam"
+                opacity=".87"
+              />
+            </>
           )}
         </g>
       ) : paper ? (
@@ -134,6 +172,24 @@ function TowerScene({
         d="M0 112Q34 68 95 107T216 95V132H0Z"
         fill={sea ? '#108899' : '#405861'}
       />
+      <g aria-hidden="true" pointerEvents="none">
+        <circle
+          cx="188"
+          cy="20"
+          r="11"
+          fill="#fef3c7"
+          opacity={sea ? 0.9 : 0.35}
+        />
+        <circle cx="188" cy="20" r="19" fill="#fde68a" opacity=".18" />
+        {list(9).map((i) => (
+          <path
+            key={i}
+            d={`M${14 + i * 24} ${14 + (i % 3) * 9}v5m-2.5 -2.5h5`}
+            stroke={ivory}
+            opacity=".7"
+          />
+        ))}
+      </g>
       {sea
         ? list(4).map((i) => (
             <path
@@ -224,6 +280,30 @@ function Props({
             stroke={ink}
             strokeWidth="3"
           />
+          <g aria-hidden="true" pointerEvents="none">
+            <path
+              d="M52 24Q107 8 162 24M50 100Q107 116 164 100"
+              stroke="#6b341c"
+              strokeWidth="3"
+              fill="none"
+              opacity=".65"
+            />
+            {[
+              [54, 20],
+              [160, 20],
+              [54, 104],
+              [160, 104],
+            ].map(([cx, cy]) => (
+              <circle
+                key={cx + '-' + cy}
+                cx={cx}
+                cy={cy}
+                r="3"
+                fill={brass}
+                stroke={ink}
+              />
+            ))}
+          </g>
           <circle
             cx="107"
             cy="61"
@@ -339,6 +419,33 @@ function Props({
                 fill="none"
               />
               <path d="M12 1V49M63 1V49" stroke="#c08549" strokeWidth="6" />
+              <g aria-hidden="true" pointerEvents="none">
+                <path
+                  d="M4 24Q37 18 71 25M4 40Q37 46 71 39"
+                  stroke="#5f2d18"
+                  strokeWidth="1.6"
+                  fill="none"
+                  opacity=".6"
+                />
+                <rect
+                  x="2"
+                  y="2"
+                  width="9"
+                  height="9"
+                  fill="none"
+                  stroke={brass}
+                  strokeWidth="2"
+                />
+                <rect
+                  x="64"
+                  y="2"
+                  width="9"
+                  height="9"
+                  fill="none"
+                  stroke={brass}
+                  strokeWidth="2"
+                />
+              </g>
               <rect x="32" y="9" width="12" height="12" fill={brass} />
               {(supported || back) && (
                 <Tab
@@ -603,6 +710,15 @@ function Props({
                 fill="#dd5a55"
                 stroke={ink}
               />
+              <path
+                d="M3 4h16"
+                stroke="#fecdd3"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                opacity=".75"
+                aria-hidden="true"
+                pointerEvents="none"
+              />
             </g>
           ))}
           <Tab
@@ -716,12 +832,93 @@ export function Scene({
           <stop offset=".7" stopColor="#a91c3f" />
           <stop offset="1" stopColor="#540f35" />
         </linearGradient>
+        <linearGradient id={id + '-house'} x2="0" y2="1">
+          <stop stopColor="#17102e" />
+          <stop offset=".58" stopColor="#2b1738" />
+          <stop offset="1" stopColor="#120d24" />
+        </linearGradient>
+        <radialGradient id={id + '-spot'} cx=".5" cy="0" r="1">
+          <stop stopColor="#fff7cc" stopOpacity=".55" />
+          <stop offset=".62" stopColor="#fbbf24" stopOpacity=".12" />
+          <stop offset="1" stopColor="#fbbf24" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={id + '-floor'} x2="0" y2="1">
+          <stop stopColor="#a16207" />
+          <stop offset=".35" stopColor="#895041" />
+          <stop offset="1" stopColor="#4a2436" />
+        </linearGradient>
         <clipPath id={id + '-window'}>
           <rect width="215" height="132" rx="6" />
         </clipPath>
       </defs>
-      <style>{`@media(prefers-reduced-motion:no-preference){.room-fold,.room-hinge,.room-signal,.room-beam,.room-snow{transform-box:fill-box;transform-origin:center;animation:room-fold .65s ease-out both}.room-hinge{animation-name:room-hinge;transform-origin:left}.room-signal{animation:room-signal .6s ease-in-out 2}.room-beam{animation:room-beam 1.65s ease-out both;transform-origin:right}.room-snow{animation-name:room-snow}@keyframes room-fold{0%{transform:scale(.55,.17) rotate(-13deg);opacity:.2}65%{transform:scale(1.07,1.02)}100%{transform:scale(1)}}@keyframes room-hinge{from{transform:scaleX(.38);opacity:.5}to{transform:scaleX(1)}}@keyframes room-signal{50%{opacity:.35}}@keyframes room-beam{from{transform:rotate(24deg) scaleX(.07)}to{transform:rotate(0)}}@keyframes room-snow{from{transform:translateY(-51px)}to{transform:translateY(0)}}}`}</style>
-      <rect width="480" height="260" fill={ink} />
+      <style>{`@media(prefers-reduced-motion:no-preference){.room-fold,.room-hinge,.room-signal,.room-beam,.room-snow{transform-box:fill-box;transform-origin:center;animation:room-fold .65s ease-out both}.room-hinge{animation-name:room-hinge;transform-origin:left}.room-signal{animation:room-signal .6s ease-in-out 2}.room-beam{animation:room-beam 1.65s ease-out both;transform-origin:right}.room-snow{animation-name:room-snow}@keyframes room-fold{0%{transform:scale(.55,.17) rotate(-13deg);opacity:.2}65%{transform:scale(1.07,1.02)}100%{transform:scale(1)}}@keyframes room-hinge{from{transform:scaleX(.38);opacity:.5}to{transform:scaleX(1)}}@keyframes room-signal{50%{opacity:.35}}@keyframes room-beam{from{transform:rotate(24deg) scaleX(.07)}to{transform:rotate(0)}}@keyframes room-snow{from{transform:translateY(-51px)}to{transform:translateY(0)}}.room-dust{animation:room-dust 5.2s ease-in-out infinite alternate}.room-curtain{transform-box:fill-box;transform-origin:top center;animation:room-curtain 6.5s ease-in-out infinite alternate}.room-bulb{animation:room-bulb .72s ease-in-out infinite alternate}.room-confetti{animation:room-confetti 1.9s ease-in infinite}.room-sparkle{transform-box:fill-box;transform-origin:center;animation:room-sparkle 1.05s ease-in-out infinite alternate}@keyframes room-dust{from{transform:translate(0,-4px);opacity:.18}55%{opacity:.85}to{transform:translate(7px,9px);opacity:.3}}@keyframes room-curtain{from{transform:rotate(-.8deg)}to{transform:rotate(.9deg)}}@keyframes room-bulb{from{opacity:.38}to{opacity:1}}@keyframes room-confetti{0%{transform:translateY(-8px) rotate(0deg);opacity:0}18%{opacity:1}100%{transform:translateY(42px) rotate(210deg);opacity:0}}@keyframes room-sparkle{from{transform:scale(.65) rotate(0deg);opacity:.55}to{transform:scale(1.2) rotate(24deg);opacity:1}}}`}</style>
+      <rect width="480" height="260" fill={`url(#${id}-house)`} />
+      <g aria-hidden="true" pointerEvents="none">
+        <path d="M0 12Q240 -14 480 12V0H0Z" fill={stageRed} />
+        <path
+          d="M0 12Q240 -14 480 12"
+          fill="none"
+          stroke={brass}
+          strokeWidth="3"
+        />
+        {list(12).map((i) => (
+          <path
+            key={i}
+            d={`M${i * 40} 0h40v7q-20 13 -40 0Z`}
+            fill={i % 2 ? '#8b173b' : stageRed}
+            stroke="#ed8c5f"
+            strokeWidth=".8"
+          />
+        ))}
+        {list(25).map((i) => (
+          <circle
+            key={i}
+            className={solved ? 'room-bulb' : ''}
+            cx={10 + i * 19.2}
+            cy="6"
+            r="2.6"
+            fill={i % 2 ? peach : brass}
+            style={{ animationDelay: `${(i % 2) * 0.36}s` }}
+          />
+        ))}
+        {[0, 1].map((side) => (
+          <g
+            key={side}
+            transform={side ? 'translate(480) scale(-1 1)' : undefined}
+          >
+            <rect x="0" y="12" width="11" height="238" fill="#3b2145" />
+            <rect
+              x="2"
+              y="18"
+              width="7"
+              height="226"
+              fill="#5b2a4a"
+              opacity=".75"
+            />
+            <rect x="0" y="12" width="14" height="12" fill={brass} />
+            <rect x="0" y="238" width="14" height="12" fill={brass} />
+            {list(7).map((i) => (
+              <circle
+                key={i}
+                className={solved ? 'room-bulb' : ''}
+                cx="5.5"
+                cy={42 + i * 31}
+                r="2.4"
+                fill={peach}
+                style={{ animationDelay: `${(i % 2) * 0.36}s` }}
+              />
+            ))}
+          </g>
+        ))}
+        <ellipse
+          cx="240"
+          cy="256"
+          rx="232"
+          ry="12"
+          fill="#f59e0b"
+          opacity=".08"
+        />
+      </g>
       <style>{`@media(prefers-reduced-motion:no-preference){.room-filter{animation:room-filter .9s both}@keyframes room-filter{0%{transform:translateX(0);opacity:.86}100%{transform:translateX(210px);opacity:0}}}`}</style>
       <path d="M0 3H480M0 187H480M0 252H480" stroke={brass} strokeWidth="3" />
       {[false, true].map((back, i) => {
@@ -760,12 +957,45 @@ export function Scene({
                 className={selected && !readOnly ? 'room-hinge' : ''}
               >
                 <rect width="215" height="132" fill={`url(#${id})`} />
+                <g aria-hidden="true" pointerEvents="none">
+                  <path
+                    d="M18 108Q28 38 107 30Q187 38 197 108"
+                    fill="none"
+                    stroke={ivory}
+                    strokeOpacity=".24"
+                    strokeWidth="5"
+                  />
+                  <path
+                    d="M34 108Q42 52 107 45Q173 52 181 108"
+                    fill="none"
+                    stroke={brass}
+                    strokeOpacity=".3"
+                    strokeWidth="2.4"
+                  />
+                  {list(12).map((j) => (
+                    <path
+                      key={j}
+                      d={`M${24 + ((j * 53) % 168)} ${14 + ((j * 29) % 58)}v5m-2.5 -2.5h5`}
+                      stroke={ivory}
+                      opacity=".55"
+                    />
+                  ))}
+                </g>
                 <path
                   d="M35 0L170 126H0L12 0M185 0L52 128H215L204 0"
                   fill={ivory}
                   opacity={back ? 0.1 : 0.21}
                 />
-                <path d="M0 105H215V132H0Z" fill="#895041" />
+                <path d="M0 105H215V132H0Z" fill={`url(#${id}-floor)`} />
+                <ellipse
+                  cx="107"
+                  cy="112"
+                  rx="82"
+                  ry="13"
+                  fill={`url(#${id}-spot)`}
+                  aria-hidden="true"
+                  pointerEvents="none"
+                />
                 {list(9).map((j) => (
                   <path
                     key={j}
@@ -781,6 +1011,43 @@ export function Scene({
                   solved={solved}
                   supported={!!supported}
                 />
+                <g aria-hidden="true" pointerEvents="none">
+                  <path
+                    d="M78 0H137L186 126H29Z"
+                    fill={`url(#${id}-spot)`}
+                    opacity={back ? 0.4 : 0.75}
+                  />
+                  {list(16).map((j) => (
+                    <circle
+                      key={j}
+                      className="room-dust"
+                      cx={38 + ((j * 47) % 140)}
+                      cy={16 + ((j * 31) % 96)}
+                      r={j % 4 === 0 ? 1.9 : 1.2}
+                      fill="#fff7cc"
+                      opacity=".55"
+                      style={{ animationDelay: `${-(j % 7) * 0.71}s` }}
+                    />
+                  ))}
+                  {list(7).map((j) => (
+                    <g key={j}>
+                      <ellipse
+                        cx={28 + j * 26.5}
+                        cy="128"
+                        rx="12"
+                        ry="4.5"
+                        fill="#fbbf24"
+                        opacity=".22"
+                      />
+                      <circle
+                        cx={28 + j * 26.5}
+                        cy="127"
+                        r="2.5"
+                        fill={peach}
+                      />
+                    </g>
+                  ))}
+                </g>
               </g>
               {[false, true].map((right, k) => (
                 <g
@@ -788,9 +1055,33 @@ export function Scene({
                   transform={right ? 'translate(215) scale(-1 1)' : undefined}
                 >
                   <path
+                    className="room-curtain"
                     d="M0 0H23Q24 39 9 77Q17 92 14 132H0Z"
                     fill={`url(#${id}-v)`}
                   />
+                  <g aria-hidden="true" pointerEvents="none">
+                    <path
+                      d="M6 2Q8 42 5 76Q9 104 7 130M14 2Q16 36 10 70"
+                      stroke="#4c0519"
+                      strokeWidth="2"
+                      fill="none"
+                      opacity=".55"
+                    />
+                    <path
+                      d="M10 2Q12 40 8 74"
+                      stroke="#fda4af"
+                      strokeWidth="1.3"
+                      fill="none"
+                      opacity=".5"
+                    />
+                    <circle cx="11" cy="82" r="3" fill={brass} />
+                    <path
+                      d="M11 85v9m-3 0l3-4 3 4"
+                      stroke={brass}
+                      strokeWidth="1.8"
+                      fill="none"
+                    />
+                  </g>
                   <path d="M0 77H11" stroke={brass} strokeWidth="5" />
                 </g>
               ))}
@@ -838,13 +1129,37 @@ export function Scene({
           </g>
         );
       })}
+      <g aria-hidden="true" pointerEvents="none">
+        <rect x="4" y="184" width="472" height="5" rx="2.5" fill="#78350f" />
+        {list(25).map((i) => (
+          <g key={i}>
+            <circle
+              cx={12 + i * 19}
+              cy="180"
+              r={solved ? 7 : 5}
+              fill="#fbbf24"
+              opacity={solved ? 0.3 : 0.16}
+            />
+            <path
+              d={`M${7 + i * 19} 186h10l-2-5h-6Z`}
+              fill={ink}
+              stroke={brass}
+              strokeWidth=".8"
+            />
+          </g>
+        ))}
+      </g>
       {list(25).map((i) => (
         <circle
           key={i}
+          className={solved ? 'room-bulb' : ''}
+          style={{ animationDelay: `${(i % 2) * 0.36}s` }}
           cx={12 + i * 19}
           cy="180"
           r="2.7"
           fill={solved ? ivory : brass}
+          aria-hidden="true"
+          pointerEvents="none"
         />
       ))}
       {drums.map((c, i) => {
@@ -863,6 +1178,33 @@ export function Scene({
               rx="8"
               fill={changed ? brass : ivory}
             />
+            <g aria-hidden="true" pointerEvents="none">
+              <rect
+                x="2.5"
+                y="2.5"
+                width={span - 10}
+                height="46"
+                rx="6"
+                fill="none"
+                stroke={brass}
+                strokeOpacity=".65"
+                strokeWidth="1.4"
+              />
+              <path
+                d={`M6 8H${span - 11}`}
+                stroke="white"
+                strokeWidth="3"
+                strokeLinecap="round"
+                opacity=".65"
+              />
+              <path
+                d={`M6 45H${span - 11}`}
+                stroke="#92400e"
+                strokeWidth="2"
+                strokeLinecap="round"
+                opacity=".28"
+              />
+            </g>
             <Lines
               x={span / 2 - 3}
               y={text.length > 11 ? 17 : 22}
@@ -901,6 +1243,35 @@ export function Scene({
           </g>
         );
       })}
+      {solved && (
+        <g aria-hidden="true" pointerEvents="none">
+          {list(22).map((i) => (
+            <rect
+              key={i}
+              className="room-confetti"
+              x={i % 2 ? 446 - ((i * 17) % 24) : 12 + ((i * 17) % 24)}
+              y={2 + (i % 3) * 3}
+              width="5"
+              height="9"
+              rx="1.5"
+              fill={[stageRed, brass, '#2dd4bf', '#f9a8d4', ivory][i % 5]}
+              style={{ animationDelay: `${(i % 7) * 0.23}s` }}
+            />
+          ))}
+          {[22, 458].map((x) =>
+            [58, 104, 150].map((cy, j) => (
+              <g key={x + '-' + cy} transform={`translate(${x} ${cy})`}>
+                <path
+                  className="room-sparkle"
+                  d="M0 -9L2.4 -2.4L9 0L2.4 2.4L0 9L-2.4 2.4L-9 0L-2.4 -2.4Z"
+                  fill={j % 2 ? brass : peach}
+                  style={{ animationDelay: `${j * 0.22}s` }}
+                />
+              </g>
+            )),
+          )}
+        </g>
+      )}
     </>
   );
 }
@@ -1401,6 +1772,85 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
       );
     }
   }
+  // Proscenium arch, painted backdrop, side flats and footlight housings.
+  for (let j = 0; j < 11; j++) {
+    const a1 = (j * Math.PI) / 11,
+      a2 = ((j + 1) * Math.PI) / 11;
+    solids.push(
+      stick(
+        [2.42 * Math.cos(a1), 0.72 + 1.78 * Math.sin(a1), 0.98],
+        [2.42 * Math.cos(a2), 0.72 + 1.78 * Math.sin(a2), 0.98],
+        0.085,
+        brass,
+        { metal: true, rough: 0.25, glow: 0.18 },
+      ),
+    );
+  }
+  for (const sign of [-1, 1]) {
+    solids.push(
+      box3([sign * 2.42, 2.42, 0.9], [0.34, 0.18, 0.3], brass, gold),
+      box3([sign * 2.42, 0.3, 0.9], [0.36, 0.2, 0.32], brass, gold),
+      box3(
+        [sign * 2.02, 1.22, -0.62],
+        [0.72, 1.92, 0.07],
+        sign < 0 ? '#31556e' : '#5b3358',
+        {
+          turn: [0, sign * -24],
+        },
+      ),
+      ball3([sign * 2.02, 1.62, -0.56], 1, sign < 0 ? '#fde68a' : '#f9a8d4', {
+        size: [0.34, 0.34, 0.05],
+        glow: 0.35,
+      }),
+      {
+        shape: 'cone',
+        at: [sign * 0.72, 1.55, 0.42],
+        turn: [sign * 18, 0, sign * -12],
+        color: '#ffec9c',
+        size: [1.05, 1.9, 1.05],
+        clear: 0.78,
+        glow: 0.2,
+      },
+    );
+  }
+  solids.push(
+    ball3([1.55, 2.02, -0.86], 1, '#fef3c7', {
+      size: [0.4, 0.4, 0.07],
+      glow: 0.7,
+    }),
+    disc3([1.55, 2.02, -0.9], 0.82, 0.03, brass, {
+      turn: [0, 90],
+      clear: 0.6,
+      glow: 0.32,
+    }),
+  );
+  list(14).forEach((j) =>
+    solids.push(
+      ball3(
+        [-2.05 + ((j * 61) % 41) * 0.1, 1.55 + ((j * 29) % 8) * 0.1, -0.86],
+        0.04,
+        ivory,
+        {
+          glow: 0.6,
+        },
+      ),
+    ),
+  );
+  for (let j = 0; j < 11; j++)
+    solids.push(
+      disc3([(j - 5) * 0.39, 0.17, 1.04], 0.17, 0.09, ink, { metal: true }),
+    );
+  if (solved)
+    list(18).forEach((j) =>
+      solids.push(
+        box3(
+          [-2.15 + ((j * 47) % 43) * 0.1, 1.85 + ((j * 31) % 6) * 0.09, 0.72],
+          [0.07, 0.12, 0.02],
+          [stageRed, brass, '#2dd4bf', '#f9a8d4', ivory][j % 5],
+          { turn: [j * 23, j * 17, j * 31], glow: 0.25 },
+        ),
+      ),
+    );
   return {
     solids,
     lighting: 'stage',
@@ -1411,6 +1861,8 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
     lamps: [
       { at: [-1.07, 2, 1.33], color: '#ffdcaa', power: 3.3 },
       { at: [1.33, 1.98, 0.9], color: '#c2dfff', power: 2.4 },
+      { at: [0, 0.45, 1.65], color: '#ffb86b', power: 1.7 },
+      { at: [0, 2.55, 0.35], color: '#fff3c4', power: 2 },
     ],
   };
 }
@@ -1436,8 +1888,32 @@ export function Opening() {
           <stop offset="1" stopColor="#ff996b" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <style>{`@media(prefers-reduced-motion:no-preference){.wings-glow{animation:wings-glow 1.35s ease both}.wings-drape{animation:wings-drape 1.77s cubic-bezier(.35,0,.2,1) both}@keyframes wings-glow{from{opacity:.08}57%{opacity:1}100%{opacity:.9}}@keyframes wings-drape{0%,34%{transform:translateX(0)}100%{transform:translateX(237px)}}}`}</style>
+      <style>{`@media(prefers-reduced-motion:no-preference){.wings-glow{animation:wings-glow 1.35s ease both}.wings-drape{animation:wings-drape 1.77s cubic-bezier(.35,0,.2,1) both}.wings-dust{animation:wings-dust 5s ease-in-out infinite alternate}@keyframes wings-dust{from{transform:translate(0,-3px);opacity:.2}55%{opacity:.9}to{transform:translate(6px,8px);opacity:.35}}@keyframes wings-glow{from{opacity:.08}57%{opacity:1}100%{opacity:.9}}@keyframes wings-drape{0%,34%{transform:translateX(0)}100%{transform:translateX(237px)}}}`}</style>
       <rect width="480" height="180" fill={ink} />
+      <g aria-hidden="true" pointerEvents="none">
+        <path d="M0 9Q240 -10 480 9V0H0Z" fill={stageRed} />
+        {list(25).map((i) => (
+          <circle
+            key={i}
+            cx={10 + i * 19.2}
+            cy="5"
+            r="2.4"
+            fill={i % 2 ? peach : brass}
+          />
+        ))}
+        {list(18).map((i) => (
+          <circle
+            key={i}
+            className="wings-dust"
+            cx={24 + ((i * 53) % 432)}
+            cy={26 + ((i * 37) % 112)}
+            r={i % 4 === 0 ? 1.9 : 1.2}
+            fill="#fff7cc"
+            opacity=".6"
+            style={{ animationDelay: `${-(i % 7) * 0.68}s` }}
+          />
+        ))}
+      </g>
       <rect x="8" y="10" width="226" height="141" rx="7" fill={`url(#${id})`} />
       {list(18).map((j) => (
         <path
