@@ -573,6 +573,8 @@ export const noonGate: GameDefinition = {
       : l.success,
   compareEndings: {
     buttonLabel: 'Reveal the other mosaic',
+    predictionInvite:
+      'Predict where the seam will meet when you trade length between the left and right leaves.',
     prompt:
       'Keep the contact temperature. Predict where the seam will fall and bring the other picture to life.',
     reflection:

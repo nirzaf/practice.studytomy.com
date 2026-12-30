@@ -704,6 +704,8 @@ export const sidewaysCity: GameDefinition = {
   },
   compareEndings: {
     buttonLabel: 'Turn the bell round',
+    predictionInvite:
+      'Before swapping the legs, predict which intermediate corner the bell will visit first.',
     prompt:
       'Keep both wheels at two. Change the street order and mark the other first stop.',
     reflection:

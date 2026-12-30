@@ -34,6 +34,7 @@ test('Grade 12 · 41,966 scored settings, 159 successes, plus ten unscored workb
     const { game, model } = await loadGame(id);
     assert.equal(game, games[id]);
     assert.ok(model && game.design && game.compareEndings);
+    assert.ok(game.compareEndings.predictionInvite, id);
     assert.equal(game.levels.length, 8);
     assert.equal(game.reviews.length, 3);
     let count = 0,

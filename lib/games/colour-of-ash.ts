@@ -562,6 +562,8 @@ export const colourOfAsh: GameDefinition = {
     level.stage === 7 ? `${filmEnding(s)} ${level.success}` : level.success,
   compareEndings: {
     buttonLabel: 'Believe the other witness',
+    predictionInvite:
+      'Before winding the rival film, predict which pattern will outnumber the other halfway through.',
     prompt:
       'Use the opposite first shore. Rebuild the middle photograph. Which missing count would tell these films apart?',
     initialSetup: (first) => ({

@@ -551,6 +551,8 @@ export const midnightLeaf: GameDefinition = {
       : level.success,
   compareEndings: {
     buttonLabel: 'Project the other outline',
+    predictionInvite:
+      'Before revealing the other outline, predict whether the solute filter must move further below zero when wall pressure increases from 0.0 MPa to +0.5 MPa.',
     prompt:
       'Use the other pressure and a fresh filter. Which cell presses harder against its wall?',
     initialSetup: (s) => ({ ...s, pressure: s.pressure ? 0 : 5 }),

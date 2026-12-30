@@ -558,6 +558,8 @@ export const glassDetective: GameDefinition = {
       : l.success,
   compareEndings: {
     buttonLabel: 'Reconstruct the other drawing',
+    predictionInvite:
+      'Before moving the lens to the conjugate position, predict whether the other sharp print will be enlarged or reduced compared with the 4 mm insect.',
     prompt:
       'Keep the seals fixed. Predict how the size will change, then find and frame the other sharp print.',
     reflection:
