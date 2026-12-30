@@ -1,0 +1,426 @@
+import { useId } from 'react';
+import type { Model3D, Solid } from '@/lib/three-d/model';
+import {
+  noticeboardStudio,
+  noticePins,
+  renderNoticeText,
+} from '@/lib/games/noticeboard-studio';
+import { Label, ink, type ModelProps, type SceneProps } from '../scene-kit';
+
+const PIN_COLOURS = ['#c0392b', '#2e7d6b', '#7b5ea7', '#d98a1f'];
+
+/** Wrap text to a character width, keeping explicit line breaks. */
+function wrap(text: string, width: number): string[] {
+  const lines: string[] = [];
+  for (const paragraph of text.split('\n')) {
+    let line = '';
+    for (const word of paragraph.split(' ')) {
+      if (line && line.length + word.length + 1 > width) {
+        lines.push(line);
+        line = word;
+      } else line = line ? `${line} ${word}` : word;
+    }
+    if (line) lines.push(line);
+  }
+  return lines.slice(0, 8);
+}
+
+/** Polly the parrot announcer on her perch, crest up and bow tie on. */
+function Polly({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${scale})`}>
+      <path
+        d="M-6 -34q-16 -18 -24 -14q10 16 18 24zM2 -38q-4 -22 -14 -26q2 18 8 28zM10 -34q6 -20 16 -22q-2 18 -10 28z"
+        fill="#d98a1f"
+        stroke={ink}
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <ellipse
+        cx="0"
+        cy="36"
+        rx="20"
+        ry="27"
+        fill="#2e9e5b"
+        stroke={ink}
+        strokeWidth="2"
+      />
+      <ellipse cx="0" cy="44" rx="11" ry="17" fill="#bfe8c9" />
+      <path
+        d="M-19 24q-15 14 -8 34q10 -5 12 -24z"
+        fill="#1f7a45"
+        stroke={ink}
+        strokeWidth="2"
+      />
+      <path
+        d="M19 24q15 14 8 34q-10 -5 -12 -24z"
+        fill="#1f7a45"
+        stroke={ink}
+        strokeWidth="2"
+      />
+      <circle
+        cx="0"
+        cy="2"
+        r="19"
+        fill="#35b567"
+        stroke={ink}
+        strokeWidth="2"
+      />
+      <ellipse cx="-11" cy="9" rx="6" ry="5" fill="#f6c453" opacity="0.85" />
+      <ellipse cx="11" cy="9" rx="6" ry="5" fill="#f6c453" opacity="0.85" />
+      <circle cx="-7" cy="0" r="2.6" fill={ink} />
+      <circle cx="7" cy="0" r="2.6" fill={ink} />
+      <path
+        d="M-7 6q7 -4 14 0q-1 11 -7 13q-6 -2 -7 -13z"
+        fill="#f2b01e"
+        stroke={ink}
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M0 26l-12 -6v12zM0 26l12 -6v12z"
+        fill="#7b5ea7"
+        stroke={ink}
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <line
+        x1="-26"
+        y1="66"
+        x2="26"
+        y2="66"
+        stroke="#7b5233"
+        strokeWidth="6"
+        strokeLinecap="round"
+      />
+      <line
+        x1="0"
+        y1="66"
+        x2="0"
+        y2="86"
+        stroke="#7b5233"
+        strokeWidth="6"
+        strokeLinecap="round"
+      />
+    </g>
+  );
+}
+
+function MiniPoster({
+  x,
+  y,
+  colour,
+  text,
+}: {
+  x: number;
+  y: number;
+  colour: string;
+  text: string;
+}) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <rect
+        x="-30"
+        y="-38"
+        width="60"
+        height="76"
+        rx="5"
+        fill="#fffdf6"
+        stroke={ink}
+        strokeWidth="1.5"
+      />
+      <rect x="-30" y="-38" width="60" height="18" rx="5" fill={colour} />
+      <circle
+        cx="0"
+        cy="-34"
+        r="4"
+        fill="#c0392b"
+        stroke={ink}
+        strokeWidth="1"
+      />
+      <Label x={0} y={2} size={12}>
+        {text}
+      </Label>
+      <path
+        d="M-20 12h40M-20 22h32"
+        stroke="#8d99ae"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+    </g>
+  );
+}
+
+export function Scene({ level, setup, outcome }: SceneProps) {
+  const rawId = useId();
+  const id = `board-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  const lines = wrap(renderNoticeText(level, setup), 38);
+  const pins = noticePins(level, setup);
+  const solved = outcome === 'solved';
+  return (
+    <>
+      <defs>
+        <linearGradient id={id} x2="0" y2="1">
+          <stop stopColor="#e8f3ec" />
+          <stop offset="1" stopColor="#cfe6d8" />
+        </linearGradient>
+      </defs>
+      <rect width="480" height="260" fill={`url(#${id})`} />
+      <rect y="232" width="480" height="28" fill="#7b5233" />
+      {/* Cork noticeboard with the notice pinned line by line */}
+      <rect
+        x="78"
+        y="18"
+        width="296"
+        height="196"
+        rx="10"
+        fill="#c99a63"
+        stroke="#7b5233"
+        strokeWidth="4"
+      />
+      <rect
+        x="94"
+        y="34"
+        width="264"
+        height="164"
+        rx="6"
+        fill="#fffdf6"
+        stroke={ink}
+        strokeWidth="2"
+      />
+      <rect x="94" y="34" width="264" height="28" rx="6" fill="#2e7d6b" />
+      <Label x={226} y={53} size={16} fill="#ffffff">
+        {solved ? 'Pinned and ready!' : 'Design the notice'}
+      </Label>
+      {lines.map((line, index) => (
+        <Label
+          key={`${index}-${line}`}
+          x={226}
+          y={84 + index * 19}
+          size={lines.length > 6 ? 13 : 14}
+        >
+          {line}
+        </Label>
+      ))}
+      {pins.map((pin, index) => (
+        <g key={index}>
+          <circle
+            cx={112 + index * 76}
+            cy={26}
+            r="9"
+            fill={PIN_COLOURS[index % PIN_COLOURS.length]}
+            stroke={ink}
+            strokeWidth="2"
+          />
+          <title>{pin}</title>
+        </g>
+      ))}
+      <MiniPoster x={40} y={76} colour="#7b5ea7" text="READ" />
+      <MiniPoster x={40} y={168} colour="#d98a1f" text="PLAY" />
+      <Polly x={424} y={96} />
+      <Label x={424} y={204} size={15}>
+        Polly
+      </Label>
+      <Label x={226} y={248} size={15}>
+        Purpose + audience = the right words
+      </Label>
+    </>
+  );
+}
+
+export function Tools({ level, setup, readOnly }: SceneProps) {
+  const text = renderNoticeText(level, setup);
+  if (readOnly)
+    return (
+      <p style={{ whiteSpace: 'pre-line', margin: 0 }}>
+        {`Your notice: ${text}`}
+      </p>
+    );
+  return (
+    <div className="grid gap-2">
+      <p
+        style={{
+          borderInlineStart: '3px solid #2e7d6b',
+          paddingInlineStart: 10,
+          margin: 0,
+          whiteSpace: 'pre-line',
+          fontWeight: 600,
+        }}
+      >
+        {`Your notice:\n${text}`}
+      </p>
+      <p style={{ margin: 0 }}>
+        Read it as your audience. Does every line fit the purpose and the
+        readers?
+      </p>
+    </div>
+  );
+}
+
+export function Opening() {
+  const rawId = useId();
+  const id = `board-open-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  return (
+    <>
+      <defs>
+        <linearGradient id={id} x2="0" y2="1">
+          <stop stopColor="#e8f3ec" />
+          <stop offset="1" stopColor="#bcdcc9" />
+        </linearGradient>
+      </defs>
+      <rect width="480" height="180" fill={`url(#${id})`} />
+      <rect y="154" width="480" height="26" fill="#7b5233" />
+      <rect
+        x="104"
+        y="20"
+        width="272"
+        height="122"
+        rx="10"
+        fill="#c99a63"
+        stroke="#7b5233"
+        strokeWidth="4"
+      />
+      <rect
+        x="120"
+        y="34"
+        width="240"
+        height="94"
+        rx="6"
+        fill="#fffdf6"
+        stroke={ink}
+        strokeWidth="2"
+      />
+      <Label x={240} y={66} size={20}>
+        The Noticeboard Studio
+      </Label>
+      <Label x={240} y={94} size={16}>
+        Inform · persuade · instruct
+      </Label>
+      <Label x={240} y={118} size={15}>
+        The right words for the right readers
+      </Label>
+      {PIN_COLOURS.map((colour, index) => (
+        <circle
+          key={colour}
+          cx={140 + index * 66}
+          cy={28}
+          r="8"
+          fill={colour}
+          stroke={ink}
+          strokeWidth="2"
+        />
+      ))}
+      <MiniPoster x={52} y={86} colour="#7b5ea7" text="READ" />
+      <Polly x={428} y={66} scale={0.88} />
+      <Label x={428} y={164} size={15}>
+        Polly
+      </Label>
+    </>
+  );
+}
+
+export function model({ level, setup }: ModelProps): Model3D {
+  const solids: Solid[] = [];
+  const box = (
+    x: number,
+    y: number,
+    z: number,
+    w: number,
+    h: number,
+    d: number,
+    color: string,
+    turn?: Solid['turn'],
+  ) =>
+    solids.push({ shape: 'box', at: [x, y, z], size: [w, h, d], color, turn });
+
+  box(0, -0.12, 0, 5.8, 0.24, 3.4, '#7b5233');
+  // Cork board, frame and the pinned notice.
+  box(-0.45, 1.45, -0.8, 3.4, 2.3, 0.16, '#c99a63');
+  box(-0.45, 2.66, -0.8, 3.55, 0.14, 0.2, '#7b5233');
+  box(-0.45, 0.24, -0.8, 3.55, 0.14, 0.2, '#7b5233');
+  box(-0.45, 1.45, -0.68, 2.9, 1.95, 0.08, '#fffdf6');
+  box(-0.45, 2.28, -0.62, 2.9, 0.3, 0.06, '#2e7d6b');
+  for (let row = 0; row < 5; row++)
+    box(-0.7, 1.92 - row * 0.3, -0.62, 2.2 - row * 0.18, 0.08, 0.05, '#8d99ae');
+
+  // One pin per chosen line: colour is fixed, height follows the option.
+  const controls = noticeboardStudio.controls(level, setup);
+  controls.forEach((control, index) => {
+    const optionIndex =
+      control.kind === 'choice'
+        ? Math.max(
+            0,
+            control.options.findIndex(
+              (option) => option.value === setup[control.key],
+            ),
+          )
+        : 0;
+    solids.push({
+      shape: 'sphere',
+      at: [-1.65 + index * 0.8, 2.52 + optionIndex * 0.12, -0.5],
+      size: [0.24, 0.24, 0.24],
+      color: PIN_COLOURS[index % PIN_COLOURS.length],
+    });
+    box(
+      -1.65 + index * 0.8,
+      0.32 + optionIndex * 0.14,
+      0.75,
+      0.5,
+      0.28 + optionIndex * 0.28,
+      0.5,
+      PIN_COLOURS[index % PIN_COLOURS.length],
+    );
+  });
+
+  // Side posters.
+  box(-2.5, 1.7, -0.55, 0.62, 1.0, 0.08, '#fffdf6', [10, 0, 0]);
+  box(-2.5, 2.08, -0.48, 0.62, 0.24, 0.06, '#7b5ea7', [10, 0, 0]);
+  box(-2.5, 0.62, -0.4, 0.62, 0.9, 0.08, '#fffdf6', [-8, 0, 0]);
+  box(-2.5, 0.95, -0.34, 0.62, 0.22, 0.06, '#d98a1f', [-8, 0, 0]);
+
+  // Polly on her perch.
+  solids.push({
+    shape: 'cylinder',
+    at: [2.1, 0.55, 0.45],
+    size: [0.12, 1.1, 0.12],
+    color: '#7b5233',
+  });
+  solids.push({
+    shape: 'cylinder',
+    at: [2.1, 1.12, 0.45],
+    size: [0.9, 0.1, 0.1],
+    color: '#7b5233',
+    turn: [0, 0, 90],
+  });
+  solids.push({
+    shape: 'capsule',
+    at: [2.1, 1.62, 0.45],
+    size: [0.55, 1.0, 0.55],
+    color: '#2e9e5b',
+  });
+  solids.push({
+    shape: 'sphere',
+    at: [2.1, 2.34, 0.45],
+    size: [0.56, 0.56, 0.56],
+    color: '#35b567',
+  });
+  solids.push({
+    shape: 'cone',
+    at: [2.1, 2.26, 0.82],
+    size: [0.22, 0.36, 0.22],
+    color: '#f2b01e',
+    turn: [0, 90, 0],
+  });
+  box(2.1, 2.72, 0.4, 0.16, 0.34, 0.3, '#d98a1f', [0, 0, -18]);
+  box(2.1, 2.0, 0.72, 0.36, 0.16, 0.08, '#7b5ea7');
+
+  return {
+    solids: solids.slice(0, 200),
+    focus: [0, 1.15, 0],
+    distance: 7.8,
+    sky: '#e8f3ec',
+    horizon: '#bcdcc9',
+    lighting: 'studio',
+    lamps: [{ at: [1.8, 2.9, 1.8], color: '#fff0c7', power: 1.1, reach: 7 }],
+  };
+}

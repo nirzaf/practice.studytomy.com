@@ -86,6 +86,14 @@ export const UNRECORDED_GAMES: ReadonlySet<GameId> = new Set<GameId>([
   'festival-grounds',
   'angle-architects',
   'library-data-desk',
+  'clue-lanterns',
+  'story-bridge',
+  'word-garden',
+  'sentence-forge',
+  'punctuation-post',
+  'noticeboard-studio',
+  'simile-studio',
+  'spelling-harbour',
 ]);
 
 /** The levels whose hints Tomy speaks from recordings, for one game. */
@@ -147,8 +155,14 @@ export async function tomyLines(): Promise<readonly string[]> {
       for (const hint of level.hints) lines.add(hint);
   }
   const catalogue = await learningRepository.load();
-  for (const { lesson, gradeLevel } of catalogue.allLessons())
-    // Year 3 practice hints join the unrecorded set until clips are made.
+  for (const {
+    lesson,
+    gradeLevel,
+    yearId,
+    subjectId,
+  } of catalogue.allLessons())
+    // Year 3 and Year 4 English practice hints join the unrecorded set
+    // until clips are made.
     if (
       gradeLevel !== 1 &&
       gradeLevel !== 2 &&
@@ -156,7 +170,8 @@ export async function tomyLines(): Promise<readonly string[]> {
       gradeLevel !== 11 &&
       !lesson.blocks.some(
         (block) => block.kind === 'game' && UNRECORDED_GAMES.has(block.gameId),
-      )
+      ) &&
+      !(yearId === 'year-4' && subjectId === 'english')
     )
       for (const block of lesson.blocks)
         if (block.kind === 'practice')

@@ -1,0 +1,430 @@
+import { useId } from 'react';
+import type { Model3D, Solid } from '@/lib/three-d/model';
+import { cratesFor, loadedText } from '@/lib/games/spelling-harbour';
+import {
+  Label,
+  ink,
+  list,
+  type ModelProps,
+  type SceneProps,
+} from '../scene-kit';
+
+const CRATE_COLOURS = ['#d9a05b', '#c98a4b', '#e3b06e', '#b87a3f'];
+
+/** Sam the seal harbour master, sailor hat and clipboard ready. */
+function Sam({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${scale})`}>
+      <path
+        d="M-16 52q-20 10 -30 2q12 -12 30 -10zM16 52q20 10 30 2q-12 -12 -30 -10z"
+        fill="#7d8fa3"
+        stroke={ink}
+        strokeWidth="2"
+      />
+      <ellipse
+        cx="0"
+        cy="30"
+        rx="21"
+        ry="28"
+        fill="#93a7bb"
+        stroke={ink}
+        strokeWidth="2"
+      />
+      <ellipse cx="0" cy="38" rx="12" ry="18" fill="#e8eef4" />
+      <ellipse
+        cx="0"
+        cy="0"
+        rx="20"
+        ry="18"
+        fill="#a9bccd"
+        stroke={ink}
+        strokeWidth="2"
+      />
+      <path
+        d="M-17 -13q17 -12 34 0l-3 7h-28z"
+        fill="#ffffff"
+        stroke={ink}
+        strokeWidth="2"
+      />
+      <rect x="-14" y="-8" width="28" height="5" fill="#2e5f8a" />
+      <circle cx="-8" cy="-1" r="2.6" fill={ink} />
+      <circle cx="8" cy="-1" r="2.6" fill={ink} />
+      <ellipse cx="0" cy="8" rx="9" ry="6.5" fill="#e8eef4" />
+      <ellipse cx="0" cy="5" rx="4" ry="3" fill={ink} />
+      <path
+        d="M0 8q0 4 -5 4M0 8q0 4 5 4"
+        fill="none"
+        stroke={ink}
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M-8 8l-14 -3M-8 11l-14 1M8 8l14 -3M8 11l14 1"
+        stroke={ink}
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      />
+      <g transform="translate(27 34) rotate(8)">
+        <rect
+          x="-11"
+          y="-15"
+          width="22"
+          height="30"
+          rx="3"
+          fill="#f7f0dc"
+          stroke={ink}
+          strokeWidth="2"
+        />
+        <rect x="-5" y="-18" width="10" height="6" rx="2" fill="#b8860b" />
+        <path d="M-7 -6h14M-7 0h14M-7 6h9" stroke="#7d8fa3" strokeWidth="2" />
+      </g>
+      <Label x={0} y={76} size={15}>
+        Sam
+      </Label>
+    </g>
+  );
+}
+
+function Lighthouse({ x, y }: { x: number; y: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path
+        d="M-15 70L-9 -34h18l6 70z"
+        fill="#ffffff"
+        stroke={ink}
+        strokeWidth="2"
+      />
+      <path d="M-12 8h24l2 18h-28zM-10 -22h20l1 14h-22z" fill="#c0392b" />
+      <rect
+        x="-9"
+        y="-48"
+        width="18"
+        height="14"
+        fill="#f7e8a0"
+        stroke={ink}
+        strokeWidth="2"
+      />
+      <path
+        d="M-13 -48L0 -60l13 12z"
+        fill="#c0392b"
+        stroke={ink}
+        strokeWidth="2"
+      />
+      <rect x="-4" y="42" width="8" height="16" rx="4" fill={ink} />
+    </g>
+  );
+}
+
+function Crate({
+  x,
+  y,
+  label,
+  word,
+  colour,
+}: {
+  x: number;
+  y: number;
+  label: string;
+  word: string;
+  colour: string;
+}) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <Label x={0} y={-34} size={13}>
+        {label}
+      </Label>
+      <rect
+        x="-44"
+        y="-26"
+        width="88"
+        height="52"
+        rx="5"
+        fill={colour}
+        stroke="#7b5233"
+        strokeWidth="3"
+      />
+      <path
+        d="M-44 -26l88 52M44 -26l-88 52"
+        stroke="#7b5233"
+        strokeWidth="1.6"
+        opacity="0.55"
+      />
+      <rect x="-40" y="-13" width="80" height="26" rx="4" fill="#fff8ec" />
+      <Label x={0} y={6} size={word.length > 9 ? 13 : 16}>
+        {word}
+      </Label>
+    </g>
+  );
+}
+
+export function Scene({ level, setup }: SceneProps) {
+  const id = useId();
+  const crates = cratesFor(level, setup);
+  const card =
+    level.mode === 'finale-cargo'
+      ? String(setup.card) === 'moonlight'
+        ? 'Moonlight load'
+        : String(setup.card) === 'sunrise'
+          ? 'Sunrise load'
+          : 'Choose an order card'
+      : level.mode === 'design-cargo'
+        ? 'Your pattern load'
+        : String(level.goal.sceneLabel ?? 'Word-crates');
+  const spacing = crates.length > 3 ? 90 : 100;
+  const startX = 210 - ((crates.length - 1) * spacing) / 2;
+  return (
+    <>
+      <defs>
+        <linearGradient id={id} x2="0" y2="1">
+          <stop stopColor="#bfe8f5" />
+          <stop offset="1" stopColor="#e8f6fb" />
+        </linearGradient>
+      </defs>
+      <rect width="480" height="260" fill={`url(#${id})`} />
+      <circle
+        cx="442"
+        cy="34"
+        r="20"
+        fill="#f2b01e"
+        stroke={ink}
+        strokeWidth="2"
+      />
+      <Lighthouse x={42} y={118} />
+      <rect y="188" width="480" height="72" fill="#2e8fb8" />
+      {list(5).map((i) => (
+        <path
+          key={i}
+          d={`M0 ${200 + i * 13}q30 -8 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0`}
+          fill="none"
+          stroke="#a8dcf0"
+          strokeWidth="2.5"
+        />
+      ))}
+      <Label x={214} y={34} size={17}>
+        {card}
+      </Label>
+      {/* Boat carrying the word-crates */}
+      <path
+        d="M78 176h272l-30 34H112z"
+        fill="#8a5a33"
+        stroke={ink}
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      <rect x="196" y="58" width="7" height="104" fill="#7b5233" />
+      <path
+        d="M203 62l52 44h-52z"
+        fill="#ffffff"
+        stroke={ink}
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      {crates.map((crate, i) => (
+        <Crate
+          key={i}
+          x={startX + i * spacing}
+          y={140}
+          label={crate.label}
+          word={crate.word}
+          colour={CRATE_COLOURS[i % CRATE_COLOURS.length]}
+        />
+      ))}
+      <rect x="356" y="196" width="124" height="14" fill="#7b5233" />
+      {list(3).map((i) => (
+        <rect
+          key={i}
+          x={366 + i * 48}
+          y="210"
+          width="10"
+          height="34"
+          fill="#5d3d24"
+        />
+      ))}
+      <Sam x={424} y={118} />
+      <Label x={196} y={246} size={15} fill="#ffffff">
+        Load the correctly spelled crates
+      </Label>
+    </>
+  );
+}
+
+export function Tools({ level, setup, readOnly, onSet }: SceneProps) {
+  const crates = cratesFor(level, setup);
+  return (
+    <>
+      <p>
+        <strong>Loaded on the boat:</strong>{' '}
+        {crates.map((crate) => crate.word).join(' · ')}
+      </p>
+      <p>{loadedText(level, setup)}</p>
+      <p>
+        {level.mode === 'finale-cargo'
+          ? 'Two complete orders can sail. Do not mix crates from both orders.'
+          : level.mode === 'design-cargo'
+            ? 'Choose one spelling pattern and load three words that all follow it.'
+            : 'Say each word slowly and check it against its spelling pattern.'}
+      </p>
+      {!readOnly && (
+        <button
+          type="button"
+          onClick={() => {
+            for (const [key, value] of Object.entries(level.start))
+              onSet(key, value);
+          }}
+        >
+          Unload the crates
+        </button>
+      )}
+    </>
+  );
+}
+
+export function Opening() {
+  const id = useId();
+  return (
+    <>
+      <defs>
+        <linearGradient id={id} x2="0" y2="1">
+          <stop stopColor="#bfe8f5" />
+          <stop offset="1" stopColor="#e8f6fb" />
+        </linearGradient>
+      </defs>
+      <rect width="480" height="180" fill={`url(#${id})`} />
+      <Lighthouse x={40} y={82} />
+      <rect y="132" width="480" height="48" fill="#2e8fb8" />
+      {list(3).map((i) => (
+        <path
+          key={i}
+          d={`M0 ${144 + i * 12}q30 -8 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0`}
+          fill="none"
+          stroke="#a8dcf0"
+          strokeWidth="2.5"
+        />
+      ))}
+      <path
+        d="M92 124h252l-28 30H120z"
+        fill="#8a5a33"
+        stroke={ink}
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      <rect x="206" y="24" width="7" height="86" fill="#7b5233" />
+      <path
+        d="M213 28l46 38h-46z"
+        fill="#ffffff"
+        stroke={ink}
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <Crate
+        x={140}
+        y={92}
+        label="hop + -ing"
+        word="hopping"
+        colour="#d9a05b"
+      />
+      <Crate x={238} y={92} label="their boat" word="their" colour="#c98a4b" />
+      <Crate x={330} y={92} label="box → many" word="boxes" colour="#e3b06e" />
+      <Sam x={428} y={62} scale={0.88} />
+      <Label x={196} y={172} size={16} fill="#ffffff">
+        Load the word-crates
+      </Label>
+    </>
+  );
+}
+
+export function model({ level, setup }: ModelProps): Model3D {
+  const solids: Solid[] = [];
+  const box = (
+    x: number,
+    y: number,
+    z: number,
+    w: number,
+    h: number,
+    d: number,
+    color: string,
+    turn?: Solid['turn'],
+  ) =>
+    solids.push({ shape: 'box', at: [x, y, z], size: [w, h, d], color, turn });
+  const ball = (x: number, y: number, z: number, s: number, color: string) =>
+    solids.push({ shape: 'sphere', at: [x, y, z], size: [s, s, s], color });
+
+  box(0, -0.14, 0, 5.9, 0.24, 3.7, '#2e8fb8');
+  // Lighthouse.
+  solids.push({
+    shape: 'cylinder',
+    at: [-2.35, 0.95, -0.9],
+    size: [0.62, 1.9, 0.62],
+    color: '#ffffff',
+    taper: 0.78,
+  });
+  solids.push({
+    shape: 'cylinder',
+    at: [-2.35, 1.15, -0.9],
+    size: [0.58, 0.34, 0.58],
+    color: '#c0392b',
+    taper: 0.92,
+  });
+  solids.push({
+    shape: 'cone',
+    at: [-2.35, 2.08, -0.9],
+    size: [0.55, 0.4, 0.55],
+    color: '#c0392b',
+  });
+  ball(-2.35, 1.82, -0.9, 0.34, '#f7e8a0');
+  // Boat hull, mast and sail.
+  box(-0.25, 0.28, 0.15, 3.1, 0.42, 1.05, '#8a5a33');
+  box(-0.25, 0.55, 0.15, 3.3, 0.14, 1.2, '#a67c44');
+  box(-0.25, 1.35, 0.05, 0.1, 1.7, 0.1, '#7b5233');
+  box(0.18, 1.55, 0.05, 0.78, 0.95, 0.05, '#ffffff', [0, 0, -12]);
+  // Word-crates; height follows the loaded word so the cargo visibly changes.
+  const crates = cratesFor(level, setup);
+  crates.forEach((crate, i) => {
+    const x = -1.25 + i * (crates.length > 3 ? 0.68 : 0.92);
+    const wordHash = [...crate.word].reduce(
+      (sum, ch) => sum + ch.charCodeAt(0),
+      crate.word.length * 7,
+    );
+    const height =
+      0.42 + Math.min(crate.word.length, 10) * 0.035 + (wordHash % 7) * 0.012;
+    box(x, 0.62 + height / 2, 0.42, 0.62, height, 0.62, CRATE_COLOURS[i % 4]);
+    box(x, 0.62 + height / 2, 0.75, 0.5, height * 0.55, 0.04, '#fff8ec');
+  });
+  // Dock and Sam.
+  box(2.15, 0.32, 0.75, 1.35, 0.14, 0.9, '#7b5233');
+  box(1.65, 0.1, 0.75, 0.12, 0.34, 0.8, '#5d3d24');
+  box(2.65, 0.1, 0.75, 0.12, 0.34, 0.8, '#5d3d24');
+  solids.push({
+    shape: 'capsule',
+    at: [2.15, 0.92, 0.75],
+    size: [0.55, 1.15, 0.55],
+    color: '#93a7bb',
+  });
+  ball(2.15, 1.72, 0.75, 0.56, '#a9bccd');
+  solids.push({
+    shape: 'cylinder',
+    at: [2.15, 2.02, 0.75],
+    size: [0.5, 0.16, 0.5],
+    color: '#ffffff',
+  });
+  box(2.52, 1.0, 0.45, 0.34, 0.46, 0.06, '#f7f0dc', [0, -18, 0]);
+  // Buoys bobbing in the harbour.
+  [-1.9, 0.9, 1.7].forEach((x, i) => {
+    solids.push({
+      shape: 'cone',
+      at: [x, 0.12, 1.35 - i * 0.18],
+      size: [0.3, 0.42, 0.3],
+      color: i % 2 ? '#f2b01e' : '#c0392b',
+    });
+  });
+
+  return {
+    solids: solids.slice(0, 260),
+    focus: [0, 0.85, 0],
+    distance: 7.5,
+    sky: '#bfe8f5',
+    horizon: '#2e8fb8',
+    lighting: 'day',
+    lamps: [{ at: [-2.35, 1.85, -0.4], color: '#ffe9a8', power: 1, reach: 5 }],
+  };
+}

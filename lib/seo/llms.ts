@@ -40,7 +40,7 @@ export function buildLlmsTxt(catalogue: LearningCatalogue): string {
 
   lines.push(
     '',
-    '## Science, Maths and English Games (Year 1, Year 2, Year 4, Year 5 and Sri Lanka Grades 6, 7, 8, 9, 10, 11, 12 and 13)',
+    '## Science, Maths and English Games (Year 1, Year 2, Year 3, Year 4, Year 5 and Sri Lanka Grades 6, 7, 8, 9, 10, 11, 12 and 13)',
     `- [Practice search](${SITE_ORIGIN}/): Search interactive questions, assessments and educational games. No sign-in required.`,
     `- [All games](${SITE_ORIGIN}/games): Every game, grouped by year and subject.`,
   );
@@ -94,7 +94,7 @@ export async function buildLlmsFullTxt(catalogue: LearningCatalogue) {
 
   lines.push(
     '',
-    '## Game pages (Year 1, Year 2, Year 4, Year 5 and Sri Lanka Grades 6, 7, 8, 9, 10, 11, 12 and 13)',
+    '## Game pages (Year 1, Year 2, Year 3, Year 4, Year 5 and Sri Lanka Grades 6, 7, 8, 9, 10, 11, 12 and 13)',
   );
   for (const page of gamePages(catalogue))
     lines.push(

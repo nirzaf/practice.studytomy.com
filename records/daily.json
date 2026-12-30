@@ -928,6 +928,358 @@
       ]
     },
     {
+      "lesson": "y4-inference",
+      "id": "y4inference-q1",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-inference",
+      "id": "y4inference-q2",
+      "answer": "c",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-inference",
+      "id": "y4inference-q3",
+      "answer": "a",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-inference",
+      "id": "y4inference-q6",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-story-structure",
+      "id": "y4story-structure-q1",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-story-structure",
+      "id": "y4story-structure-q2",
+      "answer": "c",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-story-structure",
+      "id": "y4story-structure-q3",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-story-structure",
+      "id": "y4story-structure-q6",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-vocabulary",
+      "id": "y4vocabulary-q1",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-vocabulary",
+      "id": "y4vocabulary-q2",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-vocabulary",
+      "id": "y4vocabulary-q3",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-vocabulary",
+      "id": "y4vocabulary-q6",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-grammar",
+      "id": "y4grammar-q1",
+      "answer": "c",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-grammar",
+      "id": "y4grammar-q2",
+      "answer": "c",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-grammar",
+      "id": "y4grammar-q3",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-grammar",
+      "id": "y4grammar-q6",
+      "answer": "a",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-punctuation",
+      "id": "y4punctuation-q1",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-punctuation",
+      "id": "y4punctuation-q2",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-punctuation",
+      "id": "y4punctuation-q3",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-punctuation",
+      "id": "y4punctuation-q6",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-purpose-audience",
+      "id": "y4purpose-audience-q1",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-purpose-audience",
+      "id": "y4purpose-audience-q2",
+      "answer": "c",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-purpose-audience",
+      "id": "y4purpose-audience-q3",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-purpose-audience",
+      "id": "y4purpose-audience-q6",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-writers-language",
+      "id": "y4writers-language-q1",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-writers-language",
+      "id": "y4writers-language-q2",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-writers-language",
+      "id": "y4writers-language-q3",
+      "answer": "a",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-writers-language",
+      "id": "y4writers-language-q6",
+      "answer": "a",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-spelling",
+      "id": "y4spelling-q1",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-spelling",
+      "id": "y4spelling-q2",
+      "answer": "c",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-spelling",
+      "id": "y4spelling-q3",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "y4-spelling",
+      "id": "y4spelling-q6",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
       "lesson": "y5-measuring-angles",
       "id": "read-the-matching-scale",
       "answer": "acute",
