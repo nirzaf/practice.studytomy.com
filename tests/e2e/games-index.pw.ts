@@ -250,7 +250,7 @@ test('learners can add Edexcel, Cambridge, or Sri Lankan National Syllabus to fi
   });
   await slButton.click();
   await expect(slButton).toHaveAttribute('aria-pressed', 'true');
-  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(87);
+  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(95);
   await expect(
     main.getByRole('link', { name: 'Play now: The Key Keepers' }),
   ).toHaveCount(0);
@@ -258,7 +258,7 @@ test('learners can add Edexcel, Cambridge, or Sri Lankan National Syllabus to fi
   // Saved syllabus persists across reloads and also filters the homepage.
   await page.reload();
   await expect(slButton).toHaveAttribute('aria-pressed', 'true');
-  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(87);
+  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(95);
 
   // Adding Cambridge alongside Sri Lankan National Syllabus widens the games shown.
   const cambridgeButton = syllabus.getByRole('button', { name: /Cambridge/ });
