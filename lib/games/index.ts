@@ -24,6 +24,14 @@ import { raincoatWorkshop } from './raincoat-workshop';
 import { hedgerowHomes } from './hedgerow-homes';
 import { sproutStation } from './sprout-station';
 import { seasonWheel } from './season-wheel';
+import { hundredsObservatory } from './hundreds-observatory';
+import { parcelPostOffice } from './parcel-post-office';
+import { honeycombWorks } from './honeycomb-works';
+import { expeditionSupplies } from './expedition-supplies';
+import { potionMeasures } from './potion-measures';
+import { festivalGrounds } from './festival-grounds';
+import { angleArchitects } from './angle-architects';
+import { libraryDataDesk } from './library-data-desk';
 import type { GameId } from './ids';
 import type { GameDefinition } from './types';
 import { beamKeeper } from './beam-keeper';
@@ -183,4 +191,12 @@ export const games: Readonly<Record<GameId, GameDefinition>> = {
   'hedgerow-homes': hedgerowHomes,
   'sprout-station': sproutStation,
   'season-wheel': seasonWheel,
+  'hundreds-observatory': hundredsObservatory,
+  'parcel-post-office': parcelPostOffice,
+  'honeycomb-works': honeycombWorks,
+  'expedition-supplies': expeditionSupplies,
+  'potion-measures': potionMeasures,
+  'festival-grounds': festivalGrounds,
+  'angle-architects': angleArchitects,
+  'library-data-desk': libraryDataDesk,
 };

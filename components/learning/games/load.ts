@@ -499,6 +499,50 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('@/lib/games/season-wheel').then((m) => m.seasonWheel),
       import('./scenes/season-wheel').then((m) => m.Scene),
     ),
+  'hundreds-observatory': () =>
+    with3D(
+      import('@/lib/games/hundreds-observatory').then(
+        (m) => m.hundredsObservatory,
+      ),
+      import('./scenes/hundreds-observatory'),
+    ),
+  'parcel-post-office': () =>
+    with3D(
+      import('@/lib/games/parcel-post-office').then((m) => m.parcelPostOffice),
+      import('./scenes/parcel-post-office'),
+    ),
+  'honeycomb-works': () =>
+    with3D(
+      import('@/lib/games/honeycomb-works').then((m) => m.honeycombWorks),
+      import('./scenes/honeycomb-works'),
+    ),
+  'expedition-supplies': () =>
+    with3D(
+      import('@/lib/games/expedition-supplies').then(
+        (m) => m.expeditionSupplies,
+      ),
+      import('./scenes/expedition-supplies'),
+    ),
+  'potion-measures': () =>
+    with3D(
+      import('@/lib/games/potion-measures').then((m) => m.potionMeasures),
+      import('./scenes/potion-measures'),
+    ),
+  'festival-grounds': () =>
+    with3D(
+      import('@/lib/games/festival-grounds').then((m) => m.festivalGrounds),
+      import('./scenes/festival-grounds'),
+    ),
+  'angle-architects': () =>
+    with3D(
+      import('@/lib/games/angle-architects').then((m) => m.angleArchitects),
+      import('./scenes/angle-architects'),
+    ),
+  'library-data-desk': () =>
+    with3D(
+      import('@/lib/games/library-data-desk').then((m) => m.libraryDataDesk),
+      import('./scenes/library-data-desk'),
+    ),
 };
 
 const loaded = new Map<GameId, Promise<LoadedGame>>();

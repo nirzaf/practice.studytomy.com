@@ -21,6 +21,7 @@ test('the games page lists every game by year and opens one with the keyboard', 
     'Year 1 Science',
     'Year 2 Maths',
     'Year 2 Science',
+    'Year 3 Maths',
     'Year 4 Maths',
     'Year 4 Science',
     'Year 5 Maths',
@@ -50,7 +51,7 @@ test('the games page lists every game by year and opens one with the keyboard', 
     await expect(
       main.getByRole('heading', { name: group, level: 2 }),
     ).toBeVisible();
-  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(90);
+  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(98);
   const play = main.getByRole('link', {
     name: 'Play now: Pip’s Moving Toy Parade',
   });
@@ -108,7 +109,7 @@ test('learners can add Edexcel, Cambridge, or Sri Lankan National Syllabus to fi
   const main = page.getByRole('main');
   const syllabus = main.getByRole('group', { name: 'Syllabus options' });
 
-  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(90);
+  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(98);
   await expect(
     syllabus.getByRole('button', { name: /All syllabuses/ }),
   ).toHaveAttribute('aria-pressed', 'true');
@@ -132,7 +133,7 @@ test('learners can add Edexcel, Cambridge, or Sri Lankan National Syllabus to fi
   const cambridgeButton = syllabus.getByRole('button', { name: /Cambridge/ });
   await cambridgeButton.click();
   await expect(cambridgeButton).toHaveAttribute('aria-pressed', 'true');
-  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(90);
+  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(98);
 
   await page.goto('/');
   await expect(

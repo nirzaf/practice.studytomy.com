@@ -96,6 +96,8 @@ function isBoardSlug(part: string): part is CurriculumBoard {
 
 function parseGradeSlug(part: string): GradeLevel | undefined {
   if (part === 'grade-1' || part === 'year-1' || part === 'stage-1') return 1;
+  if (part === 'grade-2' || part === 'year-2' || part === 'stage-2') return 2;
+  if (part === 'grade-3' || part === 'year-3' || part === 'stage-3') return 3;
   if (part === 'grade-4' || part === 'year-4' || part === 'stage-4') return 4;
   if (part === 'grade-5' || part === 'year-5' || part === 'stage-5') return 5;
   if (part === 'grade-6' || part === 'year-6' || part === 'stage-6') return 6;

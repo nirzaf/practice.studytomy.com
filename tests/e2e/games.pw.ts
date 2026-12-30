@@ -290,6 +290,30 @@ const lessons: readonly (readonly [GameId, string, number])[] = [
   ['hedgerow-homes', 'year-2/science/living-things/y2-habitats', 390],
   ['sprout-station', 'year-2/science/living-things/y2-seeds-and-growing', 768],
   ['season-wheel', 'year-2/science/seasons/y2-seasons-and-weather', 1024],
+  ['hundreds-observatory', 'year-3/maths/place-value/y3-place-value', 390],
+  [
+    'parcel-post-office',
+    'year-3/maths/addition-and-subtraction/y3-addition-subtraction',
+    320,
+  ],
+  [
+    'honeycomb-works',
+    'year-3/maths/multiplication-and-division/y3-multiplication-division',
+    768,
+  ],
+  [
+    'expedition-supplies',
+    'year-3/maths/four-operations/y3-four-operations',
+    1024,
+  ],
+  ['potion-measures', 'year-3/maths/fractions/y3-fractions', 390],
+  ['festival-grounds', 'year-3/maths/measure/y3-measure', 320],
+  [
+    'angle-architects',
+    'year-3/maths/shape-and-position/y3-shape-position',
+    768,
+  ],
+  ['library-data-desk', 'year-3/maths/statistics/y3-statistics', 1024],
 ];
 
 /** Opens a game's page. Each game lives at /games/<id>; the path is its lesson in the content. */

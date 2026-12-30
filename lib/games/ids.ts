@@ -90,5 +90,13 @@ export const GAME_IDS = [
   'hedgerow-homes',
   'sprout-station',
   'season-wheel',
+  'hundreds-observatory',
+  'parcel-post-office',
+  'honeycomb-works',
+  'expedition-supplies',
+  'potion-measures',
+  'festival-grounds',
+  'angle-architects',
+  'library-data-desk',
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];
