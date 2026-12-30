@@ -726,7 +726,7 @@ const BONUS: LevelDef = {
       label: 'Antonym of hopeless',
       start: 'sad',
       options: [
-        ['sad', 'sad', 'shade-of-meaning'],
+        ['sad', 'sad', 'not-opposite'],
         ['hopelessly', 'hopelessly', 'similar-looking'],
         ['helpful', 'helpful', 'similar-looking'],
         ['hopeful', 'hopeful'],
@@ -1074,6 +1074,8 @@ export const wordGarden: GameDefinition = {
       '“That does not fit the clue words,” says Hazel. “Read the whole sentence again and look for words that point to the meaning.”',
     'opposite-meaning':
       '“That is the opposite meaning,” says Hazel. “Check whether you need a synonym, an antonym, or the meaning itself.”',
+    'not-opposite':
+      '“That word is not the opposite,” says Hazel. “An antonym means the opposite, so ask what the opposite of without hope is.”',
     'similar-looking':
       '“That word only looks similar,” says Hazel. “Similar spelling does not mean similar meaning. Check the root.”',
     'shade-of-meaning':

@@ -402,11 +402,11 @@ Unscored design challenge. Skill: Add three-digit numbers. ID: `parcel-post-offi
 ## Feedback for each misconception
 
 - `forgot-carry`: You added each column but forgot to carry the overflow into the next column.
-- `regroup-choice`: The total is right, but check where a column overflowed and needed regrouping.
+- `regroup-choice`: The total is right. Now check the regrouping. Which columns made 10 or more? If none did, choose no regrouping.
 - `add-miscount`: That total is not right yet. Add column by column, ones first, carrying overflows.
 - `digit-swap`: The digits swapped places! The first digit is the hundreds and the last is the ones.
 - `swap-subtract`: You took the smaller digit from the bigger one in each column. Exchange instead, so you can subtract properly.
-- `exchange-choice`: The answer is right, but check which columns were too small and needed an exchange.
+- `exchange-choice`: The answer is right. Now check the exchange. Which top digits were too small to take away from? If none were, choose no exchange.
 - `subtract-miscount`: That answer is not right yet. Subtract column by column, ones first, exchanging when needed.
 - `missing-whole`: That is a number from the question, not the missing part. Take the known part away from the whole.
 - `inverse-check`: The amount is right, but how do you check it? Add it back to the known part to remake the whole.

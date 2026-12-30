@@ -387,7 +387,8 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   }
 
   if (mode === 'seeds') {
-    const grew = tested && setup.start === 'water';
+    const planted = String(setup.part);
+    const grew = tested && setup.start === 'water' && planted === 'seed';
     return (
       <>
         <Garden />
@@ -433,7 +434,17 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           fill="#fb985b"
           stroke="#7c4027"
         />
-        <ellipse cx="345" cy="170" rx="8" ry="5" fill="#5b3827" />
+        {planted === 'seed' ? (
+          <ellipse cx="345" cy="170" rx="8" ry="5" fill="#5b3827" />
+        ) : (
+          <path
+            data-part={planted}
+            d="M331 176q14 -22 28 0q-14 8 -28 0z"
+            fill={planted === 'skin' ? '#c1121f' : '#fff4d6'}
+            stroke="#5b3827"
+            strokeWidth="2"
+          />
+        )}
         {grew && (
           <>
             <path
@@ -450,7 +461,13 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           </>
         )}
         <Label x={345} y={67} size={13}>
-          {grew ? 'Growing!' : 'Seed in the pot'}
+          {grew
+            ? 'Growing!'
+            : planted === 'seed'
+              ? 'Seed in the pot'
+              : tested
+                ? 'Nothing grows'
+                : `${planted === 'skin' ? 'Skin' : 'Juicy part'} in the pot`}
         </Label>
       </>
     );

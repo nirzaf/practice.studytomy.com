@@ -93,7 +93,7 @@ Challenge (stage 4). Skill: Spot parallel, perpendicular and symmetry. ID: `angl
 
 **Mira says:** Mira leans a ladder against the tower. “The two rails never meet, and each rung meets a rail at a right angle.”
 
-**Player instruction:** Set the rails, the rungs and the gap. How many right angles does one rung make with the two rails?
+**Player instruction:** Set the rails, the rungs and the gap. Look just above one rung: how many right angles does it make with the two rails?
 
 - **The two ladder rails are…:** Parallel (always the same distance apart) / Perpendicular (meet at a right angle) / Crossing, but not at a right angle
 - **A rung meets a rail…:** Parallel (always the same distance apart) / Perpendicular (meet at a right angle) / Crossing, but not at a right angle

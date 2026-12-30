@@ -387,12 +387,12 @@ Unscored design challenge. Skill: Time first contact. ID: `noon-gate-design`.
 - `change`: Fifty is the final reading. Subtract the starting reading first.
 - `increase`: Increase the travel with a longer strip or a higher metal number.
 - `reduce`: Reduce the travel with a shorter strip or a lower metal number.
+- `metal`: No allowed disc leaves that gap in a ring of this metal. Try a different metal.
 - `lowIndex`: Use an index at or above the stated minimum.
 - `highIndex`: The lift only accepts indices 1 to 3.
 - `exact`: The diameters match exactly. Leave room for the requested gap.
 - `sides`: That leaves 0.1 mm across both sides combined.
 - `cold`: The disc just matches the cooled hole. Make it a tenth smaller.
-- `matching`: A matching diameter leaves no gap.
 - `blocked`: The disc is too wide. Choose a smaller diameter.
 - `large`: The disc leaves too much room. Choose a larger diameter.
 - `tight`: Leave more clearance across the full diameter.

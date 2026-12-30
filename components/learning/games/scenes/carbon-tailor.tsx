@@ -886,9 +886,11 @@ export function Scene(p: SceneProps) {
       {split && (
         <g className="tailor-heading">
           <Label x={240} y={57} size={16} fill={indigo}>
-            {wasTested(p.outcome)
+            {p.outcome === 'solved'
               ? 'Both nearer ends aligned'
-              : 'Hang the two drawings'}
+              : wasTested(p.outcome)
+                ? 'Check both drawings'
+                : 'Hang the two drawings'}
           </Label>
           <Label x={240} y={225} size={15}>
             {p.outcome === 'solved'

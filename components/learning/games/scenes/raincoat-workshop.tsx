@@ -92,11 +92,11 @@ function Duck({
 function Shower({
   x,
   tested,
-  through,
+  result,
 }: {
   x: number;
   tested: boolean;
-  through: boolean;
+  result: string;
 }) {
   return (
     <g>
@@ -125,7 +125,7 @@ function Shower({
       ))}
       {tested && (
         <Label x={x} y={248} size={16}>
-          {through ? 'Water soaks through!' : 'Water runs off — dry!'}
+          {result}
         </Label>
       )}
     </g>
@@ -483,6 +483,28 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
   const chosen = Number(setup.size ?? setup.qty);
   const fit = chosen / Number(level.solution.size ?? level.solution.qty);
   const bends = mainMaterial !== 'wood' && mainMaterial !== 'metal';
+
+  // What the shower shows: the first thing that would go wrong in real rain.
+  const weak = level.goal.part2Job === 'strong' && setup.part2 !== 'wood';
+  const chilly = level.goal.part2Job === 'warm' && setup.part2 !== 'wool';
+  const flops = tested && weak;
+  const stiff = job === 'coat' && mainMaterial === 'glass';
+  const soaked = tested && (through || weak || fit < 1);
+  const result = through
+    ? 'Water soaks through!'
+    : stiff
+      ? 'Dry, but too stiff!'
+      : weak
+        ? job === 'shelter'
+          ? 'The supports bend!'
+          : 'The handle bends!'
+        : fit < 1
+          ? 'Too small: rain gets in!'
+          : chilly
+            ? 'Dry, but chilly!'
+            : fit > 1
+              ? 'Dry, but too big!'
+              : 'Water runs off — dry!';
   return (
     <>
       {bg}
@@ -585,53 +607,62 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
         </g>
       ) : job === 'shelter' ? (
         <g>
-          <Shower x={144} tested={tested} through={through} />
-          {list(Number(setup.qty)).map((i) => (
-            <rect
-              key={i}
-              x={60 + i * 57}
-              y="92"
-              width="54"
-              height="16"
-              rx="6"
-              fill={colour(mainMaterial)}
-              stroke={ink}
-              strokeWidth="3"
-            />
-          ))}
-          <rect
-            x="66"
-            y="108"
-            width="14"
-            height="86"
-            fill={colour(setup.part2)}
-            stroke={ink}
-            strokeWidth="3"
-          />
-          <rect
-            x="208"
-            y="108"
-            width="14"
-            height="86"
-            fill={colour(setup.part2)}
-            stroke={ink}
-            strokeWidth="3"
-          />
+          <Shower x={144} tested={tested} result={result} />
+          {[66, 208].map((left, side) =>
+            flops ? (
+              <g key={left} data-part="bent" fill="none">
+                {[ink, colour(setup.part2)].map((stroke, layer) => (
+                  <path
+                    key={stroke}
+                    d={`M${left + 7} ${side ? 118 : 106}q${side ? 26 : -26} ${side ? 38 : 44} 0 ${side ? 74 : 86}`}
+                    stroke={stroke}
+                    strokeWidth={layer ? 11 : 17}
+                  />
+                ))}
+              </g>
+            ) : (
+              <rect
+                key={left}
+                x={left}
+                y="108"
+                width="14"
+                height="86"
+                fill={colour(setup.part2)}
+                stroke={ink}
+                strokeWidth="3"
+              />
+            ),
+          )}
+          <g transform={flops ? 'rotate(4.5 73 100)' : undefined}>
+            {list(Number(setup.qty)).map((i) => (
+              <rect
+                key={i}
+                x={60 + i * 57}
+                y="92"
+                width="54"
+                height="16"
+                rx="6"
+                fill={colour(mainMaterial)}
+                stroke={ink}
+                strokeWidth="3"
+              />
+            ))}
+          </g>
           {/* Small enough to stand under the roof. */}
           <g transform="translate(136 146) scale(0.75)">
-            <Duck x={0} y={0} soggy={tested && through} />
+            <Duck x={0} y={0} soggy={soaked} />
           </g>
           <Label x={144} y={222} size={15}>
-            {`${setup.qty} panels, ${materialLabel(setup.part2)} supports`}
+            {`${setup.qty} panels, ${mid(materialLabel(setup.part2))} supports`}
           </Label>
         </g>
       ) : job === 'umbrella' ? (
         <g>
-          <Shower x={170} tested={tested} through={through} />
+          <Shower x={170} tested={tested} result={result} />
           <g transform="translate(17 8.6) scale(0.9)">
             <g
               data-part="cover"
-              transform={`translate(170 0) scale(${fit} 1) translate(-170 0)`}
+              transform={`${flops ? 'rotate(9 170 88) ' : ''}translate(170 0) scale(${fit} 1) translate(-170 0)`}
             >
               <path
                 d="M60 128 Q170 48 280 128 Q225 104 170 128 Q115 104 60 128Z"
@@ -642,12 +673,17 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
                 opacity={tested && through ? 0.65 : 1}
               />
             </g>
-            <path
-              d="M170 88 V196"
-              stroke={colour(setup.part2)}
-              strokeWidth="10"
-            />
-            <Duck x={170} y={140} soggy={tested && through} />
+            <g data-part={flops ? 'bent' : undefined} fill="none">
+              {[ink, colour(setup.part2)].map((stroke, layer) => (
+                <path
+                  key={stroke}
+                  d={flops ? 'M170 88 Q122 124 108 200' : 'M170 88 V196'}
+                  stroke={stroke}
+                  strokeWidth={layer ? 9 : 14}
+                />
+              ))}
+            </g>
+            <Duck x={170} y={140} soggy={soaked} />
           </g>
           <Label x={170} y={224} size={15}>
             {`${materialLabel(mainMaterial)} cover, ${chosen} cm across`}
@@ -660,7 +696,7 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
           ) : job === 'towel' ? (
             <BathTime x={170} tested={tested} dries={through} />
           ) : (
-            <Shower x={170} tested={tested} through={through} />
+            <Shower x={170} tested={tested} result={result} />
           )}
           <Duck
             x={170}
@@ -668,7 +704,7 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
             coat={String(mainMaterial)}
             length={fit}
             lining={level.mode === 'improve' ? String(setup.part2) : undefined}
-            soggy={tested && through && job !== 'jumper' && job !== 'towel'}
+            soggy={soaked && job !== 'jumper' && job !== 'towel'}
           />
           <Label x={170} y={222} size={15}>
             {level.mode === 'improve'

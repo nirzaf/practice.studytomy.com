@@ -784,7 +784,11 @@ function Dial({
                 {/* Both pins on one stop share a single label. */}
                 {(!same || key === 'later') && (
                   <Tab
-                    x={Math.min(same ? 206 : 234, Math.max(50, x))}
+                    x={Math.min(
+                      // The solved banner takes the middle of the bottom edge.
+                      solved && y > cy + 60 && x < 200 ? 118 : same ? 206 : 234,
+                      Math.max(50, x),
+                    )}
                     y={Math.min(244, y < cy ? y - 34 : y + 31)}
                     text={same ? `Both ${pin}` : `${label} ${pin}`}
                     fill={key === 'earlier' ? '#0b3d38' : '#4a3205'}

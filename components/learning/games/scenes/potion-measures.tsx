@@ -286,12 +286,29 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
             />
             <Label
               x={x0 + i * step}
-              y={188}
-              size={15}
+              y={i % 10 === 0 ? 188 : 181}
+              size={14}
               fill={i === 5 ? BERRY : ink}
             >
-              {i === 0 ? '0' : i === 10 ? '1' : `${i}/10`}
+              {i === 10 ? '1' : String(i)}
             </Label>
+            {i % 10 !== 0 && (
+              <>
+                <path
+                  d={`M${x0 + i * step - 9} 186h18`}
+                  stroke={i === 5 ? BERRY : ink}
+                  strokeWidth="2"
+                />
+                <Label
+                  x={x0 + i * step}
+                  y={200}
+                  size={14}
+                  fill={i === 5 ? BERRY : ink}
+                >
+                  10
+                </Label>
+              </>
+            )}
           </g>
         ))}
         <Label x={x0 + 5 * step} y={108} size={16} fill={BERRY}>

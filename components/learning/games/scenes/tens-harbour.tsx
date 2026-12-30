@@ -193,7 +193,11 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
         </g>
         <Seal x={70} y={222} />
         <Label x={300} y={238} size={16} fill="#fff">
-          {tested ? 'Check the buoy and flag' : 'Jetty line 0 to 100'}
+          {outcome === 'solved'
+            ? `${pos} is nearest to ${near}`
+            : tested
+              ? 'Check the buoy and flag'
+              : 'Jetty line 0 to 100'}
         </Label>
       </>
     );

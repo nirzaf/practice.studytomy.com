@@ -692,8 +692,9 @@ function PinScene({
         />
       </g>
       <Tab
-        x={clamp(px(h), 196, 284)}
-        y={py(k) + (k >= 3 || k === -1 ? 26 : -24)}
+        // Beside the turn, on the wider side, where the curve has moved away.
+        x={px(h) + (h >= 0 ? -76 : 76)}
+        y={py(k) + (k === 0 ? -12 : k === -1 ? 4 : 0)}
         text={`turn (${num(h)}, ${num(k)}) ${down ? 'Down' : 'Up'}`}
         fill="#1c2f4d"
         size={10.5}

@@ -96,10 +96,20 @@ function evaluate(level: Level, s: Setup): Verdict {
     if (s.n > g.maxIndex) return no('highIndex');
     const { clearance } = inlay(level, s);
     if (clearance === Number(g.target) * million) return yes;
+    // Never send the learner to change the disc when no allowed disc can work.
+    const discs = Array.from({ length: 15 }, (_, i) => i + 1).filter(
+      (n) => n >= Number(g.minIndex ?? 1) && n <= Number(g.maxIndex ?? 15),
+    );
+    if (
+      !discs.some(
+        (n) =>
+          inlay(level, { ...s, n }).clearance === Number(g.target) * million,
+      )
+    )
+      return no('metal');
     if (level.stage === 3 && clearance === 0) return no('exact');
     if (g.T === 30 && s.metal === 'Ash' && s.n === 2) return no('sides');
     if (g.T === -40 && clearance === 0) return no('cold');
-    if (g.T === 20 && clearance === 0) return no('matching');
     return no(
       clearance < 0
         ? 'blocked'
@@ -547,12 +557,13 @@ export const noonGate: GameDefinition = {
     increase:
       'Increase the travel with a longer strip or a higher metal number.',
     reduce: 'Reduce the travel with a shorter strip or a lower metal number.',
+    metal:
+      'No allowed disc leaves that gap in a ring of this metal. Try a different metal.',
     lowIndex: 'Use an index at or above the stated minimum.',
     highIndex: 'The lift only accepts indices 1 to 3.',
     exact: 'The diameters match exactly. Leave room for the requested gap.',
     sides: 'That leaves 0.1 mm across both sides combined.',
     cold: 'The disc just matches the cooled hole. Make it a tenth smaller.',
-    matching: 'A matching diameter leaves no gap.',
     blocked: 'The disc is too wide. Choose a smaller diameter.',
     large: 'The disc leaves too much room. Choose a larger diameter.',
     tight: 'Leave more clearance across the full diameter.',

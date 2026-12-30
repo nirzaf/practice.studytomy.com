@@ -115,11 +115,11 @@ Challenge (stage 4). Skill: Combine signed multiples. ID: `sideways-city-l4`.
 **Player instruction:** Keep the bell at (2, 2) after one period.
 
 - **Roller U (1, 1):** -3 to 3 in steps of 1
-- **Roller V (1, -1):** -3 to 3 in steps of 1
+- **Roller V (1, −1):** -3 to 3 in steps of 1
 
-**Starting setup:** Roller U (1, 1): 3; Roller V (1, -1): -1
+**Starting setup:** Roller U (1, 1): 3; Roller V (1, −1): -1
 
-**A correct setup:** Roller U (1, 1): 1; Roller V (1, -1): 2
+**A correct setup:** Roller U (1, 1): 1; Roller V (1, −1): 2
 
 **When it works:** Three east. One south. The square moved out from under us again.
 
@@ -140,13 +140,13 @@ Problem-solving mission (stage 5). Skill: Separate path from displacement. ID: `
 **Player instruction:** Reach the goal in two legs. Choose a permitted first stop and mark it.
 
 - **Roller U (2, 1):** -3 to 3 in steps of 1
-- **Roller V (1, -1):** -3 to 3 in steps of 1
+- **Roller V (1, −1):** -3 to 3 in steps of 1
 - **Street order:** U first / V first
-- **First stop:** A (2, 1) / B (2, -2) · closed / C (1, -1) / D (4, 2)
+- **First stop:** A (2, 1) / B (2, −2) · closed / C (1, −1) / D (4, 2)
 
-**Starting setup:** Roller U (2, 1): 1; Roller V (1, -1): 2; Street order: V first; First stop: B (2, -2) · closed
+**Starting setup:** Roller U (2, 1): 1; Roller V (1, −1): 2; Street order: V first; First stop: B (2, −2) · closed
 
-**A correct setup:** Roller U (2, 1): 1; Roller V (1, -1): 2; Street order: U first; First stop: A (2, 1)
+**A correct setup:** Roller U (2, 1): 1; Roller V (1, −1): 2; Street order: U first; First stop: A (2, 1)
 
 **When it works:** One swap kept the destination and changed the visit.
 
@@ -193,11 +193,11 @@ Advanced mission (stage 6). Skill: Combine signed multiples. ID: `sideways-city-
 **Player instruction:** Reach (4, 2) after two drifts and one combined correction.
 
 - **Roller U (2, 1):** -3 to 3 in steps of 1
-- **Roller V (-1, 2):** -3 to 3 in steps of 1
+- **Roller V (−1, 2):** -3 to 3 in steps of 1
 
-**Starting setup:** Roller U (2, 1): 2; Roller V (-1, 2): 1
+**Starting setup:** Roller U (2, 1): 2; Roller V (−1, 2): 1
 
-**A correct setup:** Roller U (2, 1): 2; Roller V (-1, 2): -1
+**A correct setup:** Roller U (2, 1): 2; Roller V (−1, 2): -1
 
 **When it works:** Our rollers travelled due east together.
 
@@ -218,13 +218,13 @@ Final challenge (stage 7). Skill: Separate path from displacement. ID: `sideways
 **Player instruction:** Reach the square. Choose the street order and mark the place where the first leg ends.
 
 - **Roller U (2, 1):** -3 to 3 in steps of 1
-- **Roller V (-1, 2):** -3 to 3 in steps of 1
+- **Roller V (−1, 2):** -3 to 3 in steps of 1
 - **Street order:** U first / V first
-- **First stop:** A (4, 2) / B (-2, 4) / C (2, 1) / D (-1, 2)
+- **First stop:** A (4, 2) / B (−2, 4) / C (2, 1) / D (−1, 2)
 
-**Starting setup:** Roller U (2, 1): 2; Roller V (-1, 2): 2; Street order: U first; First stop: B (-2, 4)
+**Starting setup:** Roller U (2, 1): 2; Roller V (−1, 2): 2; Street order: U first; First stop: B (−2, 4)
 
-**A correct setup:** Roller U (2, 1): 2; Roller V (-1, 2): 2; Street order: U first; First stop: A (4, 2)
+**A correct setup:** Roller U (2, 1): 2; Roller V (−1, 2): 2; Street order: U first; First stop: A (4, 2)
 
 **When it works:** The market has its emblem.
 
@@ -275,11 +275,11 @@ Challenge (stage 4). Skill: Combine signed multiples. ID: `sideways-city-r2`.
 **Player instruction:** Start at O. D = (2, 3), U = (1, 2), V = (−2, 1). Reach (−2, 0) after one drift.
 
 - **Roller U (1, 2):** -3 to 3 in steps of 1
-- **Roller V (-2, 1):** -3 to 3 in steps of 1
+- **Roller V (−2, 1):** -3 to 3 in steps of 1
 
-**Starting setup:** Roller U (1, 2): -1; Roller V (-2, 1): 1
+**Starting setup:** Roller U (1, 2): -1; Roller V (−2, 1): 1
 
-**A correct setup:** Roller U (1, 2): -2; Roller V (-2, 1): 1
+**A correct setup:** Roller U (1, 2): -2; Roller V (−2, 1): 1
 
 **When it works:** Exactly west.
 
@@ -302,11 +302,11 @@ Challenge (stage 4). Skill: Separate path from displacement. ID: `sideways-city-
 - **Roller U (1, 2):** -3 to 3 in steps of 1
 - **Roller V (2, 0):** -3 to 3 in steps of 1
 - **Street order:** U first / V first
-- **First stop:** A (1, 2) · closed / B (-3, -2) / C (-2, -2) / D (0, 0)
+- **First stop:** A (1, 2) · closed / B (−3, −2) / C (−2, −2) / D (0, 0)
 
 **Starting setup:** Roller U (1, 2): 2; Roller V (2, 0): -1; Street order: U first; First stop: A (1, 2) · closed
 
-**A correct setup:** Roller U (1, 2): 2; Roller V (2, 0): -1; Street order: V first; First stop: B (-3, -2)
+**A correct setup:** Roller U (1, 2): 2; Roller V (2, 0): -1; Street order: V first; First stop: B (−3, −2)
 
 **When it works:** The open corner worked.
 
@@ -330,14 +330,14 @@ Bonus mission (stage 8). Skill: Separate path from displacement. ID: `sideways-c
 
 **Player instruction:** Start at O and reach (0, 3). U = (1, −1), V = (2, 1). Choose A (−2, 2), B (2, 1), C (1, −1) or D (−2, −1).
 
-- **Roller U (1, -1):** -3 to 3 in steps of 1
+- **Roller U (1, −1):** -3 to 3 in steps of 1
 - **Roller V (2, 1):** -3 to 3 in steps of 1
 - **Street order:** U first / V first
-- **First stop:** A (-2, 2) / B (2, 1) / C (1, -1) / D (-2, -1)
+- **First stop:** A (−2, 2) / B (2, 1) / C (1, −1) / D (−2, −1)
 
-**Starting setup:** Roller U (1, -1): 2; Roller V (2, 1): 1; Street order: U first; First stop: C (1, -1)
+**Starting setup:** Roller U (1, −1): 2; Roller V (2, 1): 1; Street order: U first; First stop: C (1, −1)
 
-**A correct setup:** Roller U (1, -1): -2; Roller V (2, 1): 1; Street order: U first; First stop: A (-2, 2)
+**A correct setup:** Roller U (1, −1): -2; Roller V (2, 1): 1; Street order: U first; First stop: A (−2, 2)
 
 **When it works:** We’re home.
 
@@ -368,15 +368,15 @@ Unscored design challenge. Skill: Separate path from displacement. ID: `sideways
 **Player instruction:** Choose a non-zero setting for each wheel. Place a pin at each first stop, once with U first and once with V first.
 
 - **Roller U (2, 1):** -2 to 2 in steps of 1
-- **Roller V (-1, 2):** -2 to 2 in steps of 1
+- **Roller V (−1, 2):** -2 to 2 in steps of 1
 - **U first · x:** -6 to 6 in steps of 1
 - **U first · y:** -6 to 6 in steps of 1
 - **V first · x:** -6 to 6 in steps of 1
 - **V first · y:** -6 to 6 in steps of 1
 
-**Starting setup:** Roller U (2, 1): 0; Roller V (-1, 2): 0; U first · x: 0; U first · y: 0; V first · x: 0; V first · y: 0
+**Starting setup:** Roller U (2, 1): 0; Roller V (−1, 2): 0; U first · x: 0; U first · y: 0; V first · x: 0; V first · y: 0
 
-**A correct setup:** Roller U (2, 1): 1; Roller V (-1, 2): -1; U first · x: 2; U first · y: 1; V first · x: 1; V first · y: -2
+**A correct setup:** Roller U (2, 1): 1; Roller V (−1, 2): -1; U first · x: 2; U first · y: 1; V first · x: 1; V first · y: -2
 
 **When it works:** Two routes frame one plaza. The diagonal shows the shared displacement.
 

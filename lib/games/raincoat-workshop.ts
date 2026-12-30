@@ -556,6 +556,8 @@ export const raincoatWorkshop: GameDefinition = {
       'Thick cotton still soaks water up, just like a thick towel. Thick does not mean waterproof.',
     'soaks-in':
       'That material is absorbent, so rain would soak through it. This job needs a waterproof material.',
+    'too-stiff':
+      'Glass keeps rain out, but it is hard and cannot bend. A coat must bend around Waddles, so choose a waterproof material that bends.',
     'blocks-light':
       'That material blocks the light, so the workshop would stay gloomy. A window needs a transparent material.',
     'will-not-soak':
@@ -691,6 +693,7 @@ export const raincoatWorkshop: GameDefinition = {
     if (level.mode === 'improve') {
       if (setup.part1 !== solution.part1) {
         if (setup.part1 === 'thick-cotton') return no('thick-soaks');
+        if (setup.part1 === 'glass') return no('too-stiff');
         return no('soaks-in');
       }
       if (setup.part2 !== solution.part2)

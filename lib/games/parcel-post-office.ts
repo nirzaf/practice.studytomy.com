@@ -394,7 +394,7 @@ export const parcelPostOffice: GameDefinition = {
     'forgot-carry':
       'You added each column but forgot to carry the overflow into the next column.',
     'regroup-choice':
-      'The total is right, but check where a column overflowed and needed regrouping.',
+      'The total is right. Now check the regrouping. Which columns made 10 or more? If none did, choose no regrouping.',
     'add-miscount':
       'That total is not right yet. Add column by column, ones first, carrying overflows.',
     'digit-swap':
@@ -402,7 +402,7 @@ export const parcelPostOffice: GameDefinition = {
     'swap-subtract':
       'You took the smaller digit from the bigger one in each column. Exchange instead, so you can subtract properly.',
     'exchange-choice':
-      'The answer is right, but check which columns were too small and needed an exchange.',
+      'The answer is right. Now check the exchange. Which top digits were too small to take away from? If none were, choose no exchange.',
     'subtract-miscount':
       'That answer is not right yet. Subtract column by column, ones first, exchanging when needed.',
     'missing-whole':

@@ -113,8 +113,15 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   );
 
   if (level.mode === 'germinate') {
+    // Seeds need water, warmth and air: a sealed tray stays asleep.
+    const airless = setup.third === 'sealed' || setup.third === 'wrapped';
+    const scorched = setup.third === 'hot-sill';
     const germinated =
-      tested && setup.water === 'damp' && setup.warmth === 'warm';
+      tested &&
+      setup.water === 'damp' &&
+      setup.warmth === 'warm' &&
+      !airless &&
+      !scorched;
     const dark = setup.third === 'dark-cupboard';
     return (
       <>
@@ -158,6 +165,16 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           list(6).map((i) => (
             <circle key={i} cx={150 + i * 36} cy="162" r="5" fill="#2f86bd" />
           ))}
+        {airless && (
+          <path
+            data-part="cover"
+            d="M112 152v-20q0 -8 8 -8h240q8 0 8 8v20"
+            fill="#e8f4fb"
+            fillOpacity="0.45"
+            stroke="#5b7f96"
+            strokeWidth="3"
+          />
+        )}
         <Label x={240} y={24} size={16}>
           {String(level.goal.seed)}
         </Label>
@@ -169,8 +186,14 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           text={`${WATER[String(setup.water)] ?? ''} · ${WARMTH[String(setup.warmth)] ?? ''}`}
         />
         {tested && (
-          <Label x={240} y={112} size={16} fill={dark ? '#fff' : ink}>
-            {germinated ? 'Root first — germinated!' : 'Still asleep…'}
+          <Label x={240} y={102} size={16} fill={dark ? '#fff' : ink}>
+            {germinated
+              ? 'Root first — germinated!'
+              : airless
+                ? 'No air — still asleep…'
+                : scorched
+                  ? 'Too hot — still asleep…'
+                  : 'Still asleep…'}
           </Label>
         )}
       </>

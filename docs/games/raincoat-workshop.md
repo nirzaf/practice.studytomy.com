@@ -357,6 +357,7 @@ Bonus mission (stage 8). Skill: Choose a material for a job. ID: `rw-bonus`.
 
 - `thick-soaks`: Thick cotton still soaks water up, just like a thick towel. Thick does not mean waterproof.
 - `soaks-in`: That material is absorbent, so rain would soak through it. This job needs a waterproof material.
+- `too-stiff`: Glass keeps rain out, but it is hard and cannot bend. A coat must bend around Waddles, so choose a waterproof material that bends.
 - `blocks-light`: That material blocks the light, so the workshop would stay gloomy. A window needs a transparent material.
 - `will-not-soak`: That material cannot soak water up, so it cannot dry anything. A towel needs to be absorbent.
 - `not-warm`: That will not trap warm air, so Waddles will shiver. Wool is the warm material here.

@@ -115,7 +115,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         <Home />
         <circle cx="434" cy="38" r="22" fill="#ffc933" />
         <Hana x={150} y={104} active={active} />
-        {tested && active && (
+        {tested && active && minutes > 0 && (
           <g transform="translate(290 44)">
             <path
               d="M0 18C-34-8-12-38 0-20 12-38 34-8 0 18z"

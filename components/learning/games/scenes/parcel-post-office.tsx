@@ -329,7 +329,13 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         />
         <Mole x={428} y={206} />
         <Label x={120} y={238} size={15}>
-          {tested ? 'Check: add back' : 'Whole − known = ?'}
+          {!tested
+            ? 'Whole − known = ?'
+            : setup.method === 'add-back'
+              ? 'Check: add back'
+              : setup.method === 'double'
+                ? 'Check: double it'
+                : 'Check: subtract again'}
         </Label>
       </>
     );

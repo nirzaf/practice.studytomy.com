@@ -975,7 +975,7 @@ export function Scene(props: SceneProps) {
             <circle
               key={i}
               cx={30 + i * 38}
-              cy={i % 2 ? 150 : 254}
+              cy={i % 2 && (i < 3 || i > 8) ? 150 : 254}
               r="2.4"
               fill="#ffcc79"
               className="ng-mote"

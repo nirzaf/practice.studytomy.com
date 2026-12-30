@@ -86,7 +86,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         />
         <Robin x={240} y={196} />
         <Label x={400} y={238} size={16}>
-          {tested ? `Total ${setup.total}` : 'Set the total'}
+          {tested ? `Your total: ${setup.total}` : 'Set the total'}
         </Label>
       </>
     );
@@ -153,7 +153,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
       </defs>
       <Robin x={438} y={196} />
       <Label x={220} y={242} size={16}>
-        {tested ? `Total ${setup.total} trees` : 'Count in equal rows'}
+        {tested ? `Your total: ${setup.total} trees` : 'Count in equal rows'}
       </Label>
     </>
   );

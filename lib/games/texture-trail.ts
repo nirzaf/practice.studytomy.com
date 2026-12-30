@@ -526,7 +526,7 @@ export const textureTrail: GameDefinition = {
       const keys = ['a', 'b', 'c'];
       for (let i = 0; i < keys.length; i++) {
         if (setup[keys[i]] !== level.solution[keys[i]]) {
-          if (level.solution[keys[i]] === 'shiny' && objects[i] === 'bead')
+          if (setup[keys[i]] === 'dull' && objects[i] === 'bead')
             return no('shiny-not-metal');
           if (
             (objects[i] === 'stone' || objects[i] === 'bark') &&

@@ -56,6 +56,12 @@ for (const id of GAME_IDS)
     for (const level of levels) {
       const setups: Setup[] = [level.start, level.solution];
       for (const control of game.controls(level, level.solution)) {
+        const labels =
+          control.kind === 'choice'
+            ? [control.label, ...control.options.map((option) => option.label)]
+            : [control.label];
+        for (const label of labels)
+          expect(label).not.toMatch(/(^|[\s(,=·:])-\d|\^|_\d/);
         const values =
           control.kind === 'choice'
             ? control.options.map((option) => option.value)

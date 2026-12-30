@@ -607,7 +607,7 @@ export const sidewaysCity: GameDefinition = {
             k,
             k +
               ' ' +
-              address(cardAt(g, k)) +
+              minus(address(cardAt(g, k))) +
               (g.closed === k ? ' · closed' : ''),
           ]),
         ),

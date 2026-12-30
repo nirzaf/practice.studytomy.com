@@ -16,7 +16,10 @@ async function draw(
   outcome: Session['outcome'] = 'none',
 ) {
   const { game, Scene } = await loadGame(id);
-  const level = allLevels(game).find((item) => item.id === levelId);
+  const level = [
+    ...allLevels(game),
+    ...(game.design ? [game.design] : []),
+  ].find((item) => item.id === levelId);
   if (!level) throw new Error(`${id} has no level ${levelId}`);
   return renderToStaticMarkup(
     <svg>
@@ -431,4 +434,69 @@ test('a jumper is judged by warmth and a towel by soaking', async () => {
     'try-again',
   );
   expect(plastic).toContain('Pushes the water around');
+});
+
+test('a rain design that fails never reads as dry', async () => {
+  const cases: [string, Record<string, string | number>, string][] = [
+    ['rw-shelter-build', { part2: 'wool' }, 'The supports bend!'],
+    ['rw-shelter-build', { qty: 2 }, 'Too small: rain gets in!'],
+    ['rw-shelter-build', { qty: 5 }, 'Dry, but too big!'],
+    ['rw-shelter-build', { part1: 'cotton' }, 'Water soaks through!'],
+    ['rw-improve-review', { part2: 'paper' }, 'The handle bends!'],
+    ['rw-fix-coat', { part2: 'none' }, 'Dry, but chilly!'],
+    ['rw-tutorial', { size: 10 }, 'Too small: rain gets in!'],
+  ];
+  for (const [id, change, words] of cases) {
+    const svg = await draw('raincoat-workshop', id, change, 'try-again');
+    expect(svg).toContain(words);
+    expect(svg).not.toContain('runs off');
+    expect(svg.includes('data-part="bent"')).toBe(words.includes('bend'));
+  }
+  for (const id of ['rw-shelter-build', 'rw-improve-review', 'rw-fix-coat']) {
+    const svg = await draw('raincoat-workshop', id, {}, 'solved');
+    expect(svg).toContain('Water runs off — dry!');
+    expect(svg).not.toContain('data-part="bent"');
+  }
+});
+
+test('a solved number line names the nearest ten', async () => {
+  const svg = await draw('tens-harbour', 'th-line-review', {}, 'solved');
+  expect(svg).toContain('48 is nearest to 50');
+  expect(svg).not.toContain('Check the buoy');
+});
+
+test('a wrong answer does not get the right answer’s caption', async () => {
+  const cases: [GameId, string, Setup, string][] = [
+    ['sprout-station', 'ss-tutorial', { third: 'sealed' }, 'germinated!'],
+    ['sprout-station', 'ss-tutorial', { third: 'wrapped' }, 'germinated!'],
+    ['sprout-station', 'ss-dark-seeds', { third: 'hot-sill' }, 'germinated!'],
+    ['garden-of-discovery', 'gd-seeds', { part: 'flesh' }, 'Growing!'],
+    ['garden-of-discovery', 'gd-seeds', { part: 'skin' }, 'Growing!'],
+    ['healthy-habits', 'hh-garden-run', { minutes: 0 }, 'beats faster'],
+    [
+      'parcel-post-office',
+      'parcel-post-office-l4',
+      { method: 'subtract-again' },
+      'add back',
+    ],
+    [
+      'carbon-tailor',
+      'carbon-tailor-design',
+      { socket: 1 },
+      'Both nearer ends aligned',
+    ],
+    ['raincoat-workshop', 'rw-fix-coat', { part1: 'glass' }, 'runs off'],
+  ];
+  for (const [game, level, change, words] of cases) {
+    expect(await draw(game, level, {}, 'solved')).toContain(words);
+    expect(await draw(game, level, change, 'try-again')).not.toContain(words);
+  }
+});
+
+test('a glass coat is refused for being stiff, not for soaking', async () => {
+  const { game } = await loadGame('raincoat-workshop');
+  const level = allLevels(game).find((item) => item.id === 'rw-fix-coat')!;
+  const verdict = game.evaluate(level, { ...level.solution, part1: 'glass' });
+  expect(verdict).toEqual({ ok: false, misconception: 'too-stiff' });
+  expect(game.misconceptions['too-stiff']).toContain('cannot bend');
 });

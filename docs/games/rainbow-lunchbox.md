@@ -358,6 +358,7 @@ Bonus mission (stage 8). Skill: Sort foods into groups. ID: `rl-bonus`.
 - `sweets-energy`: Sweets are sometimes foods, high in sugar. They are not a main food group, and starchy foods are better for lasting energy.
 - `group-swap`: That food is in the wrong group. Think about where it comes from and what it does for the body.
 - `oils-small`: Oils and spreads are their own group, and we use only small amounts of them.
+- `no-meal`: With no meal, the body misses the energy and goodness it needs. Choose a mix from different food groups.
 - `one-food-enough`: One food on its own is not balanced, even a healthy one. Bodies need a mix from different groups.
 - `missing-variety`: There are not enough fruit and vegetable portions here. Add more variety.
 - `bigger-better`: Bigger is not always better. A sensible portion is enough for this meal.

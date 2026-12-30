@@ -406,6 +406,8 @@ export const rainbowLunchbox: GameDefinition = {
       'That food is in the wrong group. Think about where it comes from and what it does for the body.',
     'oils-small':
       'Oils and spreads are their own group, and we use only small amounts of them.',
+    'no-meal':
+      'With no meal, the body misses the energy and goodness it needs. Choose a mix from different food groups.',
     'one-food-enough':
       'One food on its own is not balanced, even a healthy one. Bodies need a mix from different groups.',
     'missing-variety':
@@ -468,6 +470,7 @@ export const rainbowLunchbox: GameDefinition = {
     }
     if (level.mode === 'balance') {
       if (setup.meal === 'sweets') return no('sweets-energy');
+      if (setup.meal === 'skip') return no('no-meal');
       if (setup.meal !== 'rainbow') return no('one-food-enough');
       if (Number(setup.veg) > Number(level.goal.vegMax))
         return no('save-for-later');

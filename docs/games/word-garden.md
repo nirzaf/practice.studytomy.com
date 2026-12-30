@@ -395,6 +395,7 @@ Unscored design challenge. Skill: Build words with prefixes and suffixes. ID: `w
 
 - `clue-missed`: “That does not fit the clue words,” says Hazel. “Read the whole sentence again and look for words that point to the meaning.”
 - `opposite-meaning`: “That is the opposite meaning,” says Hazel. “Check whether you need a synonym, an antonym, or the meaning itself.”
+- `not-opposite`: “That word is not the opposite,” says Hazel. “An antonym means the opposite, so ask what the opposite of without hope is.”
 - `similar-looking`: “That word only looks similar,” says Hazel. “Similar spelling does not mean similar meaning. Check the root.”
 - `shade-of-meaning`: “Right family, wrong shade,” says Hazel. “Is the word too weak or too strong for this sentence?”
 - `prefix-meaning`: “That prefix changes the meaning the wrong way,” says Hazel. “Un- and dis- can mean not, re- means again, and pre- means before.”

@@ -405,6 +405,8 @@ export const circuitTown: GameDefinition = {
       'This wire works, but it is not safe to touch. The outside must be an insulator.',
     'wrong-output':
       'That appliance changes electricity into something else. What does this job need: light, heat, sound or movement?',
+    cable:
+      'Stop! Pulling the cable can break it and leave bare wires that could give someone an electric shock. Hold the plug, never the cable.',
     unsafe:
       'Stop! That could give someone an electric shock. Water, wet hands and metal tools must stay away from mains electricity.',
   },
@@ -457,6 +459,7 @@ export const circuitTown: GameDefinition = {
     });
   },
   evaluate: (level, setup) => {
+    if (level.mode === 'home' && setup.action === 'cord') return no('cable');
     if (level.mode === 'home')
       return firstDifference(setup, level.solution, {
         action: 'unsafe',

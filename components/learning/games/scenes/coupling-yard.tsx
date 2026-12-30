@@ -909,9 +909,9 @@ function LoadBoard({ props }: { props: SceneProps }) {
             <rect
               key={i}
               x={236 + 8 * (i - Math.abs(order) / 2)}
-              y="217"
+              y="212"
               width="7"
-              height="6"
+              height="5"
               fill={i % 2 ? ice : sea}
             />
           ))}
@@ -919,12 +919,12 @@ function LoadBoard({ props }: { props: SceneProps }) {
             <ArrowBar
               key={i}
               x={240 + (i - m / 2) * v * 8}
-              y={232}
+              y={225}
               dx={v * 8}
               color={i % 2 ? amber : sea}
             />
           ))}
-          <Label x={240} y={255} size={14} fill={ice}>
+          <Label x={240} y={247} size={14} fill={ice}>
             {tested
               ? `Scanner ${signed(m * v)} kg m/s`
               : `Order ${signed(order)} kg m/s`}

@@ -184,7 +184,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
       )}
       <Mouse x={446} y={222} />
       <Label x={330} y={252} size={16}>
-        {tested ? `Total ${total}` : 'Make it fair and equal'}
+        {tested ? `Your total: ${total}` : 'Make it fair and equal'}
       </Label>
     </>
   );
