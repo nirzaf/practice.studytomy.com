@@ -500,3 +500,23 @@ ol.ls-game-list {
     transform: translate(-415px, 132px) scale(1.8);
   }
 }
+
+/* Meridian's restored route glows briefly; the map stays still thereafter. */
+.ls-game-scene:has(.meridian-scene) {
+  max-block-size: min(65vh, 540px);
+  aspect-ratio: 440 / 450;
+  background: #082d47;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .meridian-restored {
+    animation: meridian-connect 650ms ease-out both;
+  }
+}
+@keyframes meridian-connect {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -79,7 +79,7 @@ export function ResultPicture({
       <svg
         className="ls-game-scene"
         data-tomy-avoid=""
-        viewBox="0 0 480 260"
+        viewBox={game.sceneViewBox ?? '0 0 480 260'}
         aria-hidden="true"
       >
         <Scene {...props} />

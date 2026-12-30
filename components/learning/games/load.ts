@@ -86,6 +86,11 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('@/lib/games/midnight-leaf').then((m) => m.midnightLeaf),
       import('./scenes/midnight-leaf'),
     ),
+  'meridian-relay': () =>
+    with3D(
+      import('@/lib/games/meridian-relay').then((m) => m.meridianRelay),
+      import('./scenes/meridian-relay'),
+    ),
   'room-in-words': () =>
     with3D(
       import('@/lib/games/room-in-words').then((m) => m.roomInWords),

@@ -203,7 +203,7 @@ Advanced mission (stage 6). Skill: Match babies to parents. ID: `gu-look-alikes`
 
 **Starting setup:** Chick grows into: Cat; Calf grows into: Cat; Baby human grows into: Cat
 
-**A correct setup:** Chick grows into: Cow; Calf grows into: Hen; Baby human grows into: Duck
+**A correct setup:** Chick grows into: Hen; Calf grows into: Cow; Baby human grows into: Grown-up human
 
 **When it works:** Well spotted! Offspring resemble their parents, even when colours and feathers change.
 

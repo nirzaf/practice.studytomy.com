@@ -106,7 +106,7 @@ test('discovery filters and groups support Edexcel, Cambridge, and Sri Lankan Na
     type: 'Game',
   });
 
-  expect(sriLankaGames).toHaveLength(86);
+  expect(sriLankaGames).toHaveLength(87);
   expect(cambridgeGames).toHaveLength(40);
   expect(combinedGames).toHaveLength(GAME_IDS.length);
   expect(titles('sri lankan').length).toBeGreaterThan(0);

@@ -1545,6 +1545,50 @@
         "b",
         "c"
       ]
+    },
+    {
+      "lesson": "lk13-meridian-relay",
+      "id": "lk13-meridian-relay-check1",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "lk13-meridian-relay",
+      "id": "lk13-meridian-relay-check2",
+      "answer": "b",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "lk13-meridian-relay",
+      "id": "lk13-meridian-relay-check3",
+      "answer": "c",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "lesson": "lk13-meridian-relay",
+      "id": "lk13-meridian-relay-check4",
+      "answer": "a",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
     }
   ]
 }
