@@ -1,6 +1,45 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { GAME_IDS } from '../../lib/games/ids';
+
+function expectedCover(name: string) {
+  const path = '/game-covers/' + name + '.webp';
+  const bytes = readFileSync('public' + path);
+  return (
+    path + '?v=' + createHash('sha256').update(bytes).digest('hex').slice(0, 12)
+  );
+}
+
+test('featured game and backdrop use the matching artwork versions', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const stage = page.locator('.home-screen');
+  const currentGame = async () => {
+    const href = await stage.getAttribute('href');
+    const id = href?.match(/^\/games\/([a-z0-9-]+)/)?.[1];
+    if (!id) throw new Error('Missing featured game link');
+    await expect(stage.locator('img')).toHaveAttribute(
+      'src',
+      expectedCover(id),
+    );
+    await expect(page.locator('.home-glow')).toHaveAttribute(
+      'src',
+      expectedCover(id + '-480'),
+    );
+    return id;
+  };
+  const initial = await currentGame();
+  const next = page.locator('.home-reel button[aria-pressed="false"]').first();
+  await next.click();
+  await expect(stage).not.toHaveAttribute(
+    'href',
+    '/games/' + initial + '#play',
+  );
+  expect(await currentGame()).not.toBe(initial);
+});
 
 test('game covers fit phone search results before styles load', async ({
   page,
@@ -20,51 +59,52 @@ test('each catalogue title links its own illustration to the game and its sharin
   await page.goto('/games');
   const cards = page.locator('main article[data-kind="Game"]');
   await expect(cards).toHaveCount(GAME_IDS.length);
-  const ids = await cards.evaluateAll(async (list) =>
-    Promise.all(
-      list.map(async (card) => {
-        const link = card.querySelector('h3 a');
-        const id = link?.getAttribute('href')?.split('/').at(-1);
-        const image = link?.querySelector('img');
-        if (
-          !image ||
-          !id ||
-          image.getAttribute('src') !== '/game-covers/' + id + '.webp' ||
-          image.loading !== 'lazy'
-        )
-          return null;
-        // Decode both assets without mutating the hydrating catalogue.
-        const sizes = image.srcset
-          .split(',')
-          .map((entry) => entry.trim().split(' '));
-        if (sizes.length !== 2) return null;
-        for (const [index, width] of [480, 960].entries()) {
-          const [url, descriptor] = sizes[index];
+  const covers = Object.fromEntries(
+    GAME_IDS.map((id) => [id, [expectedCover(id + '-480'), expectedCover(id)]]),
+  );
+  const ids = await cards.evaluateAll(
+    async (list, expected) =>
+      Promise.all(
+        list.map(async (card) => {
+          const link = card.querySelector('h3 a');
+          const id = link?.getAttribute('href')?.split('/').at(-1);
+          const image = link?.querySelector('img');
           if (
-            url !==
-              '/game-covers/' + id + (width === 480 ? '-480' : '') + '.webp' ||
-            descriptor !== width + 'w'
+            !image ||
+            !id ||
+            image.getAttribute('src') !== expected[id][1] ||
+            image.loading !== 'lazy'
           )
             return null;
-          const probe = new Image();
-          probe.src = url;
-          await probe.decode();
-          if (
-            probe.naturalWidth !== width ||
-            probe.naturalHeight !== (width * 9) / 16
-          )
-            return null;
-        }
-        return id;
-      }),
-    ),
+          // Decode both assets without mutating the hydrating catalogue.
+          const sizes = image.srcset
+            .split(',')
+            .map((entry) => entry.trim().split(' '));
+          if (sizes.length !== 2) return null;
+          for (const [index, width] of [480, 960].entries()) {
+            const [url, descriptor] = sizes[index];
+            if (url !== expected[id][index] || descriptor !== width + 'w')
+              return null;
+            const probe = new Image();
+            probe.src = url;
+            await probe.decode();
+            if (
+              probe.naturalWidth !== width ||
+              probe.naturalHeight !== (width * 9) / 16
+            )
+              return null;
+          }
+          return id;
+        }),
+      ),
+    covers,
   );
   expect(ids.sort()).toEqual([...GAME_IDS].sort());
   await cards.locator('h3 a[href="/games/garden-of-discovery"] img').click();
   await expect(page).toHaveURL(/\/games\/garden-of-discovery$/);
   await expect(page.locator('.ls-library-hero img')).toHaveAttribute(
     'src',
-    '/game-covers/garden-of-discovery.webp',
+    expectedCover('garden-of-discovery'),
   );
   for (const tag of [
     'meta[property="og:image"]',
@@ -72,7 +112,7 @@ test('each catalogue title links its own illustration to the game and its sharin
   ]) {
     await expect(page.locator(tag)).toHaveAttribute(
       'content',
-      'https://practice.studytomy.com/game-covers/garden-of-discovery.webp',
+      'https://practice.studytomy.com' + expectedCover('garden-of-discovery'),
     );
   }
 });
@@ -119,8 +159,9 @@ test('Tomy leaves the mission and play controls readable on a small phone', asyn
 test('a missing cover leaves the guide and game link usable', async ({
   page,
 }) => {
-  await page.route('**/game-covers/garden-of-discovery*.webp', (route) =>
-    route.abort(),
+  await page.route(
+    /\/game-covers\/garden-of-discovery(-480)?\.webp(\?|$)/,
+    (route) => route.abort(),
   );
   await page.goto('/games');
   const game = page.locator('h3 a[href="/games/garden-of-discovery"]');

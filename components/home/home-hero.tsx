@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { ArrowRight, Play } from 'lucide-react';
-import { GameCover } from '@/components/learning/games/game-cover';
+import { gameCover, GameCover } from '@/components/learning/games/game-cover';
 import {
   collectionPath,
   newestGames,
@@ -71,7 +71,7 @@ export function HomeHero({
         <img
           key={cover}
           className="home-glow"
-          src={`/game-covers/${cover}-480.webp`}
+          src={gameCover(cover, 480)}
           width={480}
           height={270}
           /* Keeps the page in bounds even before the CSS arrives. */

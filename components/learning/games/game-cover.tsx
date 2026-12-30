@@ -2,7 +2,12 @@ import { useState } from 'react';
 import type { GameId } from '@/lib/games/ids';
 import { GuidePicture } from './guides';
 
-export const gameCover = (id: GameId) => `/game-covers/${id}.webp`;
+const versions: Record<string, string> = import.meta.env.GAME_COVER_VERSIONS;
+
+export function gameCover(id: GameId, width: 480 | 960 = 960) {
+  const name = `${id}${width === 480 ? '-480' : ''}.webp`;
+  return `/game-covers/${name}?v=${versions[name]}`;
+}
 
 /** The adjacent title names each game, including when its illustration is offline. */
 export function GameCover({
@@ -32,7 +37,7 @@ export function GameCover({
           /* Constrain the server-rendered image even before the CSS arrives. */
           style={{ maxWidth: '100%', height: 'auto' }}
           src={gameCover(game)}
-          srcSet={`/game-covers/${game}-480.webp 480w, ${gameCover(game)} 960w`}
+          srcSet={`${gameCover(game, 480)} 480w, ${gameCover(game)} 960w`}
           sizes={
             sizes ??
             (featured

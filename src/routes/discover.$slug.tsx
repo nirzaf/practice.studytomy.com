@@ -4,7 +4,7 @@ import { isGameId } from '@/lib/games/ids';
 import { Cards } from '@/components/Playground';
 import { collectionPath, land } from '@/lib/discover';
 import { loadDiscovery } from '@/src/server/discovery.functions';
-import { absoluteUrl, seo, summarizeDescription } from '@/lib/seo/metadata';
+import { seo, SITE_ORIGIN, summarizeDescription } from '@/lib/seo/metadata';
 import {
   breadcrumbJsonLd,
   itemListJsonLd,
@@ -58,7 +58,7 @@ export const Route = createFileRoute('/discover/$slug')({
       description,
       image:
         detail && isGameId(items[0].game)
-          ? absoluteUrl(gameCover(items[0].game))
+          ? SITE_ORIGIN + gameCover(items[0].game)
           : undefined,
       path,
       markdown: detail?.markdown,
