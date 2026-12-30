@@ -1028,7 +1028,7 @@ function SiphonScene({
                 textAnchor="middle"
                 fontSize="8"
                 fontWeight="800"
-                fill="#04161f"
+                fill={lit ? '#04161f' : '#d5e6ee'}
               >
                 {i + 1}
               </text>

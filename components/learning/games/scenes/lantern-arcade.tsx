@@ -1228,7 +1228,7 @@ function Mechanism({ data, props }: { data: LanternData; props: SceneProps }) {
             width={squareSize.width}
             height={squareSize.height}
             cx={308}
-            cy={112}
+            cy={108}
             maxW={92}
             maxH={92}
             colour={DRUM_COLOUR.square}
@@ -1239,15 +1239,15 @@ function Mechanism({ data, props }: { data: LanternData; props: SceneProps }) {
             width={stepsSize.width}
             height={stepsSize.height}
             cx={410}
-            cy={112}
+            cy={108}
             maxW={92}
             maxH={92}
             colour={DRUM_COLOUR.steps}
             glow={solved}
           />
           <text
-            x="308"
-            y="166"
+            x="322"
+            y="167"
             textAnchor="middle"
             fontSize="12.5"
             fontWeight="700"
@@ -1257,7 +1257,7 @@ function Mechanism({ data, props }: { data: LanternData; props: SceneProps }) {
           </text>
           <text
             x="410"
-            y="166"
+            y="167"
             textAnchor="middle"
             fontSize="12.5"
             fontWeight="700"
@@ -1266,7 +1266,7 @@ function Mechanism({ data, props }: { data: LanternData; props: SceneProps }) {
             Steps {beads > data.stock ? 0 : data.stock - beads}
           </text>
           <Tab
-            x={cx}
+            x={cx + 12}
             y={182}
             text={`common position ${position}`}
             fill="#14113a"

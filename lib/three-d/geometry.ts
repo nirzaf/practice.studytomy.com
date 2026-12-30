@@ -3,6 +3,8 @@ import {
   CapsuleGeometry,
   ConeGeometry,
   CylinderGeometry,
+  ExtrudeGeometry,
+  Shape,
   SphereGeometry,
   TorusGeometry,
   type BufferGeometry,
@@ -36,6 +38,12 @@ function kept(key: string, make: () => BufferGeometry): BufferGeometry {
 const positive = (size: Solid['size']) =>
   size.map((s) => Math.max(s, 0.001)) as [number, number, number];
 const ONE = [1, 1, 1] as const;
+const SQUARE = [
+  [-0.5, -0.5],
+  [0.5, -0.5],
+  [0.5, 0.5],
+  [-0.5, 0.5],
+] as const;
 
 /** Whole numbers from 3 to 8 give facets; anything else is round. */
 export function facets(sides: number | undefined): number | undefined {
@@ -60,6 +68,24 @@ export function solidShape(solid: Solid): SolidShape {
         ),
         scale: ONE,
         flat: false,
+      };
+    }
+    case 'plate': {
+      const [w, h, d] = size;
+      const outline = solid.outline ?? SQUARE;
+      return {
+        geometry: kept(`plate:${key}:${outline.join(';')}`, () => {
+          const shape = new Shape();
+          outline.forEach(([x, y], i) =>
+            i ? shape.lineTo(x * w, y * h) : shape.moveTo(x * w, y * h),
+          );
+          return new ExtrudeGeometry(shape, {
+            depth: d,
+            bevelEnabled: false,
+          }).translate(0, 0, -d / 2);
+        }),
+        scale: ONE,
+        flat: true,
       };
     }
     case 'sphere':

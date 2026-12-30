@@ -1,3 +1,4 @@
+import { agree } from '@/lib/games/words';
 import type { Session } from '@/lib/games/engine';
 import type { Level, Setup, Value } from '@/lib/games/types';
 
@@ -60,7 +61,7 @@ export function Label({
       fill={fill}
       {...(fill === ink && halo)}
     >
-      {children}
+      {agree(children)}
     </text>
   );
 }
@@ -134,7 +135,7 @@ export function Lines({
   fill?: string;
 }) {
   const lines: string[] = [''];
-  for (const word of text.split(' ')) {
+  for (const word of agree(text).split(' ')) {
     const last = lines[lines.length - 1];
     if (last && last.length + word.length + 1 > width) lines.push(word);
     else lines[lines.length - 1] = last ? `${last} ${word}` : word;

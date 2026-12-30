@@ -1,3 +1,4 @@
+import { mid } from './words';
 import { levelsFor } from './level';
 import {
   choice,
@@ -574,15 +575,15 @@ export const potionMeasures: GameDefinition = {
   },
   describe: (level, setup) => {
     if (level.mode === 'pour')
-      return `The bottle is marked in tenths and filled to ${setup.tenths} tenths. You have written the fraction ${LABELS[String(setup.label)] ?? 'not written'}.`;
+      return `The bottle is marked in tenths and filled to ${setup.tenths} ${Number(setup.tenths) === 1 ? 'tenth' : 'tenths'}. You have written the fraction ${LABELS[String(setup.label)] ?? 'not written'}.`;
     if (level.mode === 'line')
-      return `A number line runs from 0 to 1 in tenths. Your marker sits at ${setup.tenths} tenths, which you say is ${VERDICTS[String(setup.verdict)]?.toLowerCase() ?? 'not compared'} than ${level.goal.compare ?? '1/2'}. You have written ${LABELS[String(setup.label)] ?? 'no fraction'}.`;
+      return `A number line runs from 0 to 1 in tenths. Your marker sits at ${setup.tenths} ${Number(setup.tenths) === 1 ? 'tenth' : 'tenths'}, which you say is ${VERDICTS[String(setup.verdict)]?.toLowerCase() ?? 'not compared'} than ${level.goal.compare ?? '1/2'}. You have written ${LABELS[String(setup.label)] ?? 'no fraction'}.`;
     if (level.mode === 'unit')
-      return `One bottle is split into ${setup.parts} equal parts with ${setup.shaded} part filled. Beside it, a bottle split into thirds has one part filled. You say your fraction is ${VERDICTS[String(setup.verdict)]?.toLowerCase() ?? 'not compared'} than 1/3.`;
+      return `One bottle is split into ${setup.parts} equal parts with ${setup.shaded} filled. Beside it, a bottle split into thirds has one part filled. You say your fraction is ${VERDICTS[String(setup.verdict)]?.toLowerCase() ?? 'not compared'} than 1/3.`;
     if (level.mode === 'bar')
-      return `The bottle is split into ${setup.parts} equal parts. ${setup.shaded} of them are filled. You have written the fraction ${LABELS[String(setup.label)] ?? 'not written'}.`;
+      return `The bottle is split into ${setup.parts} equal parts. ${setup.shaded} ${Number(setup.shaded) === 1 ? 'is' : 'are'} filled. You have written the fraction ${LABELS[String(setup.label)] ?? 'not written'}.`;
     if (level.mode === 'mix' || level.mode === 'design')
-      return `The bottle holds ${INGREDIENTS[String(setup.first)] ?? 'an ingredient'} and ${INGREDIENTS[String(setup.second)] ?? 'another ingredient'}. You have written the total as ${TOTALS[String(setup.total)] ?? 'not written'}.`;
+      return `The bottle holds ${mid(INGREDIENTS[String(setup.first)] ?? 'an ingredient')} and ${mid(INGREDIENTS[String(setup.second)] ?? 'another ingredient')}. You have written the total as ${TOTALS[String(setup.total)] ?? 'not written'}.`;
     return `There are ${level.goal.total} to share. You have made ${setup.groups} equal piles with ${setup.each} in one pile, and you take ${setup.taken} for the potion.`;
   },
   successLine: (level, setup) =>

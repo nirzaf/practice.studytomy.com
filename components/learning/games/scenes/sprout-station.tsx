@@ -179,11 +179,12 @@ export function Scene({ level, setup, outcome }: SceneProps) {
 
   if (level.mode === 'sequence') {
     const order = [setup.first, setup.second, setup.third].map(String);
-    const spots: Record<string, [number, number]> = {
-      root: [240, 196],
-      shoot: [240, 112],
-      leaves: [292, 74],
-      flower: [188, 74],
+    // Where each part is, and where its name stands beside the picture.
+    const spots: Record<string, [string, number, number, number]> = {
+      flower: ['Flower', 250, 74, 40],
+      leaves: ['Leaves', 266, 84, 78],
+      shoot: ['Shoot', 243, 118, 116],
+      root: ['Root', 256, 182, 196],
     };
     return (
       <>
@@ -212,11 +213,38 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           strokeLinecap="round"
         />
         <Sprout x={240} baseY={150} cm={6} />
-        {order.map((stage, i) => {
-          const [x, y] = spots[stage] ?? [240, 120];
+        {[...new Set(order)].map((stage) => {
+          const [name, px, py, y] = spots[stage] ?? spots.shoot;
           return (
-            <g key={`${stage}-${i}`} transform={`translate(${x + 44} ${y})`}>
-              <circle r="16" fill="#01304c" stroke="#fff" strokeWidth="3" />
+            <g key={stage}>
+              <path
+                d={`M${px} ${py}L322 ${y}`}
+                stroke={stage === 'root' ? '#fff' : ink}
+                strokeWidth="2"
+                strokeDasharray={stage === 'flower' ? '4 4' : undefined}
+              />
+              <Label
+                x={350}
+                y={y + 6}
+                size={16}
+                fill={stage === 'root' ? '#fff' : ink}
+              >
+                {name}
+              </Label>
+            </g>
+          );
+        })}
+        {order.map((stage, i) => {
+          const y = (spots[stage] ?? spots.shoot)[3];
+          const before = order
+            .slice(0, i)
+            .filter((other) => other === stage).length;
+          return (
+            <g
+              key={`${stage}-${i}`}
+              transform={`translate(${396 + before * 30} ${y})`}
+            >
+              <circle r="15" fill="#01304c" stroke="#fff" strokeWidth="3" />
               <text
                 y="6"
                 textAnchor="middle"

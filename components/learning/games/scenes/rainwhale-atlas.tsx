@@ -1700,7 +1700,9 @@ function SweepScene({
       {data.window && (
         <Tab
           x={data.window.axis === 'x' ? px(data.window.value) : px(5)}
-          y={data.window.axis === 'x' ? py(10) - 2 : py(data.window.value) - 13}
+          y={
+            data.window.axis === 'x' ? py(10) - 15 : py(data.window.value) - 13
+          }
           text="window"
           fill="#9a6b12"
           size={11}

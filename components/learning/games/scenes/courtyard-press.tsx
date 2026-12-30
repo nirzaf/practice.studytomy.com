@@ -57,7 +57,8 @@ const halfDay = (slot: number) => (slot % 2 ? 'morning' : 'afternoon');
 /** Scene-local animation; every class stops under reduced motion. */
 function PressStyle() {
   return (
-    <style>{`
+    <style>{`@media (prefers-reduced-motion: reduce) {.cp-fall {display: none}}
+      
       .cp-spin { transform-box: fill-box; transform-origin: center;
         animation: cp-spin 1.5s linear infinite; }
       @keyframes cp-spin { to { transform: rotate(360deg); } }
@@ -982,7 +983,7 @@ function FrontPage({
             textAnchor="middle"
             fontSize="9.5"
             fontWeight="700"
-            fill="#8a7a55"
+            fill="#75663f"
           >
             {`the ${clipping} goes here`}
           </text>
@@ -1023,9 +1024,15 @@ function JobCard({
   onClick?: () => void;
 }) {
   const narrow = width < 76;
+  // A shallow card has room for one line of words and no picture.
+  const slim = height < 24;
   const lines = wrap(
     job.short,
-    narrow ? Math.floor((width - 6) / 5.1) : Math.floor((width - 34) / 5.2),
+    slim
+      ? 20
+      : narrow
+        ? Math.floor((width - 6) / 5.1)
+        : Math.floor((width - 34) / 5.2),
   ).slice(0, 2);
   const ring =
     state === 'fault'
@@ -1068,36 +1075,44 @@ function JobCard({
           stroke="#fff"
           strokeWidth="1.3"
         />
-        <circle
-          cx={narrow ? width / 2 : 17}
-          cy={narrow ? 13 : height / 2}
-          r={narrow ? 10.5 : 12.5}
-          fill="#fff"
-          opacity="0.75"
-        />
-        <Icon
-          kind={job.icon}
-          cx={narrow ? width / 2 : 17}
-          cy={narrow ? 13 : height / 2}
-          s={narrow ? 0.7 : 0.82}
-          color={CARD_EDGES[index % 4]}
-        />
+        {!slim && (
+          <>
+            <circle
+              cx={narrow ? width / 2 : 17}
+              cy={narrow ? 13 : height / 2}
+              r={narrow ? 10.5 : 12.5}
+              fill="#fff"
+              opacity="0.75"
+            />
+            <Icon
+              kind={job.icon}
+              cx={narrow ? width / 2 : 17}
+              cy={narrow ? 13 : height / 2}
+              s={narrow ? 0.7 : 0.82}
+              color={CARD_EDGES[index % 4]}
+            />
+          </>
+        )}
         <text
-          fontSize={narrow ? '9.6' : '10'}
+          fontSize={
+            slim && job.short.length > 12 ? '8.6' : narrow ? '9.6' : '10'
+          }
           fontWeight="700"
           fill={ink}
-          textAnchor={narrow ? 'middle' : undefined}
+          textAnchor={narrow || slim ? 'middle' : undefined}
         >
           {lines.map((line, i) => (
             <tspan
               key={i}
-              x={narrow ? width / 2 : 33}
+              x={narrow || slim ? width / 2 : 33}
               y={
-                narrow
-                  ? lines.length > 1
-                    ? height - 16 + i * 11
-                    : height - 9
-                  : height / 2 + (i - (lines.length - 1) / 2) * 11.5 + 3.6
+                slim
+                  ? height / 2 + 4.5
+                  : narrow
+                    ? lines.length > 1
+                      ? height - 16 + i * 11
+                      : height - 9
+                    : height / 2 + (i - (lines.length - 1) / 2) * 11.5 + 3.6
               }
             >
               {line}
@@ -1215,7 +1230,7 @@ function Board({
               fontSize="9.2"
               fontWeight="800"
               letterSpacing="1.1"
-              fill="#97855c"
+              fill="#75663f"
               pointerEvents="none"
             >
               {halfDay(cell.slot).toUpperCase()}
@@ -1287,8 +1302,11 @@ function DiaryScene({ data, props }: { data: DiaryData; props: SceneProps }) {
         ? 0
         : slots.slice(0, i + 1).filter((s) => s === slots[i]).length - 1;
     return {
-      x: cell.cx + (at - (stack.length - 1) / 2) * 7,
-      y: cell.cy + 6 + (at - (stack.length - 1) / 2) * 17,
+      x: cell.cx,
+      y:
+        cell.cy +
+        (stack.length > 1 ? 3 : 6) +
+        (at - (stack.length - 1) / 2) * (stack.length > 2 ? 18 : 28),
       stack: stack.length,
     };
   };
@@ -1329,7 +1347,7 @@ function DiaryScene({ data, props }: { data: DiaryData; props: SceneProps }) {
             textAnchor="middle"
             fontSize="9.5"
             fontWeight="700"
-            fill={solved ? '#1f5c33' : '#8a7a55'}
+            fill={solved ? '#1f5c33' : '#75663f'}
           >
             {`clipping: the ${data.clipping}`}
           </text>
@@ -1366,36 +1384,10 @@ function DiaryScene({ data, props }: { data: DiaryData; props: SceneProps }) {
                   />
                 );
               })}
-            {fault?.startsWith('double:') &&
-              (() => {
-                const cell = boardCells[Number(fault.slice(7)) - 1];
-                return (
-                  <g>
-                    <rect
-                      x={cell.x + 2}
-                      y={cell.y + 2}
-                      width={cell.w - 4}
-                      height={cell.h - 4}
-                      rx="5"
-                      fill="none"
-                      stroke={miss}
-                      strokeWidth="3"
-                      className="cp-pulse"
-                    />
-                    <Tab
-                      x={cell.cx}
-                      y={cell.y + 4}
-                      text="two jobs, one slot"
-                      fill={miss}
-                      size={9.5}
-                    />
-                  </g>
-                );
-              })()}
             {data.jobs.map((job, i) => {
               const centre = centreOf(i);
               const cardW = 88;
-              const cardH = centre.stack > 1 ? 31 : 36;
+              const cardH = centre.stack > 2 ? 17 : centre.stack > 1 ? 26 : 36;
               const state = solved
                 ? 'solved'
                 : fault === `job${i + 1}` ||
@@ -1423,6 +1415,32 @@ function DiaryScene({ data, props }: { data: DiaryData; props: SceneProps }) {
                 />
               );
             })}
+            {fault?.startsWith('double:') &&
+              (() => {
+                const cell = boardCells[Number(fault.slice(7)) - 1];
+                return (
+                  <g>
+                    <rect
+                      x={cell.x + 2}
+                      y={cell.y + 2}
+                      width={cell.w - 4}
+                      height={cell.h - 4}
+                      rx="5"
+                      fill="none"
+                      stroke={miss}
+                      strokeWidth="3"
+                      className="cp-pulse"
+                    />
+                    <Tab
+                      x={cell.cx}
+                      y={cell.y + cell.h + 2}
+                      text="two jobs, one slot"
+                      fill={miss}
+                      size={9.5}
+                    />
+                  </g>
+                );
+              })()}
           </g>
         )}
       </Board>
@@ -1540,12 +1558,22 @@ function ReplyScene({
           size={10}
           padding={6}
         />
-        <text fontSize="10.8" fontWeight="600" fill={ink}>
-          {wrap(data.invitation, 25).map((line, i) => (
-            <tspan key={i} x="22" y={92 + i * 13.6}>
-              {line}
-            </tspan>
-          ))}
+        <text
+          fontSize={data.invitation.length > 80 ? 9.6 : 10.8}
+          fontWeight="600"
+          fill={ink}
+        >
+          {wrap(data.invitation, data.invitation.length > 80 ? 28 : 23).map(
+            (line, i) => (
+              <tspan
+                key={i}
+                x="22"
+                y={data.invitation.length > 80 ? 90 + i * 11.6 : 92 + i * 13.6}
+              >
+                {line}
+              </tspan>
+            ),
+          )}
         </text>
       </g>
       {/* two chairs: the second unfolds when the meeting is settled */}
@@ -1590,7 +1618,7 @@ function ReplyScene({
             {supported && (
               <path
                 className="cp-march"
-                d={`M160 84 Q${(160 + invitedCell.cx) / 2} 40 ${invitedCell.cx} ${invitedCell.y + 6}`}
+                d={`M160 84 Q${(160 + invitedCell.cx) / 2} 78 ${invitedCell.cx} ${invitedCell.y + 6}`}
                 fill="none"
                 stroke={mustard}
                 strokeWidth="2.6"
@@ -1674,7 +1702,7 @@ function ReplyScene({
                       />
                       <Tab
                         x={cell.cx + (cell.slot <= 2 ? 18 : 0)}
-                        y={cell.slot <= 2 ? cell.y + cell.h - 3 : cell.y + 3}
+                        y={cell.slot <= 2 ? cell.y + cell.h + 2 : cell.y + 3}
                         text="invited"
                         fill={mustard}
                         color={ink}
@@ -1696,7 +1724,7 @@ function ReplyScene({
             })}
             {/* the reply pin, sliding to the chosen period */}
             <g
-              transform={`translate(${cells[period - 1].cx} ${cells[period - 1].y + cells[period - 1].h - 6})`}
+              transform={`translate(${data.jobs.some((job) => job.slot === period) ? cells[period - 1].x + 17 : cells[period - 1].cx} ${cells[period - 1].y + cells[period - 1].h - 6})`}
               className="ls-game-slide"
               pointerEvents="none"
             >
@@ -1758,12 +1786,20 @@ function ReplyScene({
         <rect x="176" y="190" width="292" height="44" rx="8" fill={tealDark} />
         <rect x="180" y="194" width="284" height="36" rx="6" fill={paper} />
         <path d="M196 190 l6 -9 l7 9z" fill={tealDark} />
-        <text fontSize="11.5" fontWeight="600" xmlSpace="preserve">
+        <text
+          fontSize={lines.length > 2 ? 10.5 : 11.5}
+          fontWeight="600"
+          xmlSpace="preserve"
+        >
           {lines.map((line, li) => (
             <tspan
               key={li}
               x="190"
-              y={216 - (lines.length - 1) * 6.5 + li * 13}
+              y={
+                lines.length > 2
+                  ? 204.5 + li * 11.5
+                  : 216 - (lines.length - 1) * 6.5 + li * 13
+              }
             >
               {line.map((token, ti) => {
                 const part = parts[token.part];
@@ -1859,8 +1895,8 @@ function SequenceScene({
     const stack = stations.filter((s) => s === station);
     const at = stations.slice(0, i + 1).filter((s) => s === station).length - 1;
     return {
-      x: stationX(station) + 36 + (at - (stack.length - 1) / 2) * 6,
-      y: 150 + (at - (stack.length - 1) / 2) * 15,
+      x: stationX(station) + 36,
+      y: (stack.length > 1 ? 153 : 150) + (at - (stack.length - 1) / 2) * 20,
       stack: stack.length,
     };
   };
@@ -1978,7 +2014,7 @@ function SequenceScene({
                   textAnchor="middle"
                   fontSize="10"
                   fontWeight="700"
-                  fill="#7d948c"
+                  fill="#566f68"
                 >
                   empty
                 </text>
@@ -2096,8 +2132,8 @@ function SequenceScene({
       {/* job cards riding the stations */}
       {data.cards.map((card, i) => {
         const centre = cardCentre(i);
-        const cardW = 64;
-        const cardH = centre.stack > 1 ? 38 : 44;
+        const cardW = centre.stack > 1 ? 72 : 64;
+        const cardH = centre.stack > 1 ? 18 : 44;
         const inBrokenRule =
           ruleFault !== null && data.rules[ruleFault].includes(i);
         const state = solved

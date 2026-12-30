@@ -1,3 +1,4 @@
+import { mid } from './words';
 import { levelsFor } from './level';
 import {
   choice,
@@ -515,21 +516,21 @@ export const workshopMeasures: GameDefinition = {
   },
   describe: (level, setup) => {
     if (level.mode === 'length')
-      return `The ${level.goal.object} lies along a ruler. The ruler starts with ${ZERO[String(setup.zeroAt)] ?? 'a mark'} at the edge, and you read ${setup.read} cm at the far end.`;
+      return `The ${level.goal.object} lies along a ruler. The ruler starts with ${mid(ZERO[String(setup.zeroAt)] ?? 'a mark')}, and you read ${setup.read} cm at the far end.`;
     if (level.mode === 'compare')
-      return `A 2 m ribbon and a 90 cm rope lie on the bench. You say the longer one is: ${LONGER[String(setup.longer)] ?? 'not chosen'}. You say 2 metres is ${setup.centimetres} cm.`;
+      return `A 2 m ribbon and a 90 cm rope lie on the bench. You say the longer one is: ${mid(LONGER[String(setup.longer)] ?? 'not chosen')}. You say 2 metres is ${setup.centimetres} cm.`;
     if (level.mode === 'mass') {
       const heavier =
         'heavier' in setup
-          ? ` You say the heavier thing is: ${HEAVIER[String(setup.heavier)] ?? 'not chosen'}.`
+          ? ` You say the heavier thing is: ${mid(HEAVIER[String(setup.heavier)] ?? 'not chosen')}.`
           : '';
       const label = 'label' in setup ? ` Your label says ${setup.label}.` : '';
-      return `The balance holds the load on one pan and ${setup.weights} weights (${level.goal.weightLabel}) on the other.${heavier}${label}`;
+      return `The balance holds the load on one pan and ${setup.weights} × ${level.goal.weightLabel} on the other.${heavier}${label}`;
     }
     if (level.mode === 'capacity')
       return `The jug holds ${setup.fill} litres of water. Your label says ${setup.label}.`;
     if (level.mode === 'order')
-      return `You put the day in this order: ${EVENTS[String(setup.first)] ?? '?'}, then ${EVENTS[String(setup.second)] ?? '?'}, then ${EVENTS[String(setup.third)] ?? '?'}.`;
-    return `The workshop clock shows hour ${setup.hour} with the long hand set to ${MINUTES[String(setup.minute)] ?? 'a mark'}. ${shortHandPlace(Number(setup.hour), Number(setup.minute))}`;
+      return `You put the day in this order: ${mid(EVENTS[String(setup.first)] ?? '?')}, then ${mid(EVENTS[String(setup.second)] ?? '?')}, then ${mid(EVENTS[String(setup.third)] ?? '?')}.`;
+    return `The workshop clock shows hour ${setup.hour} with the long hand set to ${mid(MINUTES[String(setup.minute)] ?? 'a mark')}. ${shortHandPlace(Number(setup.hour), Number(setup.minute))}`;
   },
 };

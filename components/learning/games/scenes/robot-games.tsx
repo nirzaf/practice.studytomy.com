@@ -1,3 +1,4 @@
+import { deepen } from '../contrast';
 import type { ReactNode } from 'react';
 import {
   TEAMS,
@@ -46,7 +47,8 @@ const TEAM_COLOURS: Readonly<
 
 function Styles() {
   return (
-    <style>{`
+    <style>{`@media (prefers-reduced-motion: reduce) {.rg-confetti {display: none}}
+      
       .rg-move { transition: transform 650ms cubic-bezier(0.2, 0.8, 0.3, 1); }
       .rg-bob { animation: rg-bob 2.6s ease-in-out infinite; }
       .rg-jump { animation: rg-jump 0.9s ease-in-out infinite; }
@@ -58,7 +60,7 @@ function Styles() {
       .rg-shake { animation: rg-shake 0.55s ease-in-out; }
       .rg-pulse { animation: rg-pulse 1.4s ease-in-out infinite; }
       .rg-sweep { animation: rg-sweep 5s ease-in-out infinite alternate; }
-      .rg-confetti { animation: rg-fall 1.8s ease-in infinite; }
+      .rg-confetti { animation: rg-fall 1.8s ease-in 3 both; }
       .rg-twinkle { animation: rg-twinkle 1.6s ease-in-out infinite; }
       @keyframes rg-bob { 0%,100% { transform: translateY(0); }
         50% { transform: translateY(-2.5px); } }
@@ -241,7 +243,7 @@ function Chip({ x, y, item }: { x: number; y: number; item: ChipItem }) {
           {item.text}
         </text>
         {item.state === 'stop' && (
-          <g transform={`translate(${x + w - 2} ${y - 2})`}>
+          <g transform={`translate(${x + w - 1} ${y + 5})`}>
             <circle r="9" fill={miss} stroke="#fff" strokeWidth="1.6" />
             <path
               d="M-3 -4.5 v9 M3 -4.5 v9"
@@ -252,7 +254,7 @@ function Chip({ x, y, item }: { x: number; y: number; item: ChipItem }) {
           </g>
         )}
         {item.state === 'ok' && (
-          <g transform={`translate(${x + w - 2} ${y - 2})`}>
+          <g transform={`translate(${x + w - 1} ${y + 5})`}>
             <circle r="9" fill={good} stroke="#fff" strokeWidth="1.6" />
             <path
               d="M-4.5 0.5 L-1.2 3.8 L5 -3.6"
@@ -502,7 +504,7 @@ function Robot({
           textAnchor="middle"
           fontSize="11"
           fontWeight="900"
-          fill={c.dark}
+          fill={deepen(c.dark, '#fff6e3')}
         >
           1
         </text>
@@ -551,7 +553,7 @@ function Robot({
           textAnchor="middle"
           fontSize="8.5"
           fontWeight="900"
-          fill={c.dark}
+          fill={deepen(c.dark, '#fff6e3')}
         >
           2
         </text>
@@ -1729,9 +1731,9 @@ function CameraEvidence({
       <g>
         <rect
           x={x - w / 2}
-          y="34"
+          y="42"
           width={w}
-          height="88"
+          height="80"
           rx="10"
           fill="none"
           stroke={view.solved ? good : gold}
@@ -1785,8 +1787,8 @@ function CameraEvidence({
           />
           <path d="M252 52 l-13 -6 v12Z" fill={gold} />
           <Tab
-            x={182}
-            y={42}
+            x={150}
+            y={41}
             text="Zip pulls Moss"
             fill="#b97e14"
             size={10.5}
@@ -2207,8 +2209,8 @@ function GearsScene({
               x={x + 111}
               y={44}
               text={track.evidence}
-              width={34}
-              size={11.5}
+              width={track.evidence.length > 66 ? 44 : 34}
+              size={track.evidence.length > 66 ? 9.5 : 11.5}
               fill={track.day === 'tomorrow' ? '#eaf5ff' : ink}
             />
             <ellipse
@@ -2221,10 +2223,12 @@ function GearsScene({
             />
             {(view.supported || view.solved) && (
               <g>
-                <circle
-                  cx={x + 66}
-                  cy={90}
-                  r="34"
+                <rect
+                  x={x + 26}
+                  y="65"
+                  width="80"
+                  height="52"
+                  rx="9"
                   fill="none"
                   stroke={view.solved ? good : gold}
                   strokeWidth="2.6"
@@ -2235,7 +2239,7 @@ function GearsScene({
                   <circle
                     key={dx}
                     cx={x + 66 + dx}
-                    cy={50}
+                    cy={65}
                     r="4.5"
                     fill={gold}
                     stroke="#b97e14"
@@ -2385,8 +2389,8 @@ function HandoverScene({
               x={x + 111}
               y={44}
               text={event.evidence}
-              width={35}
-              size={11.5}
+              width={event.evidence.length > 66 ? 44 : 35}
+              size={event.evidence.length > 66 ? 9.5 : 11.5}
               fill={event.day === 'tomorrow' ? '#eaf5ff' : ink}
             />
             {event.scene === 'hang-banners' && (
@@ -2409,9 +2413,9 @@ function HandoverScene({
             {(view.supported || view.solved) && (
               <rect
                 x={x + 118}
-                y="58"
+                y="65"
                 width="80"
-                height="58"
+                height="52"
                 rx="9"
                 fill="none"
                 stroke={view.solved ? good : gold}

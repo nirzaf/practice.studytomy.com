@@ -95,7 +95,8 @@ function AnimalBadge({
         <circle r="17" fill="#d4a353" stroke="#5b3e12" strokeWidth="1.8" />
       )}
       <text
-        y="4"
+        // Horns and beaks are too thin to write on, so the weight goes below.
+        y={creature === 'buffalo' || creature === 'hornbill' ? 22 : 4}
         textAnchor="middle"
         fontSize="10.5"
         fontWeight="800"
@@ -385,9 +386,8 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
                 strokeDasharray="5 4"
               />
               <text
-                x={px}
+                x={px + 10}
                 y={py - 48}
-                textAnchor="middle"
                 fontSize="10.5"
                 fontWeight="800"
                 fill="#334155"
@@ -528,7 +528,7 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
                     cx={-uld * uScale}
                     cy="52"
                     r="18"
-                    fill="#8b9a92"
+                    fill="#5f6d66"
                     stroke="#2f3b35"
                     strokeWidth="2"
                   />

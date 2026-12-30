@@ -2,6 +2,7 @@
  * Pieces shared by the scored game player and the unscored ending practice,
  * so both draw the same picture, 3D view and controls.
  */
+import { agree, minus } from '@/lib/games/words';
 import {
   Suspense,
   lazy,
@@ -180,7 +181,7 @@ function IntegerEntry({
       {draft && (
         <span id={id} role="alert">
           Enter {control.label} from {control.min} to {control.max} in steps of{' '}
-          {control.step}. The picture still uses {value}.
+          {control.step}. The picture still uses {minus(value)}.
         </span>
       )}
     </div>
@@ -285,7 +286,7 @@ export function SceneFigure({
     () => (view.on && model ? model({ level, setup, outcome }) : null),
     [view.on, model, level, setup, outcome],
   );
-  const description = game.describe(level, setup);
+  const description = agree(game.describe(level, setup));
   return (
     <figure>
       {view.possible && (

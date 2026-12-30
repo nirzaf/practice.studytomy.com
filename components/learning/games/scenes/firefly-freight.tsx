@@ -314,9 +314,9 @@ function CraneBar({ guard }: { guard: string }) {
 
 const MAT_COLORS: Readonly<Record<string, string>> = {
   iron: '#64748b',
-  copper: '#c87137',
+  copper: '#b05c26',
   aluminium: '#cbd5e1',
-  wood: '#a16b3b',
+  wood: '#996435',
 };
 
 export function Scene({ level, setup, outcome, supported }: SceneProps) {
@@ -504,9 +504,9 @@ export function Scene({ level, setup, outcome, supported }: SceneProps) {
           className="ls-game-ease"
         >
           <rect
-            x="-62"
+            x="-76"
             y="-15"
-            width="124"
+            width="152"
             height="30"
             rx="6"
             fill="#1e293b"
@@ -514,13 +514,13 @@ export function Scene({ level, setup, outcome, supported }: SceneProps) {
             strokeWidth="2"
           />
           <circle
-            cx="-52"
+            cx="-63"
             cy="0"
             r="6"
             fill={MAT_COLORS[mats[craneId]]}
             stroke="white"
           />
-          <Label x={6} y={4} size={11} fill="#fff">
+          <Label x={9} y={4} size={11} fill="#fff">
             {`Crane: ${craneId} (${mats[craneId]})`}
           </Label>
         </g>

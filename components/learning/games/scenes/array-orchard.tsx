@@ -1,10 +1,20 @@
 import { Label, ink, list, wasTested, type SceneProps } from '../scene-kit';
 import { Outdoor } from './backdrops';
 
-function Tree({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
+function Tree({
+  x,
+  y,
+  s = 1,
+  trunk = true,
+}: {
+  x: number;
+  y: number;
+  s?: number;
+  trunk?: boolean;
+}) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <rect x="-3" y="6" width="6" height="14" fill="#7a4a16" />
+      {trunk && <rect x="-3" y="6" width="6" height="14" fill="#7a4a16" />}
       <circle cy="-6" r="15" fill="#4b9a4f" stroke="#2f6b34" strokeWidth="2" />
       <circle cx="-6" cy="-10" r="4" fill="#e2574c" />
       <circle cx="7" cy="-3" r="4" fill="#e2574c" />
@@ -33,15 +43,18 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   if (level.mode === 'doubles') {
     const given = Number(level.goal.given);
     const mirror = Number(setup.mirror);
-    const draw = (count: number, x0: number, flip: boolean) =>
-      list(Math.min(count, 20)).map((i) => (
-        <Tree
-          key={i}
-          x={x0 + (i % 5) * 34}
-          y={66 + Math.floor(i / 5) * 42}
-          s={flip ? 0.85 : 1}
-        />
-      ));
+    const draw = (count: number, x0: number) => (
+      <g data-count="tree">
+        {list(Math.min(count, 20)).map((i) => (
+          <Tree
+            key={i}
+            x={x0 + (i % 5) * 34}
+            y={66 + Math.floor(i / 5) * 42}
+            s={0.92}
+          />
+        ))}
+      </g>
+    );
     return (
       <>
         <Outdoor look="orchard" horizon={54} clouds={false} sun={[438, 34]} />
@@ -60,11 +73,11 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         <Label x={120} y={34} size={16}>
           {`Given: ${given}`}
         </Label>
-        {draw(given, 52, false)}
+        {draw(given, 52)}
         <Label x={360} y={34} size={16}>
           {`Mirror: ${mirror}`}
         </Label>
-        {draw(mirror, 292, true)}
+        {draw(mirror, 292)}
         <path
           d="M240 52v150"
           stroke="#3d8fb5"
@@ -81,7 +94,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   const rows = Number(setup.rows);
   const perRow = Number(setup.perRow);
   const cellX = perRow > 0 ? Math.min(52, 340 / Math.max(perRow, 1)) : 52;
-  const cellY = rows > 0 ? Math.min(34, 150 / Math.max(rows, 1)) : 34;
+  const cellY = rows > 0 ? Math.min(46, 150 / Math.max(rows, 1)) : 46;
   return (
     <>
       <Outdoor look="orchard" horizon={54} clouds={false} sun={[438, 34]} />
@@ -95,16 +108,20 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         stroke="#7fae62"
         strokeWidth="3"
       />
-      {list(rows).map((r) =>
-        list(perRow).map((c) => (
-          <Tree
-            key={`${r}-${c}`}
-            x={66 + c * cellX}
-            y={72 + r * cellY}
-            s={Math.min(1, cellX / 52, cellY / 34)}
-          />
-        )),
-      )}
+      <g data-count="tree">
+        {list(rows).map((r) =>
+          list(perRow).map((c) => (
+            <Tree
+              key={`${r}-${c}`}
+              x={220 + (c - (perRow - 1) / 2) * cellX}
+              y={142 + (r - (rows - 1) / 2) * cellY}
+              // Many rows are seen from above, so each tree stays big enough to count.
+              trunk={rows < 5}
+              s={Math.min(1, cellX / 36, cellY / (rows < 5 ? 44 : 34))}
+            />
+          )),
+        )}
+      </g>
       {rows === 0 && (
         <Label x={220} y={140} size={17}>
           Plant some rows

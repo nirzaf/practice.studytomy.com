@@ -1,3 +1,4 @@
+import { mid } from './words';
 import { controlsFor, items, levelsFor, pickOptions } from './level';
 import {
   choice,
@@ -647,11 +648,11 @@ export const skykeepers: GameDefinition = {
   describe: (level, setup) => {
     const { mode, goal } = level;
     if (mode === 'roles')
-      return `The observatory dome shows the Sun, Earth and the Moon. You chose ${BODIES[String(setup.star)].toLowerCase()} as the star.`;
+      return `The observatory dome shows the Sun, Earth and the Moon. You chose ${mid(BODIES[String(setup.star)])} as the star.`;
     if (mode === 'gates')
       return `Eight orbit gates around the Sun, not to scale. Gates ${items(goal.gaps).join(' and ')} hold ${PLANET_NAMES[String(setup.g1)]} and ${PLANET_NAMES[String(setup.g2)]}.`;
     if (mode === 'clocks')
-      return `Three clocks: Earth’s spin, Earth’s orbit and the Moon’s orbit. Your labels: ${DURATIONS[String(setup.spin)]}, ${DURATIONS[String(setup.orbit)]} and ${DURATIONS[String(setup.moon)]}.`;
+      return `Three clocks: Earth’s spin, Earth’s orbit and the Moon’s orbit. Your labels: ${mid(DURATIONS[String(setup.spin)])}, ${mid(DURATIONS[String(setup.orbit)])} and ${mid(DURATIONS[String(setup.moon)])}.`;
     if (mode === 'moons')
       return `Earth with the Moon, Mars, and Jupiter with four big moons. Phobos is sent to ${HOSTS[String(setup.phobos)]} and Ganymede to ${HOSTS[String(setup.ganymede)]}.`;
     if (mode === 'daynight' || mode === 'broadcast') {

@@ -30,11 +30,13 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { solidFinish, solidShape } from '@/lib/three-d/geometry';
 import { planetTexture } from '@/lib/three-d/planet-texture';
+import { PRINT_FONT, printTexture } from '@/lib/three-d/print-texture';
 import {
   rotation,
   type Lamp,
   type Lighting,
   type Model3D,
+  type Print,
   type Solid,
 } from '@/lib/three-d/model';
 
@@ -93,6 +95,65 @@ function SolidMesh({ solid }: { solid: Solid }) {
             ? FrontSide
             : DoubleSide
         }
+      />
+      {solid.print && <Printed print={solid.print} size={solid.size} />}
+    </mesh>
+  );
+}
+
+/** A see-through sheet of ink lying just above one face of a box. */
+function Printed({
+  print,
+  size: [w, h, d],
+}: {
+  print: Print;
+  size: Solid['size'];
+}) {
+  const invalidate = useThree((state) => state.invalidate);
+  const { text, ink, letters, face } = print;
+  const [columns, rows] = print.grid ?? [];
+  const tall = face === 'top' ? d : h;
+  const texture = useMemo(
+    () =>
+      printTexture(
+        {
+          text,
+          ink,
+          letters,
+          grid: columns && rows ? [columns, rows] : undefined,
+        },
+        w,
+        tall,
+      ),
+    [text, ink, letters, columns, rows, w, tall],
+  );
+  useEffect(() => {
+    let live = true;
+    // The site font may still be arriving. Draw the words again once it is in.
+    if (text && !document.fonts.check(PRINT_FONT))
+      void document.fonts.load(PRINT_FONT).then(() => {
+        if (!live) return;
+        texture?.redraw();
+        invalidate();
+      });
+    return () => {
+      live = false;
+      texture?.map.dispose();
+    };
+  }, [texture, text, invalidate]);
+  if (!texture) return null;
+  return (
+    <mesh
+      position={face === 'top' ? [0, h / 2 + 0.003, 0] : [0, 0, d / 2 + 0.003]}
+      rotation={face === 'top' ? [-Math.PI / 2, 0, 0] : [0, 0, 0]}
+      receiveShadow
+    >
+      <planeGeometry args={[w, tall]} />
+      <meshStandardMaterial
+        map={texture.map}
+        transparent
+        depthWrite={false}
+        roughness={0.8}
       />
     </mesh>
   );

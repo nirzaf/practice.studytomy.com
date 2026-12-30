@@ -1,5 +1,6 @@
+import { agree } from '@/lib/games/words';
 import { honeyLabels } from '@/lib/games/honeycomb-works';
-import type { Model3D, Solid } from '@/lib/three-d/model';
+import type { Model3D } from '@/lib/three-d/model';
 import {
   Label,
   ink,
@@ -9,6 +10,9 @@ import {
   type SceneProps,
 } from '../scene-kit';
 import { Room } from './backdrops';
+import { bee, place } from './cast-3d';
+import { bench, clamp } from './physics-kit';
+import { flower, lawn, sign } from './set-3d';
 
 const amber = '#f2b01e';
 const deep = '#b54708';
@@ -39,7 +43,9 @@ function Frame({
 }) {
   const cols = Math.ceil(Math.sqrt(Math.max(cells, 1)));
   const rows = Math.ceil(Math.max(cells, 1) / cols);
-  const r = Math.max(4, Math.min(w / (cols * 2.1), h / (rows * 2.1)));
+  const inW = w - 14;
+  const inH = h - 14;
+  const r = Math.min(16, inW / (cols * 1.85), inH / (rows * 2.1));
   return (
     <g>
       <rect x={x} y={y} width={w} height={h} rx="6" fill="#8a5a2b" />
@@ -51,26 +57,36 @@ function Frame({
         rx="4"
         fill={cream}
       />
-      {list(Math.min(cells, 12)).map((i) => {
-        const cx = x + ((i % cols) + 0.5) * (w / cols);
-        const cy = y + (Math.floor(i / cols) + 0.5) * (h / rows);
-        return (
-          <polygon
-            key={i}
-            points={hexPoints(cx, cy, r)}
-            fill={amber}
-            stroke={deep}
-            strokeWidth="1.5"
-          />
-        );
-      })}
+      <g data-count="cell">
+        {list(Math.min(cells, 12)).map((i) => {
+          const cx = x + 7 + ((i % cols) + 0.5) * (inW / cols);
+          const cy = y + 7 + (Math.floor(i / cols) + 0.5) * (inH / rows);
+          return (
+            <polygon
+              key={i}
+              points={hexPoints(cx, cy, r)}
+              fill={amber}
+              stroke={deep}
+              strokeWidth="1.5"
+            />
+          );
+        })}
+      </g>
     </g>
   );
 }
 
-function Jar({ x, y, dots }: { x: number; y: number; dots: number }) {
+interface Pot {
+  x: number;
+  y: number;
+  dots: number;
+  /** Fewer pots are drawn larger, so their contents are easy to count. */
+  s: number;
+}
+
+function Jar({ x, y, dots, s }: Pot) {
   return (
-    <g transform={`translate(${x} ${y})`}>
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
       <rect x="-16" y="-34" width="32" height="10" rx="3" fill={deep} />
       <path
         d="M-13-24h26v34a10 10 0 0 1-10 10h-6a10 10 0 0 1-10-10z"
@@ -78,24 +94,26 @@ function Jar({ x, y, dots }: { x: number; y: number; dots: number }) {
         stroke={deep}
         strokeWidth="2.5"
       />
-      {list(Math.min(dots, 12)).map((i) => (
-        <circle
-          key={i}
-          cx={-8 + (i % 3) * 8}
-          cy={12 - Math.floor(i / 3) * 9}
-          r="3.2"
-          fill={amber}
-          stroke={deep}
-          strokeWidth="0.8"
-        />
-      ))}
+      <g data-count="cell">
+        {list(Math.min(dots, 12)).map((i) => (
+          <circle
+            key={i}
+            cx={-8 + (i % 3) * 8}
+            cy={12 - Math.floor(i / 3) * 9}
+            r="3.2"
+            fill={amber}
+            stroke={deep}
+            strokeWidth="0.8"
+          />
+        ))}
+      </g>
     </g>
   );
 }
 
-function Bowl({ x, y, dots }: { x: number; y: number; dots: number }) {
+function Bowl({ x, y, dots, s }: Pot) {
   return (
-    <g transform={`translate(${x} ${y})`}>
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
       <path
         d="M-24-8h48a24 18 0 0 1-48 0z"
         fill="#c94f30"
@@ -112,17 +130,19 @@ function Bowl({ x, y, dots }: { x: number; y: number; dots: number }) {
         stroke="#7c2d12"
         strokeWidth="1.5"
       />
-      {list(Math.min(dots, 12)).map((i) => (
-        <circle
-          key={i}
-          cx={-15 + (i % 5) * 7.5}
-          cy={-18 - Math.floor(i / 5) * 7}
-          r="3"
-          fill={amber}
-          stroke={deep}
-          strokeWidth="0.8"
-        />
-      ))}
+      <g data-count="cell">
+        {list(Math.min(dots, 12)).map((i) => (
+          <circle
+            key={i}
+            cx={-15 + (i % 5) * 7.5}
+            cy={-18 - Math.floor(i / 5) * 7}
+            r="3"
+            fill={amber}
+            stroke={deep}
+            strokeWidth="0.8"
+          />
+        ))}
+      </g>
     </g>
   );
 }
@@ -156,30 +176,45 @@ function GroupGrid({
   const rows = Math.ceil(Math.max(shown, 1) / cols);
   const cellW = 380 / cols;
   const cellH = 150 / rows;
+  const s = Math.min(1.9, (cellW - 6) / 54, (cellH - 4) / 58);
   return (
     <>
-      {list(shown).map((i) => {
-        const x = 50 + (i % cols) * cellW;
-        const y = 58 + Math.floor(i / cols) * cellH;
-        if (kind === 'frames')
+      <g data-count="group">
+        {list(shown).map((i) => {
+          const x = 50 + (i % cols) * cellW;
+          const y = 58 + Math.floor(i / cols) * cellH;
+          if (kind === 'frames')
+            return (
+              <Frame
+                key={i}
+                x={x + 4}
+                y={y}
+                cells={per}
+                w={cellW - 8}
+                h={cellH - 10}
+              />
+            );
+          if (kind === 'jars')
+            return (
+              <Jar
+                key={i}
+                x={x + cellW / 2}
+                y={y + cellH / 2 + 6 * s}
+                dots={per}
+                s={s}
+              />
+            );
           return (
-            <Frame
+            <Bowl
               key={i}
-              x={x + 4}
-              y={y}
-              cells={per}
-              w={cellW - 8}
-              h={cellH - 10}
+              x={x + cellW / 2}
+              y={y + cellH / 2 + 10 * s}
+              dots={per}
+              s={s}
             />
           );
-        if (kind === 'jars')
-          return (
-            <Jar key={i} x={x + cellW / 2} y={y + cellH / 2 + 8} dots={per} />
-          );
-        return (
-          <Bowl key={i} x={x + cellW / 2} y={y + cellH / 2 + 12} dots={per} />
-        );
-      })}
+        })}
+      </g>
       {shown === 0 && (
         <Label x={240} y={140} size={17}>
           Nothing here yet
@@ -196,10 +231,10 @@ export function Scene({ level, setup, outcome }: SceneProps) {
       <>
         <Room look="hive" floor={260} />
         <Label x={125} y={32} size={17}>
-          {`Set A: ${setup.framesA} frames of ${setup.perA}`}
+          {agree(`Set A: ${setup.framesA} frames of ${setup.perA}`)}
         </Label>
         <Label x={355} y={32} size={17}>
-          {`Set B: ${setup.framesB} frames of ${setup.perB}`}
+          {agree(`Set B: ${setup.framesB} frames of ${setup.perB}`)}
         </Label>
         <g transform="translate(-20 26) scale(0.58)">
           <GroupGrid
@@ -266,98 +301,140 @@ export function Scene({ level, setup, outcome }: SceneProps) {
 }
 
 export function model({ level, setup }: ModelProps): Model3D {
-  const solids: Solid[] = [];
-  const box = (
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    h: number,
-    d: number,
-    color: string,
-    extra: Partial<Solid> = {},
-  ) =>
-    solids.push({
-      shape: 'box',
-      at: [x, y, z],
-      size: [w, h, d],
-      color,
-      ...extra,
-    });
-  const cell = (x: number, y: number, z: number, r: number, color: string) =>
-    solids.push({
-      shape: 'cylinder',
-      at: [x, y, z],
-      size: [r * 2, 0.09, r * 2],
-      color,
-      sides: 6,
-      turn: [0, 90],
-    });
+  const b = bench();
+  const { solids, box, disc, ball } = b;
+  lawn(b, 6, 3.8);
+  // Two hives, flowers and Mira's bee.
+  for (const x of [-2.55, 2.55]) {
+    for (let i = 0; i < 3; i++)
+      box(
+        x,
+        0.3 + i * 0.36,
+        -1.35,
+        0.8,
+        0.34,
+        0.7,
+        i % 2 ? '#f0c365' : '#dda032',
+      );
+    box(x, 1.32, -1.35, 0.94, 0.1, 0.84, '#8a5a2b');
+    box(x, 0.2, -0.99, 0.34, 0.07, 0.03, '#4a2f16');
+    for (const z of [-1.6, -1.1]) box(x, 0.07, z, 0.7, 0.14, 0.1, '#8a5a2b');
+  }
+  [-2.7, -2.3, 1.7, 2.1].forEach((x, i) =>
+    flower(
+      b,
+      x,
+      1.45 - (i % 2) * 0.25,
+      ['#e2603f', '#fff3e0', '#c0397a', '#ffd45c'][i],
+    ),
+  );
+  solids.push(...place(bee(), [2.5, 1.35, 0.6], 0.55, -28));
 
-  box(0, -0.06, 0, 4.8, 0.12, 3.2, '#a8c686');
-  box(0, 0.05, 0.55, 3.9, 0.1, 1.7, '#8a5a2b');
+  const design = level.mode === 'design-frames';
+  const kind =
+    design || level.mode === 'frames'
+      ? 'frames'
+      : level.mode === 'jars'
+        ? 'jars'
+        : 'bowls';
+  const sets = design
+    ? ([
+        [setup.framesA, setup.perA, -1.08, 2],
+        [setup.framesB, setup.perB, 1.08, 2],
+      ] as const)
+    : ([[setup.a, setup.b, 0, 4.1]] as const);
+  // The display rack stands behind everything that is counted.
+  box(0, 1.22, -0.72, 4.5, 2.3, 0.06, '#ffedb8');
+  box(0, 1.22, -0.77, 4.66, 2.46, 0.06, '#b45309');
+  if (design) box(0, 1.22, -0.68, 0.04, 2.2, 0.04, '#b45309');
 
-  const sets: readonly (readonly [number, number, number])[] =
-    level.mode === 'design-frames'
-      ? [
-          [Number(setup.framesA), Number(setup.perA), -1.05],
-          [Number(setup.framesB), Number(setup.perB), 1.05],
-        ]
-      : [[Number(setup.a) || 0, Number(setup.b) || 0, 0]];
-
-  for (const [groupsRaw, perRaw, centreX] of sets) {
-    const groups = Math.min(Math.max(Math.round(groupsRaw) || 0, 0), 12);
-    const per = Math.min(Math.max(Math.round(perRaw) || 0, 0), 12);
-    const cols = groups <= 4 ? Math.max(groups, 1) : groups <= 8 ? 4 : 6;
-    const width = level.mode === 'design-frames' ? 1.9 : 3.7;
-    const cellW = width / cols;
-    let drawn = 0;
-    for (let i = 0; i < groups && drawn < 72; i++) {
-      const fx = centreX - width / 2 + ((i % cols) + 0.5) * cellW;
-      const fz = 0.55 + (Math.floor(i / cols) - 0.5) * 0.62;
-      box(fx, 0.16, fz, cellW - 0.06, 0.12, 0.56, '#6b4423');
-      const innerCols = Math.ceil(Math.sqrt(Math.max(per, 1)));
-      for (let j = 0; j < per && drawn < 72; j++, drawn++) {
-        const cx =
-          fx +
-          ((j % innerCols) - (innerCols - 1) / 2) * (cellW / (innerCols + 0.6));
-        const cz = fz + (Math.floor(j / innerCols) - 0.5) * 0.2;
-        cell(cx, 0.27, cz, Math.min(0.09, cellW / (innerCols * 2.6)), amber);
+  for (const [groupsRaw, perRaw, centre, width] of sets) {
+    const groups = clamp(Math.round(Number(groupsRaw)) || 0, 0, 12);
+    const per = clamp(Math.round(Number(perRaw)) || 0, 0, 12);
+    const columns = groups <= 4 ? Math.max(groups, 1) : groups <= 8 ? 4 : 6;
+    const rows = Math.ceil(Math.max(groups, 1) / columns);
+    const cellW = width / columns;
+    const cellH = 2.1 / rows;
+    if (kind !== 'frames')
+      for (let row = 0; row < rows; row++)
+        box(0, 2.27 - (row + 1) * cellH, -0.4, 4.4, 0.06, 0.6, '#8a5a2b');
+    for (let i = 0; i < groups; i++) {
+      const x = centre - width / 2 + ((i % columns) + 0.5) * cellW;
+      const foot = 2.3 - (Math.floor(i / columns) + 1) * cellH;
+      if (kind === 'frames') {
+        const w = Math.min(cellW - 0.1, 1.3);
+        const h = Math.min(cellH - 0.1, 1.3);
+        const y = foot + cellH / 2;
+        box(x, y, -0.62, w, h, 0.1, '#8a5a2b');
+        box(x, y, -0.58, w - 0.1, h - 0.1, 0.08, '#fff6dd');
+        // Six-sided cells in the same rows and columns as the flat picture.
+        const across = Math.ceil(Math.sqrt(per));
+        const down = Math.ceil(per / across);
+        const inW = w - 0.14;
+        const inH = h - 0.14;
+        const size = Math.min(0.34, (inW / across) * 1.05, (inH / down) * 0.94);
+        for (let j = 0; j < per; j++)
+          disc(
+            x - inW / 2 + ((j % across) + 0.5) * (inW / across),
+            y + inH / 2 - (Math.floor(j / across) + 0.5) * (inH / down),
+            -0.52,
+            size,
+            0.1,
+            size,
+            amber,
+            { sides: 6, turn: [0, 90], rough: 0.3 },
+          );
+        continue;
+      }
+      const s = Math.min(1.5, (cellW - 0.05) / 0.62, (cellH - 0.12) / 0.86);
+      const drop = 0.115 * s;
+      if (kind === 'jars') {
+        disc(x, foot + 0.34 * s, -0.4, 0.5 * s, 0.6 * s, 0.5 * s, '#fff3cf', {
+          clear: 0.72,
+          rough: 0.05,
+          castShadow: false,
+        });
+        disc(x, foot + 0.68 * s, -0.4, 0.46 * s, 0.1 * s, 0.46 * s, '#b45309');
+      } else {
+        disc(x, foot + 0.2 * s, -0.4, 0.34 * s, 0.3 * s, 0.34 * s, '#c94f30', {
+          taper: 1.75,
+        });
+        disc(x, foot + 0.36 * s, -0.4, 0.64 * s, 0.05 * s, 0.64 * s, '#f3ead6');
+      }
+      for (let j = 0; j < per; j++) {
+        const columns3 = kind === 'jars' ? 3 : 4;
+        ball(
+          x + ((j % columns3) - (columns3 - 1) / 2) * 0.13 * s,
+          foot +
+            (kind === 'jars' ? 0.12 : 0.43) * s +
+            Math.floor(j / columns3) * drop * 1.08,
+          -0.4 + 0.12 * s,
+          drop,
+          drop,
+          drop,
+          amber,
+          { rough: 0.25 },
+        );
       }
     }
   }
-  // Hive stack and a bee at the back.
-  for (let i = 0; i < 3; i++)
-    box(
-      -2.05,
-      0.22 + i * 0.34,
-      -0.95,
-      0.72,
-      0.32,
-      0.62,
-      i % 2 ? '#e8b64c' : '#d99a2b',
-    );
-  box(-2.05, 1.32, -0.95, 0.84, 0.12, 0.72, '#8a5a2b');
-  solids.push({
-    shape: 'capsule',
-    at: [2.0, 1.15, -0.8],
-    size: [0.42, 0.34, 0.3],
-    color: amber,
-    turn: [0, 0, 90],
-  });
-  solids.push({
-    shape: 'sphere',
-    at: [2.0, 1.38, -0.8],
-    size: [0.4, 0.1, 0.28],
-    color: '#cfe8f5',
-    clear: 0.35,
-  });
+  sign(
+    b,
+    [0, 2.74, -0.72],
+    [4.1, 0.38],
+    design
+      ? `${setup.framesA} × ${setup.perA}   and   ${setup.framesB} × ${setup.perB}`
+      : `Your groups: ${setup.a} × ${setup.b}. Needed: ${level.goal.total}`,
+    { letters: 0.23 },
+  );
   return {
-    solids: solids.slice(0, 200),
-    focus: [0, 0.35, 0],
-    distance: 5.6,
-    sky: '#bfe3f2',
+    solids,
+    focus: [0, 1.15, 0],
+    distance: 6.6,
+    sky: '#a9dbf5',
     horizon: '#fff3cf',
     lighting: 'day',
+    sun: [1.4, 3.4, 4.6],
+    shadowSpan: 3.6,
   };
 }

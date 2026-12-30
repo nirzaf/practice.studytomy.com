@@ -23,41 +23,49 @@ function Crates({ tens, ones }: { tens: number; ones: number }) {
       <Label x={150} y={34} size={16}>
         {`Ten-crates: ${tens}`}
       </Label>
-      {list(tens).map((i) => (
-        <g
-          key={i}
-          transform={`translate(${52 + (i % 5) * 44} ${52 + Math.floor(i / 5) * 52})`}
-        >
-          <rect
-            width="38"
-            height="44"
-            rx="4"
-            fill="#c98a3d"
-            stroke="#7a4a16"
-            strokeWidth="3"
-          />
-          <path d="M0 11h38M0 22h38M0 33h38" stroke="#7a4a16" strokeWidth="2" />
-          <Label x={19} y={29} size={16} fill="#fff">
-            10
-          </Label>
-        </g>
-      ))}
+      <g data-count="ten">
+        {list(tens).map((i) => (
+          <g
+            key={i}
+            transform={`translate(${52 + (i % 5) * 44} ${52 + Math.floor(i / 5) * 52})`}
+          >
+            <rect
+              width="38"
+              height="44"
+              rx="4"
+              fill="#c98a3d"
+              stroke="#7a4a16"
+              strokeWidth="3"
+            />
+            <path
+              d="M0 11h38M0 22h38M0 33h38"
+              stroke="#7a4a16"
+              strokeWidth="2"
+            />
+            <Label x={19} y={29} size={16} fill="#fff">
+              10
+            </Label>
+          </g>
+        ))}
+      </g>
       <Label x={365} y={34} size={16}>
         {`One-crates: ${ones}`}
       </Label>
-      {list(Math.min(ones, 30)).map((i) => (
-        <rect
-          key={i}
-          x={292 + (i % 6) * 27}
-          y={48 + Math.floor(i / 6) * 27}
-          width="22"
-          height="22"
-          rx="3"
-          fill="#f2c14e"
-          stroke="#8a6210"
-          strokeWidth="2"
-        />
-      ))}
+      <g data-count="one">
+        {list(Math.min(ones, 30)).map((i) => (
+          <rect
+            key={i}
+            x={292 + (i % 6) * 27}
+            y={48 + Math.floor(i / 6) * 27}
+            width="22"
+            height="22"
+            rx="3"
+            fill="#f2c14e"
+            stroke="#8a6210"
+            strokeWidth="2"
+          />
+        ))}
+      </g>
     </g>
   );
 }
@@ -170,9 +178,9 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
           </g>
         ))}
         <g transform={`translate(${nx} 128)`}>
-          <path d="M0 0V-52" stroke="#b54708" strokeWidth="4" />
-          <path d="M0-52l30 10-30 10z" fill="#e2574c" />
-          <Label x={0} y={-62} size={15}>
+          <path d="M0 0V-86" stroke="#b54708" strokeWidth="4" />
+          <path d="M0-86l30 10-30 10z" fill="#e2574c" />
+          <Label x={0} y={-93} size={15}>
             {`Flag ${near}`}
           </Label>
         </g>

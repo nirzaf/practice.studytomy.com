@@ -1,3 +1,4 @@
+import { agree } from '@/lib/games/words';
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   freezeDisplacement,
@@ -477,7 +478,7 @@ function MetreAxis({
             x1={xAt(m)}
             y1={PLOT.axisY + 2}
             x2={xAt(m)}
-            y2={PLOT.axisY + (m % 2 ? 8 : 12)}
+            y2={PLOT.axisY + (m % 2 ? 5 : 7)}
             stroke="#5e4514"
             strokeWidth="1.6"
           />
@@ -816,8 +817,21 @@ function FreezeScene({
   const dir = data.anchorKind === 'crest' ? -1 : 1;
   const gaugeY = PLOT.midY + dir * height * PLOT.cm;
   const bridgeEndX = xAt(data.anchor + bridge);
-  const bracketY =
-    PLOT.midY + dir * (Math.max(data.amplitude, height) * PLOT.cm + 24);
+  // The bridge label stops above the ruler, even with the gauge at its tallest.
+  const bracketY = Math.min(
+    182,
+    PLOT.midY + dir * (Math.max(data.amplitude, height) * PLOT.cm + 24),
+  );
+  // The rest label sits inside the last bend that points away from the anchor,
+  // on the empty side of the line.
+  const halfWave = data.wavelength / 2;
+  const lastBend = Math.floor(
+    (data.extent - halfWave / 2 - data.anchor - halfWave) / data.wavelength,
+  );
+  const restX = Math.max(
+    xAt(data.anchor + halfWave + lastBend * data.wavelength),
+    anchorX + 130,
+  );
   return (
     <g>
       <line
@@ -829,13 +843,6 @@ function FreezeScene({
         strokeWidth="1.6"
         strokeDasharray="7 5"
         opacity="0.75"
-      />
-      <Tab
-        x={PLOT.x1 - 52}
-        y={PLOT.midY - 12}
-        text="rest · 0 cm"
-        fill="#1d2b45"
-        size={9}
       />
       {supported && (
         <g opacity="0.95">
@@ -918,13 +925,6 @@ function FreezeScene({
         color={ink}
         size={10}
       />
-      <Bracket
-        x1={anchorX}
-        x2={bridgeEndX}
-        y={dir < 0 ? bracketY : bracketY + 6}
-        color={missed && bridge !== data.wavelength ? coral : violet}
-        label={`bridge ${bridge} m`}
-      />
       <line
         x1={bridgeEndX}
         y1={PLOT.midY - 52}
@@ -1002,6 +1002,20 @@ function FreezeScene({
           />
         </g>
       )}
+      <Tab
+        x={restX}
+        y={PLOT.midY + dir * 11}
+        text="rest · 0 cm"
+        fill="#1d2b45"
+        size={9}
+      />
+      <Bracket
+        x1={anchorX}
+        x2={bridgeEndX}
+        y={dir < 0 ? bracketY : bracketY + 6}
+        color={missed && bridge !== data.wavelength ? coral : violet}
+        label={`bridge ${bridge} m`}
+      />
       <CmGauge
         value={height}
         onPick={(cm) => !solved && onSet('height', cm)}
@@ -1173,7 +1187,7 @@ function LoopScene({
       <Tab
         x={Math.min(xAt(cutTick), 430)}
         y={PLOT.midY + 66}
-        text={`cut · ${duration} ticks`}
+        text={agree(`cut · ${duration} ticks`)}
         fill={missed ? '#8c3320' : '#4a3577'}
         size={9.5}
       />

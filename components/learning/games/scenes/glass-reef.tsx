@@ -1639,14 +1639,14 @@ function ApparitionScene({
             stroke={i % 5 ? '#1a3e55' : '#2b6280'}
             strokeWidth={i % 5 ? 0.8 : 1.2}
           />
-          <Text x={gx(i)} y={gy(0) + 31} size={11} fill="#9cc7d8">
+          <Text x={gx(i)} y={gy(0) + 31} size={11} fill="#b5d9e6">
             {String(i)}
           </Text>
           <Text
             x={gx(-1) - 7}
             y={gy(i) + 4}
             size={11}
-            fill="#9cc7d8"
+            fill="#b5d9e6"
             anchor="end"
           >
             {String(i)}
@@ -1920,7 +1920,7 @@ function ApparitionScene({
             {!solved && (
               <Tab
                 x={gx(image[0])}
-                y={gy(image[1]) - 20}
+                y={gy(image[1]) + (image[1] > 8 ? 22 : -20)}
                 text={`picture ${coord(image)}`}
                 fill="#0f5a73"
                 size={11}
@@ -1976,7 +1976,11 @@ function ApparitionScene({
               at={gp(pin)}
               label={coord(pin)}
               bad={tested}
-              right={vertical ? pin[0] >= m && pin[0] < 9 : pin[0] < 8}
+              right={
+                vertical
+                  ? pin[0] === 0 || (pin[0] >= m && pin[0] < 9)
+                  : pin[0] < 8
+              }
               below={vertical ? pin[1] > 1 : pin[1] < m}
             />
           )}

@@ -1,3 +1,4 @@
+import { mid } from './words';
 import { levelsFor } from './level';
 import {
   choice,
@@ -517,15 +518,15 @@ export const growingUpHollow: GameDefinition = {
         ['a', 'b', 'c']
           .map(
             (key, i) =>
-              `The ${BABY_LABELS[babies[i]] ?? 'baby'} is matched with the ${ADULT_LABELS[String(setup[key])] ?? 'adult'}`,
+              `The ${mid(BABY_LABELS[babies[i]] ?? 'baby')} is matched with the ${mid(ADULT_LABELS[String(setup[key])] ?? 'adult')}`,
           )
           .join('. ') + '.'
       );
     }
     if (level.mode === 'needs')
-      return `The care kit has ${FOOD_SHORT[String(setup.food)] ?? 'food'}, ${SHELTER_SHORT[String(setup.shelter)] ?? 'shelter'}, and ${CARER_SHORT[String(setup.carer)] ?? 'a carer'}.`;
+      return `The care kit. Food: ${mid(FOOD_SHORT[String(setup.food)] ?? 'food')}. Shelter: ${mid(SHELTER_SHORT[String(setup.shelter)] ?? 'shelter')}. Care: ${mid(CARER_SHORT[String(setup.carer)] ?? 'a carer')}.`;
     if (level.goal.kind === 'measure')
-      return `The height chart marker is at ${setup.height} centimetres, up from ${level.goal.before} centimetres. Sam ${CHANGE_SHORT[String(setup.change)] ?? 'changed'}, with ${CHANGE_SHORT[String(setup.other)] ?? 'other changes'}.`;
-    return `The stage cards show: ${[setup.first, setup.second, setup.third].map((stage) => STAGE_SHORT[String(stage)] ?? 'a stage').join(', then ')}.`;
+      return `The height chart marker is at ${setup.height} centimetres, up from ${level.goal.before} centimetres. Sam ${mid(CHANGE_SHORT[String(setup.change)] ?? 'changed')}. Other changes: ${mid(CHANGE_SHORT[String(setup.other)] ?? 'other changes')}.`;
+    return `The stage cards show: ${[setup.first, setup.second, setup.third].map((stage) => mid(STAGE_SHORT[String(stage)] ?? 'a stage')).join(', then ')}.`;
   },
 };

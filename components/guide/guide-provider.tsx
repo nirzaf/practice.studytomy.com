@@ -85,7 +85,7 @@ export interface GuideDockProps {
   readonly cheers: number;
   readonly idleMs: number;
   readonly prefs: GuidePrefs;
-  readonly dockRef: RefObject<HTMLDivElement | null>;
+  readonly dockRef: RefObject<HTMLElement | null>;
   readonly onTap: () => void;
   readonly onClose: () => void;
   readonly onClue: () => void;
@@ -151,7 +151,7 @@ export function GuideProvider({ children }: { children: ReactNode }) {
   const taskRef = useRef<GuideTask | null>(null);
   const messageRef = useRef<GuideMessage | null>(null);
   const prefsRef = useRef(prefs);
-  const dockRef = useRef<HTMLDivElement>(null);
+  const dockRef = useRef<HTMLElement>(null);
   const busy = useRef({ pointers: new Set<number>(), until: 0 });
   const nextId = useRef(1);
   taskRef.current = task;

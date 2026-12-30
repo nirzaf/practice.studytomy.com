@@ -591,7 +591,8 @@ export function Scene(p: SceneProps) {
           <stop offset="1" stopColor="#b97e4e" />
         </linearGradient>
       </defs>
-      <style>{`
+      <style>{`@media (prefers-reduced-motion: reduce) {.tailor-spark {display: none}}
+      
       @supports selector(svg:has(.tailor-first)){
        @media(max-width:500px) {
         .ls-game-scene:has(.tailor-first) {aspect-ratio:480/520;max-block-size:none;background:#fff0d4}

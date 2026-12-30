@@ -88,6 +88,15 @@ export const creatureLabel = (key: unknown): string =>
 export const habitatLabel = (key: unknown): string =>
   HABITATS[String(key)]?.label ?? 'a habitat';
 
+/** The learner's own choices in words, for the picture. */
+export const choiceLabel = (setup: Readonly<Record<string, unknown>>) => ({
+  provides: PROVIDES[String(setup.provides)] ?? '',
+  food: FOODS[String(setup.food)] ?? '',
+  shelter: SHELTERS[String(setup.shelter)] ?? '',
+  spot: SPOTS[String(setup.spot)] ?? '',
+  condition: CONDITIONS[String(setup.condition)] ?? '',
+});
+
 const home = levelsFor('home', 'home');
 const needs = levelsFor('needs', 'needs');
 const micro = levelsFor('micro', 'micro');
@@ -576,9 +585,9 @@ export const hedgerowHomes: GameDefinition = {
   describe: (level, setup) => {
     const creature = creatureLabel(level.goal.creature);
     if (level.mode === 'home')
-      return `${creature} is placed in the ${habitatLabel(setup.habitat).toLowerCase()}, which you say provides: ${PROVIDES[String(setup.provides)]?.toLowerCase() ?? 'something'}. There are ${setup.qty} for the group.`;
+      return `${creature} is placed in the ${habitatLabel(setup.habitat).toLowerCase()}, which you say provides: ${PROVIDES[String(setup.provides)]?.toLowerCase() ?? 'something'}. ${level.goal.qtyLabel}: ${setup.qty}.`;
     if (level.mode === 'needs')
-      return `The ${habitatLabel(level.goal.habitat).toLowerCase()} is stocked with ${FOODS[String(setup.food)]?.toLowerCase() ?? 'food'} and shelter: ${SHELTERS[String(setup.shelter)]?.toLowerCase() ?? 'shelter'}. There are ${setup.qty} for the group.`;
-    return `${creature} is in this microhabitat: ${SPOTS[String(setup.spot)]?.toLowerCase() ?? 'a tiny spot'}, where it is ${CONDITIONS[String(setup.condition)]?.toLowerCase() ?? 'just right'}. There are ${setup.qty} for the group.`;
+      return `The ${habitatLabel(level.goal.habitat).toLowerCase()} is stocked with ${FOODS[String(setup.food)]?.toLowerCase() ?? 'food'} and shelter: ${SHELTERS[String(setup.shelter)]?.toLowerCase() ?? 'shelter'}. ${level.goal.qtyLabel}: ${setup.qty}.`;
+    return `${creature} is in this microhabitat: ${SPOTS[String(setup.spot)]?.toLowerCase() ?? 'a tiny spot'}, where it is ${CONDITIONS[String(setup.condition)]?.toLowerCase() ?? 'just right'}. ${level.goal.qtyLabel}: ${setup.qty}.`;
   },
 };

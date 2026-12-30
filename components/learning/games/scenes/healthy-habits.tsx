@@ -326,17 +326,17 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     return (
       <>
         <Outdoor look="meadow" horizon={216} />
-        <circle cx="58" cy="42" r="26" fill="#ffc933" />
+        <circle cx="46" cy="40" r="24" fill="#ffc933" />
         <rect y="196" width="480" height="64" fill="#8fce6e" />
-        <path d="M356 196V92" stroke="#7b5b36" strokeWidth="14" />
-        <circle cx="356" cy="70" r="48" fill="#4b9a4f" />
-        <Label x={356} y={76} size={15} fill="#fff">
+        <path d="M394 196V92" stroke="#7b5b36" strokeWidth="14" />
+        <circle cx="394" cy="70" r="46" fill="#37793b" />
+        <Label x={394} y={76} size={15} fill="#fff">
           shade
         </Label>
-        <Hana x={150} y={112} />
+        <Hana x={136} y={82} />
         {setup.sun === 'hat' && (
           <path
-            d="M112 78q38-30 76 0l10 10H102z"
+            d="M150 68q20-32 40 0l12 5q-32 10-64 0z"
             fill="#f2b01e"
             stroke={ink}
             strokeWidth="3"
@@ -345,15 +345,15 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         {list(6).map((i) => (
           <circle
             key={i}
-            cx={240 + (i % 3) * 22}
-            cy={84 + Math.floor(i / 3) * 22}
+            cx={256 + (i % 3) * 22}
+            cy={76 + Math.floor(i / 3) * 22}
             r="9"
             fill="#7b2d8b"
             stroke={ink}
             strokeWidth="2"
           />
         ))}
-        <Label x={262} y={66} size={15}>
+        <Label x={278} y={56} size={15}>
           unknown berries
         </Label>
         <Cards
@@ -377,53 +377,56 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   return (
     <>
       <Room look="home" floor={260} furnished={false} />
-      <rect
-        x="286"
-        y="28"
-        width="150"
-        height="112"
-        rx="12"
-        fill="#fff"
-        stroke="#7b5b36"
-        strokeWidth="5"
-      />
-      <path d="M361 28v112M286 84h150" stroke="#7b5b36" strokeWidth="4" />
-      <g transform="translate(324 56)">
+      {/* The whole cabinet stands above the cards. */}
+      <g transform="translate(361 28) scale(0.84) translate(-361 -28)">
         <rect
-          x="-14"
-          y="-18"
-          width="28"
-          height="40"
-          rx="6"
-          fill="#bfe6f7"
-          stroke={ink}
-          strokeWidth="3"
-        />
-        <path d="M0-10v18M-9 0h18" stroke="#e2574c" strokeWidth="6" />
-      </g>
-      <g transform="translate(398 112)">
-        <rect
-          x="-16"
-          y="-6"
-          width="32"
-          height="28"
-          rx="6"
-          fill="#f2b01e"
-          stroke={ink}
-          strokeWidth="3"
-        />
-        <path
-          d="M-10-6v-8a10 10 0 0 1 20 0v8"
-          stroke={ink}
+          x="286"
+          y="28"
+          width="150"
+          height="112"
+          rx="12"
+          fill="#fff"
+          stroke="#7b5b36"
           strokeWidth="5"
-          fill="none"
         />
-        <circle cy="8" r="4" fill={ink} />
+        <path d="M361 28v112M286 84h150" stroke="#7b5b36" strokeWidth="4" />
+        <g transform="translate(324 56)">
+          <rect
+            x="-14"
+            y="-18"
+            width="28"
+            height="40"
+            rx="6"
+            fill="#bfe6f7"
+            stroke={ink}
+            strokeWidth="3"
+          />
+          <path d="M0-10v18M-9 0h18" stroke="#e2574c" strokeWidth="6" />
+        </g>
+        <g transform="translate(398 112)">
+          <rect
+            x="-16"
+            y="-6"
+            width="32"
+            height="28"
+            rx="6"
+            fill="#f2b01e"
+            stroke={ink}
+            strokeWidth="3"
+          />
+          <path
+            d="M-10-6v-8a10 10 0 0 1 20 0v8"
+            stroke={ink}
+            strokeWidth="5"
+            fill="none"
+          />
+          <circle cy="8" r="4" fill={ink} />
+        </g>
       </g>
       <Label x={361} y={24} size={15}>
         locked cabinet
       </Label>
-      <Hana x={118} y={92} />
+      <Hana x={118} y={82} />
       <Cards
         cards={[
           [

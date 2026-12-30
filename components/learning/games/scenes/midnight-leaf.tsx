@@ -634,6 +634,15 @@ export function Scene(props: SceneProps) {
         </>
       ) : design ? (
         <>
+          <rect
+            x="90"
+            y="7"
+            width="300"
+            height="26"
+            rx="13"
+            fill="#0b2530"
+            opacity=".92"
+          />
           <Label
             x={240}
             y={25}
@@ -860,7 +869,7 @@ export function Scene(props: SceneProps) {
           {list(13).map((i) => (
             <g
               key={i}
-              transform={`translate(${18 + i * 37} ${i % 2 ? 13 : 247})`}
+              transform={`translate(${18 + i * 37} ${i % 2 ? 6 : 253}) scale(0.6)`}
             >
               <path
                 className="leaf-celebrate"

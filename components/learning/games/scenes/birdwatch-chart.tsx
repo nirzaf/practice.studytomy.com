@@ -113,7 +113,8 @@ function TallyMarks({
   singles: number;
 }) {
   return (
-    <g>
+    // Small enough to leave a line of its own for the total.
+    <g transform="translate(12 24) scale(0.84)">
       {list(bundles).map((bundle) => (
         <g key={bundle} transform={`translate(${78 + bundle * 58} 150)`}>
           {list(4).map((mark) => (
@@ -171,28 +172,30 @@ export function Scene({ level, setup, onSet }: SceneProps) {
       <>
         {background}
         <path
-          d="M18 92q150 -34 330 -12"
+          d="M14 90q160 -20 362 -6"
           stroke="#7b5233"
           strokeWidth="10"
           fill="none"
           strokeLinecap="round"
         />
         <path
-          d="M60 84q40 -26 84 -30M210 74q36 -24 76 -26"
+          d={`M14 90q8 -30 22 -${count > 9 ? 42 : 14}${count > 9 ? 'q160 -18 330 -2' : 'M330 82q16 -14 34 -14'}`}
           stroke="#7b5233"
           strokeWidth="6"
           fill="none"
           strokeLinecap="round"
         />
-        {list(count).map((i) => (
-          <Bird
-            key={i}
-            x={42 + (i % 9) * 38}
-            y={62 - Math.floor(i / 9) * 34 + (i % 2) * 6}
-            species={species}
-            scale={0.82}
-          />
-        ))}
+        <g data-count="bird">
+          {list(count).map((i) => (
+            <Bird
+              key={i}
+              x={42 + (i % 9) * 38}
+              y={67 - Math.floor(i / 9) * 38 + (i % 9 === 0 ? 4 : 0)}
+              species={species}
+              scale={0.66}
+            />
+          ))}
+        </g>
         <rect
           x="48"
           y="122"
@@ -234,9 +237,9 @@ export function Scene({ level, setup, onSet }: SceneProps) {
       <>
         {background}
         <rect
-          x="34"
+          x="24"
           y="30"
-          width="352"
+          width="362"
           height="196"
           rx="10"
           fill="#fff8ec"
@@ -246,40 +249,46 @@ export function Scene({ level, setup, onSet }: SceneProps) {
         <Label x={210} y={58} size={17}>
           {blocks ? 'Block chart' : 'Pictogram'}
         </Label>
+        {/* The numbers count pictures. The key says how many birds they mean. */}
+        <Label x={376} y={74} size={13} anchor="end">
+          {blocks ? 'Blocks' : 'Pictures'}
+        </Label>
         {rows.map(([species, pics], row) => (
           <g key={species}>
             <Label x={112} y={103 + row * 48} size={15} anchor="end">
               {BIRD_COLOURS[species].label}
             </Label>
-            {list(Math.min(10, Math.max(0, pics))).map((i) =>
-              blocks ? (
-                <rect
-                  key={i}
-                  x={118 + i * 26}
-                  y={82 + row * 48}
-                  width="23"
-                  height="30"
-                  fill={species === 'robins' ? '#e88ca0' : '#7fb5b5'}
-                  stroke={ink}
-                  strokeWidth="2"
-                />
-              ) : (
-                <Bird
-                  key={i}
-                  x={132 + i * 27}
-                  y={98 + row * 48}
-                  species={species}
-                  scale={0.78}
-                />
-              ),
-            )}
+            <g data-count="picture">
+              {list(Math.min(10, Math.max(0, pics))).map((i) =>
+                blocks ? (
+                  <rect
+                    key={i}
+                    x={118 + i * 23}
+                    y={82 + row * 48}
+                    width="20"
+                    height="30"
+                    fill={species === 'robins' ? '#e88ca0' : '#7fb5b5'}
+                    stroke={ink}
+                    strokeWidth="2"
+                  />
+                ) : (
+                  <Bird
+                    key={i}
+                    x={129 + i * 23.5}
+                    y={98 + row * 48}
+                    species={species}
+                    scale={0.4}
+                  />
+                ),
+              )}
+            </g>
             <Label x={372} y={104 + row * 48} size={15} anchor="end">
               {`${pics}`}
             </Label>
           </g>
         ))}
         <Label x={210} y={248} size={17}>
-          {`Key: 1 picture = ${setup.scale} ${setup.scale === '1' ? 'bird' : 'birds'}`}
+          {`Key: 1 ${blocks ? 'block' : 'picture'} = ${setup.scale} ${setup.scale === '1' ? 'bird' : 'birds'}`}
         </Label>
         <rect
           className="ls-game-touch"
@@ -308,7 +317,6 @@ export function Scene({ level, setup, onSet }: SceneProps) {
     ['sparrows', Number(level.goal.sparrows) || 0],
     ['blackbirds', Number(level.goal.blackbirds) || 0],
   ];
-  const max = Math.max(...data.map(([, value]) => value), 1);
   return (
     <>
       {background}
@@ -330,28 +338,17 @@ export function Scene({ level, setup, onSet }: SceneProps) {
           <Label x={124} y={96 + row * 44} size={15} anchor="end">
             {BIRD_COLOURS[species].label}
           </Label>
-          {list(Math.round(value / scale)).map((i) => (
-            <Bird
-              key={i}
-              x={146 + i * 33}
-              y={90 + row * 44}
-              species={species}
-              scale={0.85}
-            />
-          ))}
-          <rect
-            x="132"
-            y={104 + row * 44}
-            width={(value / max) * 222}
-            height="7"
-            fill={
-              species === 'robins'
-                ? '#c0392b'
-                : species === 'sparrows'
-                  ? '#a67c44'
-                  : '#2b2b30'
-            }
-          />
+          <g data-count="picture">
+            {list(Math.round(value / scale)).map((i) => (
+              <Bird
+                key={i}
+                x={144 + i * 24}
+                y={90 + row * 44}
+                species={species}
+                scale={0.41}
+              />
+            ))}
+          </g>
         </g>
       ))}
       <Label x={210} y={240} size={16}>

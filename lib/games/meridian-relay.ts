@@ -22,8 +22,10 @@ const point = (g: Setup, key: string): Point => [
 export const equation = (l: Line) =>
   'y = ' +
   (l[0] === 0
-    ? String(l[1])
-    : l[0] + 'x' + (l[1] === 0 ? '' : l[1] > 0 ? ' + ' + l[1] : ' − ' + -l[1]));
+    ? String(l[1]).replace('-', '−')
+    : (l[0] === 1 ? '' : l[0] === -1 ? '−' : String(l[0]).replace('-', '−')) +
+      'x' +
+      (l[1] === 0 ? '' : l[1] > 0 ? ' + ' + l[1] : ' − ' + -l[1]));
 export const appliedLine = (s: Setup): Line => [Number(s.m), Number(s.b)];
 export const valueAt = ([m, b]: Line, x: number) => m * x + b;
 export const through = (l: Line, p: Point): boolean =>

@@ -1,3 +1,4 @@
+import { deepen } from '../contrast';
 import { useState } from 'react';
 import {
   GUIDES,
@@ -288,7 +289,7 @@ function Bench({
             textAnchor="middle"
             fontSize="8"
             fontWeight="700"
-            fill="#8a7a5c"
+            fill="#756549"
           >
             {i}
           </text>
@@ -298,7 +299,7 @@ function Bench({
             textAnchor="end"
             fontSize="8"
             fontWeight="700"
-            fill="#8a7a5c"
+            fill="#756549"
           >
             {i}
           </text>
@@ -383,11 +384,13 @@ function Ring({
   y,
   label,
   closed,
+  labelled = true,
 }: {
   x: number;
   y: number;
   label: string;
   closed?: boolean;
+  labelled?: boolean;
 }) {
   return (
     <g>
@@ -408,7 +411,7 @@ function Ring({
         strokeWidth="0.8"
         opacity="0.8"
       />
-      {label && (
+      {label && labelled && (
         <Tab
           x={x + 13}
           y={y + 12}
@@ -577,7 +580,21 @@ function PinsScene({
               />
             )}
             <Pin x={x} y={y} label={pin.label} />
-            <Ring x={rx} y={ry} label={pin.label} closed={solved} />
+            <Ring
+              x={rx}
+              y={ry}
+              // Two rings on one point share a single "A B" label.
+              label={rings
+                .map((ring, j) =>
+                  ring.join() === rings[i].join() ? data.pins[j].label : '',
+                )
+                .filter(Boolean)
+                .join(' ')}
+              labelled={
+                rings.findIndex((ring) => ring.join() === rings[i].join()) === i
+              }
+              closed={solved}
+            />
           </g>
         );
       })}
@@ -813,7 +830,7 @@ function GuidesScene({
                     cx={x}
                     cy={y}
                     r="10"
-                    fill={on ? brass : '#ffffff'}
+                    fill={on ? deepen(brass) : '#ffffff'}
                     stroke={brass}
                     strokeWidth="2"
                   />
@@ -823,7 +840,7 @@ function GuidesScene({
                     textAnchor="middle"
                     fontSize="11"
                     fontWeight="800"
-                    fill={on ? '#ffffff' : brass}
+                    fill={on ? '#ffffff' : deepen(brass)}
                   >
                     {guide}
                   </text>
@@ -873,7 +890,7 @@ function GuidesScene({
                   textAnchor="middle"
                   fontSize="10"
                   fontWeight="700"
-                  fill={on ? brass : '#7c8a96'}
+                  fill={on ? deepen(brass, '#fdf0d5') : '#5f6b75'}
                 >
                   {guide} {on ? '✓' : '–'}
                 </text>

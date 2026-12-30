@@ -410,7 +410,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
             strokeLinecap="round"
           />
         ))}
-        <rect y="224" width="480" height="36" fill="#8a7a5c" />
+        <rect y="224" width="480" height="36" fill="#7a6b50" />
         <g transform="translate(240 134)">
           <circle
             r="80"

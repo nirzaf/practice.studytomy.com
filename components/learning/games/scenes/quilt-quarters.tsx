@@ -52,12 +52,14 @@ function Quilt({
   const y = 45;
   const w = 280;
   const h = 165;
+  // The big piece must look bigger, also when there are only two pieces.
+  const big = pieces === 2 ? 0.68 : 0.52;
   const widths = list(pieces).map((i) =>
     even
       ? w / pieces
       : i === 0
-        ? w * 0.52
-        : (w * 0.48) / Math.max(1, pieces - 1),
+        ? w * big
+        : (w * (1 - big)) / Math.max(1, pieces - 1),
   );
   let left = x;
   return (
@@ -188,38 +190,47 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
         {`${total} buttons to share fairly`}
       </Label>
       {list(groups).map((pile) => {
-        const centreX = groups === 1 ? 205 : 70 + (pile * 270) / (groups - 1);
+        // Five baskets are a little smaller, so they stand side by side.
+        const scale = groups === 5 ? 0.84 : 1;
+        const centreX =
+          groups === 1
+            ? 205
+            : groups === 5
+              ? 46 + pile * 75
+              : 70 + (pile * 270) / (groups - 1);
         return (
           <g key={pile}>
-            <ellipse
-              cx={centreX}
-              cy={205}
-              rx="42"
-              ry="14"
-              fill="#e8dcc3"
-              stroke="#b9770e"
-              strokeWidth="3"
-            />
-            {list(each).map((button) => (
-              <g key={button}>
-                <circle
-                  cx={centreX - 24 + (button % 4) * 16}
-                  cy={196 - Math.floor(button / 4) * 17}
-                  r="8"
-                  fill={
-                    ['#c0392b', '#2f6fb2', '#2e7d32', '#f2b01e'][button % 4]
-                  }
-                  stroke={ink}
-                  strokeWidth="2"
-                />
-                <circle
-                  cx={centreX - 24 + (button % 4) * 16}
-                  cy={196 - Math.floor(button / 4) * 17}
-                  r="2"
-                  fill="#fff"
-                />
-              </g>
-            ))}
+            <g transform={`translate(${centreX} 205) scale(${scale})`}>
+              <ellipse
+                cx={0}
+                cy={0}
+                rx="42"
+                ry="14"
+                fill="#e8dcc3"
+                stroke="#b9770e"
+                strokeWidth="3"
+              />
+              {list(each).map((button) => (
+                <g key={button}>
+                  <circle
+                    cx={-24 + (button % 4) * 16}
+                    cy={-9 - Math.floor(button / 4) * 17}
+                    r="8"
+                    fill={
+                      ['#c0392b', '#2f6fb2', '#2e7d32', '#f2b01e'][button % 4]
+                    }
+                    stroke={ink}
+                    strokeWidth="2"
+                  />
+                  <circle
+                    cx={-24 + (button % 4) * 16}
+                    cy={-9 - Math.floor(button / 4) * 17}
+                    r="2"
+                    fill="#fff"
+                  />
+                </g>
+              ))}
+            </g>
             <Label x={centreX} y={238} size={15}>
               {`Pile ${pile + 1}: ${each}`}
             </Label>

@@ -1,3 +1,4 @@
+import { minus } from '@/lib/games/words';
 import { useId } from 'react';
 import {
   gateResult,
@@ -479,7 +480,7 @@ function Strip({ props, progress }: { props: SceneProps; progress: number }) {
         anchor={Math.abs(target) < 1 ? 'start' : 'middle'}
         fill="#ffcc79"
         size={15}
-      >{`${target} mm`}</Label>
+      >{`${minus(target)} mm`}</Label>
       {detail && (
         <Label
           x={240}
@@ -901,7 +902,7 @@ export function Scene(props: SceneProps) {
       : Number(l.goal.T);
   return (
     <>
-      <style>{`@media (prefers-reduced-motion: no-preference) {
+      <style>{`@media (prefers-reduced-motion: reduce) {.ng-spark, .ng-burst {display: none}}@media (prefers-reduced-motion: no-preference) {
     @keyframes ng-shimmer {0% {transform:translateY(3px);opacity:.12} 50% {opacity:.55} 100% {transform:translateY(-5px);opacity:.12}}
     @keyframes ng-mote {0% {transform:translate(0,0);opacity:.2} 50% {opacity:.9} 100% {transform:translate(7px,-9px);opacity:.2}}
     @keyframes ng-twinkle {0%,100% {opacity:.25} 50% {opacity:1}}

@@ -14,7 +14,9 @@ export type Shape =
   /** A ring lying flat: size is outer width, tube thickness and outer depth. */
   | 'torus'
   /** A pill standing up: size is width, full height and depth. */
-  | 'capsule';
+  | 'capsule'
+  /** A flat panel cut to an exact outline, facing the front. */
+  | 'plate';
 
 export interface Solid {
   readonly shape: Shape;
@@ -47,6 +49,28 @@ export interface Solid {
    * prisms, pyramids and diamond shapes. They are drawn with crisp facets.
    */
   readonly sides?: number;
+  /**
+   * Plates only: the corners in order, as shares of the width and height from
+   * the centre, so [-0.5, -0.5] is the bottom left. The size's depth is the
+   * thickness.
+   */
+  readonly outline?: readonly (readonly [number, number])[];
+  /** Boxes only: words, or a grid of lines, printed on one face. */
+  readonly print?: Print;
+}
+
+/** Words or ruled lines on a sign, card or block, so the 3D view can be read. */
+export interface Print {
+  /** The words. A line break starts a new line; long lines wrap to fit. */
+  readonly text?: string;
+  /** Equal columns and rows, ruled edge to edge. */
+  readonly grid?: readonly [number, number];
+  /** Ink colour. Defaults to the site’s dark ink. */
+  readonly ink?: string;
+  /** The tallest the letters may be, in metres. They shrink to fit the face. */
+  readonly letters?: number;
+  /** Which face carries the print. Defaults to the front. */
+  readonly face?: 'front' | 'top';
 }
 
 /** A coloured light inside the scene, such as a lamp or a glowing strip. */

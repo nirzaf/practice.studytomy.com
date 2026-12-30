@@ -3,6 +3,7 @@
  * finale that starts from the other ending. It keeps its own small state and
  * never touches the scored session, XP, badges, reviews or saved progress.
  */
+import { agree } from '@/lib/games/words';
 import {
   useEffect,
   useId,
@@ -61,7 +62,7 @@ function EndingStill({
         className="ls-game-scene"
         data-tomy-avoid=""
         role="img"
-        aria-label={game.describe(level, setup)}
+        aria-label={agree(game.describe(level, setup))}
       >
         <Scene
           level={level}

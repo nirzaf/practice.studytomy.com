@@ -1,3 +1,4 @@
+import { mid } from './words';
 import { controlsFor, levelsFor } from './level';
 import { choice, no, range, yes, type GameDefinition } from './types';
 
@@ -631,7 +632,7 @@ export const gardenOfDiscovery: GameDefinition = {
       return `A leaf to identify. Question 1: ${k.first} You said ${setup.a1}. Question 2: ${path.ask} You said ${setup.a2}. That path leads to ${LEAF_NAMES[keyResult(String(goal.key), String(setup.a1), String(setup.a2))]}.`;
     }
     if (mode === 'roots')
-      return `A plant on a windy day, growing in wet soil. You chose: ${ROOT_JOBS[String(setup.job1)]} and ${ROOT_JOBS[String(setup.job2)]}.`;
+      return `A plant on a windy day, growing in wet soil. You chose: ${mid(ROOT_JOBS[String(setup.job1)])}, and ${mid(ROOT_JOBS[String(setup.job2)])}.`;
     if (mode === 'petals')
       return `A pink cherry flower with ${goal.petals} petals. You counted ${setup.count}.`;
     if (mode === 'seeds')

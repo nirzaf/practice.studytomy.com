@@ -1,3 +1,4 @@
+import { deepen } from '../contrast';
 import type { ReactNode } from 'react';
 import {
   CARDS,
@@ -600,7 +601,7 @@ function Sign({
         width="104"
         height="28"
         rx="8"
-        fill={brass}
+        fill={deepen(brass, '#fffaf0')}
         stroke={missed ? miss : '#7a5a1f'}
         strokeWidth={missed ? 3 : 1.5}
         strokeDasharray={missed ? '5 3' : undefined}
@@ -964,7 +965,7 @@ function WalkScene({
         </CaseBox>
       ))}
       <g transform="translate(176 232)">
-        <text fontSize="9" fontWeight="700" fill="#e9f5ef">
+        <text fontSize="9" fontWeight="700" fill={ink}>
           Tabs: {data.tabs.map((id) => CARDS[id].name).join(' · ')}
         </text>
       </g>
@@ -1073,31 +1074,47 @@ function SignsScene({
             : undefined;
         return (
           <CaseBox key={i} x={x} y={y} state={state}>
-            {group.map((id, k) => (
-              <svg
-                key={id}
-                x={x - 26 + (group.length > 1 ? k * 18 : 4)}
-                y={y - 4}
-                width={group.length > 1 ? 34 : 44}
-                height="30"
-                viewBox="0 0 100 70"
-              >
-                {ANIMALS[id]}
-              </svg>
-            ))}
-            {group.map((id, k) => (
-              <text
-                key={id}
-                x={x}
-                y={y + (group.length > 1 ? 27 + k * 8 : 34)}
-                textAnchor="middle"
-                fontSize={group.length > 1 ? 6.5 : 7.5}
-                fontWeight="700"
-                fill={ink}
-              >
-                {CARDS[id].name}
-              </text>
-            ))}
+            {group.map((id, k) => {
+              // Up to two animals stand side by side. More make two rows.
+              const crowd = group.length > 2;
+              const lone = group.length === 1;
+              const wide = lone ? 44 : crowd ? 25 : 27;
+              return (
+                <svg
+                  key={id}
+                  data-part="sorted"
+                  x={lone ? x - 22 : x - 28 + (k % 2) * 29}
+                  y={crowd ? y - 7 + Math.floor(k / 2) * 15 : y - 4}
+                  width={wide}
+                  height={crowd ? 15 : 30}
+                  viewBox="0 0 100 70"
+                >
+                  {ANIMALS[id]}
+                </svg>
+              );
+            })}
+            {(group.length > 2
+              ? [group.slice(0, 2), group.slice(2)]
+              : group.map((id) => [id])
+            ).map((row, k) => {
+              const words = row.map((id) => CARDS[id].name).join(', ');
+              const size = group.length === 1 ? 7.5 : 6.2;
+              return (
+                <text
+                  key={words}
+                  x={x}
+                  y={y + (group.length > 1 ? 30 + k * 7 : 34)}
+                  textAnchor="middle"
+                  fontSize={size}
+                  fontWeight="700"
+                  fill={ink}
+                  textLength={words.length * size * 0.58 > 55 ? 55 : undefined}
+                  lengthAdjust="spacingAndGlyphs"
+                >
+                  {words}
+                </text>
+              );
+            })}
           </CaseBox>
         );
       })}

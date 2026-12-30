@@ -29,6 +29,8 @@ const FY = 12;
 const CELL = 23.6;
 const px = (x: number) => FX + (x + 5) * CELL;
 const py = (y: number) => FY + (5 - y) * CELL;
+/** A number with a true minus sign, as in the equations. */
+const num = (n: number) => String(n).replace('-', '−');
 const clamp = (v: number, lo: number, hi: number) =>
   Math.max(lo, Math.min(hi, v));
 
@@ -379,14 +381,14 @@ function FrameGrid({ id }: { id: string }) {
         {Array.from({ length: 11 }, (_, i) => i - 5).map((v) => (
           <text
             key={v}
-            x={px(v)}
+            x={px(v) + (v === -5 ? 4 : v === 5 ? -4 : 0)}
             y={py(0) + 14}
-            textAnchor="middle"
+            textAnchor={v === -5 ? 'start' : v === 5 ? 'end' : 'middle'}
             fontSize="9"
             fontWeight="700"
             fill={v === 0 ? brass : faint}
           >
-            {v}
+            {num(v)}
           </text>
         ))}
         {[-4, -2, 2, 4].map((v) => (
@@ -398,7 +400,7 @@ function FrameGrid({ id }: { id: string }) {
             fontWeight="700"
             fill={faint}
           >
-            {v}
+            {num(v)}
           </text>
         ))}
       </g>
@@ -446,8 +448,8 @@ function Offscreen({ x, y }: { x: number; y: number }) {
   return (
     <Tab
       x={px(x)}
-      y={py(y > 0 ? 4 : -3.7)}
-      text={`${y > 0 ? '↑' : '↓'} y=${y}`}
+      y={py(y > 0 ? 3 : Math.abs(x) > 3.5 ? -3 : -1.4)}
+      text={`${y > 0 ? '↑' : '↓'} y=${num(y)}`}
       fill="#14555a"
       size={10}
       padding={4}
@@ -521,6 +523,12 @@ function Trail({
     </g>
   );
 }
+
+/** Beside the point, or clear of the “↓ y=” tab when the point is off screen. */
+const missY = (y: number) =>
+  Math.abs(y) > 5
+    ? py(y > 0 ? 3 : -3) + (y > 0 ? 26 : -26)
+    : Math.max(26, py(clamp(y, -4, 4)) - 16);
 
 function MissMark({ x, y }: { x: number; y: number }) {
   return (
@@ -686,7 +694,7 @@ function PinScene({
       <Tab
         x={clamp(px(h), 196, 284)}
         y={py(k) + (k >= 3 || k === -1 ? 26 : -24)}
-        text={`turn (${h}, ${k}) ${down ? 'Down' : 'Up'}`}
+        text={`turn (${num(h)}, ${num(k)}) ${down ? 'Down' : 'Up'}`}
         fill="#1c2f4d"
         size={10.5}
         padding={4}
@@ -775,9 +783,20 @@ function PairScene({
         opacity="0.9"
       />
       <Tab
-        x={FX + CELL * 10 - 30}
-        y={py(data.target) - 10}
-        text={`height ${data.target}`}
+        x={
+          // The end of the target row that has no shutter standing in it.
+          Math.max(left, right) < 3
+            ? FX + CELL * 10 - 30
+            : Math.min(left, right) > -3
+              ? FX + 34
+              : FX + CELL * 5
+        }
+        // Below the row when an off-the-chart reading needs the space above.
+        y={
+          py(data.target) +
+          (frame.tested && data.target < 0 && leftY < -5 ? 11 : -10)
+        }
+        text={`height ${num(data.target)}`}
         fill="#14555a"
         size={9.5}
         padding={3}
@@ -804,15 +823,16 @@ function PairScene({
             stroke={cyan}
             strokeWidth="2.4"
           />
+          {/* Beside the curve, or inside it for the lowest reading. */}
           <text
-            x={px(x) + 20}
-            y={py(y) - 8}
+            x={px(x) + (x === 0 ? -24 : x === 1 ? 0 : 24)}
+            y={py(y) + (x === 1 ? -22 : -10)}
             textAnchor="middle"
             fontSize="9.5"
             fontWeight="800"
             fill={cyan}
           >
-            ({x}, {y})
+            ({num(x)}, {num(y)})
           </text>
         </g>
       ))}
@@ -868,13 +888,25 @@ function PairScene({
           <g transform={`translate(${px(shutter.x)} ${FY + CELL * 10 - 18})`}>
             <path d="M-9 0 L0 -13 L9 0z" fill={brass} />
             <text
+              x={
+                // Labels at the rim move inwards, and a neighbour moves too.
+                Math.min(left, right) === -5 && shutter.x <= -4
+                  ? 14
+                  : Math.max(left, right) === 5 && shutter.x >= 4
+                    ? -14
+                    : 0
+              }
               y="12"
               textAnchor="middle"
               fontSize="10"
               fontWeight="900"
               fill={brass}
             >
-              {shutter.name} {shutter.x}
+              {left !== right
+                ? `${shutter.name} ${num(shutter.x)}`
+                : shutter.key === 'left'
+                  ? `L R ${num(shutter.x)}`
+                  : ''}
             </text>
           </g>
         </g>
@@ -893,10 +925,7 @@ function PairScene({
       {frame.tested && !frame.solved && (
         <MissMark
           x={px(leftY !== data.target ? left : right) + 22}
-          y={Math.max(
-            26,
-            py(clamp(leftY !== data.target ? leftY : rightY, -4, 4)) - 16,
-          )}
+          y={missY(leftY !== data.target ? leftY : rightY)}
         />
       )}
       {!frame.solved && (
@@ -920,16 +949,23 @@ function PairScene({
               }
             />
           ))}
-          <text
-            x="240"
-            y="257"
-            textAnchor="middle"
-            fontSize="9.5"
-            fontWeight="700"
-            fill={faint}
-          >
-            tap a column to move the nearer shutter
-          </text>
+          {['Tap a column', 'to move the', 'nearer shutter'].map((line, i) => (
+            <text
+              key={line}
+              x="427"
+              y={218 + i * 12}
+              textAnchor="middle"
+              fontSize="9.5"
+              fontWeight="700"
+              fill={faint}
+              stroke="#0a1226"
+              strokeWidth="4"
+              strokeLinejoin="round"
+              paintOrder="stroke"
+            >
+              {line}
+            </text>
+          ))}
         </g>
       )}
     </g>
@@ -960,7 +996,7 @@ function WheelsScene({
       <Tab
         x={240}
         y={FY - 2}
-        text={`cross at ${z1} and ${z2}`}
+        text={`cross at ${num(z1)} and ${num(z2)}`}
         fill="#1c2f4d"
         size={11.5}
         padding={5}
@@ -990,7 +1026,7 @@ function WheelsScene({
           <Tab
             x={0}
             y={24}
-            text={`${z}`}
+            text={num(z)}
             fill="#8a5a12"
             size={10}
             padding={3}

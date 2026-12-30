@@ -14,6 +14,8 @@ import {
 } from '../scene-kit';
 import { Room } from './backdrops';
 import { bench, clamp } from './physics-kit';
+import { mina, place } from './cast-3d';
+import { room, sign } from './set-3d';
 
 const MOON = '#3a86c8';
 const BERRY = '#c0397a';
@@ -56,6 +58,10 @@ function Mina({ x, y }: { x: number; y: number }) {
     </g>
   );
 }
+
+/** Berry juice is pink and moonwater is blue, whichever is poured first. */
+const liquid = (ingredient: unknown) =>
+  INGREDIENTS[String(ingredient)]?.includes('berry') ? BERRY : MOON;
 
 /** A bottle split into equal bands, filled from the bottom. */
 function Bottle({
@@ -160,7 +166,7 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
           x={150}
           parts={10}
           filled={tenths}
-          caption={`${tenths} tenths filled`}
+          caption={`${tenths} ${tenths === 1 ? 'tenth' : 'tenths'} filled`}
         />
         <Label x={185} y={252} size={17}>
           {`Label: ${LABELS[String(setup.label)] ?? ''}`}
@@ -225,7 +231,7 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
           x={70}
           parts={parts}
           filled={shaded}
-          caption={`1/${parts} spoon`}
+          caption={`${shaded}/${parts} spoon`}
         />
         <Bottle
           x={230}
@@ -339,7 +345,7 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
           y={top + height - firstH}
           width="64"
           height={firstH}
-          fill={BERRY}
+          fill={liquid(setup.first)}
           opacity="0.9"
         />
         <rect
@@ -347,7 +353,9 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
           y={top + height - firstH - secondH}
           width="64"
           height={secondH}
-          fill={MOON}
+          fill={liquid(setup.second)}
+          stroke="#fff"
+          strokeWidth="1.5"
           opacity="0.9"
         />
         {list(9).map((i) => (
@@ -408,9 +416,9 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
             {pile < takenPiles && (
               <ellipse
                 cx={cx}
-                cy={cy + 8}
+                cy={cy + 17}
                 rx="36"
-                ry="40"
+                ry="31"
                 fill="none"
                 stroke="#2e7d32"
                 strokeWidth="4"
@@ -450,152 +458,220 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
   );
 }
 
-/** How full the main bottle is, as a share of the whole, for the 3D view. */
-function fillShare(
-  level: ModelProps['level'],
-  setup: ModelProps['setup'],
-): number {
-  if (level.mode === 'pour' || level.mode === 'line')
-    return clamp((Number(setup.tenths) || 0) / 10, 0, 1);
-  if (level.mode === 'bar' || level.mode === 'unit') {
-    const parts = Math.max(1, Number(setup.parts) || 1);
-    return clamp((Number(setup.shaded) || 0) / parts, 0, 1);
-  }
-  if (level.mode === 'mix' || level.mode === 'design')
-    return clamp(
-      (ingredientTwentieths(setup.first) + ingredientTwentieths(setup.second)) /
-        20,
-      0,
-      1,
-    );
-  const total = Math.max(1, Number(level.goal.total) || 1);
-  return clamp((Number(setup.taken) || 0) / total, 0, 1);
-}
-
 export function model({ level, setup, outcome }: ModelProps): Model3D {
-  const { solids, box, disc, ball, cone } = bench();
-  const share = fillShare(level, setup);
-  // Stall table and backdrop shelf.
-  box(0, 0.08, 0, 4.6, 0.16, 2.2, '#8a6238');
-  box(0, 0.2, 0, 4.4, 0.08, 2.0, '#c9a86a');
-  box(0, 1.55, -0.92, 4.4, 0.1, 0.34, '#7a5c9e');
-  for (const x of [-2.05, 2.05])
-    box(x, 0.85, -0.92, 0.12, 1.5, 0.12, '#5d4480');
-  // Shelf bottles in potion colours.
-  const shelfColours = [
-    '#3a86c8',
-    '#c0397a',
-    '#2e9e6b',
-    '#f2b01e',
-    '#7a5c9e',
-    '#e2603f',
-  ];
-  shelfColours.forEach((colour, i) => {
-    const x = -1.75 + i * 0.7;
-    disc(x, 1.82, -0.92, 0.34, 0.44, 0.34, colour, { clear: 0.25 });
-    disc(x, 2.1, -0.92, 0.14, 0.14, 0.14, '#b9770e');
+  const b = bench();
+  const { solids, box, disc, ball, ring, cone, rod } = b;
+  room(b, 5.4, 3.4, 2.9, {
+    wall: '#e4d8f3',
+    floor: '#b98a5c',
+    trim: '#5d4480',
   });
-  // Main measuring bottle: glass shell, liquid to the filled share, band rings.
-  const bottleX = level.mode === 'unit' ? -0.85 : -0.35;
-  disc(bottleX, 0.95, 0, 0.86, 1.42, 0.86, '#dff2fa', {
-    clear: 0.72,
-    rough: 0.15,
-  });
-  disc(bottleX, 1.74, 0, 0.4, 0.18, 0.4, '#b9770e');
-  if (share > 0)
-    disc(
-      bottleX,
-      0.24 + (share * 1.42) / 2,
-      0,
-      0.76,
-      Math.max(0.05, share * 1.42),
-      0.76,
-      level.mode === 'bar' ? '#c0397a' : '#3a86c8',
-      { glow: outcome === 'solved' ? 0.35 : 0.12 },
+  // The stall table with a cloth, and a shelf of finished potions.
+  box(0, 0.62, 0.1, 4.2, 0.1, 1.3, '#8a6238');
+  box(0, 0.68, 0.1, 3.7, 0.03, 1.34, '#7a5c9e');
+  for (const x of [-1.9, 1.9])
+    for (const z of [-0.4, 0.6]) box(x, 0.29, z, 0.14, 0.58, 0.14, '#6b4423');
+  box(1.35, 1.98, -1.42, 1.9, 0.08, 0.36, '#5d4480');
+  ['#3a86c8', '#c0397a', '#2e9e6b', '#f2b01e', '#e2603f'].forEach(
+    (color, i) => {
+      const x = 0.62 + i * 0.37;
+      disc(x, 2.13, -1.42, 0.24, 0.22, 0.24, color, { rough: 0.15 });
+      disc(x, 2.29, -1.42, 0.1, 0.12, 0.1, color, { rough: 0.15 });
+      disc(x, 2.38, -1.42, 0.12, 0.07, 0.12, '#b98a5c');
+    },
+  );
+  solids.push(...place(mina(), [2.15, 0, 0.95], 0.72, -26));
+  const top = 0.7;
+  const high = 1.3;
+  /** A glass bottle marked in equal parts, holding layers of liquid. */
+  const bottle = (
+    x: number,
+    parts: number,
+    layers: readonly (readonly [share: number, color: string])[],
+    label: string,
+  ) => {
+    disc(x, top + high / 2, 0.05, 0.78, high, 0.78, '#e8f7ff', {
+      clear: 0.8,
+      rough: 0.05,
+      castShadow: false,
+    });
+    ring(x, top + high, 0.05, 0.8, 0.05, 0.8, '#bfe0ee', { rough: 0.1 });
+    disc(x, top + high + 0.1, 0.05, 0.36, 0.2, 0.36, '#e8f7ff', {
+      clear: 0.6,
+      castShadow: false,
+    });
+    disc(x, top + high + 0.24, 0.05, 0.4, 0.14, 0.4, '#b98a5c');
+    let from = 0;
+    for (const [share, color] of layers) {
+      if (share > 0)
+        disc(
+          x,
+          top + (from + share / 2) * high,
+          0.05,
+          0.7,
+          share * high,
+          0.7,
+          color,
+          { rough: 0.2, glow: outcome === 'solved' ? 0.3 : 0.12 },
+        );
+      from += share;
+    }
+    // Thin rings mark the equal parts without hiding the potion.
+    for (let i = 1; i < parts; i++)
+      ring(x, top + (i * high) / parts, 0.05, 0.81, 0.018, 0.81, '#172b3a', {
+        castShadow: false,
+      });
+    box(x, top + 0.09, 0.62, 1.08, 0.24, 0.04, '#fff8ec', {
+      print: { text: label, letters: 0.13 },
+    });
+  };
+
+  if (level.mode === 'pour') {
+    const tenths = clamp(Number(setup.tenths) || 0, 0, 10);
+    bottle(-0.7, 10, [[tenths / 10, MOON]], `${tenths}/10 filled`);
+    sign(
+      b,
+      [-1.1, 2.25, -1.55],
+      [1.9, 0.5],
+      `You wrote ${LABELS[String(setup.label)] ?? '?'}`,
+      { letters: 0.22 },
     );
-  const bands =
-    level.mode === 'bar' || level.mode === 'unit'
-      ? clamp(Number(setup.parts) || 2, 2, 10)
-      : 10;
-  for (let i = 1; i < bands; i++)
-    disc(bottleX, 0.24 + (i * 1.42) / bands, 0, 0.88, 0.025, 0.88, '#172b3a');
-  if (level.mode === 'unit') {
-    // The one-third comparison bottle.
-    disc(0.85, 0.95, 0, 0.86, 1.42, 0.86, '#dff2fa', {
-      clear: 0.72,
-      rough: 0.15,
+  } else if (level.mode === 'bar') {
+    const parts = clamp(Number(setup.parts) || 2, 2, 10);
+    const shaded = clamp(Number(setup.shaded) || 0, 0, parts);
+    // A bar of equal pieces, as in the flat picture.
+    const width = 2.7 / parts;
+    box(-0.3, 1.24, 0.05, 2.86, 0.74, 0.14, '#5d4480');
+    for (let i = 0; i < parts; i++)
+      box(
+        -1.65 + (i + 0.5) * width,
+        1.24,
+        0.12,
+        width - 0.03,
+        0.62,
+        0.1,
+        i < shaded ? BERRY : '#fff8ec',
+        { glow: i < shaded ? 0.15 : 0 },
+      );
+    sign(b, [-1.1, 2.25, -1.55], [1.9, 0.5], `${shaded}/${parts} coloured`, {
+      letters: 0.22,
     });
-    disc(0.85, 0.24 + 1.42 / 6, 0, 0.76, 1.42 / 3, 0.76, '#c0397a', {
-      glow: 0.12,
-    });
-    for (let i = 1; i < 3; i++)
-      disc(0.85, 0.24 + (i * 1.42) / 3, 0, 0.88, 0.025, 0.88, '#172b3a');
-    disc(0.85, 1.74, 0, 0.4, 0.18, 0.4, '#b9770e');
-  }
-  if (level.mode === 'amount') {
-    // Berry piles on the table; taken piles get a green ring.
+  } else if (level.mode === 'unit') {
+    const parts = clamp(Number(setup.parts) || 2, 2, 10);
+    const shaded = clamp(Number(setup.shaded) || 0, 0, parts);
+    bottle(-1.1, parts, [[shaded / parts, MOON]], `${shaded}/${parts}`);
+    bottle(0.35, 3, [[1 / 3, BERRY]], '1/3');
+    sign(
+      b,
+      [-1.1, 2.4, -1.55],
+      [2.4, 0.42],
+      `You say 1/${parts} is ${String(setup.verdict)} than 1/3`,
+      { letters: 0.18 },
+    );
+  } else if (level.mode === 'mix' || level.mode === 'design') {
+    const first = clamp(ingredientTwentieths(setup.first) / 20, 0, 1);
+    const second = clamp(ingredientTwentieths(setup.second) / 20, 0, 1 - first);
+    bottle(
+      -0.7,
+      10,
+      [
+        [first, liquid(setup.first)],
+        [second * 0.97, liquid(setup.second)],
+      ],
+      'One bottle',
+    );
+    sign(
+      b,
+      [-1.1, 2.25, -1.55],
+      [2.4, 0.66],
+      `${INGREDIENTS[String(setup.first)] ?? ''}\n+ ${INGREDIENTS[String(setup.second)] ?? ''}`,
+      { letters: 0.19 },
+    );
+  } else if (level.mode === 'amount') {
     const groups = clamp(Number(setup.groups) || 2, 2, 10);
     const each = clamp(Number(setup.each) || 0, 0, 10);
     const taken = clamp(Number(setup.taken) || 0, 0, 30);
-    const takenPiles =
-      each > 0 ? Math.min(groups, Math.round(taken / each)) : 0;
+    // A dish turns green for each whole pile the taken berries would fill.
+    const piles = each > 0 ? Math.floor(taken / each) : 0;
     for (let pile = 0; pile < groups; pile++) {
-      const x = 0.75 + (pile % 5) * 0.42;
-      const z = pile < 5 ? 0.45 : -0.25;
+      const x = -1.5 + (pile % 5) * 0.68;
+      const z = pile < 5 ? 0.42 : -0.24;
       disc(
         x,
-        0.28,
+        top + 0.03,
         z,
-        0.36,
-        0.07,
-        0.36,
-        pile < takenPiles ? '#2e7d32' : '#e8dcc3',
+        0.6,
+        0.06,
+        0.6,
+        pile < piles ? '#7fcf8a' : '#fff8ec',
+        { taper: 1.12 },
       );
       for (let berry = 0; berry < each; berry++)
         ball(
-          x - 0.09 + (berry % 3) * 0.09,
-          0.37 + Math.floor(berry / 6) * 0.09,
-          z - 0.06 + (Math.floor(berry / 3) % 2) * 0.11,
-          0.085,
-          0.085,
-          0.085,
-          berry % 2 ? '#c0397a' : '#7a5c9e',
+          x - 0.16 + (berry % 4) * 0.108,
+          top + 0.11,
+          z - 0.12 + Math.floor(berry / 4) * 0.115,
+          0.1,
+          0.1,
+          0.1,
+          BERRY,
+          { rough: 0.25 },
         );
     }
-  }
-  if (level.mode === 'line') {
-    // Number-line rail with tenth pegs and a marker cone.
-    box(0.75, 0.34, 0.55, 2.3, 0.09, 0.16, '#5d4480');
-    for (let i = 0; i <= 10; i++)
-      box(
-        -0.35 + i * 0.22,
-        0.46,
-        0.55,
-        0.035,
-        0.16,
-        0.035,
-        i === 5 ? '#c0397a' : '#172b3a',
-      );
+    sign(
+      b,
+      [-1.1, 2.25, -1.55],
+      [2.3, 0.66],
+      `${level.goal.total} in ${groups} equal piles\ntaken: ${taken}`,
+      { letters: 0.19 },
+    );
+  } else {
+    // The number line from 0 to 1, marked in tenths.
     const tenths = clamp(Number(setup.tenths) || 0, 0, 10);
-    cone(-0.35 + tenths * 0.22, 0.72, 0.55, 0.2, 0.3, 0.2, '#f2b01e', {
+    const at = (i: number) => -1.75 + i * 0.33;
+    box(at(5), 0.98, 0.1, 3.5, 0.07, 0.1, '#5d4480');
+    for (const x of [at(0), at(10)])
+      disc(x, 0.83, 0.1, 0.08, 0.28, 0.08, '#5d4480');
+    for (let i = 0; i <= 10; i++) {
+      box(
+        at(i),
+        1.05,
+        0.1,
+        0.03,
+        i % 5 ? 0.14 : 0.26,
+        0.12,
+        i === 5 ? BERRY : '#172b3a',
+      );
+      box(at(i), 0.8, 0.22, 0.28, 0.15, 0.03, i === 5 ? '#ffd3e6' : '#fff8ec', {
+        print: {
+          text: i === 0 ? '0' : i === 10 ? '1' : `${i}/10`,
+          letters: 0.1,
+        },
+      });
+    }
+    cone(at(tenths), 1.36, 0.1, 0.22, 0.32, 0.22, '#f2b01e', {
       turn: [0, 180],
-      glow: 0.2,
+      glow: 0.3,
     });
+    sign(
+      b,
+      [-1.1, 2.25, -1.55],
+      [2.5, 0.5],
+      `You say ${tenths}/10 is ${String(setup.verdict)} than 1/2`,
+      { letters: 0.19 },
+    );
   }
-  // Mina's perch post and a glowing star lantern.
-  box(1.85, 0.75, -0.35, 0.14, 1.1, 0.14, '#8a6238');
-  box(1.85, 1.34, -0.35, 0.62, 0.09, 0.14, '#8a6238');
-  ball(1.85, 1.62, -0.35, 0.42, 0.5, 0.42, '#7a5c9e');
-  ball(1.72, 1.72, -0.13, 0.13, 0.13, 0.06, '#ffffff');
-  ball(1.98, 1.72, -0.13, 0.13, 0.13, 0.06, '#ffffff');
-  cone(1.85, 1.58, -0.1, 0.12, 0.14, 0.12, '#f2b01e', { turn: [0, 90] });
-  ball(-1.9, 1.15, 0.55, 0.24, 0.24, 0.24, '#ffd681', { glow: 0.55 });
+  // A hanging star lantern.
+  rod(-2.35, 2.9, -2.35, 2.2, -0.9, 0.02, '#5d4480');
+  ball(-2.35, 2.06, -0.9, 0.3, 0.34, 0.3, '#ffd681', { glow: 0.7 });
   return {
     solids,
-    focus: [0, 0.95, 0],
-    distance: 5.2,
+    focus: [0, 1.15, 0],
+    distance: 6.7,
     sky: '#f3ecfb',
-    horizon: '#e9ddf7',
-    lighting: 'studio',
+    horizon: '#e0d0f3',
+    lighting: 'day',
+    shadowSpan: 3.4,
+    lamps: [{ at: [-2.2, 2, -0.6], color: '#ffd9a0', power: 2, reach: 4 }],
   };
 }

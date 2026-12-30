@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import type { Model3D, Solid } from '@/lib/three-d/model';
+import type { Model3D } from '@/lib/three-d/model';
 import { cratesFor, loadedText } from '@/lib/games/spelling-harbour';
 import {
   Label,
@@ -9,6 +9,9 @@ import {
   type SceneProps,
 } from '../scene-kit';
 import { Sea } from './backdrops';
+import { place, sam } from './cast-3d';
+import { bench } from './physics-kit';
+import { posts, sign } from './set-3d';
 
 const CRATE_COLOURS = ['#d9a05b', '#c98a4b', '#e3b06e', '#b87a3f'];
 
@@ -343,98 +346,116 @@ export function Opening() {
   );
 }
 
-export function model({ level, setup }: ModelProps): Model3D {
-  const solids: Solid[] = [];
-  const box = (
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    h: number,
-    d: number,
-    color: string,
-    turn?: Solid['turn'],
-  ) =>
-    solids.push({ shape: 'box', at: [x, y, z], size: [w, h, d], color, turn });
-  const ball = (x: number, y: number, z: number, s: number, color: string) =>
-    solids.push({ shape: 'sphere', at: [x, y, z], size: [s, s, s], color });
-
-  box(0, -0.14, 0, 5.9, 0.24, 3.7, '#2e8fb8');
-  // Lighthouse.
-  solids.push({
-    shape: 'cylinder',
-    at: [-2.35, 0.95, -0.9],
-    size: [0.62, 1.9, 0.62],
-    color: '#ffffff',
-    taper: 0.78,
-  });
-  solids.push({
-    shape: 'cylinder',
-    at: [-2.35, 1.15, -0.9],
-    size: [0.58, 0.34, 0.58],
-    color: '#c0392b',
-    taper: 0.92,
-  });
-  solids.push({
-    shape: 'cone',
-    at: [-2.35, 2.08, -0.9],
-    size: [0.55, 0.4, 0.55],
-    color: '#c0392b',
-  });
-  ball(-2.35, 1.82, -0.9, 0.34, '#f7e8a0');
-  // Boat hull, mast and sail.
-  box(-0.25, 0.28, 0.15, 3.1, 0.42, 1.05, '#8a5a33');
-  box(-0.25, 0.55, 0.15, 3.3, 0.14, 1.2, '#a67c44');
-  box(-0.25, 1.35, 0.05, 0.1, 1.7, 0.1, '#7b5233');
-  box(0.18, 1.55, 0.05, 0.78, 0.95, 0.05, '#ffffff', [0, 0, -12]);
-  // Word-crates; height follows the loaded word so the cargo visibly changes.
-  const crates = cratesFor(level, setup);
-  crates.forEach((crate, i) => {
-    const x = -1.25 + i * (crates.length > 3 ? 0.68 : 0.92);
-    const wordHash = [...crate.word].reduce(
-      (sum, ch) => sum + ch.charCodeAt(0),
-      crate.word.length * 7,
+export function model({ level, setup, outcome }: ModelProps): Model3D {
+  const b = bench();
+  const { solids, box, ball, disc, cone, plate } = b;
+  box(0, -0.14, 0, 6.4, 0.2, 3.9, '#2f8fb8', { rough: 0.25 });
+  for (let i = 0; i < 9; i++)
+    box(
+      -2.5 + ((i * 1.37) % 4.6),
+      -0.03,
+      -1.6 + (i % 4) * 1.05,
+      0.5,
+      0.02,
+      0.06,
+      '#cfeefa',
+      {
+        castShadow: false,
+      },
     );
-    const height =
-      0.42 + Math.min(crate.word.length, 10) * 0.035 + (wordHash % 7) * 0.012;
-    box(x, 0.62 + height / 2, 0.42, 0.62, height, 0.62, CRATE_COLOURS[i % 4]);
-    box(x, 0.62 + height / 2, 0.75, 0.5, height * 0.55, 0.04, '#fff8ec');
+  // The lighthouse on its rock.
+  ball(-2.55, 0, -1.3, 1.3, 0.6, 1.1, '#8d8f86', { rough: 0.95 });
+  for (let i = 0; i < 4; i++)
+    disc(
+      -2.55,
+      0.5 + i * 0.4,
+      -1.3,
+      0.6 - i * 0.07,
+      0.4,
+      0.6 - i * 0.07,
+      i % 2 ? '#c0392b' : '#fffdf6',
+      {
+        taper: 0.88,
+      },
+    );
+  disc(-2.55, 1.94, -1.3, 0.5, 0.06, 0.5, '#4d5965');
+  disc(-2.55, 2.1, -1.3, 0.28, 0.28, 0.28, '#ffe28a', { glow: 0.9 });
+  cone(-2.55, 2.36, -1.3, 0.44, 0.26, 0.44, '#c0392b');
+  // The boat: a deep hull, a mast and two sails.
+  plate(-0.4, 0.36, 0, 4.6, 0.72, 1.25, '#7a4a28', {
+    outline: [
+      [-0.42, -0.5],
+      [0.42, -0.5],
+      [0.5, 0.5],
+      [-0.5, 0.5],
+    ],
   });
-  // Dock and Sam.
-  box(2.15, 0.32, 0.75, 1.35, 0.14, 0.9, '#7b5233');
-  box(1.65, 0.1, 0.75, 0.12, 0.34, 0.8, '#5d3d24');
-  box(2.65, 0.1, 0.75, 0.12, 0.34, 0.8, '#5d3d24');
-  solids.push({
-    shape: 'capsule',
-    at: [2.15, 0.92, 0.75],
-    size: [0.55, 1.15, 0.55],
-    color: '#93a7bb',
+  box(-0.4, 0.75, 0, 4.7, 0.09, 1.36, '#a8693c');
+  disc(-0.4, 1.85, -0.4, 0.09, 2.2, 0.09, '#6b4a2e');
+  plate(0.42, 2.18, -0.4, 1.5, 1.35, 0.04, '#fffdf6', {
+    outline: [
+      [-0.5, -0.5],
+      [0.5, -0.5],
+      [-0.5, 0.5],
+    ],
   });
-  ball(2.15, 1.72, 0.75, 0.56, '#a9bccd');
-  solids.push({
-    shape: 'cylinder',
-    at: [2.15, 2.02, 0.75],
-    size: [0.5, 0.16, 0.5],
-    color: '#ffffff',
+  plate(-1.02, 2.08, -0.4, 1.1, 1.1, 0.04, '#f3e2c2', {
+    outline: [
+      [-0.5, -0.5],
+      [0.5, -0.5],
+      [0.5, 0.5],
+    ],
   });
-  box(2.52, 1.0, 0.45, 0.34, 0.46, 0.06, '#f7f0dc', [0, -18, 0]);
-  // Buoys bobbing in the harbour.
-  [-1.9, 0.9, 1.7].forEach((x, i) => {
-    solids.push({
-      shape: 'cone',
-      at: [x, 0.12, 1.35 - i * 0.18],
-      size: [0.3, 0.42, 0.3],
-      color: i % 2 ? '#f2b01e' : '#c0392b',
+  box(-0.24, 2.95, -0.4, 0.32, 0.16, 0.03, '#c0392b');
+  // Word-crates on deck, each named on the hull below it.
+  const crates = cratesFor(level, setup);
+  const gap = 4.3 / crates.length;
+  const wide = Math.min(gap - 0.1, 1.25);
+  crates.forEach((crate, index) => {
+    const x = -0.4 + (index - (crates.length - 1) / 2) * gap;
+    const color = CRATE_COLOURS[index % CRATE_COLOURS.length];
+    box(x, 1.1, 0.2, wide, 0.62, 0.62, color);
+    for (const y of [0.83, 1.37])
+      box(x, y, 0.2, wide + 0.04, 0.09, 0.66, '#8a5a2f');
+    box(x, 1.1, 0.52, wide - 0.06, 0.4, 0.03, '#fff3d9', {
+      print: { text: crate.word, letters: 0.24 },
+    });
+    box(x, 0.45, 0.65, wide, 0.32, 0.04, '#fff8ec', {
+      print: { text: crate.label, letters: 0.16 },
     });
   });
-
+  sign(
+    b,
+    [2.35, 1.85, -1.3],
+    [1.35, 0.55],
+    outcome === 'solved' ? 'Ready to sail!' : 'Load the correct spellings',
+    {
+      letters: 0.17,
+    },
+  );
+  posts(b, 2.35, -1.38, 1, 1.6);
+  // Sam waits on the jetty.
+  for (let i = 0; i < 9; i++)
+    box(
+      2.55,
+      0.12,
+      -1.7 + i * 0.42,
+      1.15,
+      0.09,
+      0.38,
+      i % 2 ? '#a8693c' : '#b57a48',
+    );
+  for (const z of [-1.5, 0, 1.6])
+    disc(2.02, 0.12, z, 0.14, 0.5, 0.14, '#6b4a2e');
+  solids.push(...place(sam(), [2.6, 0.17, 0.75], 0.78, -26));
   return {
-    solids: solids.slice(0, 260),
-    focus: [0, 0.85, 0],
-    distance: 7.5,
-    sky: '#bfe8f5',
-    horizon: '#2e8fb8',
+    solids,
+    focus: [0, 1.2, 0],
+    distance: 6.7,
+    sky: '#a9dbf5',
+    horizon: '#fdf0d5',
     lighting: 'day',
-    lamps: [{ at: [-2.35, 1.85, -0.4], color: '#ffe9a8', power: 1, reach: 5 }],
+    sun: [1.4, 3.4, 4.6],
+    shadowSpan: 3.8,
   };
 }

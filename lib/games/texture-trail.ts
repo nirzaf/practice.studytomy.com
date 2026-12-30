@@ -1,3 +1,4 @@
+import { mid } from './words';
 import { levelsFor } from './level';
 import {
   choice,
@@ -580,15 +581,15 @@ export const textureTrail: GameDefinition = {
         ['a', 'b', 'c']
           .map(
             (key, i) =>
-              `The ${OBJECT_LABELS[objects[i]] ?? 'object'} is in the ${PROPERTIES[String(setup[key])] ?? 'property'} hoop`,
+              `The ${mid(OBJECT_LABELS[objects[i]] ?? 'object')} is in the ${mid(PROPERTIES[String(setup[key])] ?? 'property')} hoop`,
           )
           .join('. ') + '.'
       );
     }
     if (level.mode === 'origin')
-      return `The ${String(level.goal.object ?? 'object').toLowerCase()} is made from ${MATERIAL_SHORT[String(setup.material)] ?? 'a material'}, a ${setup.origin === 'natural' ? 'natural material' : 'material made by people'}, ${SOURCE_SHORT[String(setup.source)] ?? 'from somewhere'}.`;
+      return `The ${String(level.goal.object ?? 'object').toLowerCase()} is made from: ${mid(MATERIAL_SHORT[String(setup.material)] ?? 'a material')}. You say it is a ${setup.origin === 'natural' ? 'natural material' : 'material made by people'}. How we get it: ${mid(SOURCE_SHORT[String(setup.source)] ?? 'from somewhere')}.`;
     if (level.goal.kind === 'absorb')
-      return `Each piece gets ${setup.water} millilitres of water. Dropper height: ${FAIR_SHORT[String(setup.height)] ?? 'same'}. Waiting time: ${FAIR_SHORT[String(setup.time)] ?? 'same'}.`;
-    return `On the bench: ${STRIP_LABELS[String(setup.first)] ?? 'one strip'} and ${STRIP_LABELS[String(setup.second)] ?? 'another strip'}, with ${FAIR_SHORT[String(setup.weights)] ?? 'weights'}.`;
+      return `Each piece gets ${setup.water} millilitres of water. Dropper height: ${mid(FAIR_SHORT[String(setup.height)] ?? 'same')}. Waiting time: ${mid(FAIR_SHORT[String(setup.time)] ?? 'same')}.`;
+    return `On the bench: ${mid(STRIP_LABELS[String(setup.first)] ?? 'one strip')} and ${mid(STRIP_LABELS[String(setup.second)] ?? 'another strip')}. Weights: ${mid(FAIR_SHORT[String(setup.weights)] ?? 'weights')}.`;
   },
 };

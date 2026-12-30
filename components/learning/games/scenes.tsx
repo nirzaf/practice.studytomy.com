@@ -770,7 +770,7 @@ function SlidingScene({ level, setup, outcome }: SceneProps) {
         />
         <Arrow
           from={[240 + mx * 70, cy + my * 45 - (above ? 0 : 20)]}
-          to={[240 + mx * 150, cy + my * 100 - (above ? 0 : 20)]}
+          to={[240 + mx * 150, cy + my * 88 - (above ? 0 : 20)]}
           color="#0b4f7a"
           dashed
         />
@@ -790,7 +790,7 @@ function SlidingScene({ level, setup, outcome }: SceneProps) {
         <Label x={14} y={26} anchor="start" fill="#0b4f7a">
           Dashed: sliding
         </Label>
-        <Label x={466} y={26} anchor="end" fill="#a3160f">
+        <Label x={466} y={26} anchor="end" fill="#8f120c">
           Solid: friction
         </Label>
         {above && (

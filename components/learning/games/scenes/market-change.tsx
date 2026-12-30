@@ -24,44 +24,49 @@ function Cat({ x, y }: { x: number; y: number }) {
   );
 }
 
+/** The money laid out for counting, clear of Sami, the tray and the balance. */
 function Money({ tens, ones }: { tens: number; ones: number }) {
   return (
     <g>
-      <Label x={140} y={118} size={16}>
+      <Label x={184} y={118} size={16}>
         {`10 QAR notes: ${tens}`}
       </Label>
-      {list(tens).map((i) => (
-        <g
-          key={i}
-          transform={`translate(${52 + (i % 3) * 62} ${130 + Math.floor(i / 3) * 34})`}
-        >
-          <rect
-            width="56"
-            height="28"
-            rx="4"
-            fill="#7fb069"
-            stroke="#386641"
-            strokeWidth="3"
-          />
-          <Label x={28} y={20} size={15} fill="#fff">
-            10
-          </Label>
-        </g>
-      ))}
-      <Label x={360} y={118} size={16}>
+      <g data-count="note">
+        {list(tens).map((i) => (
+          <g
+            key={i}
+            transform={`translate(${94 + (i % 4) * 46} ${127 + Math.floor(i / 4) * 28})`}
+          >
+            <rect
+              width="42"
+              height="24"
+              rx="4"
+              fill="#4d7d3e"
+              stroke="#2f5a38"
+              strokeWidth="2"
+            />
+            <Label x={21} y={17.5} size={14} fill="#fff">
+              10
+            </Label>
+          </g>
+        ))}
+      </g>
+      <Label x={384} y={118} size={16}>
         {`1 QAR coins: ${ones}`}
       </Label>
-      {list(Math.min(ones, 20)).map((i) => (
-        <g
-          key={i}
-          transform={`translate(${292 + (i % 5) * 34} ${142 + Math.floor(i / 5) * 34})`}
-        >
-          <circle r="14" fill="#f2c14e" stroke="#8a6210" strokeWidth="3" />
-          <Label x={0} y={6} size={15}>
-            1
-          </Label>
-        </g>
-      ))}
+      <g data-count="coin">
+        {list(Math.min(ones, 20)).map((i) => (
+          <g
+            key={i}
+            transform={`translate(${306 + (i % 7) * 26} ${139 + Math.floor(i / 7) * 26})`}
+          >
+            <circle r="11" fill="#f2c14e" stroke="#8a6210" strokeWidth="2" />
+            <Label x={0} y={5} size={14}>
+              1
+            </Label>
+          </g>
+        ))}
+      </g>
     </g>
   );
 }

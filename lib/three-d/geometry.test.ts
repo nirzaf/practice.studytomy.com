@@ -66,3 +66,30 @@ test('finish clamps roughness, glow and transparency', () => {
   assert.equal(finish.glow, 1);
   assert.ok(Math.abs(finish.opacity - 0.1) < 1e-9);
 });
+
+test('a plate keeps its outline, thickness and centre', () => {
+  const plate = solidShape({
+    shape: 'plate',
+    at: [0, 0, 0],
+    size: [2, 1, 0.1],
+    color: '#7fb5b5',
+    outline: [
+      [-0.5, -0.5],
+      [0.3, -0.5],
+      [0.5, 0.5],
+      [-0.3, 0.5],
+    ],
+  });
+  assert.equal(plate.flat, true);
+  plate.geometry.computeBoundingBox();
+  const { min, max } = plate.geometry.boundingBox!;
+  const [sx, sy, sz] = plate.scale;
+  for (const [low, high, side] of [
+    [min.x * sx, max.x * sx, 2],
+    [min.y * sy, max.y * sy, 1],
+    [min.z * sz, max.z * sz, 0.1],
+  ]) {
+    assert.ok(Math.abs(high - low - side) < 1e-6);
+    assert.ok(Math.abs(high + low) < 1e-6);
+  }
+});

@@ -31,4 +31,22 @@ test.describe('Accessibility audit across Grade 5 routes', () => {
       ).toEqual([]);
     });
   }
+
+  for (const route of ['/', '/games'])
+    test(`every part of ${route} belongs to a named landmark, Tomy included`, async ({
+      page,
+    }) => {
+      await page.goto(route);
+      await expect(
+        page.getByRole('complementary', { name: 'Tomy, your helper' }),
+      ).toBeVisible({ timeout: 20_000 });
+      const results = await new AxeBuilder({ page })
+        .withRules([
+          'region',
+          'landmark-unique',
+          'landmark-complementary-is-top-level',
+        ])
+        .analyze();
+      expect(results.violations).toEqual([]);
+    });
 });

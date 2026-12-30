@@ -1078,7 +1078,7 @@ function Panel({
           textAnchor="middle"
           fontSize="11"
           fontWeight="700"
-          fill={stalled ? miss : '#8c7a5c'}
+          fill={stalled ? miss : '#756549'}
         >
           {stalled ? 'walk paused here' : 'fresh sheet'}
         </text>
@@ -1906,7 +1906,7 @@ function RubbingScene({ id, props }: { id: string; props: SceneProps }) {
             textAnchor="middle"
             fontSize="11"
             fontWeight="700"
-            fill="#8c7a5c"
+            fill="#756549"
           >
             walk the print to take a rubbing
           </text>

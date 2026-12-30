@@ -1,3 +1,4 @@
+import { minus } from '@/lib/games/words';
 import { items } from '@/lib/games/level';
 import {
   EMITS,
@@ -310,6 +311,21 @@ function Eye({ x, y }: { x: number; y: number }) {
   );
 }
 
+/** A fir tree standing on y = 0, taller than it is wide. */
+function LakeTree() {
+  return (
+    <g strokeLinejoin="round">
+      <rect x="-5" y="-30" width="10" height="30" fill="#6b4a32" />
+      <path d="M0-30V0h5v-30z" fill="#523723" />
+      <path
+        d="M-32-24 0-62l32 38zM-26-48 0-84l26 36zM-19-72 0-106l19 34z"
+        fill="#2f7d4a"
+      />
+      <path d="M0-62v38h32zM0-84v36h26zM0-106v34h19z" fill="#246339" />
+    </g>
+  );
+}
+
 export function Scene(props: SceneProps) {
   const { level, setup, outcome } = props;
   const tested = wasTested(outcome);
@@ -431,7 +447,7 @@ export function Scene(props: SceneProps) {
           return (
             <g key={i}>
               <Label x={130 + i * 110} y={42} size={14}>
-                {String(hole + cards[i]) + ' mm'}
+                {minus(hole + cards[i]) + ' mm'}
               </Label>
               <rect
                 x={124 + i * 110}
@@ -870,48 +886,63 @@ export function Scene(props: SceneProps) {
   return (
     <>
       <rect width="480" height="130" fill="#cfe8f3" />
+      <circle cx="426" cy="30" r="15" fill="#ffd65c" />
+      <path d="M0 130V92q60-34 130-8t140-10 120 4 90-10v62z" fill="#b5d6c0" />
+      <path d="M0 130v-16q90-14 180-4t170-4 130 2v22z" fill="#8fc18f" />
       <rect
         y="130"
         width="480"
         height="130"
-        fill={calm ? '#5aa1c9' : '#4a8ab0'}
+        fill={calm ? '#377799' : '#2f6f94'}
       />
+      {/* Calm water also mirrors the hills behind the trees. */}
+      {calm && flipped && (
+        <path
+          d="M0 130v38q60 34 130 8t140 10 120-4 90 10V130z"
+          fill="#b5d6c0"
+          opacity="0.18"
+        />
+      )}
       {[100, 240, 380].map((x) => (
         <g key={x}>
-          <rect x={x - 5} y="90" width="10" height="40" fill="#6b4a32" />
-          <path d={`M${x - 30} 95l30-70 30 70z`} fill="#2f7d4a" />
           {calm ? (
-            <g opacity={flipped ? 0.6 : 0.3}>
-              <rect
-                x={x - 5}
-                y={flipped ? 130 : 200}
-                width="10"
-                height="40"
-                fill="#6b4a32"
-              />
-              <path
-                d={
-                  flipped
-                    ? `M${x - 30} 165l30 70 30-70z`
-                    : `M${x - 30} 235l30-70 30 70z`
-                }
-                fill="#2f7d4a"
-              />
+            <g
+              transform={`translate(${x} ${flipped ? 130 : 240}) scale(1 ${flipped ? -1 : 1})`}
+              opacity={flipped ? 0.6 : 0.35}
+            >
+              <LakeTree />
             </g>
           ) : (
             list(5).map((i) => (
               <path
                 key={i}
-                d={`M${x - 30 + i * 6} ${150 + i * 16}q8-6 16 0t16 0`}
+                d={`M${x - 34 + (i % 2) * 12} ${146 + i * 17}q8-6 16 0t16 0 16 0`}
                 fill="none"
-                stroke="#2f7d4a"
-                strokeWidth="3"
-                opacity="0.5"
+                stroke={i === 0 ? '#6b4a32' : '#62b583'}
+                strokeWidth="4"
+                strokeLinecap="round"
+                opacity="0.6"
               />
             ))
           )}
+          <g transform={`translate(${x} 130)`}>
+            <LakeTree />
+          </g>
         </g>
       ))}
+      <path d="M0 130h480" stroke="#4f8a57" strokeWidth="5" />
+      <path
+        d={
+          calm
+            ? 'M20 196h36M170 214h26M300 188h30M430 222h30'
+            : 'M10 160q10-8 20 0t20 0 20 0M160 186q10-8 20 0t20 0M290 156q10-8 20 0t20 0M420 200q10-8 20 0t20 0M170 226q10-8 20 0t20 0'
+        }
+        fill="none"
+        stroke="#fff"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        opacity="0.45"
+      />
       <Label x={240} y={250} size={13} fill="#fff">
         {calm
           ? tested

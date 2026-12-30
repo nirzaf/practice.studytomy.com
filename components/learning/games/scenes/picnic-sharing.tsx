@@ -29,17 +29,19 @@ function Plate({ x, y, count }: { x: number; y: number; count: number }) {
     <g transform={`translate(${x} ${y})`}>
       <circle r="30" fill="#fff" stroke="#8aa5b5" strokeWidth="3" />
       <circle r="21" fill="none" stroke="#d4dde3" strokeWidth="2" />
-      {list(Math.min(count, 15)).map((i) => (
-        <circle
-          key={i}
-          cx={-14 + (i % 5) * 7}
-          cy={-10 + Math.floor(i / 5) * 10}
-          r="4.5"
-          fill="#7b2d8b"
-          stroke="#4a145a"
-          strokeWidth="1"
-        />
-      ))}
+      <g data-count="berry">
+        {list(Math.min(count, 15)).map((i) => (
+          <circle
+            key={i}
+            cx={-16 + (i % 5) * 8}
+            cy={-10 + Math.floor(i / 5) * 10}
+            r="3.4"
+            fill="#7b2d8b"
+            stroke="#4a145a"
+            strokeWidth="1"
+          />
+        ))}
+      </g>
       <Label x={0} y={48} size={15}>
         {String(count)}
       </Label>
@@ -56,18 +58,20 @@ function Bag({ x, y, count }: { x: number; y: number; count: number }) {
         stroke="#a9743f"
         strokeWidth="3"
       />
-      {list(Math.min(count, 10)).map((i) => (
-        <ellipse
-          key={i}
-          cx={-16 + (i % 4) * 11}
-          cy={-8 + Math.floor(i / 4) * 14}
-          rx="7"
-          ry="5"
-          fill="#d99a4e"
-          stroke="#8a5a1e"
-          strokeWidth="1.5"
-        />
-      ))}
+      <g data-count="roll">
+        {list(Math.min(count, 10)).map((i) => (
+          <ellipse
+            key={i}
+            cx={-18 + (i % 4) * 12}
+            cy={-8 + Math.floor(i / 4) * 14}
+            rx="5"
+            ry="4.4"
+            fill="#d99a4e"
+            stroke="#8a5a1e"
+            strokeWidth="1.5"
+          />
+        ))}
+      </g>
       <Label x={0} y={52} size={15}>
         {String(count)}
       </Label>
@@ -112,31 +116,33 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         {blanket}
         <rect
           x="110"
-          y="48"
+          y="42"
           width="260"
-          height="48"
+          height="44"
           rx="8"
           fill="#fff"
           stroke={ink}
           strokeWidth="3"
         />
-        <Label x={240} y={80} size={22}>
+        <Label x={240} y={72} size={22}>
           {String(setup.statement)}
         </Label>
-        {list(Math.min(groups, 10)).map((i) => (
-          <Plate
-            key={i}
-            x={86 + (i % 5) * 78}
-            y={(groups > 5 ? 128 : 142) + Math.floor(i / 5) * 68}
-            count={perGroup}
-          />
-        ))}
+        <g data-count="plate">
+          {list(Math.min(groups, 10)).map((i) => (
+            <g
+              key={i}
+              transform={`translate(${76 + (i % 5) * 70} ${(groups > 5 ? 120 : 142) + Math.floor(i / 5) * 68}) scale(${groups > 5 ? 0.8 : 1})`}
+            >
+              <Plate x={0} y={0} count={perGroup} />
+            </g>
+          ))}
+        </g>
         {groups === 0 && (
           <Label x={240} y={160} size={17}>
             Build the checking groups
           </Label>
         )}
-        <Mouse x={432} y={220} />
+        <Mouse x={446} y={222} />
       </>
     );
   }
@@ -152,29 +158,31 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           ? `${level.goal.total} berries to share`
           : `${level.goal.total} rolls to pack`}
       </Label>
-      {list(count).map((i) =>
-        isShare ? (
-          <Plate
-            key={i}
-            x={86 + (i % 5) * 78}
-            y={92 + Math.floor(i / 5) * 88}
-            count={each}
-          />
-        ) : (
-          <g
-            key={i}
-            transform={`translate(${86 + (i % 5) * 78} ${count > 10 ? 72 + Math.floor(i / 5) * 58 : 80 + Math.floor(i / 5) * 84}) scale(${count > 10 ? 0.7 : 1})`}
-          >
-            <Bag x={0} y={0} count={each} />
-          </g>
-        ),
-      )}
+      <g data-count="group">
+        {list(count).map((i) =>
+          isShare ? (
+            <Plate
+              key={i}
+              x={76 + (i % 5) * 70}
+              y={92 + Math.floor(i / 5) * 88}
+              count={each}
+            />
+          ) : (
+            <g
+              key={i}
+              transform={`translate(${76 + (i % 5) * 70} ${count > 10 ? 72 + Math.floor(i / 5) * 58 : 80 + Math.floor(i / 5) * 84}) scale(${count > 10 ? 0.7 : 1})`}
+            >
+              <Bag x={0} y={0} count={each} />
+            </g>
+          ),
+        )}
+      </g>
       {count === 0 && (
         <Label x={240} y={140} size={17}>
           {isShare ? 'Put out some plates' : 'Put out some bags'}
         </Label>
       )}
-      <Mouse x={60} y={222} />
+      <Mouse x={446} y={222} />
       <Label x={330} y={252} size={16}>
         {tested ? `Total ${total}` : 'Make it fair and equal'}
       </Label>

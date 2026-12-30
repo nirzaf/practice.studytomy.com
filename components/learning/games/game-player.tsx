@@ -1,3 +1,4 @@
+import { agree } from '@/lib/games/words';
 import { use, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { Award, Lightbulb, Volume2, VolumeX } from 'lucide-react';
@@ -515,7 +516,7 @@ function LoadedPlayer({
           {game.design && session.observation && session.outcome === 'none' && (
             <details>
               <summary>Last test</summary>
-              <p>{game.describe(level, session.observation)}</p>
+              <p>{agree(game.describe(level, session.observation))}</p>
               {session.misconception && (
                 <p>
                   {game.feedback?.(

@@ -1,3 +1,4 @@
+import { mid } from './words';
 import { levelsFor } from './level';
 import {
   choice,
@@ -564,7 +565,7 @@ export const libraryDataDesk: GameDefinition = {
         'picsC' in setup
           ? ` and ${setup.picsC} for ${g.labelC ?? 'the third row'}`
           : '';
-      return `Your ${g.kind === 'bar' ? 'bar chart' : 'pictogram'} shows ${setup.picsA} pictures or squares for ${g.labelA ?? 'story books'} and ${setup.picsB} for ${g.labelB ?? 'comics'}${third}. The scale says ${SCALES[String(setup.scale)] ?? 'one picture is some books'}.`;
+      return `Your ${g.kind === 'bar' ? 'bar chart' : 'pictogram'} shows ${setup.picsA} ${g.kind === 'bar' ? 'squares' : 'pictures'} for ${g.labelA ?? 'story books'} and ${setup.picsB} for ${g.labelB ?? 'comics'}${third}. The scale says ${mid(SCALES[String(setup.scale)] ?? 'one picture is some books')}.`;
     }
     if (level.mode === 'finale-table')
       return `Your lending table shows Monday ${setup.monday} books, Tuesday ${setup.tuesday} books and Wednesday ${setup.wednesday} books. You say ${DAYS[String(setup.most)] ?? 'one day'} was busiest.`;
@@ -572,7 +573,11 @@ export const libraryDataDesk: GameDefinition = {
       const parts = Object.entries(setup).map(([key, value]) =>
         key === 'most'
           ? `busiest day ${DAYS[String(value)] ?? value}`
-          : `${key} ${value}`,
+          : key === 'missing'
+            ? `the missing number ${value}`
+            : key === 'subtotal'
+              ? `two days together ${value}`
+              : `${DAYS[key] ?? key} ${value}`,
       );
       return `Your lending table shows ${parts.join(', ')}. Bertie’s slips are on the desk beside it.`;
     }

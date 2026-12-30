@@ -442,16 +442,53 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           </g>
         ) : (
           <g>
-            <ellipse cy="14" rx="28" ry="24" fill="#d9a08a" />
-            <circle cy="-20" r="19" fill="#d9a08a" />
-            <path
-              d="M-9-22L0-46 9-22z"
-              fill="#f2b01e"
-              stroke="#8a5b00"
-              strokeWidth="2"
-            />
-            <circle cx="-12" cy="-16" r="3" fill={ink} />
-            <circle cx="12" cy="-16" r="3" fill={ink} />
+            {/* A bare blue tit chick begging: beak wide open, a little down. */}
+            <g strokeLinecap="round" strokeLinejoin="round">
+              <path
+                d="M-14-38l-5-9M-6-42l-1-11M6-42l2-11M14-38l6-8"
+                fill="none"
+                stroke="#8d8f96"
+                strokeWidth="2.5"
+              />
+              <path
+                d="M-30 16c-14 0-18 10-14 20 9 2 17-4 20-10zM30 16c14 0 18 10 14 20-9 2-17-4-20-10z"
+                fill="#c98a75"
+                stroke={ink}
+                strokeWidth="2.5"
+              />
+              <ellipse
+                cy="24"
+                rx="32"
+                ry="27"
+                fill="#e3a893"
+                stroke={ink}
+                strokeWidth="2.5"
+              />
+              <circle
+                cy="-18"
+                r="25"
+                fill="#e3a893"
+                stroke={ink}
+                strokeWidth="2.5"
+              />
+              <path
+                d="M-17-14 0-31l17 17L0 4z"
+                fill="#ffd23f"
+                stroke="#8a5b00"
+                strokeWidth="2.5"
+              />
+              <path d="M-9-14 0-23l9 9-9 10z" fill="#d9534f" />
+              <circle cx="-17" cy="-25" r="3.5" fill={ink} />
+              <circle cx="17" cy="-25" r="3.5" fill={ink} />
+            </g>
+            {place === 'nest' && (
+              <path
+                d="M-88 16q88 62 176 0-14 48-88 48T-88 16z"
+                fill="#b98a58"
+                stroke="#6b4a22"
+                strokeWidth="4"
+              />
+            )}
           </g>
         )}
       </g>

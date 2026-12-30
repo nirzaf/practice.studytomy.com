@@ -1,3 +1,4 @@
+import { deepen } from '../contrast';
 import type { ReactNode } from 'react';
 import {
   DAYS,
@@ -36,7 +37,7 @@ const ink = '#2b2140';
 const paper = '#fffaf0';
 const fold = '#efdfbd';
 const crease = '#cdb48a';
-const muted = '#8c7a5e';
+const muted = '#6f5f45';
 const pipGreen = '#4fa865';
 const pipDark = '#2d6f45';
 const rillCoral = '#e2674f';
@@ -1053,7 +1054,7 @@ function Quay({ x0, x1, y }: { x0: number; x1: number; y: number }) {
       );
   return (
     <g>
-      <rect x={x0} y={y} width={x1 - x0} height={260 - y} fill="#a98a64" />
+      <rect x={x0} y={y} width={x1 - x0} height={260 - y} fill="#8b6d49" />
       <rect x={x0} y={y} width={x1 - x0} height={6} fill="#ead7b5" />
       {bricks}
     </g>
@@ -1481,19 +1482,30 @@ function Props({
           {[0, 1, 2].map((i) => (
             <Stall key={i} x={300 + i * 34} open={market} />
           ))}
-          <text x={102} y={256} fontSize={11} fontWeight={800} fill="#fffaf0">
-            west
-          </text>
-          <text
-            x={398}
-            y={256}
-            fontSize={11}
-            fontWeight={800}
-            fill="#fffaf0"
-            textAnchor="end"
-          >
-            east
-          </text>
+          {/* The mismatch note covers this strip, so the signs step aside. */}
+          {(solved || !tested) && (
+            <>
+              <text
+                x={102}
+                y={256}
+                fontSize={11}
+                fontWeight={800}
+                fill="#fffaf0"
+              >
+                west
+              </text>
+              <text
+                x={398}
+                y={256}
+                fontSize={11}
+                fontWeight={800}
+                fill="#fffaf0"
+                textAnchor="end"
+              >
+                east
+              </text>
+            </>
+          )}
         </g>
       );
     }
@@ -1865,7 +1877,13 @@ function Support({
     case 'bells':
       return (
         <SupportCard>
-          <text x={124} y={216} fontSize={11} fontWeight={700} fill={rillCoral}>
+          <text
+            x={124}
+            y={216}
+            fontSize={11}
+            fontWeight={700}
+            fill={deepen(rillCoral, '#fde4dc')}
+          >
             Rill
           </text>
           <text x={124} y={244} fontSize={11} fontWeight={700} fill={ink}>
@@ -1941,7 +1959,7 @@ function Support({
             textAnchor="middle"
             fontSize={12}
             fontWeight={800}
-            fill={miss}
+            fill={deepen(miss, '#ffe6df')}
           >
             plays
           </text>
@@ -2050,7 +2068,11 @@ function Support({
                 textAnchor="middle"
                 fontSize={11}
                 fontWeight={700}
-                fill={t === 'noon' ? rillCoral : phraseColour.time}
+                fill={
+                  t === 'noon'
+                    ? deepen(rillCoral, '#fde4dc')
+                    : phraseColour.time
+                }
               >
                 {t === 'noon' ? 'Rill' : t}
               </text>
@@ -2095,7 +2117,7 @@ function Support({
                 textAnchor="middle"
                 fontSize={11}
                 fontWeight={700}
-                fill={m === 'soft' ? rillCoral : ink}
+                fill={m === 'soft' ? deepen(rillCoral, '#fde4dc') : ink}
               >
                 {m === 'soft' ? 'Rill’s mark' : MANNER_PHRASE[m]}
               </text>
@@ -3019,7 +3041,7 @@ function rain3(): Solid[] {
       ball3([x + 0.02, 1.78, z], 0.29, '#ffffff', { rough: 0.95 }),
       ball3([x + 0.21, 1.72, z], 0.2, '#eef4f9', { rough: 0.95 }),
     );
-  for (let i = 0; i < 17; i += 1) {
+  for (let i = 0; i < 12; i += 1) {
     const x = -1.5 + ((0.37 + i * 0.6180339) % 1) * 3;
     const y = 0.75 + ((0.21 + i * 0.4142) % 1) * 0.8;
     const z = 0.35 + ((0.5 + i * 0.7549) % 1) * 0.7;

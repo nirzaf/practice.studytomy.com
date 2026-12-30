@@ -605,7 +605,7 @@ export function Scene(props: SceneProps) {
   const show = clamp((fraction - 0.65) / 0.35, 0, 1);
   return (
     <>
-      <style>{`@media (prefers-reduced-motion: no-preference) {
+      <style>{`@media (prefers-reduced-motion: reduce) {.gd-spark, .gd-flare, .gd-ring {display: none}}@media (prefers-reduced-motion: no-preference) {
     @keyframes gd-dust {0% {transform:translate(0,0);opacity:.15} 50% {opacity:.75} 100% {transform:translate(9px,-11px);opacity:.15}}
     @keyframes gd-caustic {0%,100% {opacity:.08} 50% {opacity:.3}}
     @keyframes gd-beam {0%,100% {opacity:.72} 50% {opacity:1}}

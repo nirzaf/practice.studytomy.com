@@ -402,7 +402,7 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
         textAnchor="middle"
         fontSize="9.5"
         fontWeight="700"
-        fill="#537b7e"
+        fill="#4b7074"
       >
         striped
       </text>

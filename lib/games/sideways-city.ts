@@ -1,3 +1,4 @@
+import { minus } from './words';
 import {
   choice,
   no,
@@ -577,8 +578,8 @@ export const sidewaysCity: GameDefinition = {
       ];
     const limit = level.mode === 'plaza' ? 2 : 3;
     const wheels = [
-      range('a', 'Roller U (' + g.ux + ', ' + g.uy + ')', -limit, limit),
-      range('b', 'Roller V (' + g.vx + ', ' + g.vy + ')', -limit, limit),
+      range('a', minus('Roller U (' + g.ux + ', ' + g.uy + ')'), -limit, limit),
+      range('b', minus('Roller V (' + g.vx + ', ' + g.vy + ')'), -limit, limit),
     ];
     if (level.mode === 'drift') return wheels;
     if (level.mode === 'plaza')

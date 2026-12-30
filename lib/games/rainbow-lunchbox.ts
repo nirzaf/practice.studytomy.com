@@ -1,3 +1,4 @@
+import { mid } from './words';
 import { levelsFor } from './level';
 import {
   choice,
@@ -489,12 +490,12 @@ export const rainbowLunchbox: GameDefinition = {
       const foods = String(level.goal.foods ?? '').split(',');
       const parts = ['a', 'b', 'c'].map(
         (key, i) =>
-          `${FOOD_LABELS[foods[i]] ?? 'a food'} is in the ${GROUP_LABELS[String(setup[key])] ?? 'unknown'} group`,
+          `${FOOD_LABELS[foods[i]] ?? 'a food'} is in the ${mid(GROUP_LABELS[String(setup[key])] ?? 'unknown')} group`,
       );
       return `The lunchbox has three compartments. ${parts.join('; ')}.`;
     }
     if (level.mode === 'balance')
-      return `The plate holds ${MEAL_SHORT[String(setup.meal)] ?? 'a meal'} with ${setup.veg} fruit and vegetable portions. The bottle holds ${setup.water} millilitres of water.`;
-    return `Bea is thinking about ${NEED_SHORT[String(setup.need)] ?? 'a body need'}, helped by ${HELPER_SHORT[String(setup.helper)] ?? 'food'}, in ${AMOUNT_SHORT[String(setup.amount)] ?? 'some'} amount.`;
+      return `The plate holds ${mid(MEAL_SHORT[String(setup.meal)] ?? 'a meal')} with ${setup.veg} fruit and vegetable portions. The bottle holds ${setup.water} millilitres of water.`;
+    return `Bea is thinking about: ${mid(NEED_SHORT[String(setup.need)] ?? 'a body need')}. Helped by: ${mid(HELPER_SHORT[String(setup.helper)] ?? 'food')}. Amount: ${mid(AMOUNT_SHORT[String(setup.amount)] ?? 'some')}.`;
   },
 };

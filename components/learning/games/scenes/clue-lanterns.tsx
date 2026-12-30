@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import type { Model3D, Solid } from '@/lib/three-d/model';
+import type { Model3D } from '@/lib/three-d/model';
 import {
   lanternControls,
   lanternIndex,
@@ -13,6 +13,9 @@ import {
   type SceneProps,
 } from '../scene-kit';
 import { Night } from './backdrops';
+import { flicker, place } from './cast-3d';
+import { bench } from './physics-kit';
+import { bush, fir, lawn, sign } from './set-3d';
 
 const GLOWS = ['#f2b01e', '#e86a92', '#5ec8d8', '#9b7ede'];
 const LANTERN_X = [92, 212, 332];
@@ -374,124 +377,85 @@ export function Opening() {
   );
 }
 
-export function model({ level, setup }: ModelProps): Model3D {
-  const solids: Solid[] = [];
-  const box = (
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    h: number,
-    d: number,
-    color: string,
-    turn?: Solid['turn'],
-  ) =>
-    solids.push({ shape: 'box', at: [x, y, z], size: [w, h, d], color, turn });
-  const ball = (
-    x: number,
-    y: number,
-    z: number,
-    size: number,
-    color: string,
-    glow?: number,
-  ) =>
-    solids.push({
-      shape: 'sphere',
-      at: [x, y, z],
-      size: [size, size, size],
-      color,
-      glow,
-    });
-
-  box(0, -0.14, 0, 6.2, 0.28, 3.6, '#23402f');
-  // Branch the lanterns hang from, on two posts.
-  for (const x of [-2.6, 2.6])
-    solids.push({
-      shape: 'cylinder',
-      at: [x, 1.15, -0.7],
-      size: [0.22, 2.3, 0.22],
-      color: '#4a3220',
-    });
-  solids.push({
-    shape: 'cylinder',
-    at: [0, 2.32, -0.7],
-    size: [0.18, 5.6, 0.18],
-    color: '#4a3220',
-    turn: [0, 0, 90],
-  });
-  // Trees and stars behind.
-  for (const [x, h] of [
-    [-2.9, 1.7],
-    [2.95, 1.45],
-    [-1.9, 1.1],
-  ] as const)
-    solids.push({
-      shape: 'cone',
-      at: [x, h / 2, -1.35],
-      size: [0.85, h, 0.85],
-      color: '#1c4a34',
-    });
-  for (let i = 0; i < 18; i++)
-    ball(
-      -2.8 + ((i * 67) % 56) / 10,
-      2.1 + ((i * 41) % 12) / 10,
-      -1.6,
-      0.055,
-      '#ffe9a8',
-      0.7,
-    );
-  ball(2.75, 3.05, -1.55, 0.42, '#f7ead0', 0.35);
-
+export function model({ level, setup, outcome }: ModelProps): Model3D {
+  const b = bench();
+  const { solids, ball, disc, cone, rod } = b;
+  const solved = outcome === 'solved';
+  lawn(b, 6.2, 3.8, '#3f7a5c');
+  fir(b, -2.6, -1.35, 1.15, '#1f5a4a');
+  fir(b, -1.7, -1.55, 0.9, '#27695a');
+  fir(b, 1.75, -1.5, 1, '#1f5a4a');
+  bush(b, 2.6, -1.3, 1, '#2f6f56');
+  // The branch that holds the lanterns, on two forked posts.
+  for (const x of [-2.6, 1.55])
+    disc(x, 1.35, -0.45, 0.14, 2.7, 0.14, '#6b4a30', { taper: 0.75 });
+  rod(-2.8, 2.66, 1.75, 2.72, -0.45, 0.12, '#6b4a30');
+  for (const [x, y] of [
+    [-2.2, 2.78],
+    [-0.2, 2.8],
+    [1.2, 2.84],
+  ])
+    ball(x, y, -0.45, 0.42, 0.18, 0.3, '#3f8a5c');
   const controls = lanternControls(level);
-  const lamps = controls.map((control, index) => {
-    const x = -1.65 + index * 1.45;
-    const colour =
-      GLOWS[
-        lanternIndex(level, control.key, setup[control.key]) % GLOWS.length
-      ];
-    solids.push({
-      shape: 'cylinder',
-      at: [x, 2.02, -0.7],
-      size: [0.035, 0.55, 0.035],
-      color: '#d9c9a3',
-    });
-    ball(x, 1.48, -0.7, 0.72, colour, 0.85);
-    box(x, 1.88, -0.7, 0.34, 0.1, 0.34, '#7b5233');
-    box(x, 1.08, -0.7, 0.34, 0.1, 0.34, '#7b5233');
-    // Notebook card under each lantern.
-    box(x, 0.42, 0.15, 1.05, 0.72, 0.08, '#fff8ec', [0, -8, 0]);
-    box(x, 0.52, 0.2, 0.8, 0.09, 0.03, colour);
-    box(x, 0.34, 0.2, 0.65, 0.07, 0.03, '#8a97a5');
-    return {
-      at: [x, 1.48, -0.35] as const,
-      color: colour,
-      power: 1.6,
-      reach: 3.2,
-    };
-  });
-
-  // Flicker, glowing, at the side.
-  ball(2.35, 0.72, 0.55, 0.5, '#ffe066', 0.8);
-  ball(2.35, 1.12, 0.55, 0.42, '#f7d9a8');
-  box(2.35, 1.38, 0.55, 0.52, 0.09, 0.52, '#3a3f4a');
-  box(2.35, 1.5, 0.55, 0.34, 0.2, 0.34, '#3a3f4a');
-  for (const side of [-1, 1])
-    solids.push({
-      shape: 'sphere',
-      at: [2.35 + side * 0.38, 1.0, 0.42],
-      size: [0.55, 0.24, 0.1],
-      color: '#cfe8f5',
+  controls.forEach((control, index) => {
+    const x = -1.95 + index * 1.42;
+    const color = GLOWS[index % GLOWS.length];
+    rod(x, 2.66, x, 2.4, -0.45, 0.025, '#d8c08a');
+    cone(x, 2.32, -0.45, 0.42, 0.2, 0.42, '#5b4028', { sides: 6 });
+    disc(x, 1.99, -0.45, 0.38, 0.46, 0.38, color, {
+      sides: 6,
       clear: 0.35,
-      turn: [0, 0, side * 24],
+      glow: solved ? 0.9 : 0.35,
+      castShadow: false,
     });
-
+    ball(x, 1.95, -0.45, 0.15, 0.24, 0.15, '#fff3c4', {
+      glow: solved ? 1.6 : 0.8,
+    });
+    disc(x, 1.73, -0.45, 0.42, 0.07, 0.42, '#5b4028', { sides: 6 });
+    // The clue chosen for this lantern hangs below it.
+    sign(b, [x, 1.44, -0.36], [1.24, 0.26], control.short, {
+      board: color,
+      letters: 0.17,
+    });
+    sign(
+      b,
+      [x, 0.74, -0.3],
+      [1.24, 1.02],
+      lanternLabel(level, control.key, setup[control.key]),
+      { letters: 0.16 },
+    );
+    for (const side of [-0.5, 0.5])
+      rod(x + side, 1.33, x + side, 1.24, -0.34, 0.02, '#d8c08a');
+  });
+  // Fireflies over the grass and by the firs, clear of the clue cards.
+  for (const [x, y, z] of [
+    [-2.75, 1.7, 0.4],
+    [-2.2, 0.22, 1.2],
+    [-1.1, 0.16, 1.5],
+    [0.1, 0.2, 1.1],
+    [1.1, 0.14, 1.55],
+    [2.1, 2.3, -0.9],
+    [2.75, 1.9, -0.6],
+  ])
+    ball(x, y, z, 0.05, 0.05, 0.05, '#ffe57a', { glow: 1.5 });
+  solids.push(...place(flicker(), [2.45, 0, 0.6], 0.8, -26));
   return {
-    solids: solids.slice(0, 220),
-    focus: [0, 1.05, 0],
-    distance: 7.6,
-    sky: '#1d2a52',
-    horizon: '#3d5a80',
+    solids,
+    focus: [0, 1.35, 0],
+    distance: 6.6,
+    sky: '#16264a',
+    horizon: '#4a5f8c',
     lighting: 'night',
-    lamps,
+    lamps: [
+      ...controls.slice(0, 3).map((_, index) => ({
+        at: [-1.95 + index * 1.42, 1.7, 0.7] as const,
+        color: '#ffe0a3',
+        power: solved ? 2.6 : 1.9,
+        reach: 4,
+      })),
+      { at: [2.3, 1.4, 1.5], color: '#ffe9a8', power: 2, reach: 4 },
+    ],
+    sun: [1.4, 3.4, 4.6],
+    shadowSpan: 3.8,
   };
 }

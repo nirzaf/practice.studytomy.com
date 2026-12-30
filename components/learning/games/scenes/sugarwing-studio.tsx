@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import {
   arcHalfCm,
   formatCm,
@@ -404,8 +404,6 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
       {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => {
         const [x0, y0] = pt(cx, cy, 70, deg);
         const [x1, y1] = pt(cx, cy, 76, deg);
-        const [lx, ly] = pt(cx, cy, 88, deg);
-        const showQ = isCut && Number(level.goal.showQuarters ?? 0) === 1;
         return (
           <g key={deg}>
             <line
@@ -416,22 +414,6 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
               stroke={deg % 90 === 0 ? '#a67b46' : '#d2bea0'}
               strokeWidth={deg % 90 === 0 ? 1.8 : 1.1}
             />
-            {isCut && deg > 0 && deg % (showQ ? 90 : 45) === 0 && (
-              <text
-                x={lx}
-                y={ly + 3}
-                textAnchor={
-                  deg === 90 ? 'start' : deg === 270 ? 'end' : 'middle'
-                }
-                fontSize="8.5"
-                fontWeight="700"
-                fill={geom.sweep === deg ? '#9a3b1f' : '#8d7253'}
-                className="ls-game-touch"
-                onClick={() => onSet('sweep', String(deg))}
-              >
-                {deg}°
-              </text>
-            )}
           </g>
         );
       })}
@@ -502,6 +484,34 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
               strokeDasharray="3 2"
             />
           )}
+          {/* Angle names stay on top of the surplus curl. */}
+          {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => {
+            const [lx, ly] = pt(cx, cy, 88, deg);
+            const showQ = isCut && Number(level.goal.showQuarters ?? 0) === 1;
+            return (
+              <Fragment key={deg}>
+                {isCut && deg > 0 && deg % (showQ ? 90 : 45) === 0 && (
+                  <text
+                    x={lx}
+                    y={deg === 180 && supported ? cy + 80 : ly + 3}
+                    textAnchor={
+                      deg === 90 ? 'start' : deg === 270 ? 'end' : 'middle'
+                    }
+                    fontSize="8.5"
+                    stroke="#fffdf6"
+                    strokeWidth="3"
+                    paintOrder="stroke"
+                    fontWeight="700"
+                    fill={geom.sweep === deg ? '#9a3b1f' : '#8d7253'}
+                    className="ls-game-touch"
+                    onClick={() => onSet('sweep', String(deg))}
+                  >
+                    {deg}°
+                  </text>
+                )}
+              </Fragment>
+            );
+          })}
           {/* Centre cutter rivet + sweep handle */}
           <circle
             cx={cx}
@@ -530,17 +540,17 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
           />
           {/* Support comparison bars */}
           {supported && (
-            <g transform="translate(38 198)">
+            <g transform="translate(38 205)">
               <rect
                 width="266"
-                height="22"
+                height="17"
                 rx="6"
                 fill="#fef3d6"
                 stroke="#c79563"
               />
               <rect
                 x="8"
-                y="8"
+                y="5.5"
                 width="120"
                 height="6"
                 rx="3"
@@ -549,7 +559,7 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
               />
               <rect
                 x="8"
-                y="8"
+                y="5.5"
                 width={Math.max(
                   12,
                   Math.min(250, (geom.arcHalf / targetHalf) * 120),
@@ -561,7 +571,7 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
               />
               <text
                 x="198"
-                y="14"
+                y="11.5"
                 textAnchor="middle"
                 fontSize="8.5"
                 fontWeight="700"
@@ -573,7 +583,7 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
           )}
           <text
             x={171}
-            y={supported ? 232 : 223}
+            y={supported ? 233 : 223}
             textAnchor="middle"
             fontSize="10.5"
             fontWeight="700"

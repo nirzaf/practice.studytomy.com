@@ -1,3 +1,4 @@
+import { mid } from './words';
 import { levelsFor } from './level';
 import { choice, no, range, yes, type GameDefinition } from './types';
 
@@ -593,25 +594,25 @@ export const healthyHabits: GameDefinition = {
   },
   describe: (level, setup) => {
     if (level.mode === 'move')
-      return `Hana is ${ACTIVITY_SHORT[String(setup.activity)] ?? 'moving'} for ${setup.minutes} active minutes, then choosing ${REST_SHORT[String(setup.rest)] ?? 'rest'}.`;
+      return `Hana is ${mid(ACTIVITY_SHORT[String(setup.activity)] ?? 'moving')} for ${setup.minutes} active minutes, then choosing ${mid(REST_SHORT[String(setup.rest)] ?? 'rest')}.`;
     if (level.mode === 'clean') {
       if (level.goal.kind === 'order')
-        return `At the sink, the steps are: ${[setup.first, setup.second, setup.third].map((step) => STEP_SHORT[String(step)] ?? 'a step').join(', then ')}.`;
+        return `At the sink, the steps are: ${[setup.first, setup.second, setup.third].map((step) => mid(STEP_SHORT[String(step)] ?? 'a step')).join(', then ')}.`;
       if (level.goal.kind === 'when') {
         const moments = String(level.goal.moments ?? '').split(',');
         return (
           ['a', 'b', 'c']
             .map(
               (key, i) =>
-                `${MOMENTS[moments[i]] ?? 'A moment'}: ${WASH_SHORT[String(setup[key])] ?? 'wash'}`,
+                `${mid(MOMENTS[moments[i]] ?? 'A moment')}: ${mid(WASH_SHORT[String(setup[key])] ?? 'wash')}`,
             )
             .join('. ') + '.'
         );
       }
-      return `Teeth routine: ${TEETH_SHORT[String(setup.brush)] ?? 'brush'}, ${TEETH_SHORT[String(setup.paste)] ?? 'paste'}, ${TEETH_SHORT[String(setup.help)] ?? 'check'}.`;
+      return `Teeth routine: ${mid(TEETH_SHORT[String(setup.brush)] ?? 'brush')}, ${mid(TEETH_SHORT[String(setup.paste)] ?? 'paste')}, ${mid(TEETH_SHORT[String(setup.help)] ?? 'check')}.`;
     }
     if (level.goal.kind === 'outside')
-      return `Outside, Hana chooses ${OUTSIDE_SHORT[String(setup.sun)] ?? 'sun safety'}, will ${OUTSIDE_SHORT[String(setup.unknown)] ?? 'leave it'} with the berries, and will ${OUTSIDE_SHORT[String(setup.tell)] ?? 'tell an adult'}.`;
-    return `At the medicine cabinet, Hana will ${SAFE_SHORT[String(setup.action)] ?? 'ask an adult'}. Medicine is given by ${SAFE_SHORT[String(setup.who)] ?? 'a trusted adult'} and stored ${SAFE_SHORT[String(setup.storage)] ?? 'locked away'}.`;
+      return `Hana’s choices outside. In the sun: ${mid(OUTSIDE_SHORT[String(setup.sun)] ?? 'sun safety')}. With the berries: ${mid(OUTSIDE_SHORT[String(setup.unknown)] ?? 'leave it')}. And then: ${mid(OUTSIDE_SHORT[String(setup.tell)] ?? 'tell an adult')}.`;
+    return `At the medicine cabinet. Hana’s choice: ${mid(SAFE_SHORT[String(setup.action)] ?? 'ask an adult')}. Medicine is given by: ${mid(SAFE_SHORT[String(setup.who)] ?? 'a trusted adult')}. It is stored: ${mid(SAFE_SHORT[String(setup.storage)] ?? 'locked away')}.`;
   },
 };

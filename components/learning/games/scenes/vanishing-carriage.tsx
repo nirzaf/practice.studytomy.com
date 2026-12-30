@@ -1,3 +1,4 @@
+import { deepen } from '../contrast';
 import type { ReactNode } from 'react';
 import {
   DAYS,
@@ -1800,7 +1801,7 @@ function EvidenceArt({ id, kind }: { id: string; kind: Evidence }) {
               textAnchor="middle"
               fontSize="11"
               fontWeight="800"
-              fill={miss}
+              fill={deepen(miss, '#fdf1c7')}
             >
               RECEIVED
             </text>
@@ -1810,7 +1811,7 @@ function EvidenceArt({ id, kind }: { id: string; kind: Evidence }) {
               textAnchor="middle"
               fontSize="11"
               fontWeight="800"
-              fill={miss}
+              fill={deepen(miss, '#fdf1c7')}
             >
               Mon 4:15
             </text>
@@ -1964,7 +1965,13 @@ function EvidenceCard({
         fill={paper}
         stroke={paperEdge}
       />
-      <text x={x + 12} y={y + 19} fontSize="11" fontWeight="800" fill={good}>
+      <text
+        x={x + 12}
+        y={y + 19}
+        fontSize="11"
+        fontWeight="800"
+        fill={deepen(good, '#f7f0e1')}
+      >
         {`✓ ${tab}`}
       </text>
       <rect
@@ -2203,7 +2210,7 @@ function Finale({
         textAnchor="middle"
         fontSize="13"
         fontWeight="800"
-        fill={good}
+        fill={deepen(good, '#f7f0e1')}
       >
         Case closed
       </text>
@@ -2435,7 +2442,7 @@ function DraftStrip({
         y={two ? 251 : 245}
         fontSize="11"
         fontWeight="700"
-        fill={solved ? good : stop ? miss : soft}
+        fill={solved ? deepen(good) : stop ? deepen(miss) : soft}
       >
         {status.length > 74 ? `${status.slice(0, 72)}…` : status}
       </text>
@@ -2794,12 +2801,12 @@ function LensScene({
         />
       ))}
       <Chip
-        x={STAGE_X[owner] - 34}
+        x={STAGE_X[owner] - 40}
         y={101}
-        w={68}
+        w={80}
         h={18}
         text={`${NAMES[owner]}’s ${question.noun}`}
-        fill={stop === 'owner' ? miss : solved ? good : gold}
+        fill={stop === 'owner' ? deepen(miss) : solved ? deepen(good) : gold}
         color={stop === 'owner' || solved ? '#ffffff' : ink}
       />
       <path

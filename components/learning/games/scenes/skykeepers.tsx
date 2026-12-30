@@ -475,12 +475,12 @@ export function Scene({ level, setup, outcome, onSet, readOnly }: SceneProps) {
         {['io', 'europa', 'ganymede', 'callisto'].map((m, i) => (
           <g key={m}>
             <circle
-              cx={318 + i * 40}
+              cx={290 + i * 52}
               cy={206}
               r={m === 'ganymede' ? 9 : m === 'callisto' ? 8 : 6}
               fill={setup.largest === m ? '#ffd166' : '#bfbfbf'}
             />
-            <Label x={318 + i * 40} y={230} size={11} fill="#fff">
+            <Label x={290 + i * 52} y={230} size={11} fill="#fff">
               {m[0].toUpperCase() + m.slice(1)}
             </Label>
           </g>

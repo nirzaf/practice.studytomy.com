@@ -18,7 +18,8 @@ const ink = '#132b40',
 /** Ambient and celebration motion; still under reduced motion. */
 function YardStyle() {
   return (
-    <style>{`@media (prefers-reduced-motion: no-preference) {
+    <style>{`@media (prefers-reduced-motion: reduce) {.cy-spark, .cy-burst {display: none}}
+      @media (prefers-reduced-motion: no-preference) {
       @keyframes cy-drift { from { transform: translateX(-8px); } to { transform: translateX(12px); } }
       @keyframes cy-steam { 0% { transform: translate(0, 0) scale(.7); opacity: 0; } 30% { opacity: .5; } 100% { transform: translate(14px, -30px) scale(1.35); opacity: 0; } }
       @keyframes cy-sway { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }

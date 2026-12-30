@@ -1,8 +1,11 @@
 import { useId } from 'react';
-import type { Model3D, Solid } from '@/lib/three-d/model';
+import type { Model3D } from '@/lib/three-d/model';
 import { paintingText } from '@/lib/games/simile-studio';
 import { Label, ink, type ModelProps, type SceneProps } from '../scene-kit';
 import { Room } from './backdrops';
+import { cleo, place } from './cast-3d';
+import { bench } from './physics-kit';
+import { room } from './set-3d';
 
 const PALETTES: Readonly<Record<string, [string, string, string]>> = {
   sunny: ['#bfe8f5', '#7ec850', '#f2b01e'],
@@ -494,7 +497,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
       <text
         x="226"
         textAnchor="middle"
-        fontSize="14.5"
+        fontSize="14"
         fontWeight="700"
         fill={ink}
       >
@@ -637,91 +640,269 @@ export function Opening() {
   );
 }
 
-export function model({ level, setup }: ModelProps): Model3D {
-  const [sky, ground, accent] = paletteFor(level);
-  const solids: Solid[] = [];
-  const box = (
+/** Grey for a sketch that is not painted yet, as light as its real colour. */
+function sketch(color: string): string {
+  const [r, g, b] = [1, 3, 5].map((at) =>
+    parseInt(color.slice(at, at + 2), 16),
+  );
+  const light = Math.round(130 + (0.3 * r + 0.59 * g + 0.11 * b) * 0.42);
+  const pair = light.toString(16).padStart(2, '0');
+  return `#${pair}${pair}${pair}`;
+}
+
+/**
+ * The painting in low relief. It shows the subject of the level, never the
+ * learner's words, and stays a grey sketch until the words are right.
+ */
+function relief(
+  b: ReturnType<typeof bench>,
+  { level, setup, outcome }: ModelProps,
+  [cx, cy, cz]: readonly [number, number, number],
+) {
+  const solved = outcome === 'solved';
+  const [sky, ground] = paletteFor(level);
+  const ink3d = (color: string) => (solved ? color : sketch(color));
+  const flat =
+    (shape: 'box' | 'ball' | 'cone' | 'disc') =>
+    (
+      x: number,
+      y: number,
+      w: number,
+      h: number,
+      color: string,
+      {
+        lift = 0,
+        tilt = 0,
+        sides,
+      }: { lift?: number; tilt?: number; sides?: number } = {},
+    ) =>
+      b[shape](cx + x, cy + y, cz + 0.05 + lift, w, h, 0.08, ink3d(color), {
+        turn: [0, 0, tilt],
+        sides,
+        castShadow: false,
+      });
+  const box = flat('box');
+  const ball = flat('ball');
+  const cone = flat('cone');
+  b.box(cx, cy, cz, 3.3, 1.2, 0.05, ink3d(sky));
+  box(0, -0.42, 3.3, 0.36, ground);
+  const id = level.id.replace('simile-studio-', '');
+  const wave = (y: number, color: string, high = 0.12) => {
+    for (let i = 0; i < 7; i++) ball(-1.38 + i * 0.46, y, 0.46, high, color);
+  };
+  const house = (
     x: number,
     y: number,
-    z: number,
-    w: number,
-    h: number,
-    d: number,
-    color: string,
-    turn?: Solid['turn'],
-  ) =>
-    solids.push({ shape: 'box', at: [x, y, z], size: [w, h, d], color, turn });
-  const ball = (x: number, y: number, z: number, s: number, color: string) =>
-    solids.push({
-      shape: 'sphere',
-      at: [x, y, z],
-      size: [s, s, s],
-      color,
+    s: number,
+    wall: string,
+    roof: string,
+  ) => {
+    box(x, y + 0.2 * s, 0.5 * s, 0.4 * s, wall, { lift: 0.02 });
+    cone(x, y + 0.53 * s, 0.68 * s, 0.28 * s, roof, { lift: 0.02 });
+    box(x, y + 0.13 * s, 0.13 * s, 0.24 * s, '#5b3a22', { lift: 0.07 });
+  };
+  if (id === 'l1') {
+    ball(-1, 0.3, 0.36, 0.36, '#f2b01e');
+    ball(0.55, -0.36, 1.35, 0.24, '#8fd3ee', { lift: 0.04 });
+    ball(0.4, -0.33, 0.5, 0.04, '#ffffff', { lift: 0.08 });
+    for (const x of [-1.35, -0.95, -0.5, 1.45]) {
+      box(x, -0.28, 0.025, 0.18, '#3f8248', { lift: 0.04 });
+      ball(x, -0.17, 0.13, 0.13, '#e88ca0', { lift: 0.05 });
+    }
+  } else if (id === 'l2') {
+    ball(-0.9, 0.25, 0.42, 0.42, '#f7e8a0');
+    ball(-0.76, 0.3, 0.34, 0.34, sky, { lift: 0.03 });
+    for (let i = 0; i < 7; i++)
+      ball(-0.3 + i * 0.27, 0.42 - (i % 3) * 0.16, 0.05, 0.05, '#ffffff');
+    wave(-0.25, '#5f7fb0');
+    wave(-0.42, '#7f9cc8');
+  } else if (id === 'l3') {
+    for (let i = 0; i < 9; i++)
+      box(-0.1 + i * 0.2, -0.22, 0.09, 0.4, '#a8693c');
+    for (const y of [-0.12, -0.28])
+      box(0.7, y, 1.8, 0.05, '#8a5a2f', { lift: 0.03 });
+    ball(0.45, 0.2, 0.62, 0.26, '#e2703a', { lift: 0.06, tilt: 14 });
+    ball(0.82, 0.34, 0.26, 0.24, '#e2703a', { lift: 0.08 });
+    ball(0.98, 0.31, 0.16, 0.09, '#fff3e0', { lift: 0.1 });
+    cone(0.76, 0.48, 0.1, 0.14, '#b8502a', { lift: 0.08 });
+    cone(0.88, 0.48, 0.1, 0.14, '#b8502a', { lift: 0.08 });
+    ball(-0.02, 0.08, 0.5, 0.16, '#fff3e0', { lift: 0.05, tilt: 24 });
+    for (const [x, y] of [
+      [-1.1, -0.1],
+      [-0.6, 0.1],
+      [1.35, 0],
+    ])
+      ball(x, y, 0.8, 0.14, '#ffffff');
+  } else if (id === 'l4' || id === 'l7') {
+    // Rocks round a cave mouth, and a small child with a torch.
+    for (const [x, w, h] of [
+      [-1.28, 0.7, 0.9],
+      [1.28, 0.7, 1],
+      [-0.75, 0.6, 0.5],
+      [0.8, 0.55, 0.45],
+    ])
+      ball(x, h / 2 - 0.59, w, h, '#8a7a9c');
+    for (const x of [-1.2, -0.5, 0.3, 1.1])
+      cone(x, 0.46, 0.22, 0.28, '#7d6d90', { tilt: 180 });
+    box(0, -0.16, 0.2, 0.3, id === 'l4' ? '#e88ca0' : '#3a86c8', {
+      lift: 0.05,
     });
-
-  box(0, -0.12, 0, 5.8, 0.24, 3.6, ground);
-  // Easel and canvas.
-  box(-0.7, 1.05, -0.5, 2.3, 1.6, 0.12, '#fff8ec');
-  box(-0.7, 1.05, -0.58, 2.5, 1.8, 0.08, '#7b5233');
-  box(-1.55, 0.45, -0.35, 0.12, 1.1, 0.12, '#7b5233', [0, 0, 14]);
-  box(0.15, 0.45, -0.35, 0.12, 1.1, 0.12, '#7b5233', [0, 0, -14]);
-  // Painted motif on the canvas; its colour follows the chosen words.
-  const chosen = Object.values(setup).map(String);
-  const paintColours = ['#e74c3c', '#f2b01e', '#3cb371', '#2e8fb8', '#8a6fc9'];
-  const wordHash = (word: string) =>
-    [...word].reduce((sum, ch) => sum + ch.charCodeAt(0), word.length * 7);
-  ball(-1.35, 1.45, -0.38, 0.42, accent);
-  for (let i = 0; i < 4; i++) {
-    const hash = wordHash(chosen[i % chosen.length] ?? '');
-    box(
-      -0.85 + (i % 2) * 0.75,
-      1.32 - Math.floor(i / 2) * 0.55,
-      -0.38,
-      0.34 + (hash % 5) * 0.09,
-      0.16,
-      0.06,
-      paintColours[(hash + i) % paintColours.length],
+    ball(0, 0.1, 0.24, 0.24, '#c98a5c', { lift: 0.07 });
+    ball(0, 0.17, 0.27, 0.16, '#3a2418', { lift: 0.06 });
+    ball(0.24, -0.02, 0.24, 0.24, '#f2b01e', { lift: 0.05 });
+    for (const x of [-0.05, 0.05])
+      box(x, -0.36, 0.07, 0.14, '#2f3f55', { lift: 0.05 });
+  } else if (id === 'l5') {
+    for (const [x, tilt] of [
+      [-1.35, 8],
+      [-0.85, -10],
+      [-0.35, 12],
+      [1.4, -8],
+    ]) {
+      box(x, 0, 0.13, 0.9, '#3a2a20', { tilt });
+      box(x + 0.12, 0.2, 0.36, 0.06, '#3a2a20', { tilt: 38 });
+      box(x - 0.13, 0.32, 0.34, 0.06, '#3a2a20', { tilt: -40 });
+    }
+    house(0.85, -0.25, 0.9, '#6b7a70', '#3a2a20');
+    box(0.35, -0.45, 1.3, 0.09, '#a89a78', { lift: 0.04, tilt: 8 });
+  } else if (id === 'l6' || id === 'l8') {
+    const storm = id === 'l6' || setup.mood === 'stormy';
+    if (storm)
+      for (const [x, y] of [
+        [-1, 0.42],
+        [-0.55, 0.46],
+        [0.9, 0.44],
+        [1.3, 0.4],
+      ])
+        ball(x, y, 0.6, 0.26, '#6d7f8c');
+    else ball(-1, 0.28, 0.34, 0.34, '#ffd45c');
+    wave(-0.22, '#58aed0', storm ? 0.34 : 0.08);
+    wave(-0.4, '#2e8fb8', storm ? 0.28 : 0.08);
+    if (id === 'l6') {
+      box(0.1, -0.12, 1, 0.22, '#7a4a28', { lift: 0.06 });
+      box(0.1, 0.22, 0.05, 0.6, '#5b3a22', { lift: 0.06 });
+      cone(0.32, 0.22, 0.42, 0.46, '#fffdf6', { lift: 0.07 });
+      ball(-0.2, 0.12, 0.14, 0.14, '#c98a5c', { lift: 0.08 });
+      box(-0.2, 0, 0.13, 0.13, '#c0392b', { lift: 0.08 });
+    }
+  } else if (id === 'r1') {
+    house(0.55, -0.28, 1.25, '#c98a5c', '#ffffff');
+    for (let i = 0; i < 6; i++)
+      cone(0.2 + i * 0.14, 0.16, 0.05, 0.15, '#bfe4f5', {
+        lift: 0.1,
+        tilt: 180,
+      });
+    for (const x of [-1.2, -0.75]) {
+      cone(x, 0, 0.5, 0.6, '#5f9a86');
+      cone(x, 0.18, 0.32, 0.26, '#ffffff', { lift: 0.03 });
+    }
+    for (let i = 0; i < 9; i++)
+      ball(
+        -1.45 + i * 0.36,
+        0.45 - ((i * 5) % 4) * 0.13,
+        0.05,
+        0.05,
+        '#ffffff',
+        { lift: 0.05 },
+      );
+  } else if (id === 'r2') {
+    box(0.75, -0.08, 0.8, 0.44, '#9a8fa8');
+    for (const x of [0.35, 1.15]) {
+      box(x, 0, 0.26, 0.66, '#867b96', { lift: 0.03 });
+      cone(x, 0.45, 0.36, 0.26, '#7a3f5a', { lift: 0.03 });
+    }
+    for (const [x, color] of [
+      [0.62, '#e74c3c'],
+      [0.75, '#f2b01e'],
+      [0.88, '#2e8fb8'],
+    ] as const)
+      box(x, -0.02, 0.1, 0.22, color, { lift: 0.05 });
+    ball(-0.6, 0.18, 0.7, 0.24, '#3f9a5c', { lift: 0.05, tilt: -14 });
+    ball(-0.2, 0.05, 0.26, 0.2, '#4fb06c', { lift: 0.08 });
+    cone(-0.62, 0.38, 0.4, 0.4, '#2f7a48', { lift: 0.04, tilt: 24 });
+    cone(-1.05, 0.28, 0.14, 0.5, '#3f9a5c', { lift: 0.04, tilt: 76 });
+  } else if (id === 'r3') {
+    box(0, 0.42, 3.2, 0.02, '#fff3d6');
+    ['#f2b01e', '#ffd45c', '#f7b731', '#ffd45c', '#f2b01e', '#f7b731'].forEach(
+      (color, i) => {
+        box(-1.3 + i * 0.52, 0.36, 0.02, 0.12, '#fff3d6');
+        ball(-1.3 + i * 0.52, 0.22, 0.22, 0.26, color, { lift: 0.03 });
+      },
     );
+    ['#e74c3c', '#3cb371', '#3a86c8', '#e88ca0', '#f7b731'].forEach(
+      (color, i) => {
+        const x = -1.1 + i * 0.54;
+        box(x, -0.24, 0.17, 0.28, color, { lift: 0.04, tilt: i % 2 ? 7 : -7 });
+        ball(x, -0.02, 0.18, 0.18, ['#c98a5c', '#8a5a3c', '#e8b88a'][i % 3], {
+          lift: 0.05,
+        });
+      },
+    );
+  } else {
+    // The phoenix rising over the rooftops.
+    for (const x of [-1.3, -0.75, 0.75, 1.3])
+      house(x, -0.42, 0.75, '#b8806a', '#8a4a3c');
+    ball(0, 0.02, 0.24, 0.5, '#f2801e', { lift: 0.06 });
+    ball(0, 0.33, 0.2, 0.2, '#f7b731', { lift: 0.07 });
+    for (const side of [-1, 1])
+      for (const [i, color] of ['#e74c3c', '#f2801e', '#ffd45c'].entries())
+        ball(
+          side * (0.42 - i * 0.04),
+          0.2 - i * 0.12,
+          0.7 - i * 0.14,
+          0.14,
+          color,
+          {
+            lift: 0.04 + i * 0.01,
+            tilt: side * (26 - i * 14),
+          },
+        );
+    for (const x of [-0.1, 0, 0.1])
+      cone(x, -0.34, 0.1, 0.34, '#e74c3c', { lift: 0.05, tilt: 180 });
   }
-  // Palette blobs.
-  paintColours.forEach((colour, i) =>
-    ball(0.85 + i * 0.24, 0.32, 0.85, 0.17, colour),
-  );
-  box(1.32, 0.2, 0.85, 1.25, 0.1, 0.55, '#d9a05b');
-  // Cleo: body, head, eye turrets and curled tail.
-  solids.push({
-    shape: 'capsule',
-    at: [1.95, 0.62, 0.25],
-    size: [0.55, 1.25, 0.55],
-    color: '#3cb371',
-  });
-  ball(1.95, 1.48, 0.25, 0.58, '#57c785');
-  ball(1.78, 1.6, 0.02, 0.2, '#2e9e5b');
-  ball(2.12, 1.6, 0.02, 0.2, '#2e9e5b');
-  solids.push({
-    shape: 'torus',
-    at: [2.5, 0.42, 0.55],
-    size: [0.55, 0.14, 0.55],
-    color: '#2e9e5b',
-    turn: [0, 70, 0],
-  });
-  // Paint pots along the front.
-  paintColours.forEach((colour, i) => {
-    solids.push({
-      shape: 'cylinder',
-      at: [-2.1 + i * 0.42, 0.18, 1.05],
-      size: [0.32, 0.36, 0.32],
-      color: colour,
-    });
-  });
+}
 
+export function model(props: ModelProps): Model3D {
+  const { level, setup } = props;
+  const b = bench();
+  const { solids, box, ball, disc, rod } = b;
+  room(b, 6.2, 3.6, 3.3, {
+    wall: '#e9e4f5',
+    floor: '#b0a0cc',
+    trim: '#7d6da6',
+  });
+  // The easel, with the painting above the words that made it.
+  for (const side of [-1, 1])
+    rod(-0.4 + side * 1.1, 2.9, -0.4 + side * 1.45, 0, -0.85, 0.1, '#7b5233');
+  box(-0.4, 1.82, -0.72, 3.66, 2.42, 0.07, '#8a5a33');
+  box(-0.4, 1.82, -0.67, 3.52, 2.28, 0.05, '#fff8ec');
+  relief(b, props, [-0.4, 2.28, -0.63]);
+  box(-0.4, 1.17, -0.63, 3.36, 0.9, 0.03, '#fff8ec', {
+    print: { text: paintingText(level, setup), letters: 0.21 },
+  });
+  box(-0.4, 0.58, -0.6, 3.8, 0.1, 0.26, '#7b5233');
+  // Pots of paint on a low table, and a palette.
+  box(-1.3, 0.32, 0.75, 1.9, 0.07, 0.6, '#a8693c');
+  for (const x of [-2.1, -0.5]) box(x, 0.15, 0.75, 0.09, 0.3, 0.45, '#7b4a28');
+  ['#e74c3c', '#f2b01e', '#3cb371', '#2e8fb8'].forEach((color, i) => {
+    disc(-2 + i * 0.32, 0.47, 0.68, 0.24, 0.24, 0.24, '#eef2f4', {
+      taper: 1.15,
+    });
+    disc(-2 + i * 0.32, 0.6, 0.68, 0.22, 0.02, 0.22, color);
+  });
+  disc(-0.65, 0.38, 0.78, 0.5, 0.04, 0.42, '#d9a05b');
+  ['#e74c3c', '#f2b01e', '#2e8fb8'].forEach((color, i) =>
+    ball(-0.78 + i * 0.13, 0.41, 0.72 + (i % 2) * 0.1, 0.1, 0.04, 0.1, color),
+  );
+  solids.push(...place(cleo(), [2.35, 0, 0.75], 0.85, -26));
   return {
-    solids: solids.slice(0, 260),
-    focus: [0, 0.85, 0],
-    distance: 7.5,
-    sky,
-    horizon: ground,
-    lighting: 'studio',
-    lamps: [{ at: [0, 2.6, 1.6], color: '#fff2cc', power: 1.2, reach: 6 }],
+    solids,
+    focus: [0, 1.25, 0],
+    distance: 7.1,
+    sky: '#f3effb',
+    horizon: '#cfc3e6',
+    lighting: 'day',
+    sun: [1.4, 3.4, 4.6],
+    shadowSpan: 3.8,
   };
 }

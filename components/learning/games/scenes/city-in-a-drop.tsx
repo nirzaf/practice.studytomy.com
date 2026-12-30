@@ -1,3 +1,4 @@
+import { logBase, minus, power } from '@/lib/games/words';
 import { useState } from 'react';
 import { formatScale, routeStartExp } from '@/lib/games/city-in-a-drop';
 import type { Model3D, Solid } from '@/lib/three-d/model';
@@ -103,9 +104,9 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
   const railY = 203;
   const eqIndex =
     level.mode === 'focus'
-      ? `${base}^${pin} = ${formatScale(base, pin)}`
-      : `${base}^${startExp} ${level.mode === 'splice' ? '×' : '÷'} ${base}^${d} = ${base}^${endExp}`;
-  const eqLog = `log_${base}(${observedStr}) = ${shownExp >= 0 ? `+${shownExp}` : shownExp}`;
+      ? `${power(base, pin)} = ${formatScale(base, pin)}`
+      : `${power(base, startExp)} ${level.mode === 'splice' ? '×' : '÷'} ${power(base, d)} = ${power(base, endExp)}`;
+  const eqLog = `${logBase(base)}(${observedStr}) = ${minus(shownExp)}`;
 
   return (
     <g>
@@ -217,12 +218,12 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
         fill="#0c2d42"
       >
         {level.mode === 'focus'
-          ? `Base ${base} · ${base}^${pin}`
+          ? `Base ${base} · ${power(base, pin)}`
           : level.id === 'city-in-a-drop-l8'
             ? setup.route === 'pipe'
               ? 'Pipe · etched ladder'
               : 'Gutter · paper boat'
-            : `Step ${startExp >= 0 ? `+${startExp}` : startExp} → ${shownExp >= 0 ? `+${shownExp}` : shownExp}`}
+            : `Step ${startExp >= 0 ? `+${startExp}` : minus(startExp)} → ${shownExp >= 0 ? `+${shownExp}` : minus(shownExp)}`}
       </text>
 
       {/* Right destination & lens strip card */}
@@ -311,14 +312,14 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
             <tspan fontWeight="800" fill="#0f2536">
               {formatScale(base, startExp)}
             </tspan>{' '}
-            ({base}^{startExp})
+            ({power(base, startExp)})
           </text>
           <text x="222" y="98" fontSize="11" fill="#324c61">
             {level.mode === 'splice' ? 'Multiply by lens:' : 'Divide by lens:'}{' '}
             <tspan fontWeight="800" fill="#0f2536">
               {formatScale(base, d)}
             </tspan>{' '}
-            ({base}^{d})
+            ({power(base, d)})
           </text>
           <rect
             x="222"
@@ -463,7 +464,7 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
               fontWeight={e === 0 || e === pin ? '800' : '600'}
               fill={e === 0 ? '#ffd166' : '#dcebf5'}
             >
-              {e > 0 ? `+${e}` : e}
+              {e > 0 ? `+${e}` : minus(e)}
             </text>
             {showLabel && (e === 0 || e === endExp || e === startExp) && (
               <text

@@ -1,3 +1,4 @@
+import { minus } from '@/lib/games/words';
 import { useTomyVoice } from '../../../guide/tomy-voice';
 import { useId, type PointerEvent } from 'react';
 import {
@@ -25,7 +26,8 @@ const scaled = (p: Point, k: number): Point => [k * p[0], k * p[1]];
 /** Ambient and celebration motion; still under reduced motion. */
 function CityStyle() {
   return (
-    <style>{`@media (prefers-reduced-motion: no-preference) {
+    <style>{`@media (prefers-reduced-motion: reduce) {.sc-petal, .sc-burst, .sc-ring {display: none}}
+      @media (prefers-reduced-motion: no-preference) {
       @keyframes sc-drift { from { transform: translateX(-7px); } to { transform: translateX(11px); } }
       @keyframes sc-float { 0% { transform: translate(0, 0); opacity: 0; } 25% { opacity: .9; } 100% { transform: translate(var(--dx, 9px), -30px); opacity: 0; } }
       @keyframes sc-sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
@@ -1094,10 +1096,10 @@ export function Scene(props: SceneProps) {
                   strokeWidth="1.5"
                 />
                 <Label x={x} y={243} size={9}>
-                  {String(n)}
+                  {minus(n)}
                 </Label>
                 <Label x={18} y={y + 3} size={9}>
-                  {String(n)}
+                  {minus(n)}
                 </Label>
               </g>
             );

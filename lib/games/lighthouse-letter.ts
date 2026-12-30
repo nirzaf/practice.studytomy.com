@@ -1,3 +1,4 @@
+import { mid } from './words';
 import { controlsFor, items, levelsFor } from './level';
 import { choice, no, range, yes, type GameDefinition } from './types';
 
@@ -625,9 +626,9 @@ export const lighthouseLetter: GameDefinition = {
   describe: (level, setup) => {
     const { mode, goal } = level;
     if (mode === 'sources')
-      return `A night-time harbour with ${items(goal.items)
-        .map((key) => OBJECTS[key].toLowerCase())
-        .join(', ')}.`;
+      return `A night-time harbour with: ${items(goal.items)
+        .map((key) => mid(OBJECTS[key]))
+        .join('; ')}.`;
     if (mode === 'jobs')
       return `A football pitch with the lamp on ${setup.pitch}, and a plane cabin with the lamp on ${setup.cabin}.`;
     if (mode === 'candle')

@@ -1,3 +1,4 @@
+import { minus } from '@/lib/games/words';
 import { useState } from 'react';
 import { formatRule, pointWet } from '@/lib/games/rain-graffiti-club';
 import type { Model3D, Solid } from '@/lib/three-d/model';
@@ -174,6 +175,8 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
 
   const isSign = level.mode === 'sign';
   const isWall = level.mode === 'wall';
+  // A two-part rule takes two lines, so it stays on its card.
+  const rule = String(level.goal.expr).split(/(?<=,) /);
   const isCorner = level.mode === 'corner';
   const isRiver = level.mode === 'river';
   const fixedAxis = (
@@ -345,7 +348,7 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
                 fontWeight="700"
                 fill="#2c3e4f"
               >
-                {v}
+                {minus(v)}
               </text>
               {supported && Math.abs(v - Number(level.goal.stop)) <= 1 && (
                 <Tab
@@ -430,13 +433,17 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
           </text>
           <text
             x="75"
-            y="66"
+            y={rule.length > 1 ? 60 : 66}
             textAnchor="middle"
             fontSize="9.5"
             fontWeight="700"
             fill="#2b5570"
           >
-            {String(level.goal.expr)}
+            {rule.map((part, i) => (
+              <tspan key={part} x="75" dy={i ? 11 : 0}>
+                {part}
+              </tspan>
+            ))}
           </text>
           <line x1="26" y1="76" x2="124" y2="76" stroke="#dce4ea" />
           <text
@@ -709,7 +716,7 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
                 fontWeight="700"
                 fill="#324e63"
               >
-                {v}
+                {minus(v)}
               </text>
               <text
                 x={GRID_L - 8}
@@ -719,7 +726,7 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
                 fontWeight="700"
                 fill="#324e63"
               >
-                {v}
+                {minus(v)}
               </text>
             </g>
           ))}
@@ -779,7 +786,7 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
             textAnchor="middle"
             fontSize="10"
             fontWeight="800"
-            fill={probeWet ? '#1d6fa3' : '#6f7c86'}
+            fill={probeWet ? '#1d6fa3' : '#63707a'}
           >
             {probeWet ? 'Wet' : 'Dry'}
           </text>
@@ -853,7 +860,8 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
                 fontWeight="700"
                 fill="#1f3a52"
               >
-                ({tx}, {ty}): {pointWet(level, setup, tx, ty) ? 'wet' : 'dry'}
+                ({minus(tx)}, {minus(ty)}):{' '}
+                {pointWet(level, setup, tx, ty) ? 'wet' : 'dry'}
               </text>
             </g>
           ))}

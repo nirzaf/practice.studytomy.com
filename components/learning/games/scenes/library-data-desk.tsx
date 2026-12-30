@@ -1,4 +1,4 @@
-import type { Model3D, Solid } from '@/lib/three-d/model';
+import type { Model3D } from '@/lib/three-d/model';
 import { DAYS, KINDS } from '@/lib/games/library-data-desk';
 import {
   Label,
@@ -8,6 +8,10 @@ import {
   type SceneProps,
 } from '../scene-kit';
 import { Room } from './backdrops';
+import { bertie, place } from './cast-3d';
+import { bench } from './physics-kit';
+import { bookshelf, posts, room } from './set-3d';
+import type { Level, Setup } from '@/lib/games/types';
 
 const clamp = (value: unknown, min: number, max: number) =>
   Math.max(min, Math.min(max, Number(value) || 0));
@@ -89,10 +93,10 @@ function Bertie({ x, y }: { x: number; y: number }) {
   );
 }
 
-/** A little book picture for pictogram rows. */
+/** A little book picture for pictogram rows. A gap keeps each one countable. */
 function BookIcon({ x, y, colour }: { x: number; y: number; colour: string }) {
   return (
-    <g transform={`translate(${x} ${y})`}>
+    <g transform={`translate(${x} ${y}) scale(.6)`}>
       <path
         d="M0 -13q-9 -5 -17 -2v26q8 -3 17 2q9 -5 17 -2v-26q-8 -3 -17 2z"
         fill={colour}
@@ -135,6 +139,27 @@ function Shelves() {
       <Bertie x={436} y={146} />
     </>
   );
+}
+
+/** The lending table's rows, for the flat picture and the 3D board. */
+function tableRows(level: Level, setup: Setup): [string, string][] {
+  if (level.mode === 'finale-table')
+    return [
+      ['Monday', `${setup.monday} books`],
+      ['Tuesday', `${setup.tuesday} books`],
+      ['Wednesday', `${setup.wednesday} books`],
+    ];
+  if ('missing' in setup)
+    return [
+      ['Monday', 'on the slips'],
+      ['Tuesday (missing)', `${setup.missing} books`],
+      ['Two days together', `${setup.subtotal} books`],
+    ];
+  return [
+    ['Monday', `${setup.monday} books`],
+    ['Tuesday', `${setup.tuesday} books`],
+    ['Total', `${setup.total} books`],
+  ];
 }
 
 export function Scene({ level, setup, onSet }: SceneProps) {
@@ -202,14 +227,16 @@ export function Scene({ level, setup, onSet }: SceneProps) {
                   </Label>
                 </>
               ) : (
-                list(row.pics).map((i) => (
-                  <BookIcon
-                    key={i}
-                    x={198 + i * 23}
-                    y={y}
-                    colour={ROW_COLOURS[index]}
-                  />
-                ))
+                <g data-count="book">
+                  {list(row.pics).map((i) => (
+                    <BookIcon
+                      key={i}
+                      x={198 + i * 23}
+                      y={y}
+                      colour={ROW_COLOURS[index]}
+                    />
+                  ))}
+                </g>
               )}
               <rect
                 className="ls-game-touch"
@@ -232,23 +259,7 @@ export function Scene({ level, setup, onSet }: SceneProps) {
 
   if (level.mode === 'table' || level.mode === 'finale-table') {
     const finale = level.mode === 'finale-table';
-    const rows: [string, string][] = finale
-      ? [
-          ['Monday', `${setup.monday} books`],
-          ['Tuesday', `${setup.tuesday} books`],
-          ['Wednesday', `${setup.wednesday} books`],
-        ]
-      : 'missing' in setup
-        ? [
-            ['Monday', 'on the slips'],
-            ['Tuesday (missing)', `${setup.missing} books`],
-            ['Two days together', `${setup.subtotal} books`],
-          ]
-        : [
-            ['Monday', `${setup.monday} books`],
-            ['Tuesday', `${setup.tuesday} books`],
-            ['Total', `${setup.total} books`],
-          ];
+    const rows = tableRows(level, setup);
     const values = finale
       ? [
           clamp(setup.monday, 0, 40),
@@ -346,7 +357,7 @@ export function Scene({ level, setup, onSet }: SceneProps) {
                 <rect
                   x="184"
                   y={y - 15}
-                  width={(value / max) * 168}
+                  width={(value / max) * 150}
                   height="30"
                   fill={ROW_COLOURS[index]}
                   stroke={ink}
@@ -357,14 +368,16 @@ export function Scene({ level, setup, onSet }: SceneProps) {
                 </Label>
               </>
             ) : (
-              list(Math.round(value / scale)).map((i) => (
-                <BookIcon
-                  key={i}
-                  x={198 + i * 23}
-                  y={y}
-                  colour={ROW_COLOURS[index]}
-                />
-              ))
+              <g data-count="book">
+                {list(Math.round(value / scale)).map((i) => (
+                  <BookIcon
+                    key={i}
+                    x={198 + i * 23}
+                    y={y}
+                    colour={ROW_COLOURS[index]}
+                  />
+                ))}
+              </g>
             )}
           </g>
         );
@@ -377,105 +390,113 @@ export function Scene({ level, setup, onSet }: SceneProps) {
 }
 
 export function model({ level, setup }: ModelProps): Model3D {
-  const solids: Solid[] = [];
-  const box = (
+  const b = bench();
+  const { solids, box } = b;
+  const { goal } = level;
+  room(b, 6, 3.6, 3.1, { wall: '#efe1c2', floor: '#b98a5c', trim: '#7b5233' });
+  bookshelf(b, -2.35, -1.55, 1.1, 4);
+  bookshelf(b, 2.35, -1.55, 1.1, 4);
+  solids.push(...place(bertie(), [2.35, 0, 0.85], 0.75, -26));
+
+  // The big board, filled in just as in the flat picture.
+  const front = -0.62;
+  box(0, 1.55, front - 0.1, 3.5, 2.46, 0.08, '#7b5233');
+  box(0, 1.55, front - 0.05, 3.36, 2.32, 0.06, '#fff8ec');
+  posts(b, 0, front - 0.18, 2.8, 0.7);
+  const words = (
     x: number,
     y: number,
-    z: number,
     w: number,
-    h: number,
-    d: number,
-    color: string,
-    turn?: Solid['turn'],
+    text: string,
+    paper = '#fff8ec',
   ) =>
-    solids.push({ shape: 'box', at: [x, y, z], size: [w, h, d], color, turn });
-  box(0, -0.12, 0, 5.6, 0.24, 3.4, '#a67c44');
-  // Bookshelf behind the desk.
-  box(-2.35, 1.1, -1.1, 0.9, 2.2, 0.35, '#7b5233');
-  for (let shelf = 0; shelf < 3; shelf++)
-    for (let i = 0; i < 5; i++)
-      box(
-        -2.62 + i * 0.14,
-        0.55 + shelf * 0.62,
-        -0.88,
-        0.11,
-        0.42,
-        0.12,
-        ROW_COLOURS[(i + shelf) % 3],
-      );
-  // Bertie at the desk.
-  solids.push({
-    shape: 'capsule',
-    at: [2.3, 0.6, 0.7],
-    size: [0.5, 1.2, 0.5],
-    color: '#3a3f4a',
-  });
-  solids.push({
-    shape: 'sphere',
-    at: [2.3, 1.42, 0.7],
-    size: [0.55, 0.55, 0.55],
-    color: '#e8e4da',
-  });
-  box(2.3, 1.02, 0.42, 0.34, 0.16, 0.08, '#c0392b');
-  // Desk.
-  box(0.2, 0.32, 0.9, 2.6, 0.14, 0.9, '#7b5233');
-  box(-0.9, 0.14, 0.9, 0.14, 0.3, 0.8, '#5d3d24');
-  box(1.3, 0.14, 0.9, 0.14, 0.3, 0.8, '#5d3d24');
-
-  const stack = (x: number, count: number, colour: string, unit = 0.16) => {
-    const books = Math.max(0, Math.min(10, Math.round(count)));
-    for (let i = 0; i < books; i++)
-      box(x, 0.08 + i * unit, -0.35, 0.62, unit * 0.82, 0.45, colour, [
-        0,
-        (i % 3) * 4 - 4,
-        0,
-      ]);
+    box(x, y, front, w, 0.26, 0.03, paper, {
+      print: { text, letters: 0.16 },
+      castShadow: false,
+    });
+  const rowY = (row: number) => 2.08 - row * 0.5;
+  /** A book lying face out: a cover and a strip of pages. */
+  const book = (x: number, y: number, color: string) => {
+    box(x, y, front + 0.04, 0.17, 0.28, 0.07, color);
+    box(x + 0.075, y, front + 0.04, 0.035, 0.24, 0.08, '#fffdf4');
   };
 
-  if (level.mode === 'chart' || level.mode === 'design-chart') {
-    stack(-1.1, clamp(setup.picsA, 0, 8), ROW_COLOURS[0]);
-    stack(-0.25, clamp(setup.picsB, 0, 8), ROW_COLOURS[1]);
-    if ('picsC' in setup) stack(0.6, clamp(setup.picsC, 0, 8), ROW_COLOURS[2]);
-    const scale = clamp(setup.scale, 2, 10);
-    for (let i = 0; i < scale; i++)
-      box(-1.5 + i * 0.3, 0.5, 0.9, 0.22, 0.3, 0.3, '#f2b01e');
-  } else if (level.mode === 'finale-table' || level.mode === 'table') {
-    const values =
-      level.mode === 'finale-table'
-        ? [setup.monday, setup.tuesday, setup.wednesday]
-        : 'missing' in setup
-          ? [setup.missing, setup.subtotal, 10]
-          : [setup.monday, setup.tuesday, setup.total];
-    values.forEach((value, index) =>
-      stack(-1.1 + index * 0.85, clamp(value, 0, 60) / 5, ROW_COLOURS[index]),
-    );
+  if (level.mode === 'table' || level.mode === 'finale-table') {
+    words(0, 2.5, 2.4, 'Lending table');
+    tableRows(level, setup).forEach(([label, value], row) => {
+      const y = 2 - row * 0.52;
+      box(0, y, front - 0.01, 3.1, 0.44, 0.03, row % 2 ? '#f0dfba' : '#f9eed6');
+      words(-0.65, y, 1.7, label, row % 2 ? '#f0dfba' : '#f9eed6');
+      words(0.9, y, 1.2, value, row % 2 ? '#f0dfba' : '#f9eed6');
+    });
   } else {
-    const scale = Number(level.goal.scale) || 10;
-    [level.goal.booksA, level.goal.booksB, level.goal.booksC].forEach(
-      (value, index) =>
-        stack(
-          -1.1 + index * 0.85,
-          (Number(value) || 0) / scale,
-          ROW_COLOURS[index],
-        ),
-    );
-    box(
-      0.2,
-      0.55,
-      0.9,
-      clamp(setup.difference, 0, 90) / 45,
-      0.24,
-      0.4,
-      '#f2b01e',
+    const interpret = level.mode === 'interpret';
+    const scale = Number(interpret ? goal.scale : setup.scale) || 1;
+    const bar = goal.kind === 'bar';
+    words(0, 2.52, 2.4, bar ? 'Bar chart' : 'Pictogram');
+    const rows = (
+      [
+        [goal.labelA, goal.booksA, setup.picsA],
+        [goal.labelB, goal.booksB, setup.picsB],
+        [goal.labelC, goal.booksC, setup.picsC],
+      ] as const
+    ).filter(([label]) => label);
+    const most = Math.max(...rows.map(([, books]) => Number(books) || 0), 1);
+    rows.forEach(([label, books, pictures], row) => {
+      const y = rowY(row);
+      words(-1.1, y, 1.04, String(label));
+      if (interpret && bar) {
+        const long = ((Number(books) || 0) / most) * 1.7;
+        box(-0.5 + long / 2, y, front + 0.03, long, 0.3, 0.1, ROW_COLOURS[row]);
+        words(1.45, y, 0.32, String(books));
+        return;
+      }
+      const count = interpret
+        ? Math.round((Number(books) || 0) / scale)
+        : clamp(pictures, 0, 8);
+      for (let i = 0; i < count; i++)
+        if (bar)
+          box(
+            -0.4 + i * 0.22,
+            y,
+            front + 0.03,
+            0.2,
+            0.3,
+            0.1,
+            ROW_COLOURS[row],
+          );
+        else book(-0.4 + i * 0.25, y, ROW_COLOURS[row]);
+    });
+    words(
+      0,
+      0.56,
+      3,
+      bar && interpret
+        ? 'Numbers show books lent'
+        : `Key: 1 ${bar ? 'square' : 'picture'} = ${scale} books`,
+      '#ffe3a3',
     );
   }
-
+  // The lending desk, with the slips Bertie is sorting.
+  box(-0.9, 0.52, 0.75, 1.9, 0.08, 0.75, '#8a5a2f');
+  for (const x of [-1.72, -0.08]) box(x, 0.25, 0.75, 0.1, 0.5, 0.62, '#6b4423');
+  for (let i = 0; i < 5; i++)
+    box(-1.4, 0.6 + i * 0.075, 0.75, 0.5, 0.07, 0.36, ROW_COLOURS[i % 3], {
+      turn: [((i * 37) % 13) - 6, 0],
+    });
+  for (let i = 0; i < 3; i++)
+    box(-0.6 + i * 0.12, 0.57 + i * 0.012, 0.75, 0.34, 0.01, 0.46, '#fffdf4', {
+      turn: [i * 9 - 12, 0],
+      print: { grid: [1, 6], ink: '#b7c3cc', face: 'top' },
+    });
   return {
-    solids: solids.slice(0, 200),
-    focus: [0, 0.85, 0],
-    distance: 7.5,
-    sky: '#f3e9d2',
+    solids,
+    focus: [0, 1.15, 0],
+    distance: 7.1,
+    sky: '#f6ecd6',
     horizon: '#e6d3ac',
-    lighting: 'studio',
+    lighting: 'day',
+    sun: [1.4, 3.4, 4.6],
+    shadowSpan: 3.8,
   };
 }

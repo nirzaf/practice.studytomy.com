@@ -404,7 +404,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
       );
       const words = { day: '24 hours', month: '27.3 days', year: '365 days' };
       const all = [
-        ['spins', 'Earth spins', 84, 44, '#3f7fb5'],
+        ['spins', 'Earth spins', 84, 44, '#3a75a8'],
         ['moonOrbit', 'Moon’s orbit', 236, 50, '#5d6a80'],
         ['earthOrbit', 'Earth’s orbit', 396, 56, '#8a5a14'],
       ] as const;

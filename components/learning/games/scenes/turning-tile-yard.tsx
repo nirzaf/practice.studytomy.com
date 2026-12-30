@@ -113,7 +113,8 @@ function Solid({ kind }: { kind: string }) {
         />
       </g>
     );
-  const wide = kind === 'cuboid' ? 150 : 104;
+  // The front of a cube is a square.
+  const wide = kind === 'cuboid' ? 150 : 96;
   const x = 205 - wide / 2;
   return (
     <g>
@@ -229,10 +230,10 @@ function Tilly({
 }
 
 const COMPASS: Record<string, readonly [number, number, string]> = {
-  north: [205, 34, 'N'],
-  east: [330, 140, 'E'],
-  south: [205, 246, 'S'],
-  west: [80, 140, 'W'],
+  north: [205, 44, 'N'],
+  east: [301, 140, 'E'],
+  south: [205, 236, 'S'],
+  west: [109, 140, 'W'],
 };
 
 export function Scene({ level, setup, onSet }: SceneProps) {
@@ -585,7 +586,7 @@ export function Scene({ level, setup, onSet }: SceneProps) {
       <circle
         cx="205"
         cy="140"
-        r="102"
+        r="96"
         fill="#fff"
         opacity="0.85"
         stroke="#7fae62"
@@ -620,7 +621,7 @@ export function Scene({ level, setup, onSet }: SceneProps) {
         <path d="M-10 4q10 -14 20 0q-10 8-20 0z" fill="#7fae62" />
       </g>
       <Tilly x={205} y={140} rotate={rotate} scale={0.9} />
-      <Label x={205} y={24} size={16}>
+      <Label x={205} y={15} size={16}>
         {`${String(setup.direction)} ${String(setup.amount)} turn`}
       </Label>
       <rect

@@ -1,3 +1,4 @@
+import { deepen } from '../contrast';
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   BUGS,
@@ -894,7 +895,7 @@ function TerraceScene({
       <g transform="translate(66 62)">
         <Tab
           x={82}
-          y={-16}
+          y={data.fixed ? -29 : -16}
           text={
             data.fixed
               ? `fixed ${PLANT_NAMES[data.fixed.plant]} + new ${PLANT_NAMES[data.plant]}`
@@ -953,7 +954,7 @@ function TerraceScene({
                   textAnchor="middle"
                   fontSize="15"
                   fontWeight="800"
-                  fill="#8a744a"
+                  fill="#5f4d2c"
                 >
                   +
                 </text>
@@ -1078,7 +1079,7 @@ function TerraceScene({
             width={188}
             height="32"
             rx="6"
-            fill={PLANT_COLOUR[data.plant]}
+            fill={deepen(PLANT_COLOUR[data.plant])}
             stroke={deepLeaf}
             strokeWidth="2.2"
           />
@@ -1375,7 +1376,7 @@ function RefugeScene({
               width="30"
               height="26"
               rx="5"
-              fill={i < area ? PLANT_COLOUR[plant] : '#e8dfc8'}
+              fill={i < area ? deepen(PLANT_COLOUR[plant]) : '#e8dfc8'}
               stroke={i < area ? deepLeaf : '#c9b489'}
               strokeWidth="1.8"
             />
@@ -1384,7 +1385,7 @@ function RefugeScene({
               textAnchor="middle"
               fontSize="11"
               fontWeight="800"
-              fill={i < area ? '#fff' : '#8a744a'}
+              fill={i < area ? '#fff' : '#5f4d2c'}
             >
               {i + 1}
             </text>

@@ -358,7 +358,7 @@ function Board({
         strokeLinecap="round"
       />
       <path
-        d={`M${w - 2} 4 v${h - 8} M${w - 2} 4 h-8 M${w - 2} ${h - 4} h-8`}
+        d={`M${w + 3} 4 v${h - 8} M${w + 3} 4 h-8 M${w + 3} ${h - 4} h-8`}
         fill="none"
         stroke={ink}
         strokeWidth="2.6"
@@ -419,7 +419,7 @@ function Board({
                 textAnchor="middle"
                 fontSize="17"
                 fontWeight="900"
-                fill={value === 0 ? '#8a7a5c' : ink}
+                fill={value === 0 ? '#6b5d42' : ink}
               >
                 {value}
               </text>
@@ -1016,7 +1016,7 @@ function Arm({
             y={y + 11}
             fontSize="9.5"
             fontWeight="800"
-            fill={faint}
+            fill={counts[1] > 0 ? '#06201d' : faint}
           >
             0 ribs
           </text>
@@ -1375,7 +1375,7 @@ function RailScene({
       {frame.solved && bonus && (
         <Tab
           x={railPx(10)}
-          y={36}
+          y={11}
           text={setup.kit === 'quartz' ? 'blue finder lit' : 'amber finder lit'}
           fill={setup.kit === 'quartz' ? '#14555a' : '#8a5a12'}
           size={10.5}

@@ -1,3 +1,4 @@
+import { mid } from './words';
 import { levelsFor } from './level';
 import {
   choice,
@@ -305,7 +306,7 @@ export const angleArchitects: GameDefinition = {
         name: 'Ladder rails and rungs',
         story:
           'Mira leans a ladder against the tower. “The two rails never meet, and each rung meets a rail at a right angle.”',
-        task: 'Set the rails, the rungs and the gap. How many right angles does one rung make with the two rails?',
+        task: 'Set the rails, the rungs and the gap. Look just above one rung: how many right angles does it make with the two rails?',
         hints: [
           'Lines that never meet and stay the same distance apart are parallel.',
           'Lines that meet at a right angle are perpendicular.',
@@ -706,14 +707,14 @@ export const angleArchitects: GameDefinition = {
   },
   describe: (level, setup) => {
     if (level.mode === 'turn')
-      return `The crane starts facing ${FACING[String(level.goal.startFacing)] ?? 'north'}. You turn it ${DIRECTIONS[String(setup.direction)] ?? 'one way'} by a ${AMOUNTS[String(setup.amount)] ?? 'turn'}, which you say is ${setup.rightAngles} right angles, and you say it faces ${FACING[String(setup.facing)] ?? 'somewhere'}.`;
+      return `The crane starts facing ${mid(FACING[String(level.goal.startFacing)] ?? 'north')}. You turn it ${mid(DIRECTIONS[String(setup.direction)] ?? 'one way')} by a ${mid(AMOUNTS[String(setup.amount)] ?? 'turn')}, which you say is ${setup.rightAngles} right angles, and you say it faces ${mid(FACING[String(setup.facing)] ?? 'somewhere')}.`;
     if (level.mode === 'shape-2d')
-      return `Your tile is a ${SHAPES[String(setup.shape)]?.label ?? 'shape'} with ${setup.sides} sides, ${setup.vertices} vertices and ${setup.rightAngles} right angles.`;
+      return `Your tile is a ${mid(SHAPES[String(setup.shape)]?.label ?? 'shape')} with ${setup.sides} sides, ${setup.vertices} vertices and ${setup.rightAngles} right angles.`;
     if (level.mode === 'shape-3d' || level.mode === 'structure')
-      return `Your block is a ${SHAPES[String(setup.shape)]?.label ?? 'solid'} with ${setup.faces} faces, ${setup.vertices} vertices and ${setup.edges} edges.`;
+      return `Your block is a ${mid(SHAPES[String(setup.shape)]?.label ?? 'solid')} with ${setup.faces} faces, ${setup.vertices} vertices and ${setup.edges} edges.`;
     if (level.mode === 'lines')
-      return `The ladder rails are ${RELATIONSHIPS[String(setup.railPair)] ?? 'lined up'}, a rung meets a rail as ${RELATIONSHIPS[String(setup.rungJoin)] ?? 'a join'}, ${GAPS[String(setup.gap)] ?? 'the gap is set'}, and one rung makes ${setup.rightAngles} right angles with the rails.`;
-    return `Your panel is a ${SHAPES[String(setup.shape)]?.label ?? 'shape'} with ${setup.symmetryLines} lines of symmetry. Its fold line goes ${FOLDS[String(setup.fold)] ?? 'somewhere'}${'rightAngles' in setup ? `, and it has ${setup.rightAngles} right angles` : ''}.`;
+      return `The ladder rails: ${mid(RELATIONSHIPS[String(setup.railPair)] ?? 'lined up')}. Where a rung meets a rail: ${mid(RELATIONSHIPS[String(setup.rungJoin)] ?? 'a join')}. Between the rails: ${mid(GAPS[String(setup.gap)] ?? 'the gap is set')}. One rung makes ${setup.rightAngles} right angles with the rails.`;
+    return `Your panel is a ${mid(SHAPES[String(setup.shape)]?.label ?? 'shape')} with ${setup.symmetryLines} lines of symmetry. Its fold line goes ${mid(FOLDS[String(setup.fold)] ?? 'somewhere')}${'rightAngles' in setup ? `, and it has ${setup.rightAngles} right angles` : ''}.`;
   },
   misconceptions: {
     'turn-direction':

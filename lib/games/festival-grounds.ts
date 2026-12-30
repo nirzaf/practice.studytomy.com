@@ -568,7 +568,7 @@ export const festivalGrounds: GameDefinition = {
     if (level.mode === 'clock')
       return `The festival clock shows ${clockLabel(setup)}. The short hand points at ${setup.hour} and the long hand shows ${setup.minute} minutes past the hour.`;
     if (level.mode === 'convert')
-      return `You have built ${setup.big} ${level.goal.bigUnit} and ${setup.small} ${level.goal.smallUnit}. You say the total is ${setup.total} ${level.goal.smallUnit}.`;
+      return `You have built ${setup.big} ${Number(setup.big) === 1 ? String(level.goal.bigUnit).slice(0, -1) : level.goal.bigUnit} and ${setup.small} ${level.goal.smallUnit}. You say the total is ${setup.total} ${level.goal.smallUnit}.`;
     if (level.mode === 'lshape')
       return `The L-shaped stall is ${setup.width} metres across and ${setup.height} metres from front to back. You say its fence perimeter is ${setup.perimeter} metres.`;
     return `The rectangular pen is ${setup.length} metres long and ${setup.width} metres wide. You say its fence perimeter is ${setup.perimeter} metres.`;

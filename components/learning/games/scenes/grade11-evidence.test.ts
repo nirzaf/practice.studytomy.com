@@ -108,7 +108,7 @@ test('harbour guides point at the actual midpoint and hidden turns leave separat
   assert.ok(Math.abs(Number(point[1]) - 287.2) < 1e-9);
   assert.ok(Math.abs(Number(point[2]) - 153.6) < 1e-9);
   const outside = markup(harbour.Scene, level, { p: 4, q: -4, opening: 'up' });
-  assert.match(outside, /↓ y=-16/);
+  assert.match(outside, /↓ y=−16/);
   assert.match(outside, /d="M[^"]+ Q[^"]+ M[^"]+ Q[^"]+"/);
 });
 

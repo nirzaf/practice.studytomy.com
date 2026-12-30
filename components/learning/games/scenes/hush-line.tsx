@@ -1,3 +1,5 @@
+import { minus } from '@/lib/games/words';
+import { deepen } from '../contrast';
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   MOTION_LABEL,
@@ -774,7 +776,7 @@ function Meter({
       </text>
       <text
         x="0"
-        y="-24"
+        y="-18"
         textAnchor="middle"
         fontSize="10"
         fontWeight="800"
@@ -1254,7 +1256,7 @@ function AmplifierScene({
                   fontWeight="800"
                   fill={ink}
                 >
-                  {v > 0 ? `+${v}` : v}
+                  {v > 0 ? `+${v}` : minus(v)}
                 </text>
               )}
               <rect
@@ -1308,14 +1310,19 @@ function StripScene({
   const isBonus = props.level.id === 'hush-line-bonus';
   return (
     <g>
-      <Strip x={292} y={34} marks={[...data.target]} label="target" />
-      <Strip
-        x={292}
-        y={84}
-        marks={tested ? marks : [null, null, null]}
-        label={tested ? 'received' : 'result'}
-        highlight={wrongAt}
-      />
+      {/* The closed shutter hides both strips at the end of the bonus. */}
+      {!(solved && isBonus) && (
+        <>
+          <Strip x={292} y={34} marks={[...data.target]} label="target" />
+          <Strip
+            x={292}
+            y={84}
+            marks={tested ? marks : [null, null, null]}
+            label={tested ? 'received' : 'result'}
+            highlight={wrongAt}
+          />
+        </>
+      )}
       {supported && (
         <g>
           {gaps.map((gap, i) => (
@@ -1411,7 +1418,7 @@ function StripScene({
             <g key={value} transform={`translate(${x} 0)`}>
               <circle
                 r="13"
-                fill={stop === value ? brass : paper}
+                fill={stop === value ? deepen(brass) : paper}
                 stroke={
                   stop === value && tested && stop !== finalGap
                     ? coral
@@ -1426,7 +1433,7 @@ function StripScene({
                 fontWeight="800"
                 fill={stop === value ? '#fff' : ink}
               >
-                {value}
+                {minus(value)}
               </text>
               <circle
                 className="ls-game-touch"
@@ -1538,6 +1545,7 @@ function StripScene({
             y={82}
             text="the evening shift is over"
             fill={paper}
+            color={darkWood}
             size={10}
           />
         </g>

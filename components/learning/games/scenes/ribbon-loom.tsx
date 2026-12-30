@@ -23,7 +23,7 @@ const FILL: Readonly<Record<Band, string>> = {
 const EDGE: Readonly<Record<Band, string>> = {
   A: '#9a5d12',
   B: '#1d4f8a',
-  C: '#a8956a',
+  C: '#776639',
 };
 const miss = '#c2410c';
 const wood = '#8b5a33';
@@ -128,9 +128,19 @@ function Workshop({ id, children }: { id: string; children: ReactNode }) {
   );
 }
 
-function RowLabel({ y, text, sub }: { y: number; text: string; sub?: string }) {
+function RowLabel({
+  y,
+  text,
+  sub,
+  inset = 0,
+}: {
+  y: number;
+  text: string;
+  sub?: string;
+  inset?: number;
+}) {
   return (
-    <g>
+    <g transform={`translate(${-inset} 0)`}>
       <text
         x={LEFT - 8}
         y={y + (sub ? -1 : 4)}
@@ -641,7 +651,7 @@ function CutScene({
         />
       ))}
       <text
-        x={LEFT + gauge * px + 8}
+        x={LEFT + gauge * px + 14}
         y={115}
         fontSize="10"
         fontWeight="700"
@@ -762,7 +772,7 @@ function RestoreScene({
         ))}
       </g>
       <Tab
-        x={LEFT + 250}
+        x={LEFT + 282}
         y={61}
         text={`${bands.join(' ∶ ')} = ${ratioText(data.ratio)}`}
         fill={ink}
@@ -772,6 +782,7 @@ function RestoreScene({
         y={150}
         text="Loom"
         sub={`${BAND_NAMES[data.known]} survived`}
+        inset={6}
       />
       {/* The frame is drawn round the strip from its left edge. */}
       <rect

@@ -1,3 +1,4 @@
+import { minus } from './words';
 import { levelsFor } from './level';
 import {
   choice,
@@ -87,7 +88,7 @@ export function formatRule(
 ): string {
   const sym =
     side === 'low' ? (clip === 'in' ? '≤' : '<') : clip === 'in' ? '≥' : '>';
-  return `${variable} ${sym} ${stop}`;
+  return `${variable} ${sym} ${minus(stop)}`;
 }
 
 const signLevel = levelsFor('threshold', 'sign');

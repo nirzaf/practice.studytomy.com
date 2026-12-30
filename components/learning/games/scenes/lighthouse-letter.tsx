@@ -637,7 +637,13 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           fill="#3fa7d6"
         />
         {(setup.lit === 'all' ? [200, 280] : [litLeft ? 200 : 280]).map((x) => (
-          <Label key={x} x={x} y={125} size={13} fill="#fff">
+          <Label
+            key={x}
+            x={x}
+            y={125}
+            size={13}
+            fill={(x === 200) === (goal.sun === 'left') ? '#0b1f33' : '#fff'}
+          >
             Lit?
           </Label>
         ))}

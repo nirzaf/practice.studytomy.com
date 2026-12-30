@@ -93,7 +93,16 @@ export function bench() {
       finish: Partial<
         Pick<
           Solid,
-          'turn' | 'metal' | 'rough' | 'glow' | 'clear' | 'taper' | 'sides'
+          | 'turn'
+          | 'metal'
+          | 'rough'
+          | 'glow'
+          | 'clear'
+          | 'taper'
+          | 'sides'
+          | 'print'
+          | 'outline'
+          | 'castShadow'
         >
       > = {},
     ) => {
@@ -130,6 +139,7 @@ export function bench() {
     ball: shape('sphere'),
     disc: shape('cylinder'),
     ring: shape('torus'),
+    plate: shape('plate'),
     cone: shape('cone'),
     pill: shape('capsule'),
   };

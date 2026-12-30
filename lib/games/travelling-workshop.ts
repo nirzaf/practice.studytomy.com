@@ -1,3 +1,4 @@
+import { mid } from './words';
 import { controlsFor, items, levelsFor } from './level';
 import {
   choice,
@@ -623,14 +624,17 @@ export const travellingWorkshop: GameDefinition = {
       return `Two overlapping mats: ${goal.a} and ${goal.b}. ${pairsOf(
         goal.items,
       )
-        .map(([object]) => `${OBJECT_NAMES[object]}: ${setup[object]}`)
+        .map(
+          ([object]) =>
+            `${OBJECT_NAMES[object]}: ${setup[object] === 'a' ? `${goal.a} only` : setup[object] === 'b' ? `${goal.b} only` : setup[object]}`,
+        )
         .join('; ')}.`;
     if (mode === 'key')
       return `A key with three questions, being used for a ${OBJECT_NAMES[String(goal.object)].toLowerCase()}. Your answers lead to ${MATERIALS[keyEnd(setup)].toLowerCase()}.`;
     return `Exhibits to label: ${pairsOf(goal.items)
       .map(
         ([object]) =>
-          `${OBJECT_NAMES[object]}: ${MATERIALS[String(setup[object])]}`,
+          `${OBJECT_NAMES[object]}: ${mid(MATERIALS[String(setup[object])])}`,
       )
       .join('; ')}.`;
   },

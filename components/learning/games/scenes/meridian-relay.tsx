@@ -1,3 +1,4 @@
+import { minus } from '@/lib/games/words';
 import { useId, type PointerEvent } from 'react';
 import {
   appliedLine,
@@ -176,10 +177,10 @@ export function Scene({ level, setup, outcome, onSet, readOnly }: SceneProps) {
         .map((i) => (
           <g key={i} fill="#f7e8c7" fontSize="15" fontWeight="700">
             <text x={264 + i * 30} y="419" textAnchor="middle">
-              {i}
+              {minus(i)}
             </text>
             <text x="80" y={229 - i * 30} textAnchor="end">
-              {i}
+              {minus(i)}
             </text>
           </g>
         ))}
@@ -197,7 +198,7 @@ export function Scene({ level, setup, outcome, onSet, readOnly }: SceneProps) {
             r="14"
             stroke="#fff"
             strokeWidth="2"
-            fill="#007e81"
+            fill="#007072"
             style={{ touchAction: 'none', cursor: 'ns-resize' }}
             onPointerDown={(e) => drag(e, 'b', true)}
             onPointerMove={(e) => drag(e, 'b')}
@@ -208,7 +209,7 @@ export function Scene({ level, setup, outcome, onSet, readOnly }: SceneProps) {
             r="13"
             stroke="#fff"
             strokeWidth="2"
-            fill="#007e81"
+            fill="#007072"
             style={{ touchAction: 'none', cursor: 'ns-resize' }}
             onPointerDown={(e) => drag(e, 'm', true)}
             onPointerMove={(e) => drag(e, 'm')}

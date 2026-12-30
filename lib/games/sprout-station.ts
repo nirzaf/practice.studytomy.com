@@ -1,3 +1,4 @@
+import { mid } from './words';
 import { levelsFor, pickOptions } from './level';
 import {
   choice,
@@ -594,19 +595,19 @@ export const sproutStation: GameDefinition = {
   },
   describe: (level, setup) => {
     if (level.mode === 'germinate')
-      return `The ${String(level.goal.seed)} tray is ${WATER[String(setup.water)]?.toLowerCase() ?? 'set'}, ${WARMTH[String(setup.warmth)]?.toLowerCase() ?? 'set'}, with ${THIRD[String(setup.third)]?.toLowerCase() ?? 'the third setting chosen'}.`;
+      return `The ${String(level.goal.seed)} tray is ${mid(WATER[String(setup.water)] ?? 'set')}, ${mid(WARMTH[String(setup.warmth)] ?? 'set')}, with ${mid(THIRD[String(setup.third)] ?? 'the third setting chosen')}.`;
     if (level.mode === 'sequence')
-      return `The order you set is: ${[setup.first, setup.second, setup.third].map((s) => STAGES[String(s)]?.toLowerCase() ?? 'a stage').join(', then ')}.`;
+      return `The order you set is: ${[setup.first, setup.second, setup.third].map((s) => mid(STAGES[String(s)] ?? 'a stage')).join(', then ')}.`;
     if (level.mode === 'fair')
-      return `Tray A has ${level.goal.aWater} millilitres of water, ${LIGHT[String(level.goal.aLight)]?.toLowerCase() ?? 'light'}, ${WARMTH[String(level.goal.aWarmth)]?.toLowerCase() ?? 'warmth'}. Tray B has ${setup.water} millilitres, ${LIGHT[String(setup.light)]?.toLowerCase() ?? 'light'}, ${WARMTH[String(setup.warmth)]?.toLowerCase() ?? 'warmth'}.`;
+      return `Tray A has ${level.goal.aWater} millilitres of water, ${mid(LIGHT[String(level.goal.aLight)] ?? 'light')}, ${mid(WARMTH[String(level.goal.aWarmth)] ?? 'warmth')}. Tray B has ${setup.water} millilitres, ${mid(LIGHT[String(setup.light)] ?? 'light')}, ${mid(WARMTH[String(setup.warmth)] ?? 'warmth')}.`;
     if (level.mode === 'read')
-      return `Tray A’s sprout reaches ${level.goal.aHeight} on the ruler and tray B’s sprout reaches ${level.goal.bHeight}. You read tray B as ${setup.height} ${UNITS[String(setup.unit)]?.toLowerCase() ?? 'units'} and chose: ${TALLER[String(setup.taller)]?.toLowerCase() ?? 'a comparison'}.`;
+      return `Tray A’s sprout reaches ${level.goal.aHeight} on the ruler and tray B’s sprout reaches ${level.goal.bHeight}. You read tray B as ${setup.height} ${mid(UNITS[String(setup.unit)] ?? 'units')} and chose: ${mid(TALLER[String(setup.taller)] ?? 'a comparison')}.`;
     const third =
       level.goal.thirdKind === 'height'
         ? `a predicted height of ${setup.third} centimetres`
         : level.goal.thirdKind === 'food'
-          ? `food from: ${THIRD[String(setup.third)]?.toLowerCase() ?? 'a source'}`
-          : (WARMTH[String(setup.third)]?.toLowerCase() ?? 'warmth');
-    return `The ${String(level.goal.seedling)} are in ${LIGHT[String(setup.light)]?.toLowerCase() ?? 'light'} with ${setup.water} millilitres of water a day and ${third}.`;
+          ? `food from: ${mid(THIRD[String(setup.third)] ?? 'a source')}`
+          : mid(WARMTH[String(setup.third)] ?? 'warmth');
+    return `The ${String(level.goal.seedling)} are in: ${mid(LIGHT[String(setup.light)] ?? 'light')} with ${setup.water} millilitres of water a day and ${third}.`;
   },
 };

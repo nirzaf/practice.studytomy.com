@@ -1,3 +1,4 @@
+import { mid } from './words';
 import { levelsFor } from './level';
 import {
   choice,
@@ -6,6 +7,7 @@ import {
   yes,
   type Control,
   type GameDefinition,
+  type Level,
   type Setup,
 } from './types';
 
@@ -43,6 +45,17 @@ const isReversed = (s: Setup, answer: number) => {
     Number(s.ones) === d.hundreds &&
     built(s) !== answer
   );
+};
+
+/** The words on the option that the learner chose. */
+const chosenLabel = (level: Level, setup: Setup, key: string): string => {
+  const control = parcelPostOffice
+    .controls(level, setup)
+    .find((item) => item.key === key);
+  const option =
+    control?.kind === 'choice' &&
+    control.options.find((item) => item.value === setup[key]);
+  return option ? mid(option.label) : 'not chosen';
 };
 
 export const parcelPostOffice: GameDefinition = {
@@ -492,13 +505,13 @@ export const parcelPostOffice: GameDefinition = {
   describe: (level, setup) => {
     const g = level.goal;
     if (level.mode === 'add')
-      return `Two parcels weigh ${g.a} g and ${g.b} g. You chose regrouping ${setup.regroup} and built the total ${built(setup)}.`;
+      return `Two parcels weigh ${g.a} g and ${g.b} g. You chose: ${chosenLabel(level, setup, 'regroup')}. You built the total ${built(setup)}.`;
     if (level.mode === 'subtract')
-      return `The counter starts with ${g.a} and ${g.b} is taken away. You chose exchange ${setup.exchange} and built the answer ${built(setup)}.`;
+      return `The counter starts with ${g.a} and ${g.b} is taken away. You chose: ${chosenLabel(level, setup, 'exchange')}. You built the answer ${built(setup)}.`;
     if (level.mode === 'missing')
       return g.kind === 'change'
-        ? `A parcel costs QAR ${g.known} and the customer pays QAR ${g.total}. You built change of QAR ${built(setup)} and chose to check by ${setup.method}.`
-        : `Two parcels total ${g.total} g and one weighs ${g.known} g. You built a missing weight of ${built(setup)} g and chose to check by ${setup.method}.`;
+        ? `A parcel costs QAR ${g.known} and the customer pays QAR ${g.total}. You built change of QAR ${built(setup)} and chose this check: ${chosenLabel(level, setup, 'method')}.`
+        : `Two parcels total ${g.total} g and one weighs ${g.known} g. You built a missing weight of ${built(setup)} g and chose this check: ${chosenLabel(level, setup, 'method')}.`;
     if (level.mode === 'design-parcels')
       return `Your own delivery pair weighs ${setup.first} g and ${setup.second} g, totalling ${Number(setup.first) + Number(setup.second)} g.`;
     return `The van shelf holds ${setup.small} small, ${setup.medium} medium and ${setup.large} large parcels, totalling ${parcelTotal(setup)} g.`;

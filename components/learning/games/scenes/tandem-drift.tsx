@@ -419,8 +419,8 @@ function LaneFeature({
       )}
       {info.shape === 'blank' && (
         <text
-          x="330"
-          y={y + 4}
+          x="364"
+          y={y - 7}
           fontSize="10"
           fontWeight="700"
           fill="#9fc6d8"
@@ -595,7 +595,7 @@ export function Scene(props: SceneProps) {
           opacity="0.4"
         />
         <Tab
-          x={84}
+          x={64}
           y={17}
           text="REN · UPPER FLOOR"
           size={8}

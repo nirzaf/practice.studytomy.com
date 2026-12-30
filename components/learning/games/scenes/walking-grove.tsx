@@ -605,7 +605,7 @@ function CrewRoll({
               textAnchor="middle"
               fontSize="11"
               fontWeight="800"
-              fill={here ? '#fff' : '#77776a'}
+              fill={here ? '#fff' : '#66665a'}
             >
               {n}
             </text>
@@ -1075,7 +1075,7 @@ function GatherScene({
       {tested &&
         !solved &&
         group.map((n, k) =>
-          flag(n) === 'extra' ? (
+          flag(n) === 'extra' && group.length <= perches ? (
             <Note key={n} x={perchX(k)} y={BRANCH_Y + 24} text="extra" />
           ) : null,
         )}
@@ -1635,7 +1635,7 @@ function ShelterPanel({
               textAnchor="middle"
               fontSize="11"
               fontWeight="800"
-              fill={here ? '#fff' : '#77776a'}
+              fill={here ? '#fff' : '#66665a'}
             >
               {n}
             </text>
@@ -1660,7 +1660,7 @@ function ShelterPanel({
                 textAnchor="end"
                 fontSize="11"
                 fontWeight="700"
-                fill={supported ? '#2563eb' : '#77776a'}
+                fill={supported ? '#2563eb' : '#66665a'}
               >
                 away
               </text>
@@ -1698,7 +1698,7 @@ function ShelterPanel({
                 textAnchor="middle"
                 fontSize="11"
                 fontWeight="800"
-                fill={solved ? okGreen : ink}
+                fill={solved ? '#0f4022' : ink}
               >
                 {owner}
               </text>
@@ -2179,7 +2179,7 @@ function SteerScene({
         <Note x={240} y={250} text="wrong bough" />
       )}
       {slingBad && <Note x={240} y={150} text="check the sling" />}
-      {trunkBad && <Note x={240} y={250} text="check the trunk" />}
+      {trunkBad && <Note x={334} y={250} text="check the trunk" />}
       {supported && !solved && <SteerSupport data={data} short={short} />}
       {solved && (
         <FeatureBadge

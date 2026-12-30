@@ -353,9 +353,9 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
         <Lines
           x={196}
           y={228}
-          text={`${MEAL_SHORT[String(setup.meal)] ?? 'Meal'} · ${veg} portions`}
+          text={`${MEAL_SHORT[String(setup.meal)] ?? 'Meal'} · ${veg} ${veg === 1 ? 'portion' : 'portions'}`}
           size={16}
-          width={24}
+          width={28}
         />
         <g>
           <rect

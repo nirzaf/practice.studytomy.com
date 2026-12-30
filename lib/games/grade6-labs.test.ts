@@ -150,7 +150,7 @@ test('A separate routing mistake does not make iron stop lifting or change its m
   assert.equal(fireflyFreight.evaluate(level, setup).ok, false);
   const { solids } = freightModel({ level, setup, outcome: 'try-again' });
   assert.ok(solids.some((s) => s.color === '#64748b' && s.at[1] === 0.48));
-  assert.ok(solids.some((s) => s.color === '#a16b3b' && s.at[1] === 0.34));
+  assert.ok(solids.some((s) => s.color === '#996435' && s.at[1] === 0.34));
   const lift = fireflyFreight.levels[5];
   for (const selection of everySetup(fireflyFreight, lift)) {
     const count =

@@ -1,3 +1,4 @@
+import { mid } from './words';
 import { levelsFor } from './level';
 import {
   choice,
@@ -433,14 +434,14 @@ export const birdwatchChart: GameDefinition = {
         'blackbirdPics' in setup
           ? ` and ${setup.blackbirdPics} blackbird pictures`
           : '';
-      return `The ${level.goal.kind} shows ${setup.robinPics} robin pictures and ${setup.sparrowPics} sparrow pictures${blackbirds}. The key says ${SCALES[String(setup.scale)] ?? 'one picture is one bird'}.`;
+      return `The ${level.goal.kind} shows ${setup.robinPics} robin pictures and ${setup.sparrowPics} sparrow pictures${blackbirds}. The key says ${mid(SCALES[String(setup.scale)] ?? 'one picture is one bird')}.`;
     }
     const least =
       'least' in setup
-        ? ` You say ${SPECIES[String(setup.least)] ?? 'some birds'} visited least.`
+        ? ` You say ${mid(SPECIES[String(setup.least)] ?? 'some birds')} visited least.`
         : '';
     const total =
       'total' in setup ? ` You give a total of ${setup.total} birds.` : '';
-    return `The chart shows ${level.goal.robins} robins, ${level.goal.sparrows} sparrows and ${level.goal.blackbirds} blackbirds. You say ${SPECIES[String(setup.most)] ?? 'some birds'} visited most, with ${setup.more} more in the pair Fern asked about.${least}${total}`;
+    return `The chart shows ${level.goal.robins} robins, ${level.goal.sparrows} sparrows and ${level.goal.blackbirds} blackbirds. You say ${mid(SPECIES[String(setup.most)] ?? 'some birds')} visited most, with ${setup.more} more in the pair Fern asked about.${least}${total}`;
   },
 };

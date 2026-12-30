@@ -888,7 +888,7 @@ export const storyBridge: GameDefinition = {
   describe: (level, setup) => {
     const parts = plankControls(level).map(
       (control) =>
-        `${control.short.toLowerCase()}: ${plankLabel(level, control.key, setup[control.key])}`,
+        `${control.short.toLowerCase()}: “${plankLabel(level, control.key, setup[control.key])}”`,
     );
     return `Your story bridge has — ${parts.join('; ')}. Bram checks the planks.`;
   },

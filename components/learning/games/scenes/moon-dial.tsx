@@ -397,7 +397,8 @@ function Tent({ id }: { id: string }) {
         fill={brass}
         opacity="0.55"
       />
-      <style>{`
+      <style>{`@media (prefers-reduced-motion: reduce) {.md-fall {display: none}}
+      
         .md-twinkle { animation: md-twinkle 3.2s ease-in-out infinite; }
         @keyframes md-twinkle { 50% { opacity: 0.18; } }
         .md-flow { animation: md-flow 1.6s linear infinite; }
@@ -659,8 +660,8 @@ function Dial({
           );
         })}
         <text
-          x="252"
-          y={cy + 38}
+          x="258"
+          y={cy - 25}
           textAnchor="middle"
           fontSize="10.5"
           fontWeight="800"
@@ -695,8 +696,8 @@ function Dial({
       {data.mode !== 'sequence' ? (
         <g>
           <line
-            x1={cx - (moonAt[0] - cx) * 0.24}
-            y1={cy - (moonAt[1] - cy) * 0.24}
+            x1={cx}
+            y1={cy}
             x2={moonAt[0]}
             y2={moonAt[1]}
             stroke={brass}
@@ -705,9 +706,9 @@ function Dial({
             className="md-arm"
           />
           <circle
-            cx={cx - (moonAt[0] - cx) * 0.3}
-            cy={cy - (moonAt[1] - cy) * 0.3}
-            r="6"
+            cx={cx}
+            cy={cy}
+            r="5"
             fill={brassDark}
             stroke={brassLight}
             className="md-arm"
@@ -780,15 +781,18 @@ function Dial({
                   />
                   <path d="M0 -16.5l5 -9h-10z" fill={colour} />
                 </g>
-                <Tab
-                  x={Math.min(234, Math.max(50, x))}
-                  y={y < cy ? y - 34 : y + 31}
-                  text={`${label} ${pin}`}
-                  fill={key === 'earlier' ? '#0b3d38' : '#4a3205'}
-                  color={colour}
-                  size={10.5}
-                  padding={4}
-                />
+                {/* Both pins on one stop share a single label. */}
+                {(!same || key === 'later') && (
+                  <Tab
+                    x={Math.min(same ? 206 : 234, Math.max(50, x))}
+                    y={Math.min(244, y < cy ? y - 34 : y + 31)}
+                    text={same ? `Both ${pin}` : `${label} ${pin}`}
+                    fill={key === 'earlier' ? '#0b3d38' : '#4a3205'}
+                    color={colour}
+                    size={10.5}
+                    padding={4}
+                  />
+                )}
               </g>
             );
           })}
@@ -820,7 +824,7 @@ function Dial({
         <circle
           cx={cx}
           cy={cy}
-          r={plate + 6}
+          r={plate + 2}
           fill="none"
           stroke={miss}
           strokeWidth="2"
@@ -1004,10 +1008,10 @@ function SightPanel({
           </text>
         </g>
       )}
-      <text x="326" y="146" textAnchor="middle" fontSize="10.5" fill="#c6cdf5">
+      <text x="326" y="144" textAnchor="middle" fontSize="10.5" fill="#c6cdf5">
         {tested ? phaseAt(stop).name : 'shutter closed'}
         {tested && (
-          <tspan x="326" dy="10" fontWeight="700">
+          <tspan x="326" dy="11.5" fontWeight="700">
             {BRIGHT_LABEL[phaseAt(stop).bright]}
           </tspan>
         )}
@@ -1073,13 +1077,13 @@ function SightPanel({
           <circle cx="392" cy="234" r="7" fill="#2f6fb4" stroke={brass} />
           <circle cx="344" cy="222" r="6" fill="#f7ead0" stroke={brass} />
           <text
-            x="370"
+            x="408"
             y="222"
             textAnchor="middle"
             fontSize="10.5"
             fill="#c6cdf5"
           >
-            side lens: clear pass, no eclipse
+            clear pass, no eclipse
           </text>
         </g>
       ) : levelId.endsWith('-l3') ? (
@@ -1165,13 +1169,18 @@ function SequencePanel({
             `${id}-clue-${key}`,
             `url(#${id}-moonlit)`,
           )}
-          <text x={x} y="138" textAnchor="middle" fontSize="10" fill={cream}>
-            {BRIGHT_LABEL[phaseAt(clue).bright]}
-            {phaseAt(clue).bright === 'dark' || phaseAt(clue).bright === 'full'
-              ? ''
-              : phaseAt(clue).waxing
-                ? ' ↑ growing'
-                : ' ↓ shrinking'}
+          <text textAnchor="middle" fontSize="9.5" fill={cream}>
+            <tspan x={x} y="131">
+              {BRIGHT_LABEL[phaseAt(clue).bright]}{' '}
+            </tspan>
+            <tspan x={x} y="140.5">
+              {phaseAt(clue).bright === 'dark' ||
+              phaseAt(clue).bright === 'full'
+                ? ''
+                : phaseAt(clue).waxing
+                  ? '↑ growing'
+                  : '↓ shrinking'}
+            </tspan>
           </text>
         </g>
       ))}
@@ -1283,9 +1292,13 @@ function SideLens({
   const offset = (PASS_OFFSET[pass] / 30) * height * 0.26;
   const angle = (Math.PI / 4) * stop;
   const moonX = earthX + orbitRx * Math.cos(angle);
-  const moonY = cy - orbitRy * Math.sin(angle) + offset;
   const earthR = height > 96 ? 16 : 12;
   const moonR = height > 96 ? 11 : 9;
+  // At the top and bottom of its path the Moon stays inside the lens window.
+  const moonY = Math.min(
+    y + height - moonR - 3,
+    Math.max(y + moonR + 3, cy - orbitRy * Math.sin(angle) + offset),
+  );
   const hit = shadowReceiver(stop, pass);
   const cone = (
     fromX: number,
@@ -1294,10 +1307,12 @@ function SideLens({
     half: number,
     active: boolean,
     key: string,
+    // The lens window ends here, so the shadow does too.
+    end = Math.max(fromX - length, x + 3),
   ) => (
     <polygon
       key={key}
-      points={`${fromX},${fromY - half} ${fromX - length},${fromY - half * 0.32} ${fromX - length},${fromY + half * 0.32} ${fromX},${fromY + half}`}
+      points={`${fromX},${fromY - half} ${end},${fromY - half * 0.32} ${end},${fromY + half * 0.32} ${fromX},${fromY + half}`}
       fill={active ? '#160b2e' : '#2a1a4a'}
       opacity={active ? 0.88 : 0.55}
       stroke={active ? brassLight : '#7782b8'}
@@ -1341,15 +1356,6 @@ function SideLens({
           padding={4}
         />
       )}
-      <Tab
-        x={x + width - 34}
-        y={y + 13}
-        text={pass}
-        fill="#232d63"
-        color={cream}
-        size={10}
-        padding={4}
-      />
       {/* Pass guide lines. */}
       {(['above', 'centre', 'below'] as Pass[]).map((line) => {
         const ly = cy + (PASS_OFFSET[line] / 30) * height * 0.26;
@@ -1455,6 +1461,16 @@ function SideLens({
       >
         SUN
       </text>
+      <Tab
+        // At stops 0 and 1 the Moon needs the corner beside the Sun.
+        x={stop > 1 ? x + width - 34 : label ? x + 82 : x + 30}
+        y={label && stop < 2 ? y + height - 12 : y + 13}
+        text={pass}
+        fill="#232d63"
+        color={cream}
+        size={10}
+        padding={4}
+      />
       {showReceiver &&
         (receiver === 'earth'
           ? ringAt(earthX, cy, earthR + 6, brassLight)
@@ -1468,6 +1484,9 @@ function SideLens({
           textAnchor="middle"
           fontSize="10"
           fill="#aab4e8"
+          stroke="#0a0f2c"
+          strokeWidth="3"
+          paintOrder="stroke"
         >
           ∅
         </text>
@@ -1499,7 +1518,7 @@ function AlignPanel({
         <SideLens
           id={id}
           x={284}
-          y={50}
+          y={48}
           width={172}
           height={82}
           stop={stop}
@@ -1513,7 +1532,7 @@ function AlignPanel({
         <SideLens
           id={id}
           x={284}
-          y={140}
+          y={133}
           width={172}
           height={82}
           stop={stop}
@@ -1526,7 +1545,7 @@ function AlignPanel({
         />
         <text
           x="370"
-          y="236"
+          y="231"
           textAnchor="middle"
           fontSize="10.5"
           fill="#c6cdf5"

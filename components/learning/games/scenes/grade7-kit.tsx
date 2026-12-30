@@ -1,3 +1,4 @@
+import { deepen } from '../contrast';
 import { useId, type ReactNode } from 'react';
 import type { Solid } from '@/lib/three-d/model';
 
@@ -63,7 +64,7 @@ export function Tab({
         width={width}
         height={height}
         rx={height / 2}
-        fill={fill}
+        fill={deepen(fill, color)}
       />
       <text
         x={x}

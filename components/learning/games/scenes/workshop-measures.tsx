@@ -87,7 +87,7 @@ function RulerScene({ level, setup }: SceneProps) {
         </g>
       ) : level.goal.object === 'ribbon' ? (
         <path
-          d={`M${objectX} 106q${objectW / 4} -22 ${objectW / 2} 0t${objectW / 2} 0v16q-${objectW / 4} -22 -${objectW / 2} 0t-${objectW / 2} 0z`}
+          d={`M${objectX} 106q${objectW / 4} -22 ${objectW / 2} 0t${objectW / 2} 0v16q-${objectW / 4} 22 -${objectW / 2} 0t-${objectW / 2} 0z`}
           fill="#c0392b"
           stroke={ink}
           strokeWidth="2"
@@ -178,100 +178,116 @@ function BalanceScene({ level, setup, outcome }: SceneProps) {
           ? 'Big empty box or small brick?'
           : 'Balance the load with weights'}
       </Label>
-      <g transform={`rotate(${tilt} 215 92)`}>
-        <line
-          x1="85"
-          y1="92"
-          x2="345"
-          y2="92"
-          stroke={ink}
-          strokeWidth="7"
-          strokeLinecap="round"
-        />
-        {[115, 315].map((cx) => (
-          <g key={cx}>
-            <path
-              d={`M${cx} 92l-34 42M${cx} 92l34 42`}
-              stroke={ink}
-              strokeWidth="3"
-            />
-            <path
-              d={`M${cx - 46} 134h92l-12 18h-68z`}
-              fill="#8a8d93"
-              stroke={ink}
-              strokeWidth="2"
-            />
-          </g>
-        ))}
-        {bigBox ? (
-          <g>
-            <rect
-              x="78"
-              y="102"
-              width="74"
-              height="32"
-              fill="#c4593f"
-              stroke={ink}
-              strokeWidth="3"
-            />
-            <path
-              d="M82 108h66M96 114v8M115 114v8M134 114v8"
-              stroke="#8f3a28"
-              strokeWidth="3"
-              strokeLinecap="round"
-            />
-            <Label x={115} y={84} size={15}>
-              Brick
-            </Label>
-          </g>
-        ) : (
-          <g>
-            <rect
-              x="78"
-              y="92"
-              width="74"
-              height="42"
-              fill="#c89b62"
-              stroke="#7b5233"
-              strokeWidth="3"
-            />
-            <path
-              d="M78 92l37 20 37 -20M115 112v22"
-              stroke="#7b5233"
-              strokeWidth="3"
-              fill="none"
-            />
-            <Label x={115} y={84} size={15}>
-              Load
-            </Label>
-          </g>
-        )}
-        {list(weights).map((i) => (
-          <g
-            key={i}
-            transform={`translate(${282 + (i % 4) * 22} ${122 - Math.floor(i / 4) * 24})`}
-          >
-            <path
-              d="M-9 12h18l-3 -16h-12z"
-              fill="#4b5661"
-              stroke={ink}
-              strokeWidth="2"
-            />
-            <circle cy="-8" r="4" fill="none" stroke={ink} strokeWidth="2" />
-          </g>
-        ))}
-      </g>
+      {/* The pans hang from the beam, so they stay level when it tilts. */}
+      <line
+        x1="85"
+        y1="92"
+        x2="345"
+        y2="92"
+        transform={`rotate(${tilt} 215 92)`}
+        stroke={ink}
+        strokeWidth="7"
+        strokeLinecap="round"
+      />
+      {[-1, 1].map((side) => (
+        <g
+          key={side}
+          transform={`translate(${215 + side * 100} ${92 + side * 100 * Math.sin((tilt * Math.PI) / 180)})`}
+        >
+          <path d="M0 0l-40 62M0 0l40 62" stroke={ink} strokeWidth="2.5" />
+          <circle r="4" fill="#d9a441" stroke={ink} strokeWidth="2" />
+          {side === 1 ? (
+            list(weights).map((i) => (
+              <g
+                key={i}
+                transform={`translate(${-33 + (i % 4) * 22} ${50 - Math.floor(i / 4) * 24})`}
+              >
+                <path
+                  d="M-9 12h18l-3 -16h-12z"
+                  fill="#4b5661"
+                  stroke={ink}
+                  strokeWidth="2"
+                />
+                <circle
+                  cy="-8"
+                  r="4"
+                  fill="none"
+                  stroke={ink}
+                  strokeWidth="2"
+                />
+              </g>
+            ))
+          ) : bigBox ? (
+            <g>
+              <rect
+                x="-37"
+                y="30"
+                width="74"
+                height="32"
+                fill="#b84f36"
+                stroke={ink}
+                strokeWidth="3"
+              />
+              <text
+                y="51"
+                textAnchor="middle"
+                fontSize="15"
+                fontWeight="700"
+                fill="#fff"
+              >
+                Brick
+              </text>
+            </g>
+          ) : (
+            <g>
+              <rect
+                x="-37"
+                y="20"
+                width="74"
+                height="42"
+                fill="#c89b62"
+                stroke="#7b5233"
+                strokeWidth="3"
+              />
+              <path
+                d="M-37 28h74M0 20v8"
+                stroke="#7b5233"
+                strokeWidth="3"
+                fill="none"
+              />
+              <text
+                y="50"
+                textAnchor="middle"
+                fontSize="15"
+                fontWeight="700"
+                fill={ink}
+              >
+                Load
+              </text>
+            </g>
+          )}
+          <path
+            d="M-46 62h92l-12 14h-68z"
+            fill="#8a8d93"
+            stroke={ink}
+            strokeWidth="2"
+          />
+        </g>
+      ))}
       {bigBox && (
         <g>
           <path
-            d="M20 150h72v58H20zM20 150l14-14h72l-14 14M92 150l14-14v58l-14 14"
+            d="M6 128h52v80H6zM6 128l8-10h52l-8 10M58 128l8-10v80l-8 10"
             fill="#e3c298"
             stroke="#7b5233"
             strokeWidth="3"
             strokeLinejoin="round"
           />
-          <Label x={63} y={184} size={15}>
-            Empty box
+          <Label x={32} y={164} size={15}>
+            Empty
+          </Label>
+          <Label x={32} y={182} size={15}>
+            box
           </Label>
         </g>
       )}
@@ -376,6 +392,59 @@ function ClockScene({ setup }: SceneProps) {
   );
 }
 
+/** One part of the day: where the sun or moon is, and what Bruno does. */
+function DayPicture({ moment }: { moment: string }) {
+  const night = moment === 'bedtime';
+  const morning = moment === 'breakfast';
+  return (
+    <g strokeLinecap="round" strokeLinejoin="round">
+      <rect
+        x="-40"
+        y="-27"
+        width="80"
+        height="60"
+        rx="6"
+        fill={night ? '#2f3a67' : morning ? '#ffe3b8' : '#c9ecfb'}
+      />
+      {night ? (
+        <>
+          <path d="M22-20a9 9 0 1 0 9 12a8 8 0 0 1-9-12z" fill="#ffe08a" />
+          <circle cx="-26" cy="-16" r="2" fill="#fff" />
+          <circle cx="-6" cy="-20" r="1.6" fill="#fff" />
+        </>
+      ) : morning ? (
+        <path d="M14 6a12 12 0 0 1 24 0z" fill="#f2a01e" />
+      ) : (
+        <circle cx="0" cy="-15" r="8" fill="#f2b01e" />
+      )}
+      {night ? (
+        <g stroke={ink} strokeWidth="2">
+          <path d="M-32 0v28M32 14v14" fill="none" strokeWidth="4" />
+          <rect x="-30" y="12" width="62" height="11" rx="3" fill="#6aa5d8" />
+          <rect x="-28" y="5" width="18" height="9" rx="4" fill="#fff" />
+        </g>
+      ) : (
+        <g stroke={ink} strokeWidth="2">
+          <path d="M-38 28h76" stroke="#7b5233" strokeWidth="5" />
+          {morning ? (
+            <>
+              <path d="M-26 10h32a16 15 0 0 1-32 0z" fill="#5b9bd5" />
+              <path d="M-22 10a12 5 0 0 1 24 0z" fill="#f6e3b4" />
+              <path d="M2 4 14-6" fill="none" strokeWidth="3" />
+            </>
+          ) : (
+            <>
+              <ellipse cx="0" cy="23" rx="28" ry="3.5" fill="#fff" />
+              <path d="M-18 20 0 2l18 18z" fill="#f3d9a4" />
+              <path d="M-13 15h26" stroke="#4f9a4a" strokeWidth="4" />
+            </>
+          )}
+        </g>
+      )}
+    </g>
+  );
+}
+
 export function Scene(props: SceneProps) {
   const { level, setup, onSet } = props;
   const background = (
@@ -407,33 +476,40 @@ export function Scene(props: SceneProps) {
     return (
       <>
         {background}
-        <Label x={205} y={40} size={18}>
+        <Label x={205} y={36} size={18}>
           Which is longer?
         </Label>
+        {/* All three lengths share one scale: 1.28 units for each centimetre. */}
         <path
-          d="M55 82q70 -24 140 0t140 0v18q-70 -24 -140 0t-140 0z"
+          data-part="ribbon"
+          d="M55 86q64 -24 128 0t128 0v18q-64 24 -128 0t-128 0z"
           fill="#c0392b"
           stroke={ink}
           strokeWidth="2"
         />
-        <Label x={195} y={72} size={17}>
+        <Label x={183} y={66} size={17}>
           Ribbon: 2 m
         </Label>
         <path
-          d="M55 142h150"
+          data-part="rope"
+          d="M55 146h115.2"
           stroke="#a67c44"
           strokeWidth="10"
-          strokeLinecap="round"
-          strokeDasharray="14 6"
         />
-        <Label x={130} y={132} size={17}>
+        <path
+          d="M57 151l5 -10M67 151l5 -10M77 151l5 -10M87 151l5 -10M97 151l5 -10M107 151l5 -10M117 151l5 -10M127 151l5 -10M137 151l5 -10M147 151l5 -10M157 151l5 -10"
+          stroke="#6f4e24"
+          strokeWidth="1.8"
+        />
+        <Label x={112} y={137} size={17}>
           Rope: 90 cm
         </Label>
         <rect
           x="55"
           y="178"
-          width={Math.min(320, (cm / 250) * 320)}
+          width={cm * 1.28}
           height="22"
+          data-part="said"
           fill="#7fb5b5"
           stroke={ink}
           strokeWidth="2"
@@ -541,11 +617,6 @@ export function Scene(props: SceneProps) {
       lunch: 'Lunch',
       bedtime: 'Bedtime',
     };
-    const icons: Record<string, string> = {
-      breakfast: '☀',
-      lunch: '◐',
-      bedtime: '☾',
-    };
     return (
       <>
         {background}
@@ -555,25 +626,19 @@ export function Scene(props: SceneProps) {
         {(['first', 'second', 'third'] as const).map((key, i) => (
           <g key={key}>
             <rect
-              x={45 + i * 122}
+              x={50 + i * 122}
               y={82}
-              width="108"
+              width="98"
               height="104"
               rx="12"
               fill="#fff"
               stroke="#7b5233"
               strokeWidth="3"
             />
-            <text
-              x={99 + i * 122}
-              y={132}
-              textAnchor="middle"
-              fontSize="40"
-              fill={key === 'third' ? '#2f3a67' : '#f2b01e'}
-            >
-              {icons[String(setup[key])] ?? '?'}
-            </text>
-            <Label x={99 + i * 122} y={168} size={16}>
+            <g transform={`translate(${99 + i * 122} 118)`}>
+              <DayPicture moment={String(setup[key])} />
+            </g>
+            <Label x={99 + i * 122} y={172} size={16}>
               {names[String(setup[key])] ?? ''}
             </Label>
             <Label x={99 + i * 122} y={70} size={15}>
@@ -581,10 +646,12 @@ export function Scene(props: SceneProps) {
             </Label>
             {i < 2 && (
               <path
-                d={`M${158 + i * 122} 134h14m-6 -7 8 7-8 7`}
+                d={`M${152 + i * 122} 134h15m-7-7 7 7-7 7`}
                 stroke={ink}
-                strokeWidth="3"
+                strokeWidth="4"
                 fill="none"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               />
             )}
           </g>

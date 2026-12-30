@@ -382,8 +382,19 @@ export function Scene({ level, setup, outcome }: SceneProps) {
             </g>
           );
         })}
+        {list(24).map(
+          (i) =>
+            i % 5 > 0 && (
+              <path
+                key={i}
+                d={`M292 ${224 - i * 7}h14`}
+                stroke={ink}
+                strokeWidth="1.5"
+              />
+            ),
+        )}
         <path
-          d={`M212 ${y}h182`}
+          d={`M212 ${y}h116`}
           stroke="#e2574c"
           strokeWidth="6"
           strokeLinecap="round"
@@ -444,9 +455,9 @@ export function Scene({ level, setup, outcome }: SceneProps) {
       {stages.map((stage, i) => (
         <g key={i}>
           <rect
-            x={42 + i * 142}
+            x={48 + i * 142}
             y="134"
-            width="124"
+            width="112"
             height="110"
             rx="14"
             fill={['#fde8e8', '#fff3d6', '#e2f2df'][i]}
@@ -465,7 +476,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           />
           {i < 2 && (
             <path
-              d={`M${170 + i * 142} 190h16m-6-7 8 7-8 7`}
+              d={`M${167 + i * 142} 190h16m-7-7 7 7-7 7`}
               stroke={ink}
               strokeWidth="4"
               fill="none"

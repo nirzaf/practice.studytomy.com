@@ -38,7 +38,7 @@ function extent(data: GlowData): {
     data.routes.forEach((r) => points.push(...corners(r.moves)));
   else if (data.mode === 'beam' || data.mode === 'circuit')
     points.push(...corners(data.moves));
-  else if (data.mode === 'mirror') points.push([0, -5], [8, 5]);
+  else if (data.mode === 'mirror') points.push([0, -8], [8, 8]);
   else points.push([-8, 0], [8, 0], [0, -2], [0, 2]);
   const xs = points.map((p) => p[0]);
   const ys = points.map((p) => p[1]);
@@ -322,27 +322,31 @@ function Route({
                 fill="#9aa0d0"
                 transform={`translate(${mx} ${my}) rotate(${angle})`}
               />
-              <Tab
-                x={
-                  mx +
-                  (move.dir === 'north' || move.dir === 'south'
-                    ? -14 - lane * 10
-                    : 0)
-                }
-                y={
-                  my +
-                  (move.dir === 'west' && moves[i - 1]?.dir === 'east'
-                    ? 12
-                    : move.dir === 'east' || move.dir === 'west'
-                      ? -10 - lane * 9
+              {/* A very short move has no room; the panel gives its length. */}
+              {move.m * view.cell > 24 && (
+                <Tab
+                  x={
+                    mx +
+                    (move.dir === 'north' || move.dir === 'south'
+                      ? -14 - lane * 10
                       : 0)
-                }
-                text={`${move.m} m`}
-                fill="rgba(27,29,64,0.9)"
-                color="#e6e8ff"
-                size={8}
-                padding={2.5}
-              />
+                  }
+                  y={
+                    my +
+                    ((move.dir === 'west' && moves[i - 1]?.dir === 'east') ||
+                    (move.dir === 'east' && moves[i - 1]?.dir === 'west')
+                      ? 26
+                      : move.dir === 'east' || move.dir === 'west'
+                        ? -10 - lane * 9
+                        : 0)
+                  }
+                  text={`${move.m} m`}
+                  fill="rgba(27,29,64,0.9)"
+                  color="#e6e8ff"
+                  size={8}
+                  padding={2.5}
+                />
+              )}
             </g>
           );
         })}
@@ -444,7 +448,11 @@ function Beam({
     );
   }
   const dir = bearing as Compass;
-  const [ex, ey] = scr(view, [STEP[dir][0] * length, STEP[dir][1] * length]);
+  const [fx, fy] = scr(view, [STEP[dir][0] * length, STEP[dir][1] * length]);
+  // A beam longer than the stage stops at its edge, and its label stays in view.
+  const ex = Math.max(24, Math.min(372, fx));
+  const ey = Math.max(22, Math.min(238, fy));
+  const beyond = ex !== fx || ey !== fy;
   const angle = (Math.atan2(ey - sy, ex - sx) * 180) / Math.PI;
   return (
     <g>
@@ -472,17 +480,19 @@ function Beam({
         fill={missed ? miss : lampGold}
         transform={`translate(${ex} ${ey}) rotate(${angle})`}
       />
-      <circle
-        cx={ex}
-        cy={ey}
-        r={view.cell * 0.7}
-        fill={lampGold}
-        opacity="0.16"
-      />
+      {!beyond && (
+        <circle
+          cx={ex}
+          cy={ey}
+          r={view.cell * 0.7}
+          fill={lampGold}
+          opacity="0.16"
+        />
+      )}
       <Tab
         x={(sx + ex) / 2}
-        y={(sy + ey) / 2 - 10}
-        text={`${length} m ${bearing}`}
+        y={(sy + ey) / 2 + (beyond && sy === ey ? 44 : -10)}
+        text={`${length} m ${bearing}${beyond ? ', off the stage' : ''}`}
         fill="#6b5310"
         color="#fff8e1"
         size={8}

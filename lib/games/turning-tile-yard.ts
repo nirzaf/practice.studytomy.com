@@ -1,3 +1,4 @@
+import { mid } from './words';
 import { levelsFor } from './level';
 import {
   choice,
@@ -496,17 +497,17 @@ export const turningTileYard: GameDefinition = {
   },
   describe: (level, setup) => {
     if (level.mode === 'build')
-      return `The tile you have built has ${setup.sides} sides and ${setup.vertices} corners. You call it a ${NAMES[String(setup.name)] ?? 'shape'}.`;
+      return `The tile you have built has ${setup.sides} sides and ${setup.vertices} corners. You call it a ${mid(NAMES[String(setup.name)] ?? 'shape')}.`;
     if (level.mode === 'solid') {
       const edges = 'edges' in setup ? ` and ${setup.edges} edges` : '';
-      return `You have chosen a ${SOLIDS[String(setup.solid)] ?? 'solid'} with ${setup.faces} flat faces${edges}.`;
+      return `You have chosen a ${mid(SOLIDS[String(setup.solid)] ?? 'solid')} with ${setup.faces} flat faces${edges}.`;
     }
     if (level.mode === 'sort')
-      return `The ${level.goal.labelA} hoop holds ${setup.groupA} tiles and the ${level.goal.labelB} hoop holds ${setup.groupB} tiles. Your sorting rule is: ${RULES[String(setup.rule)] ?? 'not chosen'}.`;
+      return `The ${level.goal.labelA} hoop holds ${setup.groupA} tiles and the ${level.goal.labelB} hoop holds ${setup.groupB} tiles. Your sorting rule is: ${mid(RULES[String(setup.rule)] ?? 'not chosen')}.`;
     if (level.mode === 'fold')
-      return `The butterfly fold line goes ${FOLDS[String(setup.fold)] ?? 'somewhere'}. You count ${setup.pairs} pairs of spots.`;
+      return `The butterfly fold line goes ${mid(FOLDS[String(setup.fold)] ?? 'somewhere')}. You count ${setup.pairs} pairs of spots.`;
     if (level.mode === 'place')
-      return `The star tile goes ${PLACES[String(setup.place)] ?? 'somewhere'}, in column ${setup.column} and row ${setup.row} of the grid. Tilly faces you.`;
-    return `Tilly starts facing ${FACING[String(level.goal.startFacing)] ?? 'north'}. You turn her ${DIRECTIONS[String(setup.direction)] ?? ''} by a ${AMOUNTS[String(setup.amount)] ?? 'turn'}, and you say she faces ${FACING[String(setup.facing)] ?? 'somewhere'}.`;
+      return `The star tile goes ${mid(PLACES[String(setup.place)] ?? 'somewhere')}, in column ${setup.column} and row ${setup.row} of the grid. Tilly faces you.`;
+    return `Tilly starts facing ${mid(FACING[String(level.goal.startFacing)] ?? 'north')}. You turn her ${mid(DIRECTIONS[String(setup.direction)] ?? '')} by a ${mid(AMOUNTS[String(setup.amount)] ?? 'turn')}, and you say she faces ${mid(FACING[String(setup.facing)] ?? 'somewhere')}.`;
   },
 };

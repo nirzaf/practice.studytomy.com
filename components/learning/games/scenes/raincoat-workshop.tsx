@@ -1,4 +1,5 @@
 import { MATERIALS, materialLabel } from '@/lib/games/raincoat-workshop';
+import { mid } from '@/lib/games/words';
 import { Label, ink, list, wasTested, type SceneProps } from '../scene-kit';
 import { Room } from './backdrops';
 
@@ -10,12 +11,15 @@ function Duck({
   y,
   coat,
   lining,
+  length = 1,
   soggy,
 }: {
   x: number;
   y: number;
   coat?: string;
   lining?: string;
+  /** 1 just covers the duck; less leaves the tail bare, more trails behind. */
+  length?: number;
   soggy?: boolean;
 }) {
   return (
@@ -29,23 +33,30 @@ function Duck({
         stroke={ink}
         strokeWidth="3"
       />
-      {coat && (
-        <path
-          d="M-52 30 Q0 -18 52 30 L44 62 Q0 76 -44 62 Z"
-          fill={colour(coat)}
-          stroke={ink}
-          strokeWidth="3"
-          opacity={soggy ? 0.65 : 1}
-        />
-      )}
-      {lining && lining !== 'none' && (
-        <path
-          d="M-44 58 Q0 72 44 58 L40 68 Q0 80 -40 68 Z"
-          fill={colour(lining)}
-          stroke={ink}
-          strokeWidth="2"
-        />
-      )}
+      <g
+        data-part="coat"
+        transform={`translate(52 0) scale(${length} 1) translate(-52 0)`}
+      >
+        {coat && (
+          <path
+            d="M-52 30 Q0 -18 52 30 L44 62 Q0 76 -44 62 Z"
+            fill={colour(coat)}
+            stroke={ink}
+            strokeWidth="3"
+            vectorEffect="non-scaling-stroke"
+            opacity={soggy ? 0.65 : 1}
+          />
+        )}
+        {lining && lining !== 'none' && (
+          <path
+            d="M-44 58 Q0 72 44 58 L40 68 Q0 80 -40 68 Z"
+            fill={colour(lining)}
+            stroke={ink}
+            strokeWidth="2"
+            vectorEffect="non-scaling-stroke"
+          />
+        )}
+      </g>
       <circle
         cx="42"
         cy="-8"
@@ -121,6 +132,86 @@ function Shower({
   );
 }
 
+/** A frosty morning: the jumper is judged by warmth, not by rain. */
+function Frost({
+  x,
+  tested,
+  warm,
+}: {
+  x: number;
+  tested: boolean;
+  warm: boolean;
+}) {
+  return (
+    <g>
+      <Label x={x} y={26} size={15}>
+        Frosty morning, no rain
+      </Label>
+      {list(8).map((i) => (
+        <path
+          key={i}
+          transform={`translate(${x - 112 + i * 32} ${i % 2 ? 66 : 46})`}
+          d="M-6 0h12M-3 -5l6 10M3 -5l-6 10"
+          stroke="#5b9fc9"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+      ))}
+      {tested && (
+        <>
+          {warm &&
+            [-1, 1].map((side) => (
+              <path
+                key={side}
+                d={`M${x + side * 78 - 6} 176q-8 -10 0 -20t0 -20M${x + side * 78 + 8} 176q-8 -10 0 -20t0 -20`}
+                fill="none"
+                stroke="#d9702b"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+            ))}
+          <Label x={x} y={248} size={16}>
+            {warm ? 'Traps warm air: cosy!' : 'Lets the warmth out: chilly!'}
+          </Label>
+        </>
+      )}
+    </g>
+  );
+}
+
+/** After the bath: a towel should soak water up. */
+function BathTime({
+  x,
+  tested,
+  dries,
+}: {
+  x: number;
+  tested: boolean;
+  dries: boolean;
+}) {
+  const wet = !tested || !dries;
+  return (
+    <g>
+      <Label x={x} y={30} size={15}>
+        After the bath
+      </Label>
+      {wet &&
+        list(6).map((i) => (
+          <path
+            key={i}
+            d={`M${x - 82 + i * 20} ${i % 2 ? 76 : 88}q8 12 0 18q-8 -6 0 -18z`}
+            fill="#2f86bd"
+          />
+        ))}
+      {tested && (
+        <Label x={x} y={248} size={16}>
+          {dries ? 'Soaks the water up — dry!' : 'Pushes the water around!'}
+        </Label>
+      )}
+    </g>
+  );
+}
+
 function Swatches({
   options,
   chosen,
@@ -165,6 +256,85 @@ function Swatches({
   );
 }
 
+/** One plank on two blocks with its weights. Only wood is stiff enough to stay flat. */
+function PlankTest({
+  x,
+  title,
+  material,
+  load,
+  size,
+  tested,
+}: {
+  x: number;
+  title: string;
+  material: unknown;
+  load: number;
+  size: number;
+  tested: boolean;
+}) {
+  const half = size * 1.5;
+  const bends = tested && load > 0 && material !== 'wood';
+  // The middle of the plank goes down by half of this.
+  const sag = bends ? 56 : 0;
+  return (
+    <g>
+      <Label x={x} y={32} size={17}>
+        {title}
+      </Label>
+      {[-1, 1].map((side) => (
+        <rect
+          key={side}
+          x={x + side * (half - 9) - 9}
+          y="112"
+          width="18"
+          height="42"
+          rx="3"
+          fill="#8d8478"
+          stroke={ink}
+          strokeWidth="2.5"
+        />
+      ))}
+      <path
+        d={`M${x - half} 106 Q${x} ${106 + sag} ${x + half} 106`}
+        fill="none"
+        stroke={ink}
+        strokeWidth="15"
+      />
+      <path
+        d={`M${x - half + 2.5} 106 Q${x} ${106 + sag} ${x + half - 2.5} 106`}
+        fill="none"
+        stroke={colour(material)}
+        strokeWidth="10"
+      />
+      {/* One block for each kilogram, stacked over the middle. */}
+      <g data-count="weight">
+        {list(load).map((i) => (
+          <rect
+            key={i}
+            x={x - 13}
+            y={86 + sag / 2 - i * 10.5}
+            width="26"
+            height="9"
+            rx="2"
+            fill="#4b5a66"
+          />
+        ))}
+      </g>
+      <Label x={x} y={176} size={16}>
+        {materialLabel(material)}
+      </Label>
+      <Label x={x} y={198} size={15}>
+        {`${load} kg on ${size} cm`}
+      </Label>
+      {tested && load > 0 && (
+        <Label x={x} y={224} size={16}>
+          {bends ? 'It bends!' : 'It stays flat'}
+        </Label>
+      )}
+    </g>
+  );
+}
+
 export function Scene({ level, setup, outcome, onSet }: SceneProps) {
   const tested = wasTested(outcome);
   const bg = (
@@ -173,6 +343,29 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
     </>
   );
 
+  if (level.goal.amountUnit === ' kg')
+    return (
+      <>
+        {bg}
+        <PlankTest
+          x={128}
+          title="Tray A"
+          material={level.goal.trayA}
+          load={Number(level.solution.amount)}
+          size={Number(level.solution.size)}
+          tested={tested}
+        />
+        <PlankTest
+          x={352}
+          title="Tray B"
+          material={setup.material}
+          load={Number(setup.amount)}
+          size={Number(setup.size)}
+          tested={tested}
+        />
+      </>
+    );
+
   if (level.mode === 'test' || level.mode === 'final') {
     const tray = (
       x: number,
@@ -180,52 +373,61 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
       material: unknown,
       amount: number,
       unit: string,
-    ) => (
-      <g key={title}>
-        <Label x={x} y={40} size={17}>
-          {title}
-        </Label>
-        <rect
-          x={x - 78}
-          y="54"
-          width="156"
-          height="96"
-          rx="10"
-          fill="#fff"
-          stroke={ink}
-          strokeWidth="3"
-        />
-        <rect
-          x={x - 58}
-          y="74"
-          width="116"
-          height="56"
-          rx="8"
-          fill={colour(material)}
-          stroke={ink}
-          strokeWidth="3"
-          opacity={tested && absorbent(material) ? 0.6 : 1}
-        />
-        {list(Math.min(8, Math.round(amount / 5))).map((i) => (
-          <path
-            key={i}
-            d={`M${x - 49 + i * 14} 62 q6 10 0 15 q-6 -5 0 -15z`}
-            fill="#2f86bd"
-          />
-        ))}
-        <Label x={x} y={170} size={16}>
-          {materialLabel(material)}
-        </Label>
-        <Label x={x} y={194} size={16}>
-          {`${amount}${unit}`}
-        </Label>
-        {tested && (
-          <Label x={x} y={218} size={15}>
-            {absorbent(material) ? 'Soaked up' : 'Runs off'}
+      size?: number,
+    ) => {
+      // Four units for each centimetre, so a 10 cm square is half a 20 cm one.
+      const side = size ? size * 4 : 116;
+      const tall = size ? size * 4 : 56;
+      const drops = Math.min(8, Math.round(amount / 5));
+      const gap = Math.min(14, side / Math.max(1, drops));
+      return (
+        <g key={title}>
+          <Label x={x} y={40} size={17}>
+            {title}
           </Label>
-        )}
-      </g>
-    );
+          <rect
+            x={x - 78}
+            y="54"
+            width="156"
+            height="96"
+            rx="10"
+            fill="#fff"
+            stroke={ink}
+            strokeWidth="3"
+          />
+          <rect
+            data-part="square"
+            x={x - side / 2}
+            y={102 - tall / 2}
+            width={side}
+            height={tall}
+            rx={size ? 3 : 8}
+            fill={colour(material)}
+            stroke={ink}
+            strokeWidth="3"
+            opacity={tested && absorbent(material) ? 0.6 : 1}
+          />
+          {list(drops).map((i) => (
+            <path
+              key={i}
+              d={`M${x + (i - (drops - 1) / 2) * gap} ${size ? 94 : 62} q6 10 0 15 q-6 -5 0 -15z`}
+              fill="#2f86bd"
+            />
+          ))}
+          <Label x={x} y={170} size={16}>
+            {materialLabel(material)}
+          </Label>
+          <Label x={x} y={194} size={16}>
+            {`${amount}${unit}`}
+          </Label>
+          {tested && (
+            <Label x={x} y={218} size={15}>
+              {absorbent(material) ? 'Soaked up' : 'Runs off'}
+            </Label>
+          )}
+        </g>
+      );
+    };
     const unit = String(level.goal.amountUnit ?? ' ml');
     return (
       <>
@@ -236,8 +438,16 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
           level.goal.trayA,
           level.mode === 'final' ? 20 : Number(level.solution.amount),
           unit,
+          Number(level.solution.size) || undefined,
         )}
-        {tray(352, 'Tray B', setup.material, Number(setup.amount), unit)}
+        {tray(
+          352,
+          'Tray B',
+          setup.material,
+          Number(setup.amount),
+          unit,
+          Number(setup.size) || undefined,
+        )}
         {level.mode === 'test' && (
           <Label x={240} y={240} size={16}>
             {`Tray B size: ${setup.size} cm across`}
@@ -269,6 +479,10 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
   const pickKey = level.mode === 'improve' ? 'part1' : 'material';
   const through = absorbent(mainMaterial);
 
+  // How long this one is, compared with the length that just fits.
+  const chosen = Number(setup.size ?? setup.qty);
+  const fit = chosen / Number(level.solution.size ?? level.solution.qty);
+  const bends = mainMaterial !== 'wood' && mainMaterial !== 'metal';
   return (
     <>
       {bg}
@@ -279,73 +493,105 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
       />
       {job === 'window' ? (
         <g>
+          {/* The opening is 40 cm across, at 3.5 units for each centimetre. */}
           <rect
-            x="70"
-            y="52"
-            width="200"
-            height="150"
+            x="86"
+            y="54"
+            width="168"
+            height="146"
             fill="#8a5a33"
             stroke={ink}
             strokeWidth="4"
           />
+          <rect x="100" y="68" width="140" height="118" fill="#dff1fb" />
+          <circle cx="146" cy="104" r="18" fill="#ffc933" />
+          <path d="M100 186v-22q36-22 72-6t68-4v32z" fill="#8fbf6a" />
           <rect
-            x="88"
+            data-part="opening"
+            x="100"
             y="68"
-            width={Math.min(164, Number(setup.size) * 3.4)}
+            width="140"
+            height="118"
+            fill="none"
+            stroke={ink}
+            strokeWidth="2"
+          />
+          <rect
+            data-part="pane"
+            x={170 - Number(setup.size) * 1.75}
+            y="68"
+            width={Number(setup.size) * 3.5}
             height="118"
             fill={colour(mainMaterial)}
             stroke={ink}
             strokeWidth="3"
-            opacity={mainMaterial === 'glass' ? 0.55 : 1}
+            opacity={mainMaterial === 'glass' ? 0.45 : 1}
           />
-          {mainMaterial === 'glass' && (
-            <circle cx="130" cy="104" r="20" fill="#ffc933" />
-          )}
           <Label x={170} y={232} size={16}>
             {`${materialLabel(mainMaterial)} pane, ${setup.size} cm`}
           </Label>
         </g>
       ) : job === 'bridge plank' ? (
         <g>
-          <rect x="20" y="176" width="320" height="52" fill="#7fc4e8" />
+          {/* Stream and plank share one scale: 3 units for each centimetre. */}
+          <path
+            d="M8 176h52v52H8zM300 176h46v52h-46z"
+            fill="#8fbf6a"
+            stroke={ink}
+            strokeWidth="2"
+          />
+          <rect
+            data-part="stream"
+            x="60"
+            y="184"
+            width="240"
+            height="44"
+            fill="#7fc4e8"
+          />
           <Label x={180} y={248} size={15}>
             Stream, 80 cm wide
           </Label>
-          <rect
-            x={180 - Number(setup.size) * 1.5}
-            y="158"
-            width={Number(setup.size) * 3}
-            height="18"
-            rx="6"
-            fill={colour(mainMaterial)}
-            stroke={ink}
-            strokeWidth="3"
+          <g
             transform={
-              tested && mainMaterial !== 'wood' && mainMaterial !== 'metal'
-                ? 'rotate(4 180 166)'
-                : undefined
+              Number(setup.size) < 80
+                ? 'translate(0 18)'
+                : tested && bends
+                  ? 'rotate(3 180 166)'
+                  : undefined
             }
-          />
-          <Duck
-            x={180}
-            y={74}
-            soggy={
-              tested && mainMaterial !== 'wood' && mainMaterial !== 'metal'
-            }
-          />
+          >
+            <rect
+              data-part="plank"
+              x={180 - Number(setup.size) * 1.5}
+              y="158"
+              width={Number(setup.size) * 3}
+              height="18"
+              rx="6"
+              fill={colour(mainMaterial)}
+              stroke={ink}
+              strokeWidth="3"
+            />
+            <g transform="translate(176 92) scale(0.8)">
+              <Duck
+                x={0}
+                y={0}
+                soggy={tested && (bends || Number(setup.size) < 80)}
+              />
+            </g>
+          </g>
           <Label x={180} y={44} size={16}>
             {`${materialLabel(mainMaterial)} plank, ${setup.size} cm`}
           </Label>
         </g>
       ) : job === 'shelter' ? (
         <g>
-          <Shower x={170} tested={tested} through={through} />
+          <Shower x={144} tested={tested} through={through} />
           {list(Number(setup.qty)).map((i) => (
             <rect
               key={i}
-              x={70 + i * 68}
+              x={60 + i * 57}
               y="92"
-              width="64"
+              width="54"
               height="16"
               rx="6"
               fill={colour(mainMaterial)}
@@ -354,7 +600,7 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
             />
           ))}
           <rect
-            x="86"
+            x="66"
             y="108"
             width="14"
             height="86"
@@ -363,7 +609,7 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
             strokeWidth="3"
           />
           <rect
-            x="240"
+            x="208"
             y="108"
             width="14"
             height="86"
@@ -371,41 +617,62 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
             stroke={ink}
             strokeWidth="3"
           />
-          <Duck x={170} y={126} soggy={tested && through} />
-          <Label x={170} y={222} size={15}>
+          {/* Small enough to stand under the roof. */}
+          <g transform="translate(136 146) scale(0.75)">
+            <Duck x={0} y={0} soggy={tested && through} />
+          </g>
+          <Label x={144} y={222} size={15}>
             {`${setup.qty} panels, ${materialLabel(setup.part2)} supports`}
           </Label>
         </g>
       ) : job === 'umbrella' ? (
         <g>
           <Shower x={170} tested={tested} through={through} />
-          <path
-            d="M60 128 Q170 48 280 128 Q225 104 170 128 Q115 104 60 128Z"
-            fill={colour(mainMaterial)}
-            stroke={ink}
-            strokeWidth="4"
-            opacity={tested && through ? 0.65 : 1}
-          />
-          <path
-            d="M170 88 V196"
-            stroke={colour(setup.part2)}
-            strokeWidth="10"
-          />
-          <Duck x={170} y={140} soggy={tested && through} />
+          <g transform="translate(17 8.6) scale(0.9)">
+            <g
+              data-part="cover"
+              transform={`translate(170 0) scale(${fit} 1) translate(-170 0)`}
+            >
+              <path
+                d="M60 128 Q170 48 280 128 Q225 104 170 128 Q115 104 60 128Z"
+                fill={colour(mainMaterial)}
+                stroke={ink}
+                strokeWidth="4"
+                vectorEffect="non-scaling-stroke"
+                opacity={tested && through ? 0.65 : 1}
+              />
+            </g>
+            <path
+              d="M170 88 V196"
+              stroke={colour(setup.part2)}
+              strokeWidth="10"
+            />
+            <Duck x={170} y={140} soggy={tested && through} />
+          </g>
+          <Label x={170} y={224} size={15}>
+            {`${materialLabel(mainMaterial)} cover, ${chosen} cm across`}
+          </Label>
         </g>
       ) : (
         <g>
-          <Shower x={170} tested={tested} through={through} />
+          {job === 'jumper' ? (
+            <Frost x={170} tested={tested} warm={mainMaterial === 'wool'} />
+          ) : job === 'towel' ? (
+            <BathTime x={170} tested={tested} dries={through} />
+          ) : (
+            <Shower x={170} tested={tested} through={through} />
+          )}
           <Duck
             x={170}
             y={118}
             coat={String(mainMaterial)}
+            length={fit}
             lining={level.mode === 'improve' ? String(setup.part2) : undefined}
-            soggy={tested && through}
+            soggy={tested && through && job !== 'jumper' && job !== 'towel'}
           />
-          <Label x={170} y={222} size={16}>
+          <Label x={170} y={222} size={15}>
             {level.mode === 'improve'
-              ? `${materialLabel(mainMaterial)} outside, ${materialLabel(setup.part2)} lining`
+              ? `${materialLabel(mainMaterial)}, ${setup.part2 === 'none' ? 'no' : mid(materialLabel(setup.part2))} lining, ${chosen} cm`
               : `${materialLabel(mainMaterial)} ${job}, ${setup.size} cm`}
           </Label>
         </g>

@@ -1,14 +1,13 @@
 import { useId } from 'react';
-import type { Model3D, Solid } from '@/lib/three-d/model';
-import {
-  postMarks,
-  punctuationPost,
-  renderPostText,
-} from '@/lib/games/punctuation-post';
+import type { Model3D } from '@/lib/three-d/model';
+import { postMarks, renderPostText } from '@/lib/games/punctuation-post';
 import { Label, ink, type ModelProps, type SceneProps } from '../scene-kit';
 import { Room } from './backdrops';
+import { pippa, place } from './cast-3d';
+import { bench } from './physics-kit';
+import { posts, room, sign } from './set-3d';
 
-const STAMP_COLOURS = ['#c0392b', '#2e7d6b', '#7b5ea7', '#d98a1f'];
+const STAMP_COLOURS = ['#c0392b', '#2e7d6b', '#7b5ea7', '#a66410'];
 
 /** Wrap text to a character width, keeping explicit line breaks. */
 function wrap(text: string, width: number): string[] {
@@ -131,9 +130,9 @@ function Postbox({ x, y }: { x: number; y: number }) {
       />
       <rect x="-13" y="-20" width="26" height="6" rx="3" fill={ink} />
       <rect
-        x="-13"
+        x="-17"
         y="-6"
-        width="26"
+        width="34"
         height="18"
         fill="#fff8ec"
         stroke={ink}
@@ -245,7 +244,12 @@ export function Scene({ level, setup, outcome }: SceneProps) {
             stroke={ink}
             strokeWidth="2"
           />
-          <Label x={0} y={7} size={mark.length > 3 ? 13 : 19} fill="#ffffff">
+          <Label
+            x={0}
+            y={7}
+            size={mark.length > 6 ? 11 : mark.length > 3 ? 13 : 19}
+            fill="#ffffff"
+          >
             {mark}
           </Label>
         </g>
@@ -330,109 +334,61 @@ export function Opening() {
 }
 
 export function model({ level, setup }: ModelProps): Model3D {
-  const solids: Solid[] = [];
-  const box = (
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    h: number,
-    d: number,
-    color: string,
-    turn?: Solid['turn'],
-  ) =>
-    solids.push({ shape: 'box', at: [x, y, z], size: [w, h, d], color, turn });
-
-  box(0, -0.12, 0, 5.8, 0.24, 3.4, '#a67c44');
-  // Counter and the big letter board behind it.
-  box(-0.3, 0.34, 0.95, 3.2, 0.16, 0.9, '#7b5233');
-  box(-1.7, 0.15, 0.95, 0.16, 0.32, 0.8, '#5d3d24');
-  box(1.1, 0.15, 0.95, 0.16, 0.32, 0.8, '#5d3d24');
-  box(-0.3, 1.35, -0.75, 3.1, 1.9, 0.14, '#fffdf6', [0, -4, 0]);
-  box(-0.3, 2.18, -0.66, 3.1, 0.28, 0.1, '#f3e2c2', [0, -4, 0]);
-  for (let row = 0; row < 4; row++)
-    box(
-      -0.55,
-      1.78 - row * 0.34,
-      -0.64,
-      2.1 - row * 0.25,
-      0.09,
-      0.06,
-      '#8d99ae',
-    );
-
-  // One stamp block per gap: colour and height follow the chosen option.
-  const controls = punctuationPost.controls(level, setup);
-  controls.forEach((control, index) => {
-    const optionIndex =
-      control.kind === 'choice'
-        ? Math.max(
-            0,
-            control.options.findIndex(
-              (option) => option.value === setup[control.key],
-            ),
-          )
-        : 0;
-    const height = 0.3 + optionIndex * 0.22;
-    box(
-      -1.55 + index * 0.82,
-      0.42 + height / 2,
-      0.95,
-      0.58,
-      height,
-      0.58,
-      STAMP_COLOURS[index % STAMP_COLOURS.length],
-    );
-    box(-1.55 + index * 0.82, 0.5 + height, 0.95, 0.3, 0.14, 0.3, '#5d3d24');
+  const b = bench();
+  const { solids, box, ball, disc } = b;
+  room(b, 6.2, 3.6, 3.2, {
+    wall: '#dbe9ee',
+    floor: '#b98a5c',
+    trim: '#7b5233',
   });
-
-  // Red postbox on the left.
-  box(-2.35, 0.62, 0.55, 0.62, 1.24, 0.62, '#c0392b');
-  solids.push({
-    shape: 'cylinder',
-    at: [-2.35, 1.3, 0.55],
-    size: [0.64, 0.18, 0.64],
-    color: '#96281b',
+  // Parcels on a shelf.
+  box(-2.35, 1.5, -1.45, 1.25, 0.08, 0.5, '#7b5233');
+  for (const [x, y, w, h, color] of [
+    [-2.6, 1.75, 0.5, 0.42, '#dcb583'],
+    [-2.05, 1.69, 0.42, 0.3, '#c9a06b'],
+    [-2.56, 2.1, 0.36, 0.28, '#e8c99a'],
+  ] as const) {
+    box(x, y, -1.45, w, h, 0.38, color);
+    box(x, y, -1.45, 0.05, h + 0.01, 0.39, '#c0392b');
+  }
+  // The postbox.
+  disc(-2.4, 0.55, -0.75, 0.66, 1.1, 0.66, '#c0392b', { rough: 0.4 });
+  ball(-2.4, 1.1, -0.75, 0.7, 0.36, 0.7, '#a93226', { rough: 0.4 });
+  box(-2.4, 0.88, -0.43, 0.4, 0.06, 0.06, '#2a1a1c');
+  box(-2.4, 0.56, -0.42, 0.34, 0.26, 0.03, '#fff8ec', {
+    print: { text: 'POST', letters: 0.12 },
   });
-  box(-2.35, 1.02, 0.88, 0.4, 0.09, 0.05, '#172b3a');
-  box(-2.35, 0.68, 0.88, 0.36, 0.3, 0.05, '#fff8ec');
-
-  // Pippa the pigeon on the right.
-  solids.push({
-    shape: 'capsule',
-    at: [2.05, 0.72, 0.55],
-    size: [0.58, 1.15, 0.58],
-    color: '#8d99ae',
+  // The letter, as large as a poster, with every mark in its place.
+  sign(b, [0.2, 1.95, -1.2], [3.5, 1.75], renderPostText(level, setup), {
+    letters: 0.23,
+    board: '#fffdf6',
   });
-  solids.push({
-    shape: 'sphere',
-    at: [2.05, 1.52, 0.55],
-    size: [0.58, 0.58, 0.58],
-    color: '#aeb9c9',
+  posts(b, 0.2, -1.28, 2.8, 1.2);
+  // The counter, with one stamp for each gap.
+  box(0.1, 0.36, 0.25, 3.3, 0.72, 0.8, '#a8693c', {
+    print: { grid: [4, 1], ink: '#7b4a28' },
   });
-  solids.push({
-    shape: 'cone',
-    at: [2.05, 1.44, 0.95],
-    size: [0.2, 0.34, 0.2],
-    color: '#f2b01e',
-    turn: [0, 90, 0],
+  box(0.1, 0.75, 0.25, 3.44, 0.08, 0.92, '#7b4a28');
+  const gaps = level.mode === 'finale-owners' ? 3 : undefined;
+  const marks = postMarks(level, setup).slice(0, gaps);
+  marks.forEach((mark, index) => {
+    const x = 0.1 + (index - (marks.length - 1) / 2) * 0.8;
+    const color = STAMP_COLOURS[index % STAMP_COLOURS.length];
+    box(x, 0.98, 0.3, 0.68, 0.38, 0.36, color, {
+      print: { text: mark, ink: '#ffffff', letters: 0.3 },
+    });
+    disc(x, 1.25, 0.3, 0.12, 0.18, 0.12, '#8a5a33');
+    ball(x, 1.38, 0.3, 0.22, 0.2, 0.22, '#a86f3d');
   });
-  box(2.05, 1.84, 0.55, 0.52, 0.14, 0.52, '#c0392b');
-  box(2.05, 1.18, 0.82, 0.4, 0.22, 0.1, '#2e7d6b');
-  box(2.42, 0.55, 0.85, 0.42, 0.34, 0.14, '#a67c44', [18, 0, 0]);
-
-  // Parcels on a shelf behind.
-  box(1.95, 2.05, -0.95, 1.3, 0.1, 0.45, '#7b5233');
-  box(1.65, 2.32, -0.95, 0.5, 0.44, 0.42, '#d9b380', [8, 0, 0]);
-  box(2.25, 2.3, -0.95, 0.56, 0.4, 0.42, '#c9a06b', [-6, 0, 0]);
-
+  solids.push(...place(pippa(), [2.4, 0, 0.8], 0.8, -26));
   return {
-    solids: solids.slice(0, 200),
-    focus: [0, 0.95, 0],
-    distance: 7.6,
-    sky: '#f7ead2',
-    horizon: '#e8cf9f',
-    lighting: 'studio',
-    lamps: [{ at: [-1.6, 2.6, 1.8], color: '#ffd9a0', power: 1.2, reach: 7 }],
+    solids,
+    focus: [0, 1.2, 0],
+    distance: 7,
+    sky: '#eaf3f6',
+    horizon: '#dcc7a4',
+    lighting: 'day',
+    sun: [1.4, 3.4, 4.6],
+    shadowSpan: 3.8,
   };
 }

@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import type { Model3D, Solid } from '@/lib/three-d/model';
+import type { Model3D } from '@/lib/three-d/model';
 import {
   sentenceForge,
   sentenceForgeBuilt,
@@ -13,18 +13,9 @@ import {
   type ModelProps,
   type SceneProps,
 } from '../scene-kit';
-
-const BLOCKS = [
-  '#c0392b',
-  '#2e7d6b',
-  '#7b5ea7',
-  '#d98a1f',
-  '#3a86c8',
-  '#b85c38',
-];
-
-const hash = (value: string) =>
-  [...value].reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
+import { mabel, place } from './cast-3d';
+import { bench } from './physics-kit';
+import { room, sign } from './set-3d';
 
 function wrap(text: string, max: number): string[] {
   const lines: string[] = [''];
@@ -69,6 +60,15 @@ function Wrapped({
     </text>
   );
 }
+
+const BLOCKS = [
+  '#c0392b',
+  '#2e7d6b',
+  '#7b5ea7',
+  '#d98a1f',
+  '#3a86c8',
+  '#b85c38',
+];
 
 /** Mabel the mole blacksmith with goggles, apron and hammer. */
 function Mabel({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
@@ -357,89 +357,75 @@ export function Tools(props: SceneProps) {
   );
 }
 
-export function model({ level, setup }: ModelProps): Model3D {
-  const solids: Solid[] = [];
-  const box = (
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    h: number,
-    d: number,
-    color: string,
-    turn?: Solid['turn'],
-  ) =>
-    solids.push({ shape: 'box', at: [x, y, z], size: [w, h, d], color, turn });
-  box(0, -0.12, 0, 5.8, 0.24, 3.4, '#4a3a33');
-  // Forge board behind the anvil.
-  box(-0.7, 1.6, -1.1, 3.1, 1.15, 0.12, '#fff8ec');
-  box(-1.9, 0.5, -1.1, 0.14, 1.05, 0.14, '#7b5233');
-  box(0.5, 0.5, -1.1, 0.14, 1.05, 0.14, '#7b5233');
-  // Glowing coals.
-  for (let i = 0; i < 8; i++)
-    solids.push({
-      shape: 'sphere',
-      at: [2.05 + (i % 4) * 0.28, 0.1 + Math.floor(i / 4) * 0.16, -0.75],
-      size: [0.3, 0.24, 0.3],
-      color: i % 2 ? '#e67e22' : '#ffd94d',
-      glow: 0.7,
-    });
-  // Mabel the mole.
-  solids.push({
-    shape: 'capsule',
-    at: [2.3, 0.62, 0.6],
-    size: [0.55, 1.15, 0.55],
-    color: '#4a4a55',
+export function model({ level, setup, outcome }: ModelProps): Model3D {
+  const b = bench();
+  const { solids, box, ball, disc, cone, rod } = b;
+  const solved = outcome === 'solved';
+  room(b, 6.2, 3.6, 3.2, {
+    wall: '#7d6a72',
+    floor: '#8a6b55',
+    trim: '#4a3a38',
   });
-  solids.push({
-    shape: 'sphere',
-    at: [2.3, 1.38, 0.6],
-    size: [0.58, 0.58, 0.58],
-    color: '#5d5d68',
+  // The furnace: a brick hood over a bed of glowing coals.
+  box(2.2, 0.75, -1.25, 1.35, 1.5, 0.9, '#9c5a44', {
+    print: { grid: [5, 7], ink: '#6e3a2c' },
   });
-  solids.push({
-    shape: 'sphere',
-    at: [2.3, 1.3, 0.32],
-    size: [0.34, 0.26, 0.24],
-    color: '#d9a0a8',
-  });
-  box(2.3, 0.62, 0.34, 0.44, 0.72, 0.1, '#8a5a33');
-  // Anvil.
-  box(1.15, 0.42, 0.85, 0.95, 0.3, 0.42, '#5d6b7a');
-  box(1.15, 0.18, 0.85, 0.4, 0.36, 0.36, '#46525f');
-  box(1.15, 0.05, 0.85, 0.8, 0.1, 0.55, '#7b5233');
-  // One stacked word block per choice; height and colour follow the choice.
-  sentenceForgeChoices(level, setup).forEach((choice, index) => {
-    const h = hash(choice.value);
-    const height = 0.34 + (h % 4) * 0.16;
-    box(
-      -1.85 + index * 0.95,
-      height / 2,
-      0.62,
-      0.78,
-      height,
-      0.55,
-      BLOCKS[h % BLOCKS.length],
-      [0, (h % 3) * 6 - 6, 0],
+  cone(2.2, 1.95, -1.3, 1.7, 0.9, 1.3, '#6e4a40', { sides: 4, turn: [45, 0] });
+  box(2.2, 0.72, -0.79, 0.86, 0.74, 0.04, '#2a1a1c');
+  for (let i = 0; i < 7; i++)
+    ball(
+      1.88 + (i % 4) * 0.21,
+      0.44 + Math.floor(i / 4) * 0.13,
+      -0.75,
+      0.24,
+      0.18,
+      0.12,
+      i % 2 ? '#ff8a2a' : '#ffd24a',
+      {
+        glow: 0.55,
+        castShadow: false,
+      },
     );
-    solids.push({
-      shape: 'sphere',
-      at: [-1.85 + index * 0.95, height + 0.12, 0.62],
-      size: [0.2, 0.2, 0.2],
-      color: '#fff8ec',
+  sign(
+    b,
+    [-0.65, 2.12, -1.5],
+    [3.9, 1.35],
+    level.mode === 'classes'
+      ? sentenceForgePrompt(level)
+      : sentenceForgeBuilt(level, setup).replace('Forged: ', ''),
+    { letters: 0.26 },
+  );
+  // Word blocks on the workbench, glowing once the sentence is forged.
+  box(-0.65, 0.62, 0.2, 4.6, 0.12, 0.95, '#a8693c');
+  for (const x of [-2.75, 1.45])
+    for (const z of [-0.14, 0.54]) box(x, 0.28, z, 0.13, 0.56, 0.13, '#7b4a28');
+  const choices = sentenceForgeChoices(level, setup);
+  const gap = 4.5 / choices.length;
+  choices.forEach((choice, index) => {
+    const x = -0.65 + (index - (choices.length - 1) / 2) * gap;
+    box(x, 0.98, 0.2, gap - 0.14, 0.6, 0.5, solved ? '#c2540c' : '#52677b', {
+      rough: 0.5,
+      glow: solved ? 0.35 : undefined,
+      print: { text: choice.chosen, ink: '#ffffff', letters: 0.24 },
     });
   });
+  // The anvil and hammer.
+  disc(1.3, 0.2, 1.3, 0.46, 0.4, 0.46, '#7b4a28');
+  box(1.3, 0.47, 1.3, 0.26, 0.16, 0.24, '#4d5965', { rough: 0.4 });
+  box(1.3, 0.62, 1.3, 0.66, 0.15, 0.3, '#65737f', { rough: 0.4 });
+  rod(1.12, 0.76, 1.5, 0.84, 1.3, 0.05, '#a8693c');
+  box(1.12, 0.77, 1.3, 0.16, 0.15, 0.26, '#3d4853', { rough: 0.4 });
+  solids.push(...place(mabel(), [2.45, 0, 0.85], 0.78, -26));
   return {
-    solids: solids.slice(0, 260),
-    focus: [0, 0.85, 0],
-    distance: 7.5,
-    sky: '#3a2e3f',
-    horizon: '#6b4a2f',
-    lighting: 'night',
-    lamps: [
-      { at: [2.4, 0.8, -0.4], color: '#ff9a3d', power: 2.2 },
-      { at: [-2.2, 2.6, 2.0], color: '#ffe9a8', power: 0.9 },
-    ],
+    solids,
+    focus: [0, 1.15, 0],
+    distance: 7.2,
+    sky: '#4a3a4a',
+    horizon: '#c98a5a',
+    lighting: 'day',
+    lamps: [{ at: [2.1, 0.8, -0.3], color: '#ff9a3c', power: 1.1, reach: 3 }],
+    sun: [1.4, 3.4, 4.6],
+    shadowSpan: 3.8,
   };
 }
 

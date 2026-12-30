@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import type { Model3D, Solid } from '@/lib/three-d/model';
+import type { Model3D } from '@/lib/three-d/model';
 import {
   noticeboardStudio,
   renderNoticeText,
@@ -12,6 +12,9 @@ import {
   type SceneProps,
 } from '../scene-kit';
 import { Room } from './backdrops';
+import { place, polly } from './cast-3d';
+import { bench } from './physics-kit';
+import { room } from './set-3d';
 
 const PIN_COLOURS = ['#c0392b', '#2e7d6b', '#7b5ea7', '#d98a1f'];
 
@@ -368,108 +371,80 @@ export function Opening() {
   );
 }
 
-export function model({ level, setup }: ModelProps): Model3D {
-  const solids: Solid[] = [];
-  const box = (
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    h: number,
-    d: number,
-    color: string,
-    turn?: Solid['turn'],
-  ) =>
-    solids.push({ shape: 'box', at: [x, y, z], size: [w, h, d], color, turn });
-
-  box(0, -0.12, 0, 5.8, 0.24, 3.4, '#7b5233');
-  // Cork board, frame and the pinned notice.
-  box(-0.45, 1.45, -0.8, 3.4, 2.3, 0.16, '#c99a63');
-  box(-0.45, 2.66, -0.8, 3.55, 0.14, 0.2, '#7b5233');
-  box(-0.45, 0.24, -0.8, 3.55, 0.14, 0.2, '#7b5233');
-  box(-0.45, 1.45, -0.68, 2.9, 1.95, 0.08, '#fffdf6');
-  box(-0.45, 2.28, -0.62, 2.9, 0.3, 0.06, '#2e7d6b');
-  for (let row = 0; row < 5; row++)
-    box(-0.7, 1.92 - row * 0.3, -0.62, 2.2 - row * 0.18, 0.08, 0.05, '#8d99ae');
-
-  // One pin per chosen line: colour is fixed, height follows the option.
-  const controls = noticeboardStudio.controls(level, setup);
-  controls.forEach((control, index) => {
-    const optionIndex =
-      control.kind === 'choice'
-        ? Math.max(
-            0,
-            control.options.findIndex(
-              (option) => option.value === setup[control.key],
-            ),
-          )
-        : 0;
-    solids.push({
-      shape: 'sphere',
-      at: [-1.65 + index * 0.8, 2.52 + optionIndex * 0.12, -0.5],
-      size: [0.24, 0.24, 0.24],
-      color: PIN_COLOURS[index % PIN_COLOURS.length],
+export function model({ level, setup, outcome }: ModelProps): Model3D {
+  const b = bench();
+  const { solids, box, ball, disc } = b;
+  room(b, 6.2, 3.6, 3.3, {
+    wall: '#e6e0f2',
+    floor: '#b98a5c',
+    trim: '#7b5233',
+  });
+  // The cork board, with each part of the notice pinned in reading order.
+  box(-0.35, 1.75, -1.42, 4.3, 2.66, 0.08, '#7b4a28');
+  box(-0.35, 1.75, -1.37, 4.14, 2.5, 0.06, '#c99a63');
+  box(
+    -0.35,
+    2.83,
+    -1.3,
+    2.3,
+    0.28,
+    0.04,
+    outcome === 'solved' ? '#2e7d6b' : '#01304c',
+    {
+      print: {
+        text: outcome === 'solved' ? 'Pinned and ready!' : 'Design the notice',
+        ink: '#ffffff',
+        letters: 0.18,
+      },
+    },
+  );
+  const parts = sections(level, setup);
+  // A longer part gets a taller sheet, so all the words stay one size.
+  const lines = parts.map(({ line }) => wrap(line, 44).length);
+  const share =
+    (2.08 - (parts.length - 1) * 0.07) / lines.reduce((a, n) => a + n + 0.6, 0);
+  let top = 2.65;
+  parts.forEach((part, index) => {
+    const high = Math.min((lines[index] + 0.6) * share, 0.95);
+    box(-0.35, top - high / 2, -1.32, 3.9, high, 0.03, '#fffdf6', {
+      print: { text: part.line, letters: 0.19 },
     });
-    box(
-      -1.65 + index * 0.8,
-      0.32 + optionIndex * 0.14,
-      0.75,
-      0.5,
-      0.28 + optionIndex * 0.28,
-      0.5,
+    ball(
+      -2.22,
+      top - 0.09,
+      -1.27,
+      0.13,
+      0.13,
+      0.1,
       PIN_COLOURS[index % PIN_COLOURS.length],
+      {
+        rough: 0.3,
+      },
     );
+    top -= high + 0.07;
   });
-
-  // Side posters.
-  box(-2.5, 1.7, -0.55, 0.62, 1.0, 0.08, '#fffdf6', [10, 0, 0]);
-  box(-2.5, 2.08, -0.48, 0.62, 0.24, 0.06, '#7b5ea7', [10, 0, 0]);
-  box(-2.5, 0.62, -0.4, 0.62, 0.9, 0.08, '#fffdf6', [-8, 0, 0]);
-  box(-2.5, 0.95, -0.34, 0.62, 0.22, 0.06, '#d98a1f', [-8, 0, 0]);
-
-  // Polly on her perch.
-  solids.push({
-    shape: 'cylinder',
-    at: [2.1, 0.55, 0.45],
-    size: [0.12, 1.1, 0.12],
-    color: '#7b5233',
+  // A craft table with card, scissors handles and pots of paint.
+  box(-0.9, 0.5, 0.35, 2.3, 0.08, 0.85, '#a8693c');
+  for (const x of [-1.95, 0.15])
+    for (const z of [0.02, 0.68]) box(x, 0.23, z, 0.1, 0.46, 0.1, '#7b4a28');
+  ['#f2b01e', '#e88ca0', '#7fb5b5'].forEach((color, i) =>
+    box(-1.55 + i * 0.12, 0.56 + i * 0.02, 0.35, 0.6, 0.02, 0.44, color, {
+      turn: [i * 11 - 10, 0],
+    }),
+  );
+  PIN_COLOURS.forEach((color, i) => {
+    disc(-0.6 + i * 0.22, 0.64, 0.45, 0.17, 0.2, 0.17, '#eef2f4');
+    disc(-0.6 + i * 0.22, 0.745, 0.45, 0.14, 0.02, 0.14, color);
   });
-  solids.push({
-    shape: 'cylinder',
-    at: [2.1, 1.12, 0.45],
-    size: [0.9, 0.1, 0.1],
-    color: '#7b5233',
-    turn: [0, 0, 90],
-  });
-  solids.push({
-    shape: 'capsule',
-    at: [2.1, 1.62, 0.45],
-    size: [0.55, 1.0, 0.55],
-    color: '#2e9e5b',
-  });
-  solids.push({
-    shape: 'sphere',
-    at: [2.1, 2.34, 0.45],
-    size: [0.56, 0.56, 0.56],
-    color: '#35b567',
-  });
-  solids.push({
-    shape: 'cone',
-    at: [2.1, 2.26, 0.82],
-    size: [0.22, 0.36, 0.22],
-    color: '#f2b01e',
-    turn: [0, 90, 0],
-  });
-  box(2.1, 2.72, 0.4, 0.16, 0.34, 0.3, '#d98a1f', [0, 0, -18]);
-  box(2.1, 2.0, 0.72, 0.36, 0.16, 0.08, '#7b5ea7');
-
+  solids.push(...place(polly(), [2.4, 0, 0.7], 0.82, -26));
   return {
-    solids: solids.slice(0, 200),
-    focus: [0, 1.15, 0],
-    distance: 7.8,
-    sky: '#e8f3ec',
-    horizon: '#bcdcc9',
-    lighting: 'studio',
-    lamps: [{ at: [1.8, 2.9, 1.8], color: '#fff0c7', power: 1.1, reach: 7 }],
+    solids,
+    focus: [0, 1.3, 0],
+    distance: 7.1,
+    sky: '#efeaf8',
+    horizon: '#dcc7a4',
+    lighting: 'day',
+    sun: [1.4, 3.4, 4.6],
+    shadowSpan: 3.8,
   };
 }

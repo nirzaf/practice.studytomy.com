@@ -1,3 +1,4 @@
+import { deepen } from '../contrast';
 import {
   PANELS,
   ENDING_ORDER,
@@ -472,7 +473,7 @@ function MotiveArt({ motive, ending }: { motive: Motive; ending?: boolean }) {
                 textAnchor="middle"
                 fontSize="8"
                 fontWeight="800"
-                fill={miss}
+                fill={deepen(miss, '#fff6e3')}
               >
                 WAIT
               </text>

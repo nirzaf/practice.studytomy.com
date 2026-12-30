@@ -37,6 +37,8 @@ import { register, expression, moods } from '@/packages/tomy/core';
 import './guide.css';
 
 const FLIGHT_MS = 700;
+const HELPER = `${GUIDE_NAME}, your helper`;
+
 function useReducedMotion() {
   const [reduced, setReduced] = useState(
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -165,7 +167,7 @@ function GuideDock({
 
   if (prefs.hidden)
     return (
-      <div className="tg-dock" ref={dockRef}>
+      <aside className="tg-dock" aria-label={HELPER} ref={dockRef}>
         <button
           type="button"
           className="tg-show"
@@ -174,7 +176,7 @@ function GuideDock({
           <Eye size={18} aria-hidden="true" />
           Show {GUIDE_NAME}
         </button>
-      </div>
+      </aside>
     );
 
   const dir: -1 | 1 =
@@ -226,8 +228,9 @@ function GuideDock({
   };
 
   return (
-    <div
+    <aside
       className="tg-dock"
+      aria-label={HELPER}
       data-clarity-mask="true"
       data-expression={state}
       data-speaking={voice.talking}
@@ -244,7 +247,7 @@ function GuideDock({
         ref={avatar}
         type="button"
         className="tg-avatar"
-        aria-label={`${GUIDE_NAME}, your helper: ask for help`}
+        aria-label={`${HELPER}: ask for help`}
         aria-expanded={!!message}
         aria-controls={bubbleId}
         aria-describedby={moveId}
@@ -401,7 +404,7 @@ function GuideDock({
       <p className="sr-only" role="status" aria-live="polite">
         {message ? `${GUIDE_NAME} says: ${spoken}` : ''}
       </p>
-    </div>
+    </aside>
   );
 }
 

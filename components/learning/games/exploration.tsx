@@ -1,3 +1,4 @@
+import { agree } from '@/lib/games/words';
 import { useEffect, useRef, useState } from 'react';
 import {
   validSetup,
@@ -86,7 +87,7 @@ export function ResultPicture({
       </svg>
       <figcaption>
         {level === game.design
-          ? game.describe(level, setup)
+          ? agree(game.describe(level, setup))
           : (game.compareEndings?.describeEnding?.(level, setup) ??
             successLine(game, level, setup))}
       </figcaption>
@@ -265,7 +266,7 @@ export function Exploration({
                   <strong>Another valid ending</strong>
                   <p>
                     {comparison.describeEnding?.(level, setup) ??
-                      game.describe(level, setup)}
+                      agree(game.describe(level, setup))}
                   </p>
                   <LearningCallout title="Think about this">
                     {comparison.reflection}

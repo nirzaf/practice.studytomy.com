@@ -1,3 +1,4 @@
+import { deepen } from '../contrast';
 import type { ReactNode } from 'react';
 import {
   balanceFor,
@@ -201,7 +202,7 @@ function Backdrop({
           <rect
             x="14"
             y="24"
-            width={caption.length * 7.6 + 22}
+            width={caption.length * 8.3 + 24}
             height="24"
             rx="6"
             fill="#fdf8ea"
@@ -580,6 +581,10 @@ function Tank({
         fontSize="13"
         fontWeight="800"
         fill={ink}
+        stroke="#f3efdf"
+        strokeWidth="4"
+        strokeLinejoin="round"
+        paintOrder="stroke"
       >
         {title}
       </text>
@@ -775,11 +780,22 @@ function Tank({
         textAnchor="middle"
         fontSize="12.5"
         fontWeight="700"
+        stroke="#eef3ee"
+        strokeWidth="3.5"
+        paintOrder="stroke"
+        strokeLinejoin="round"
         fill={ink}
       >
         {plate}
       </text>
-      <text x={cx} y="253" textAnchor="middle" fontSize="11.5" fill="#43565c">
+      <text
+        x={cx}
+        y="253"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="600"
+        fill="#26383f"
+      >
         {sub}
       </text>
     </g>
@@ -1132,7 +1148,7 @@ function DivideScene({
             textAnchor="middle"
             fontSize="12.5"
             fontWeight="700"
-            fill={coral}
+            fill={deepen(coral, '#fdf8ea')}
           >
             {`trolley ${commas(data.trolley)} kg`}
           </text>
@@ -1364,7 +1380,11 @@ function StockBar({
         textAnchor="middle"
         fontSize="11.5"
         fontWeight="700"
-        fill="#43565c"
+        stroke="#eef3ee"
+        strokeWidth="3.5"
+        paintOrder="stroke"
+        strokeLinejoin="round"
+        fill="#2f4046"
       >
         {cut > volume
           ? `cut asks ${cut} m³ — not enough stock`
@@ -1681,9 +1701,9 @@ function PairScene({
       {supported && (
         <g>
           <rect
-            x="118"
+            x="88"
             y="210"
-            width="244"
+            width="304"
             height="46"
             rx="10"
             fill="#fdf8ea"
@@ -1703,7 +1723,10 @@ function PairScene({
               fill: '#7d7f9e',
             },
           ].map((cube, i) => (
-            <g key={cube.label} transform={`translate(${168 + i * 72} 224)`}>
+            <g
+              key={cube.label}
+              transform={`translate(${240 + (i - 1) * 100} 224)`}
+            >
               <rect
                 x="-17"
                 y="-8"

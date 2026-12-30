@@ -459,6 +459,6 @@ export const plankBridge: GameDefinition = {
         .map((key) => `${setup[key]}/${level.goal.parts}`)
         .join(', ')}.`;
     const { short, long } = boards(level);
-    return `A ${short} cm board and a ${long} cm board, each cut into ${level.goal.parts} equal pieces. ${setup.take} pieces of the ${setup.board} board are laid out: ${plankLength(level, setup)} cm.`;
+    return `A ${short} cm board and a ${long} cm board, each cut into ${level.goal.parts} equal pieces. The part laid out is ${setup.take} pieces of the ${setup.board} board: ${plankLength(level, setup)} cm.`;
   },
 };

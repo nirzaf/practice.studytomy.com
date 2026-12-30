@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import type { Model3D, Solid } from '@/lib/three-d/model';
+import type { Model3D } from '@/lib/three-d/model';
 import {
   wordGarden,
   wordGardenBuilt,
@@ -14,6 +14,9 @@ import {
   type SceneProps,
 } from '../scene-kit';
 import { Outdoor } from './backdrops';
+import { hazel, place } from './cast-3d';
+import { bench } from './physics-kit';
+import { bush, lawn, posts, sign, tree } from './set-3d';
 
 const FLOWERS = [
   '#d94f70',
@@ -23,9 +26,6 @@ const FLOWERS = [
   '#3a86c8',
   '#e67e22',
 ];
-
-const hash = (value: string) =>
-  [...value].reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
 
 function wrap(text: string, max: number): string[] {
   const lines: string[] = [''];
@@ -313,93 +313,71 @@ export function Tools(props: SceneProps) {
   );
 }
 
-export function model({ level, setup }: ModelProps): Model3D {
-  const solids: Solid[] = [];
-  const box = (
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    h: number,
-    d: number,
-    color: string,
-  ) => solids.push({ shape: 'box', at: [x, y, z], size: [w, h, d], color });
-  box(0, -0.12, 0, 5.8, 0.24, 3.4, '#7a5230');
-  box(0, 0.02, -1.35, 5.8, 0.08, 0.7, '#43b581');
-  // Garden sign.
-  box(-0.7, 1.55, -1.05, 3.1, 1.15, 0.12, '#fff8ec');
-  box(-1.9, 0.5, -1.05, 0.14, 1.0, 0.14, '#7b5233');
-  box(0.5, 0.5, -1.05, 0.14, 1.0, 0.14, '#7b5233');
-  // Hazel the hedgehog.
-  solids.push({
-    shape: 'capsule',
-    at: [2.25, 0.62, 0.55],
-    size: [0.55, 1.15, 0.55],
-    color: '#8a6844',
+export function model({ level, setup, outcome }: ModelProps): Model3D {
+  const b = bench();
+  const { solids, box, ball, disc } = b;
+  const open = outcome === 'solved';
+  lawn(b, 6.2, 3.8);
+  // A picket fence along the back.
+  for (const y of [0.32, 0.66]) box(0, y, -1.7, 6, 0.07, 0.05, '#f2e6cf');
+  for (let i = 0; i < 16; i++)
+    box(-2.9 + i * 0.387, 0.48, -1.66, 0.17, 0.92, 0.05, '#fff8ec');
+  tree(b, 2.6, -1.3, 0.95);
+  bush(b, -2.7, -1.2);
+  sign(b, [-0.45, 2.05, -0.95], [3.7, 1.1], wordGardenPrompt(level), {
+    letters: 0.24,
   });
-  solids.push({
-    shape: 'sphere',
-    at: [2.25, 1.38, 0.55],
-    size: [0.58, 0.58, 0.58],
-    color: '#f3e2c7',
-  });
-  for (let i = 0; i < 7; i++)
-    solids.push({
-      shape: 'cone',
-      at: [
-        2.25 + Math.sin((i - 3) * 0.45) * 0.42,
-        1.72 - Math.abs(i - 3) * 0.1,
-        0.55,
-      ],
-      size: [0.18, 0.42, 0.18],
-      color: '#6b4a2f',
-      turn: [(i - 3) * 18, 0, (i - 3) * -14],
-    });
-  solids.push({
-    shape: 'cylinder',
-    at: [2.75, 0.35, 0.9],
-    size: [0.34, 0.42, 0.34],
-    color: '#3a86c8',
-  });
-  // One plant per planted choice; height and flower colour follow the choice.
-  wordGardenChoices(level, setup).forEach((choice, index) => {
-    const h = hash(choice.value);
-    const x = -1.95 + index * 1.05;
-    const stem = 0.55 + (h % 4) * 0.22;
-    solids.push({
-      shape: 'cylinder',
-      at: [x, 0.22, 0.55],
-      size: [0.52, 0.44, 0.52],
-      color: '#b85c38',
-      taper: 0.72,
-    });
-    solids.push({
-      shape: 'cylinder',
-      at: [x, 0.44 + stem / 2, 0.55],
-      size: [0.09, stem, 0.09],
-      color: '#2e7d4f',
-    });
-    solids.push({
-      shape: 'sphere',
-      at: [x, 0.52 + stem, 0.55],
-      size: [0.42, 0.42, 0.42],
-      color: FLOWERS[h % FLOWERS.length],
-    });
-    solids.push({
-      shape: 'sphere',
-      at: [x - 0.24, 0.62 + stem / 2, 0.55],
-      size: [0.3, 0.16, 0.2],
-      color: '#43b581',
+  posts(b, -0.45, -1.03, 3, 1.6);
+  // One raised bed for each choice, with its words on the front.
+  const choices = wordGardenChoices(level, setup);
+  const gap = 4.6 / choices.length;
+  const wide = Math.min(gap - 0.12, 1.4);
+  choices.forEach((choice, index) => {
+    const x = -0.45 + (index - (choices.length - 1) / 2) * gap;
+    const petal = FLOWERS[index % FLOWERS.length];
+    box(x, 0.24, 0.35, wide, 0.5, 0.7, '#a8693c');
+    box(x, 0.48, 0.35, wide - 0.1, 0.06, 0.6, '#5b3a22');
+    for (const [dx, high] of [
+      [-0.34, 0.42],
+      [0, 0.6],
+      [0.34, 0.36],
+    ]) {
+      const at = x + dx * wide;
+      const top = 0.5 + high;
+      disc(at, 0.5 + high / 2, 0.35, 0.045, high, 0.045, '#3f8a4c');
+      ball(at - 0.09, 0.5 + high * 0.45, 0.35, 0.2, 0.06, 0.1, '#56a85f', {
+        turn: [0, 0, -24],
+      });
+      if (open)
+        for (let p = 0; p < 5; p++) {
+          const angle = (p * 2 * Math.PI) / 5 + 0.3;
+          ball(
+            at + Math.cos(angle) * 0.1,
+            top + Math.sin(angle) * 0.1,
+            0.38,
+            0.13,
+            0.13,
+            0.07,
+            petal,
+          );
+        }
+      else ball(at, top, 0.35, 0.13, 0.2, 0.13, petal);
+      if (open) ball(at, top, 0.42, 0.1, 0.1, 0.06, '#ffd45c');
+    }
+    sign(b, [x, 0.27, 0.76], [wide - 0.06, 0.48], choice.chosen, {
+      letters: 0.2,
     });
   });
+  solids.push(...place(hazel(), [2.5, 0, 0.7], 0.78, -26));
   return {
-    solids: solids.slice(0, 260),
-    focus: [0, 0.85, 0],
-    distance: 7.5,
-    sky: '#bfe8f5',
-    horizon: '#eaf7dc',
+    solids,
+    focus: [0, 1.05, 0],
+    distance: 7,
+    sky: '#a9dbf5',
+    horizon: '#fdf6dc',
     lighting: 'day',
-    lamps: [{ at: [2.5, 3.2, 2.2], color: '#ffe9a8', power: 1.2 }],
+    sun: [1.4, 3.4, 4.6],
+    shadowSpan: 3.8,
   };
 }
 

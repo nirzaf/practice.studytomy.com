@@ -1,3 +1,4 @@
+import { deepen } from '../contrast';
 import type { ReactNode } from 'react';
 import {
   SYMBOL_NAMES,
@@ -150,7 +151,7 @@ const STYLE = `
 @keyframes wsp-celebrate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .wsp-wobble { transform-box: fill-box; transform-origin: center; animation: wsp-wobble 560ms ease-in-out 1; }
 @keyframes wsp-wobble { 30% { transform: rotate(3.2deg); } 65% { transform: rotate(-2deg); } }
-.wsp-fall { animation: wsp-fall 3.2s ease-in infinite; opacity: 0; }
+.wsp-fall { animation: wsp-fall 3.2s ease-in 2 both; opacity: 0; }
 @keyframes wsp-fall {
   0% { transform: translateY(-16px) rotate(0deg); opacity: 0; }
   14% { opacity: 1; }
@@ -715,7 +716,13 @@ function LampRail({
   const x0 = BOARD.x + 16;
   return (
     <g>
-      <text x={x0} y={y} fontSize="14.5" fontWeight="750" fill={ink}>
+      <text
+        x={x0}
+        y={y}
+        fontSize={label.length > 20 ? 12.8 : 14.5}
+        fontWeight="750"
+        fill={ink}
+      >
         {label}
       </text>
       <text
@@ -878,7 +885,7 @@ function ForecastPanel({
         onPick={pick ? (n) => pick('other', n) : undefined}
       />
       {(['P', 'S', 'H'] as const).map((symbol, i) => (
-        <g key={symbol} transform={`translate(${BOARD.x + 34 + i * 66} 184)`}>
+        <g key={symbol} transform={`translate(${BOARD.x + 19 + i * 63} 180)`}>
           <circle
             r="11"
             fill={SYMBOL_FILL[symbol][0]}
@@ -895,7 +902,7 @@ function ForecastPanel({
         x={BOARD.x + BOARD.w / 2}
         y={206}
         textAnchor="middle"
-        fontSize="13.5"
+        fontSize="12.5"
         fontWeight="700"
         fill="#5a6b76"
       >
@@ -989,7 +996,7 @@ function RecordPanel({
         label="Wheel chance"
         numerator={data.wheel[data.target]}
         denominator={places}
-        colour="#5a7a8c"
+        colour="#4f6d7e"
       />
       <g
         onClick={
@@ -1063,7 +1070,7 @@ function PlanPanel({
             <text
               x={BOARD.x + 48}
               y={y}
-              fontSize="15"
+              fontSize={brief.label.length > 16 ? 11.5 : 15}
               fontWeight="800"
               fill={ink}
             >
@@ -1167,14 +1174,17 @@ function PlanPanel({
         <g>
           <rect
             x={BOARD.x + 14}
-            y={196}
+            y={206}
             width={BOARD.w - 28}
             height="5"
             rx="2.5"
             fill={wood}
           />
-          {list(Math.min(surplus, 8)).map((i) => (
-            <g key={i} transform={`translate(${BOARD.x + 30 + i * 20} 188)`}>
+          {list(surplus).map((i) => (
+            <g
+              key={i}
+              transform={`translate(${BOARD.x + 24 + i * Math.min(20, 108 / surplus)} ${206 - Math.min(7, 48 / surplus)}) scale(${Math.min(0.8, 6 / surplus)})`}
+            >
               <rect
                 x="-8"
                 y="-8"
@@ -1190,13 +1200,13 @@ function PlanPanel({
           ))}
           <text
             x={BOARD.x + BOARD.w - 14}
-            y={192}
+            y={203}
             textAnchor="end"
-            fontSize="13"
+            fontSize="12"
             fontWeight="800"
-            fill={amber}
+            fill={deepen(amber, '#fffaf0')}
           >
-            {surplus} on the shelf
+            {surplus} spare
           </text>
         </g>
       )}
@@ -1316,7 +1326,7 @@ export function Scene(props: SceneProps) {
     <Backdrop id={id} solved={solved}>
       <Planter x={8} y={196} width={64} />
       {/* A pinwheel turning in the breeze beside the wheel. */}
-      <g transform="translate(232 150)">
+      <g transform="translate(228 150)">
         <line
           x1="0"
           y1="0"

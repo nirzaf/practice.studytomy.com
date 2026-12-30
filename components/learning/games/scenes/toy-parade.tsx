@@ -782,8 +782,8 @@ export function Scene({
         <g key={label}>
           <Person x={px} y={196} color={color} label={label} scale={0.85} />
           <Arrow
-            from={[px + (onLeft ? 10 : -10), 150]}
-            to={[px + (onLeft ? 40 : -40), 150]}
+            from={[px + (onLeft ? -13 : 13), 98]}
+            to={[px + (onLeft ? 13 : -13), 98]}
             color="#e8772e"
           />
         </g>

@@ -425,7 +425,7 @@ const SHOTS: Readonly<Record<string, ReactNode>> = {
   ),
   'curtain:0': (
     <g>
-      <text x="4" y="10" fontSize="8" fontWeight="700" fill={dark}>
+      <text x="4" y="16" fontSize="8" fontWeight="700" fill={dark}>
         09:34
       </text>
       <g transform="scale(0.5)">

@@ -1,3 +1,4 @@
+import { minus } from '@/lib/games/words';
 import { COATS, SEASONS, SYMBOLS, seasonLabel } from '@/lib/games/season-wheel';
 import {
   Label,
@@ -159,7 +160,7 @@ function WeatherIcon({
             y="52"
             fontSize="26"
             fontWeight="700"
-            fill="#2f86bd"
+            fill="#2a78aa"
           >
             *
           </text>
@@ -312,7 +313,7 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
             strokeWidth="3"
           />
           <Label x={248} y={228} size={16}>
-            {`${temp} °C`}
+            {`${minus(temp)} °C`}
           </Label>
         </g>
         <Fox
@@ -407,7 +408,7 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
             y={66 + (i % 2) * 24}
             fontSize="28"
             fontWeight="700"
-            fill="#2f86bd"
+            fill="#2a78aa"
           >
             *
           </text>

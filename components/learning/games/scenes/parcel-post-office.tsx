@@ -9,6 +9,9 @@ import {
 } from '../scene-kit';
 import { Room as Backdrop } from './backdrops';
 import { bench, clamp } from './physics-kit';
+import type { Model3D } from '@/lib/three-d/model';
+import { milo, place } from './cast-3d';
+import { room, sign } from './set-3d';
 
 const darkBrown = '#6b4423';
 const blue = '#2f6f8f';
@@ -40,24 +43,25 @@ function Mole({ x, y }: { x: number; y: number }) {
   );
 }
 
-function Room() {
+function Room({ bare = false }: { bare?: boolean }) {
+  if (bare) return <Backdrop look="post" floor={204} />;
   return (
     <>
       <Backdrop look="post" floor={204} />
       <rect
-        x="356"
+        x="366"
         y="18"
-        width="104"
+        width="98"
         height="64"
         rx="6"
         fill="#fff"
         stroke={darkBrown}
         strokeWidth="3"
       />
-      <Label x={408} y={46} size={16}>
+      <Label x={415} y={46} size={16}>
         POST
       </Label>
-      <Label x={408} y={68} size={15}>
+      <Label x={415} y={68} size={14}>
         QAR stamps
       </Label>
       {list(4).map((i) => (
@@ -108,16 +112,16 @@ function Parcel({
         strokeWidth="2.5"
       />
       <rect
-        x="-34"
+        x={-Math.min(34, w / 2 - 3)}
         y="-14"
-        width="68"
+        width={Math.min(68, w - 6)}
         height="28"
         rx="4"
         fill="#fff"
         stroke={ink}
         strokeWidth="2"
       />
-      <Label x={0} y={6} size={16}>
+      <Label x={0} y={6} size={w < 60 ? 13 : 16}>
         {label}
       </Label>
     </g>
@@ -138,6 +142,13 @@ function ColumnBoard({
   note: string;
 }) {
   const digits = [setup.hundreds, setup.tens, setup.ones];
+  // Each digit stands under its own place, so 1000 needs a fourth column.
+  const places = ['1000s', '100s', '10s', '1s'].slice(
+    -Math.max(3, top.length, bottom.length),
+  );
+  const step = places.length > 3 ? 44 : 55;
+  const columnX = (fromRight: number) =>
+    (places.length > 3 ? 332 : 315) - fromRight * step;
   return (
     <g>
       <rect
@@ -150,26 +161,32 @@ function ColumnBoard({
         stroke={ink}
         strokeWidth="3"
       />
-      {['100s', '10s', '1s'].map((h, i) => (
-        <Label key={h} x={205 + i * 55} y={76} size={15} fill={blue}>
+      {places.map((h, i) => (
+        <Label
+          key={h}
+          x={columnX(places.length - 1 - i)}
+          y={76}
+          size={places.length > 3 ? 13 : 15}
+          fill={blue}
+        >
           {h}
         </Label>
       ))}
-      <Label x={168} y={108} size={22}>
+      <Label x={165} y={108} size={22}>
         {sign}
       </Label>
       {[top, bottom].map((row, r) =>
         row
-          .padStart(3, ' ')
+          .padStart(places.length, ' ')
           .split('')
           .map((d, i) => (
             <Label
               key={`${r}-${i}`}
-              x={205 + i * 55}
+              x={columnX(places.length - 1 - i)}
               y={104 + r * 34}
               size={26}
             >
-              {d.trim() || '·'}
+              {d.trim()}
             </Label>
           )),
       )}
@@ -177,16 +194,16 @@ function ColumnBoard({
       {digits.map((d, i) => (
         <g key={i}>
           <rect
-            x={182 + i * 55}
+            x={columnX(2 - i) - step / 2 + 4}
             y="152"
-            width="46"
+            width={step - 8}
             height="36"
             rx="6"
             fill="#fdf3d8"
             stroke={gold}
             strokeWidth="3"
           />
-          <Label x={205 + i * 55} y={178} size={24}>
+          <Label x={columnX(2 - i)} y={178} size={24}>
             {String(d ?? 0)}
           </Label>
         </g>
@@ -207,44 +224,43 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         n: clamp(Number(setup.small), 0, 4),
         label: '120 g',
         color: '#e8a2a2',
-        size: 52,
+        size: 50,
       },
       {
         n: clamp(Number(setup.medium), 0, 4),
         label: '200 g',
         color: '#c98a3d',
-        size: 62,
+        size: 57,
       },
       {
         n: clamp(Number(setup.large), 0, 4),
         label: '320 g',
         color: '#8fb573',
-        size: 74,
+        size: 64,
       },
     ];
-    let slot = 0;
     return (
       <>
-        <Room />
-        <rect x="36" y="150" width="408" height="14" fill={darkBrown} />
-        <Label x={240} y={44} size={18}>
+        <Room bare />
+        <rect x="86" y="190" width="376" height="14" fill={darkBrown} />
+        <Label x={240} y={36} size={18}>
           {`Van shelf: exactly ${g.target} g`}
         </Label>
-        {groups.map((grp, gi) =>
-          list(grp.n).map((i) => {
-            const x = 82 + slot++ * 58;
-            return (
+        {/* Each size has its own stack, two wide and two high at most. */}
+        <g data-count="parcel">
+          {groups.map((grp, gi) =>
+            list(grp.n).map((i) => (
               <Parcel
                 key={`${gi}-${i}`}
-                x={x}
-                y={150 - grp.size / 2}
-                w={grp.size}
+                x={150 + gi * 124 + ((i % 2) - 0.5) * (grp.size + 2)}
+                y={190 - grp.size * (Math.floor(i / 2) + 0.5) - 1.5}
+                w={grp.size - 2}
                 label={grp.label}
                 color={grp.color}
               />
-            );
-          }),
-        )}
+            )),
+          )}
+        </g>
         <Mole x={54} y={206} />
         <Label x={278} y={238} size={17}>
           {tested
@@ -259,8 +275,8 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     const second = Number(setup.second);
     return (
       <>
-        <Room />
-        <Label x={240} y={44} size={18}>
+        <Room bare />
+        <Label x={240} y={36} size={18}>
           Design a pair totalling 700 g
         </Label>
         <Parcel
@@ -340,86 +356,154 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   );
 }
 
-export function model({ level, setup }: ModelProps) {
-  const { solids, box, ball, disc } = bench();
-  // Counter, shelves and till.
-  box(0, 0.45, 0.35, 4.4, 0.9, 1.1, '#a9743f');
-  box(0, 0.95, 0.35, 4.6, 0.12, 1.3, '#6b4423');
-  box(-1.5, 1.7, -0.75, 2.6, 0.1, 0.7, '#6b4423');
-  box(1.55, 1.7, -0.75, 1.7, 0.1, 0.7, '#6b4423');
-  box(1.7, 1.25, 0.45, 0.8, 0.5, 0.7, '#2f6f8f');
-  ball(1.7, 1.62, 0.45, 0.22, 0.22, 0.22, '#f2c14e', { glow: 0.3 });
+export function model({ level, setup }: ModelProps): Model3D {
+  const b = bench();
+  const { solids, box, disc, ball } = b;
+  const g = level.goal;
+  room(b, 5.6, 3.4, 3, {
+    wall: '#f1dfbd',
+    floor: '#c79a63',
+    trim: '#8a5a2f',
+  });
+  // The counter, with panels on its front.
+  box(0, 0.42, 0, 4.7, 0.84, 0.95, '#a9743f');
   for (let i = 0; i < 5; i++)
-    box(
-      -2.4 + i * 0.55,
-      1.95,
-      -0.75,
-      0.42,
-      0.42,
-      0.42,
-      i % 2 ? '#c98a3d' : '#8fb573',
-    );
-  const parcel = (x: number, size: number, color: string) => {
-    box(x, 1.01 + size / 2, 0.35, size, size, size, color);
+    box(-1.84 + i * 0.92, 0.42, 0.48, 0.78, 0.6, 0.03, '#bd8650');
+  box(0, 0.88, 0, 4.9, 0.1, 1.15, '#6b4423', { rough: 0.35 });
+  const top = 0.93;
+  const unit = g.kind === 'change' ? 'QAR' : 'g';
+  /** A tied parcel whose label says what it weighs or costs. */
+  const parcel = (
+    x: number,
+    y: number,
+    z: number,
+    size: number,
+    color: string,
+    label: string,
+  ) => {
+    box(x, y + size / 2, z, size, size, size, color, { rough: 0.9 });
+    box(x, y + size / 2, z, size * 0.12, size * 1.012, size * 1.012, '#6b4423');
     box(
       x,
-      1.01 + size / 2,
-      0.35,
-      size * 1.02,
-      size * 0.18,
-      size * 1.02,
-      '#6b4423',
+      y + size * 0.5,
+      z + size / 2 + 0.012,
+      size * 0.86,
+      size * 0.4,
+      0.02,
+      '#fff8ec',
+      { print: { text: label, letters: 0.15 } },
     );
   };
+  solids.push(...place(milo(), [2.2, 0, 0.95], 0.72, -26));
+
   if (level.mode === 'parcels') {
-    const groups: Array<[number, number, string]> = [
-      [clamp(Number(setup.small) || 0, 0, 4), 0.42, '#e8a2a2'],
-      [clamp(Number(setup.medium) || 0, 0, 4), 0.55, '#c98a3d'],
-      [clamp(Number(setup.large) || 0, 0, 4), 0.72, '#8fb573'],
-    ];
-    let slot = 0;
-    for (const [n, size, color] of groups)
-      for (let i = 0; i < n; i++) parcel(-1.9 + slot++ * 0.62, size, color);
+    sign(b, [0, 2.45, -1.55], [2.7, 0.42], `Van shelf: exactly ${g.target} g`, {
+      letters: 0.19,
+    });
+    (
+      [
+        [setup.small, 0.42, '#eba9a2', 120],
+        [setup.medium, 0.5, '#d29a55', 200],
+        [setup.large, 0.58, '#96bd78', 320],
+      ] as const
+    ).forEach(([count, size, color, mass], kind) => {
+      for (let i = 0; i < clamp(Number(count) || 0, 0, 4); i++)
+        parcel(
+          -1.55 + kind * 1.4 + ((i % 2) - 0.5) * (size + 0.04),
+          top + Math.floor(i / 2) * size,
+          0,
+          size,
+          color,
+          `${mass} g`,
+        );
+    });
   } else if (level.mode === 'design-parcels') {
-    parcel(
-      -1.1,
-      0.35 + clamp(Number(setup.first) || 0, 0, 600) / 900,
-      '#e8a2a2',
-    );
-    parcel(
-      0.55,
-      0.35 + clamp(Number(setup.second) || 0, 0, 600) / 900,
-      '#8fb573',
+    sign(b, [0, 2.45, -1.55], [2.9, 0.42], `A pair totalling ${g.total} g`, {
+      letters: 0.19,
+    });
+    [setup.first, setup.second].forEach((mass, i) =>
+      parcel(
+        i ? 1 : -1,
+        top,
+        0,
+        0.42 + clamp(Number(mass) || 0, 0, 900) / 1500,
+        i ? '#96bd78' : '#eba9a2',
+        `${mass} g`,
+      ),
     );
   } else {
-    const g = level.goal;
-    const a = clamp(Number(g.a ?? g.total) || 0, 0, 1000);
-    const b = clamp(Number(g.b ?? g.known) || 0, 0, 1000);
-    parcel(-1.55, 0.4 + a / 1600, '#c98a3d');
-    parcel(-0.55, 0.4 + b / 1600, '#8fb573');
-    // Answer digit stacks: hundreds, tens, ones as stamp piles.
+    // The column board: the two numbers and the answer being built.
+    const whole = Number(g.a ?? g.total);
+    const other = Number(g.b ?? g.known);
+    const operator = level.mode === 'add' ? '+' : '−';
     const digits = [setup.hundreds, setup.tens, setup.ones].map((d) =>
       clamp(Math.round(Number(d)) || 0, 0, 9),
     );
-    digits.forEach((d, k) => {
-      for (let i = 0; i < d; i++)
+    box(-0.35, 1.98, -1.6, 2.7, 1.72, 0.08, '#6b4423');
+    box(-0.35, 1.98, -1.54, 2.56, 1.58, 0.05, '#fff8ec');
+    const cell = (text: string, col: number, y: number, h = 0.34) =>
+      box(-0.55 + col * 0.52, y, -1.5, 0.46, h, 0.03, '#fff8ec', {
+        print: { text, letters: h * 0.8 },
+        castShadow: false,
+      });
+    ['H', 'T', 'O'].forEach((name, i) => cell(name, i, 2.62, 0.22));
+    [whole, other].forEach((n, row) =>
+      String(n)
+        .split('')
+        .reverse()
+        .forEach((digit, place) => cell(digit, 2 - place, 2.32 - row * 0.36)),
+    );
+    cell(operator, -1, 1.96);
+    box(-0.25, 1.75, -1.49, 2.1, 0.025, 0.02, '#172b3a');
+    digits.forEach((digit, col) =>
+      box(-0.55 + col * 0.52, 1.48, -1.49, 0.44, 0.4, 0.04, '#ffe3a3', {
+        print: { text: String(digit), letters: 0.3 },
+      }),
+    );
+    parcel(-1.55, top, 0, 0.72, '#d29a55', `${whole} ${unit}`);
+    parcel(
+      -0.55,
+      top,
+      0,
+      clamp((0.72 * other) / Math.max(whole, 1), 0.44, 0.72),
+      '#96bd78',
+      `${other} ${unit}`,
+    );
+    // The answer again as place-value stamps: count each pile.
+    digits.forEach((digit, col) => {
+      const x = 0.4 + col * 0.52;
+      box(x, top + 0.02, 0.1, 0.44, 0.03, 0.5, '#fff8ec');
+      box(x, top + 0.08, 0.42, 0.42, 0.13, 0.03, '#172b3a', {
+        print: { text: ['100s', '10s', '1s'][col], ink: '#fff', letters: 0.1 },
+      });
+      for (let i = 0; i < digit; i++)
         disc(
-          0.55 + k * 0.5,
-          1.06 + i * 0.09,
-          0.75,
-          0.36,
+          x,
+          top + 0.07 + i * 0.085,
+          0.1,
+          0.34,
           0.07,
-          0.36,
-          ['#2f6f8f', '#f2c14e', '#c0392b'][k],
+          0.34,
+          ['#2f6f8f', '#f2c14e', '#c0392b'][col],
         );
     });
   }
+  // A brass bell and the post sign.
+  disc(1.98, top + 0.03, -0.22, 0.26, 0.05, 0.26, '#6b4423');
+  ball(1.98, top + 0.1, -0.22, 0.22, 0.2, 0.22, '#e3b04b', { metal: true });
+  sign(b, [2.15, 2.45, -1.55], [0.86, 0.42], 'POST', {
+    board: '#c0392b',
+    ink: '#ffffff',
+    frame: '#f2c14e',
+    letters: 0.24,
+  });
   return {
     solids,
-    lighting: 'studio' as const,
-    sky: '#f3e2c2',
-    horizon: '#e8cfa0',
-    distance: 6.4,
-    focus: [0, 0.9, 0] as const,
+    lighting: 'day',
+    sky: '#f6ead0',
+    horizon: '#e9d2a6',
+    distance: 6.6,
+    focus: [0, 1.05, 0],
+    shadowSpan: 3.6,
   };
 }

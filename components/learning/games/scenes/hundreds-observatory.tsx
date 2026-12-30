@@ -1,4 +1,4 @@
-import { builtTotal } from '@/lib/games/hundreds-observatory';
+import { builtTotal, starLine } from '@/lib/games/hundreds-observatory';
 import {
   Label,
   ink,
@@ -9,6 +9,9 @@ import {
 } from '../scene-kit';
 import { Night } from './backdrops';
 import { bench, clamp } from './physics-kit';
+import type { Model3D } from '@/lib/three-d/model';
+import { aster, place } from './cast-3d';
+import { sign } from './set-3d';
 
 const gold = '#f2c14e';
 const teal = '#2f8f83';
@@ -55,58 +58,76 @@ function BuildColumns({
       <Label x={86} y={y - 14} size={16} fill="#fff">
         {`Hundreds: ${hundreds}`}
       </Label>
-      {list(clamp(hundreds, 0, 9)).map((i) => (
-        <g
-          key={i}
-          transform={`translate(${34 + (i % 3) * 36} ${y + Math.floor(i / 3) * 36})`}
-        >
-          <rect
-            width="32"
-            height="32"
-            rx="3"
-            fill={teal}
-            stroke="#fff"
-            strokeWidth="2"
-          />
-          <path
-            d="M0 11h32M0 22h32M11 0v32M22 0v32"
-            stroke="#bfe6df"
-            strokeWidth="1.5"
-          />
-        </g>
-      ))}
+      <g data-count="hundred">
+        {list(clamp(hundreds, 0, 9)).map((i) => (
+          <g
+            key={i}
+            transform={`translate(${34 + (i % 3) * 36} ${y + Math.floor(i / 3) * 36})`}
+          >
+            <rect
+              width="32"
+              height="32"
+              rx="3"
+              fill={teal}
+              stroke="#fff"
+              strokeWidth="2"
+            />
+            {/* Ten rows of ten, so one square really holds a hundred. */}
+            <path
+              d={list(9)
+                .map((k) => `M1 ${(k + 1) * 3.2}h30M${(k + 1) * 3.2} 1v30`)
+                .join('')}
+              stroke="#bfe6df"
+              strokeWidth="0.7"
+            />
+          </g>
+        ))}
+      </g>
       <Label x={228} y={y - 14} size={16} fill="#fff">
         {`Tens: ${tens}`}
       </Label>
-      {list(clamp(tens, 0, 19)).map((i) => (
-        <rect
-          key={i}
-          x={186 + (i % 10) * 10}
-          y={y + Math.floor(i / 10) * 54}
-          width="7"
-          height="46"
-          rx="2"
-          fill={gold}
-          stroke="#8a6210"
-          strokeWidth="1.5"
-        />
-      ))}
+      <g data-count="ten">
+        {list(clamp(tens, 0, 19)).map((i) => (
+          <g
+            key={i}
+            transform={`translate(${186 + (i % 10) * 10} ${y + Math.floor(i / 10) * 54})`}
+          >
+            <rect
+              width="7"
+              height="46"
+              rx="1.5"
+              fill={gold}
+              stroke="#8a6210"
+              strokeWidth="1.5"
+            />
+            <path
+              d={list(9)
+                .map((k) => `M0 ${(k + 1) * 4.6}h7`)
+                .join('')}
+              stroke="#8a6210"
+              strokeWidth="0.9"
+            />
+          </g>
+        ))}
+      </g>
       <Label x={378} y={y - 14} size={16} fill="#fff">
         {`Ones: ${ones}`}
       </Label>
-      {list(clamp(ones, 0, 19)).map((i) => (
-        <rect
-          key={i}
-          x={330 + (i % 5) * 20}
-          y={y + Math.floor(i / 5) * 20}
-          width="16"
-          height="16"
-          rx="3"
-          fill={coral}
-          stroke="#fff"
-          strokeWidth="1.5"
-        />
-      ))}
+      <g data-count="one">
+        {list(clamp(ones, 0, 19)).map((i) => (
+          <rect
+            key={i}
+            x={330 + (i % 5) * 20}
+            y={y + Math.floor(i / 5) * 20}
+            width="16"
+            height="16"
+            rx="3"
+            fill={coral}
+            stroke="#fff"
+            strokeWidth="1.5"
+          />
+        ))}
+      </g>
     </g>
   );
 }
@@ -132,15 +153,21 @@ function Cluster({
         stroke={gold}
         strokeWidth="3"
       />
-      {list(9).map((i) => (
-        <circle
-          key={i}
-          cx={x - 30 + (i % 3) * 30}
-          cy={56 + Math.floor(i / 3) * 26}
-          r="5"
-          fill="#ffe9a8"
-        />
-      ))}
+      {/* One column of stars for each digit: hundreds, tens, ones. */}
+      {String(number)
+        .padStart(3, '0')
+        .split('')
+        .map((digit, col) =>
+          list(Number(digit)).map((i) => (
+            <circle
+              key={`${col}-${i}`}
+              cx={x - 28 + col * 28 + ((i % 2) - 0.5) * 10}
+              cy={108 - Math.floor(i / 2) * 12}
+              r="4"
+              fill={['#8fe0d3', '#ffe08a', '#ffb3a6'][col]}
+            />
+          )),
+        )}
       <rect
         x={x - 48}
         y="118"
@@ -217,32 +244,31 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
     );
   }
   if (level.mode === 'jump') {
-    const lo = Number(g.lo);
-    const hi = Number(g.hi);
+    const { lo, hi, step } = starLine(g);
     const px = (v: number) => 40 + ((clamp(v, lo, hi) - lo) / (hi - lo)) * 400;
     const pos = Number(setup.position);
     const flag = Number(setup.flag);
-    const tickStep = hi - lo > 100 ? 20 : 10;
     const ticks: number[] = [];
-    for (let v = Math.ceil(lo / tickStep) * tickStep; v <= hi; v += tickStep)
-      ticks.push(v);
+    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(v);
     return (
       <>
         <Sky />
-        <path
-          d="M70 120L150 60l14 10-70 62z"
-          fill="#5b7180"
-          stroke={ink}
-          strokeWidth="3"
-        />
-        <circle
-          cx="158"
-          cy="64"
-          r="14"
-          fill={teal}
-          stroke={ink}
-          strokeWidth="3"
-        />
+        <g transform="translate(-34 0)">
+          <path
+            d="M70 120L150 60l14 10-70 62z"
+            fill="#5b7180"
+            stroke={ink}
+            strokeWidth="3"
+          />
+          <circle
+            cx="158"
+            cy="64"
+            r="14"
+            fill={teal}
+            stroke={ink}
+            strokeWidth="3"
+          />
+        </g>
         <rect
           x="24"
           y="150"
@@ -274,7 +300,17 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
             stroke="#8a6210"
             strokeWidth="2"
           />
-          <Label x={0} y={34} size={16} fill="#fff">
+          <rect
+            x="-21"
+            y="21"
+            width="42"
+            height="20"
+            rx="10"
+            fill={ink}
+            stroke={gold}
+            strokeWidth="2"
+          />
+          <Label x={0} y={36} size={15} fill="#fff">
             {String(pos)}
           </Label>
         </g>
@@ -327,101 +363,171 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
   );
 }
 
-export function model({ level, setup }: ModelProps) {
-  const { solids, box, ball, disc, cone } = bench();
+/** Everything is built from one small cube, so ten and a hundred look right. */
+const CUBE = 0.066;
+
+export function model({ level, setup }: ModelProps): Model3D {
+  const b = bench();
+  const { solids, box, ball, disc, ring, rod, plate } = b;
   const g = level.goal;
-  let hundreds = Number(setup.hundreds ?? 0);
-  let tens = Number(setup.tens ?? 0);
-  let ones = Number(setup.ones ?? 0);
-  if (level.mode === 'jump') {
-    const pos = clamp(Number(setup.position ?? 0), 0, 1000);
-    hundreds = Math.floor(pos / 100);
-    tens = Math.floor(pos / 10) % 10;
-    ones = pos % 10;
-  }
-  hundreds = clamp(Math.round(hundreds) || 0, 0, 9);
-  tens = clamp(Math.round(tens) || 0, 0, 19);
-  ones = clamp(Math.round(ones) || 0, 0, 19);
-  // Observatory: round base, dome and telescope.
-  disc(0, 0.25, -0.55, 2.6, 0.5, 2.6, '#33477d');
-  disc(0, 0.85, -0.55, 2.2, 0.75, 2.2, '#46589b', { taper: 0.25 });
-  cone(0, 1.55, -0.55, 1.1, 0.7, 1.1, '#f2c14e', { glow: 0.15 });
-  disc(0.75, 1.35, -0.2, 0.34, 1.5, 0.34, '#5b7180', {
-    turn: [0, 0, 55],
+  // The hilltop deck and its boards.
+  disc(0, -0.12, 0, 6.2, 0.24, 4.2, '#2f4a3c');
+  disc(0, 0.02, 0, 5.5, 0.08, 3.6, '#6d4c33');
+  // Telescope on a tripod, aimed at the sky.
+  for (const [x, z] of [
+    [-2.62, 0.95],
+    [-2.1, 1.05],
+    [-2.32, 0.55],
+  ])
+    rod(x, 0.06, -2.34, 0.95, z, 0.05, '#7a5230');
+  ball(-2.34, 0.98, 0.85, 0.18, 0.18, 0.18, '#d9a441', { metal: true });
+  disc(-2.3, 1.12, 0.85, 0.2, 1, 0.2, '#3f6f8f', { turn: [0, 0, -52] });
+  disc(-1.9, 1.44, 0.85, 0.27, 0.18, 0.27, '#d9a441', {
+    turn: [0, 0, -52],
     metal: true,
   });
-  box(0, 0.05, 0.55, 4.6, 0.1, 1.7, '#2e4a3a');
-  // Hundred-flats stacked on the left.
-  for (let i = 0; i < hundreds; i++)
-    box(
-      -1.75 + (i % 3) * 0.42,
-      0.28 + Math.floor(i / 3) * 0.42,
-      0.55,
-      0.38,
-      0.38,
-      0.08,
-      '#2f8f83',
-    );
-  // Ten-rods standing in the middle.
-  for (let i = 0; i < tens; i++)
-    box(
-      -0.45 + (i % 10) * 0.11,
-      0.42 + Math.floor(i / 10) * 0.05,
-      0.75 - Math.floor(i / 10) * 0.35,
-      0.07,
-      0.62,
-      0.07,
-      '#f2c14e',
-    );
-  // One-cubes as small glowing stars on the right.
-  for (let i = 0; i < ones; i++)
-    ball(
-      0.95 + (i % 5) * 0.24,
-      0.28 + Math.floor(i / 5) * 0.24,
-      0.55,
-      0.17,
-      0.17,
-      0.17,
-      '#e2574c',
-      {
-        glow: 0.25,
-      },
-    );
+  solids.push(...place(aster(), [2.35, 0.06, 0.55], 0.72, -24));
+
   if (level.mode === 'jump') {
-    const flag = clamp(Number(setup.flag ?? 0), 0, 1000);
-    box(-1.9 + (flag / 1000) * 3.8, 0.75, 1.15, 0.05, 1.3, 0.05, '#e2574c');
-    cone(-1.72 + (flag / 1000) * 3.8, 1.25, 1.15, 0.4, 0.3, 0.05, '#e2574c', {
-      turn: [0, 0, -90],
+    const { lo, hi, step } = starLine(g);
+    const at = (v: number) =>
+      -2.15 + ((clamp(v, lo, hi) - lo) / (hi - lo)) * 4.3;
+    box(0, 0.95, -0.4, 4.7, 0.12, 0.2, '#a9743f');
+    for (const x of [-2, 0, 2]) disc(x, 0.48, -0.4, 0.1, 0.9, 0.1, '#6b4423');
+    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
+      box(at(v), 1.06, -0.4, 0.03, 0.12, 0.22, '#fff3d6');
+      box(at(v), 0.74, -0.28, 0.36, 0.2, 0.03, '#fff8ec', {
+        print: { text: String(v), letters: 0.13 },
+      });
+    }
+    const flag = Number(setup.flag);
+    disc(at(flag), 1.55, -0.45, 0.045, 1.1, 0.045, '#e2574c');
+    plate(at(flag) + 0.24, 1.94, -0.45, 0.46, 0.32, 0.03, '#e2574c', {
+      outline: [
+        [-0.5, -0.5],
+        [0.5, 0],
+        [-0.5, 0.5],
+      ],
     });
-  }
-  if (level.mode === 'compare' || level.mode === 'order') {
-    const nums =
-      level.mode === 'compare'
-        ? [Number(g.left), Number(g.right)]
-        : [Number(g.a), Number(g.b), Number(g.c)];
-    nums.forEach((n, k) => {
-      const h = clamp(Math.floor((n || 0) / 100), 0, 9);
-      for (let i = 0; i < h; i++)
-        ball(
-          -1.6 + k * 1.6 + (i % 3) * 0.22,
-          1.9 + Math.floor(i / 3) * 0.22,
-          -0.9,
-          0.15,
-          0.15,
-          0.15,
-          '#ffe9a8',
-          {
-            glow: 0.4,
-          },
-        );
+    sign(b, [at(flag), 2.32, -0.45], [0.66, 0.24], `Flag ${flag}`, {
+      letters: 0.13,
     });
+    const pos = Number(setup.position);
+    plate(at(pos), 1.34, -0.28, 0.42, 0.42, 0.1, '#ffcf4a', {
+      outline: STAR,
+      glow: 0.4,
+    });
+    box(at(pos), 1.1, -0.2, 0.36, 0.18, 0.04, '#172b3a', {
+      print: { text: String(pos), ink: '#ffffff', letters: 0.13 },
+    });
+  } else {
+    // The place-value board: flats of a hundred, rods of ten and single cubes.
+    const hundreds = clamp(Math.round(Number(setup.hundreds)) || 0, 0, 9);
+    const tens = clamp(Math.round(Number(setup.tens)) || 0, 0, 19);
+    const ones = clamp(Math.round(Number(setup.ones)) || 0, 0, 19);
+    const z = -0.62;
+    const ten = CUBE * 10;
+    const base = 0.42;
+    box(-0.1, 1.55, z - 0.08, 4.5, 2.7, 0.1, '#22335f');
+    for (const x of [-1.6, 1.4])
+      disc(x, 0.16, z - 0.08, 0.14, 0.36, 0.3, '#6b4423');
+    for (const x of [0.16, 1.32])
+      box(x, 1.55, z - 0.02, 0.025, 2.6, 0.02, '#8fa3d6');
+    [
+      [-1.08, 2.2, `Hundreds: ${hundreds}`],
+      [0.74, 1.05, `Tens: ${tens}`],
+      [1.74, 0.76, `Ones: ${ones}`],
+    ].forEach(([x, w, text]) =>
+      box(Number(x), 2.72, z, Number(w), 0.24, 0.04, '#fff8ec', {
+        print: { text: String(text), letters: 0.15 },
+      }),
+    );
+    for (let i = 0; i < hundreds; i++)
+      box(
+        -1.8 + (i % 3) * (ten + 0.06),
+        base + ten / 2 + Math.floor(i / 3) * (ten + 0.06),
+        z,
+        ten,
+        ten,
+        CUBE,
+        '#4fc4b0',
+        { print: { grid: [10, 10], ink: '#0f5c50' } },
+      );
+    for (let i = 0; i < tens; i++)
+      box(
+        0.28 + (i % 10) * (CUBE + 0.036),
+        base + ten / 2 + Math.floor(i / 10) * (ten + 0.1),
+        z,
+        CUBE,
+        ten,
+        CUBE,
+        '#f2c14e',
+        { print: { grid: [1, 10], ink: '#8a6210' } },
+      );
+    for (let i = 0; i < ones; i++)
+      box(
+        1.5 + (i % 5) * 0.12,
+        base + CUBE / 2 + Math.floor(i / 5) * 0.12,
+        z,
+        CUBE,
+        CUBE,
+        CUBE,
+        '#e2574c',
+        { glow: 0.4 },
+      );
+    if (level.mode === 'compare' || level.mode === 'order') {
+      const shown: [number, boolean][] =
+        level.mode === 'compare'
+          ? [
+              [Number(g.left), setup.bigger === 'left'],
+              [Number(g.right), setup.bigger === 'right'],
+            ]
+          : String(setup.order)
+              .split('-')
+              .map((n) => [Number(n), false]);
+      shown.forEach(([n, chosen], i) => {
+        const x = -0.1 + (i - (shown.length - 1) / 2) * 1.5;
+        ring(x, 3.32, z, 0.9, 0.05, 0.9, chosen ? '#ffcf4a' : '#5a6da8', {
+          turn: [0, 90],
+          glow: chosen ? 0.5 : 0.1,
+        });
+        sign(b, [x, 3.32, z + 0.06], [0.86, 0.36], String(n), {
+          letters: 0.27,
+          frame: chosen ? '#ffcf4a' : '#5a6da8',
+        });
+        if (level.mode === 'order' && i)
+          plate(x - 0.75, 3.32, z + 0.06, 0.2, 0.2, 0.04, '#ffcf4a', {
+            outline: [
+              [-0.5, -0.5],
+              [0.5, 0],
+              [-0.5, 0.5],
+            ],
+          });
+      });
+    } else
+      sign(b, [-0.1, 3.16, z], [1.5, 0.34], `Target ${g.target ?? g.total}`, {
+        letters: 0.22,
+      });
   }
   return {
     solids,
-    lighting: 'day' as const,
-    sky: '#a8c8ec',
-    horizon: '#f2d8a0',
-    distance: 6.2,
-    focus: [0, 0.7, 0] as const,
+    lighting: 'stage',
+    stars: true,
+    sky: '#131b3d',
+    horizon: '#3d4a86',
+    distance: 7,
+    focus: [0, 1.4, 0],
+    lamps: [
+      { at: [-1.4, 3.4, 2.4], color: '#ffe6b8', power: 9, reach: 10 },
+      { at: [2.2, 2.6, 2.2], color: '#ffe6b8', power: 6, reach: 9 },
+    ],
+    shadowSpan: 4,
   };
 }
+
+/** A five-pointed star, drawn as shares of its size. */
+const STAR = Array.from({ length: 10 }, (_, i) => {
+  const angle = (i * Math.PI) / 5;
+  const r = i % 2 ? 0.21 : 0.5;
+  return [Math.sin(angle) * r, Math.cos(angle) * r] as const;
+});

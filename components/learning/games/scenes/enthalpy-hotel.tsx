@@ -553,7 +553,7 @@ export function Scene(p: SceneProps) {
     <>
       <style>
         {stackPanels +
-          `@media(prefers-reduced-motion:no-preference){.hotel-turn,.hotel-unfold{transform-box:fill-box;transform-origin:center;animation:hotel-turn .42s ease-out}.hotel-ride{animation:hotel-ride 1.3s cubic-bezier(.22,.8,.4,1)}.hotel-unfold{animation-delay:.8s;animation-fill-mode:both}.hotel-dust{animation:hotel-dust 6s ease-in-out infinite}.hotel-sconce{animation:hotel-sconce 3.6s ease-in-out infinite}.hotel-window{animation:hotel-window 5s ease-in-out infinite}.hotel-sweep{animation:hotel-sweep 9s ease-in-out infinite}.hotel-burst{transform-box:fill-box;transform-origin:center;animation:hotel-burst 1.3s ease-out both}.hotel-halo{transform-box:fill-box;transform-origin:center;animation:hotel-halo 1.6s ease-out both}@keyframes hotel-turn{from{transform:scaleX(.05);opacity:.3}}@keyframes hotel-ride{0%{transform:translateY(var(--hotel-begin))}45%,55%{transform:translateY(var(--hotel-stop))}100%{transform:translateY(0)}}@keyframes hotel-dust{0%,100%{transform:translateY(0);opacity:.14}50%{transform:translateY(-8px);opacity:.65}}@keyframes hotel-sconce{0%,100%{opacity:.78}38%{opacity:1}56%{opacity:.86}72%{opacity:.96}}@keyframes hotel-window{0%,100%{opacity:.1}50%{opacity:.3}}@keyframes hotel-sweep{0%,60%{transform:translateX(-270px)}90%,100%{transform:translateX(270px)}}@keyframes hotel-burst{0%{transform:scale(0) rotate(-40deg);opacity:0}45%{transform:scale(1.55) rotate(12deg);opacity:1}100%{transform:scale(.75) rotate(30deg);opacity:.6}}@keyframes hotel-halo{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.35);opacity:0}}}`}
+          `@media (prefers-reduced-motion: reduce) {.hotel-halo {display: none}}@media(prefers-reduced-motion:no-preference){.hotel-turn,.hotel-unfold{transform-box:fill-box;transform-origin:center;animation:hotel-turn .42s ease-out}.hotel-ride{animation:hotel-ride 1.3s cubic-bezier(.22,.8,.4,1)}.hotel-unfold{animation-delay:.8s;animation-fill-mode:both}.hotel-dust{animation:hotel-dust 6s ease-in-out infinite}.hotel-sconce{animation:hotel-sconce 3.6s ease-in-out infinite}.hotel-window{animation:hotel-window 5s ease-in-out infinite}.hotel-sweep{animation:hotel-sweep 9s ease-in-out infinite}.hotel-burst{transform-box:fill-box;transform-origin:center;animation:hotel-burst 1.3s ease-out both}.hotel-halo{transform-box:fill-box;transform-origin:center;animation:hotel-halo 1.6s ease-out both}@keyframes hotel-turn{from{transform:scaleX(.05);opacity:.3}}@keyframes hotel-ride{0%{transform:translateY(var(--hotel-begin))}45%,55%{transform:translateY(var(--hotel-stop))}100%{transform:translateY(0)}}@keyframes hotel-dust{0%,100%{transform:translateY(0);opacity:.14}50%{transform:translateY(-8px);opacity:.65}}@keyframes hotel-sconce{0%,100%{opacity:.78}38%{opacity:1}56%{opacity:.86}72%{opacity:.96}}@keyframes hotel-window{0%,100%{opacity:.1}50%{opacity:.3}}@keyframes hotel-sweep{0%,60%{transform:translateX(-270px)}90%,100%{transform:translateX(270px)}}@keyframes hotel-burst{0%{transform:scale(0) rotate(-40deg);opacity:0}45%{transform:scale(1.55) rotate(12deg);opacity:1}100%{transform:scale(.75) rotate(30deg);opacity:.6}}@keyframes hotel-halo{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.35);opacity:0}}}`}
       </style>
       <g className="chem-upper">
         <Atrium
@@ -723,6 +723,16 @@ export function Scene(p: SceneProps) {
             )}
           </>
         )}
+        <rect
+          x="28"
+          y="234"
+          width="162"
+          height="21"
+          rx="10.5"
+          fill="#120f2b"
+          stroke={mint}
+          strokeWidth="1.2"
+        />
         <Label x={109} y={249} size={13} fill={mint}>
           {design
             ? 'Compare both journeys'
@@ -857,7 +867,7 @@ export function Scene(p: SceneProps) {
                       rx="6"
                       stroke={gold}
                       strokeWidth="2"
-                      fill="#ae5939"
+                      fill="#a04f31"
                     />
                     <path
                       d="M-25-4H25"

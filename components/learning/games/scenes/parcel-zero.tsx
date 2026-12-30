@@ -1,3 +1,4 @@
+import { deepen } from '../contrast';
 import {
   FINALE_GUESS,
   LOCKERS,
@@ -161,22 +162,15 @@ const ParcelBox = ({
       opacity="0.75"
     />
     <rect
-      x="-10"
+      x="-12"
       y="5"
-      width="20"
+      width="24"
       height="9"
       fill={paper}
       stroke={ink}
       strokeWidth="1.1"
     />
-    <text
-      y="12"
-      textAnchor="middle"
-      fontSize="7.5"
-      fontWeight="900"
-      fill={ink}
-      letterSpacing="1"
-    >
+    <text y="12" textAnchor="middle" fontSize="7.5" fontWeight="900" fill={ink}>
       {label ?? 'ZERO'}
     </text>
   </g>
@@ -286,7 +280,7 @@ function LogCard({
         y="17"
         fontSize="9"
         fontWeight="900"
-        fill={recordLine ? teal : '#6d7278'}
+        fill={recordLine ? deepen(teal, '#f2e8d5') : '#555b61'}
         letterSpacing="1.2"
       >
         {recordLine ? '■ RECORD' : '✎ GUESS'} · LINE {index + 1}
@@ -562,7 +556,7 @@ export function Scene(props: SceneProps) {
               textAnchor="middle"
               fontSize="9"
               fontWeight="900"
-              fill={red}
+              fill={deepen(red, '#fff8e6')}
               letterSpacing="1.4"
             >
               RECEIPT
@@ -661,11 +655,11 @@ export function Scene(props: SceneProps) {
           color="#cfe3ee"
         />
         <Tab
-          x={238}
-          y={116}
+          x={264}
+          y={183}
           text="QUAY"
-          size={8.5}
-          padding={4}
+          size={8}
+          padding={2.5}
           fill="#35434f"
           color="#cfe3ee"
         />
@@ -882,7 +876,7 @@ export function Scene(props: SceneProps) {
                     opacity="0.8"
                   />
                   <Tab
-                    x={7}
+                    x={14}
                     y={0}
                     text="CLOSED"
                     size={8.5}
@@ -1019,7 +1013,7 @@ export function Scene(props: SceneProps) {
       </g>
 
       {solved && (
-        <g transform="translate(342 202) scale(.86 1)" className="pz-stamp">
+        <g transform="translate(352 202) scale(.84 1)" className="pz-stamp">
           <rect
             x="-140"
             y="-12"

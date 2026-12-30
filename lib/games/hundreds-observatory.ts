@@ -37,6 +37,13 @@ const digitsOf = (n: number) => ({
   ones: n % 10,
 });
 
+/** The drawn star line: long enough for every star and every flag. */
+export function starLine(goal: Setup) {
+  const lo = Math.min(Number(goal.lo), Number(goal.flo));
+  const hi = Math.max(Number(goal.hi), Number(goal.fhi));
+  return { lo, hi, step: hi - lo > 100 ? 50 : 10 };
+}
+
 export const hundredsObservatory: GameDefinition = {
   id: 'hundreds-observatory',
   title: 'The Hundreds Observatory',
@@ -570,7 +577,7 @@ export const hundredsObservatory: GameDefinition = {
     if (level.mode === 'order')
       return `Three clusters have ${g.a}, ${g.b} and ${g.c} stars. Your order is ${String(setup.order).replaceAll('-', ', ')} and you built ${setup.hundreds} hundreds, ${setup.tens} tens and ${setup.ones} ones for the middle number.`;
     if (level.mode === 'jump')
-      return `The star line runs from ${g.lo} to ${g.hi}. Your star sits at ${setup.position} and your flag is at ${setup.flag}.`;
+      return `The star line runs from ${starLine(g).lo} to ${starLine(g).hi}. Your star sits at ${setup.position} and your flag is at ${setup.flag}.`;
     if (level.mode === 'design-split')
       return `Your own design uses ${setup.hundreds} hundred-flats, ${setup.tens} ten-rods and ${setup.ones} one-cubes, totalling ${builtTotal(setup)} stars.`;
     return `The chart needs ${g.target} stars. You have set out ${setup.hundreds} hundred-flats, ${setup.tens} ten-rods and ${setup.ones} one-cubes.`;

@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import type { Model3D, Solid } from '@/lib/three-d/model';
+import type { Model3D } from '@/lib/three-d/model';
 import {
   plankControls,
   plankIndex,
@@ -13,8 +13,11 @@ import {
   type SceneProps,
 } from '../scene-kit';
 import { Outdoor } from './backdrops';
+import { bram, place } from './cast-3d';
+import { bench } from './physics-kit';
+import { sign, tree } from './set-3d';
 
-const PLANK_COLOURS = ['#c96f2e', '#2e7d6b', '#5b7fb8', '#9b5ea7'];
+const PLANK_COLOURS = ['#ae5a1c', '#2e7d6b', '#4b6ea6', '#9b5ea7'];
 const PLANK_X = [82, 202, 322];
 
 /** Bram the beaver, with tool belt, big teeth and a flat tail. */
@@ -284,7 +287,7 @@ function BridgeDeck({
 function River() {
   const id = useId();
   return (
-    <Outdoor look="river" horizon={178} sun={[428, 30]}>
+    <Outdoor look="river" horizon={178} sun={[216, 26]}>
       <defs>
         <linearGradient id={id} x2="0" y2="1">
           <stop stopColor="#7cc6df" />
@@ -464,107 +467,70 @@ export function Opening() {
 }
 
 export function model({ level, setup }: ModelProps): Model3D {
-  const solids: Solid[] = [];
-  const box = (
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    h: number,
-    d: number,
-    color: string,
-    turn?: Solid['turn'],
-  ) =>
-    solids.push({ shape: 'box', at: [x, y, z], size: [w, h, d], color, turn });
-
-  // River and banks.
-  box(0, -0.16, 0, 6.4, 0.24, 3.8, '#2e7da8');
-  box(-2.75, 0.02, 0, 1.3, 0.42, 3.8, '#7fae5a');
-  box(2.75, 0.02, 0, 1.3, 0.42, 3.8, '#7fae5a');
-  for (let i = 0; i < 8; i++)
+  const b = bench();
+  const { solids, box, ball, disc, rod } = b;
+  // The river runs from the back to the front, between two grassy banks.
+  box(0, -0.14, 0, 6.4, 0.16, 3.8, '#3f9ac0', { rough: 0.25 });
+  for (let i = 0; i < 9; i++)
     box(
-      -1.9 + (i % 4) * 1.25,
-      -0.02,
-      -1.1 + Math.floor(i / 4) * 2.1,
-      0.7,
-      0.05,
-      0.16,
-      '#dff3fb',
+      -1.7 + (i % 3) * 1.6 + (i % 2) * 0.2,
+      -0.05,
+      -1.5 + Math.floor(i / 3) * 1.45,
+      0.5,
+      0.02,
+      0.07,
+      '#d9f1fa',
+      {
+        castShadow: false,
+      },
     );
-
-  // Bridge posts and rails.
-  for (const x of [-2.05, -0.7, 0.7, 2.05])
-    for (const z of [-0.62, 0.62])
-      solids.push({
-        shape: 'cylinder',
-        at: [x, 0.45, z],
-        size: [0.17, 1.15, 0.17],
-        color: '#7b5233',
-      });
-  for (const z of [-0.62, 0.62]) {
-    box(0, 1.32, z, 5.2, 0.11, 0.11, '#7b5233');
-    for (const x of [-2.4, -1.2, 0, 1.2, 2.4])
-      box(x, 1.14, z, 0.09, 0.42, 0.09, '#8a5a33');
+  for (const side of [-1, 1]) {
+    box(side * 2.72, 0, 0, 1, 0.36, 3.8, '#8a6a42');
+    box(side * 2.72, 0.2, 0, 1.06, 0.08, 3.86, '#86bd62');
   }
-
-  // The three story planks, coloured by the current choices.
-  const controls = plankControls(level);
-  controls.forEach((control, index) => {
-    const x = -1.55 + index * 1.55;
-    const colour =
-      PLANK_COLOURS[
-        plankIndex(level, control.key, setup[control.key]) %
-          PLANK_COLOURS.length
-      ];
-    box(x, 0.96, 0, 1.48, 0.16, 1.45, colour);
-    box(x, 1.06, 0, 1.1, 0.05, 0.5, '#fff8ec');
-    // Signpost card in front of each plank.
-    box(x, 0.38, 1.05, 1.05, 0.66, 0.07, '#fff8ec', [0, -6, 0]);
-    box(x, 0.48, 1.1, 0.8, 0.09, 0.03, colour);
-    box(x, 0.3, 1.1, 0.62, 0.07, 0.03, '#8a97a5');
-  });
-
-  // Bram on the far bank, with a log pile and trees.
-  solids.push({
-    shape: 'capsule',
-    at: [2.72, 0.72, 0.85],
-    size: [0.52, 1.05, 0.52],
-    color: '#8a5a33',
-  });
-  solids.push({
-    shape: 'sphere',
-    at: [2.72, 1.42, 0.85],
-    size: [0.55, 0.55, 0.55],
-    color: '#a06a3c',
-  });
-  box(2.72, 1.24, 0.56, 0.26, 0.22, 0.1, '#ffffff');
-  box(3.05, 0.28, 1.05, 0.62, 0.14, 0.42, '#6b4a2f', [0, 18, 0]);
-  for (let i = 0; i < 3; i++)
-    solids.push({
-      shape: 'cylinder',
-      at: [-2.72, 0.34 + i * 0.24, 1.05],
-      size: [0.24, 0.95, 0.24],
-      color: i % 2 ? '#8a5a33' : '#a06a3c',
-      turn: [0, 0, 90],
+  for (const [x, z, s] of [
+    [-2.2, 1.35, 0.4],
+    [2.15, -1.3, 0.34],
+    [-2.18, -1.5, 0.3],
+  ])
+    ball(x, 0.02, z, s, s * 0.7, s, '#9aa3a0', { rough: 0.95 });
+  tree(b, -2.75, -1.35, 0.95);
+  tree(b, 2.85, -1.45, 0.85);
+  // Three planks of the story, from the opening on the left to the ending.
+  for (const z of [-0.95, -0.15]) box(0, 0.86, z, 4.9, 0.12, 0.12, '#6b4a2e');
+  for (const x of [-2.1, -0.7, 0.7, 2.1])
+    for (const z of [-0.95, -0.15])
+      disc(x, 0.62, z, 0.15, 1.6, 0.15, '#7b5233');
+  plankControls(level).forEach((control, index) => {
+    const x = -1.4 + index * 1.4;
+    const color = PLANK_COLOURS[index % PLANK_COLOURS.length];
+    for (let i = 0; i < 4; i++)
+      box(x - 0.51 + i * 0.34, 0.97, -0.55, 0.32, 0.08, 1.02, color);
+    sign(b, [x, 1.56, -1], [1.26, 0.3], control.short, {
+      board: color,
+      ink: '#ffffff',
+      letters: 0.18,
     });
-  for (const [x, z, h] of [
-    [-2.9, -1.3, 1.6],
-    [2.95, -1.35, 1.35],
-    [-2.35, -1.45, 1.05],
-  ] as const)
-    solids.push({
-      shape: 'cone',
-      at: [x, 0.25 + h / 2, z],
-      size: [0.85, h, 0.85],
-      color: '#2e7d4f',
-    });
-
+    for (const side of [-0.52, 0.52])
+      rod(x + side, 1, x + side, 0.78, -0.02, 0.02, '#e8d6a8');
+    sign(
+      b,
+      [x, 0.36, 0.02],
+      [1.26, 0.92],
+      plankLabel(level, control.key, setup[control.key]),
+      { letters: 0.16 },
+    );
+  });
+  rod(-2.45, 1.75, 2.45, 1.75, -1, 0.05, '#d9b87a');
+  solids.push(...place(bram(), [2.6, 0.24, 0.85], 0.75, -26));
   return {
-    solids: solids.slice(0, 220),
-    focus: [0, 0.8, 0],
-    distance: 7.8,
-    sky: '#bfe3f2',
-    horizon: '#eaf6ec',
+    solids,
+    focus: [0, 0.85, 0],
+    distance: 6.5,
+    sky: '#a9dbf5',
+    horizon: '#fdf0d5',
     lighting: 'day',
+    sun: [1.4, 3.4, 4.6],
+    shadowSpan: 3.8,
   };
 }

@@ -17,7 +17,8 @@ const repair = levelsFor('recover', 'repair');
 export const signed = (n: number) =>
   n > 0 ? '+' + n : n < 0 ? '−' + Math.abs(n) : '0';
 export const landing = (n: number) =>
-  signed(n) +
+  // “Below zero” already gives the sign, so the number has none.
+  Math.abs(n) +
   ' kJ' +
   (n < 0 ? ' below zero' : n > 0 ? ' above zero' : ' at the desk');
 export const stateName = (state: string, count: number) =>

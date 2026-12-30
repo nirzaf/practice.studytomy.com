@@ -1,3 +1,4 @@
+import { agree, minus } from '@/lib/games/words';
 import {
   ELEMENT_STRIP,
   NUCLIDES,
@@ -105,7 +106,7 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
   const leftE = isDraft ? Number(setup.p) : sides.leftZ - t;
   const rightE = isDraft ? 0 : sides.rightZ + t;
   const flag = Number(setup.flag ?? 0);
-  const flagStr = flag > 0 ? `+${flag}` : String(flag);
+  const flagStr = flag > 0 ? `+${flag}` : minus(flag);
   const trueRightCharge = sides.rightZ - rightE;
 
   return (
@@ -202,7 +203,7 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
               key={`p-${i}`}
               transform={`translate(${144 + (i % 5) * 24} ${80 + Math.floor(i / 5) * 21})`}
             >
-              <circle r="9" fill="#ef4444" stroke="#fff" strokeWidth="1.3" />
+              <circle r="9" fill="#d13030" stroke="#fff" strokeWidth="1.3" />
               <text
                 y="3.5"
                 textAnchor="middle"
@@ -242,7 +243,7 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
             fontWeight="800"
             fill="#f8fafc"
           >
-            {String(setup.n)} neutrons (0)
+            {agree(`${setup.n} neutrons (0)`)}
           </text>
           {supported && (
             <Tab
@@ -346,7 +347,9 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
             fill="#dcfce7"
           >
             Goal: 10 each · Right p − e ={' '}
-            {trueRightCharge > 0 ? `+${trueRightCharge}` : trueRightCharge}
+            {trueRightCharge > 0
+              ? `+${trueRightCharge}`
+              : minus(trueRightCharge)}
           </text>
           {supported && (
             <Tab
