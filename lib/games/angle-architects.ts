@@ -422,7 +422,7 @@ export const angleArchitects: GameDefinition = {
         stage: 6,
         name: 'The slanted panel puzzle',
         story:
-          '“This panel looks balanced, but check carefully,” warns Mira. “Its opposite sides are parallel and it leans over, with no right angles.”',
+          '“This panel looks balanced, but check carefully,” warns Mira. “Its opposite sides are parallel and it leans over, with no right angles. Two sides are long and two are short.”',
         task: 'Choose the panel shape, say how many lines of symmetry it has, and choose its fold line.',
         hints: [
           'A leaning four-sided shape with opposite sides parallel is a parallelogram.',
@@ -430,7 +430,7 @@ export const angleArchitects: GameDefinition = {
           'It is a parallelogram, with 0 lines of symmetry and no fold line.',
         ],
         success:
-          '“No symmetry at all,” says Mira. “A parallelogram can look balanced and still not fold in half.”',
+          '“No symmetry at all,” says Mira. “A leaning parallelogram like this one can look balanced and still not fold in half.”',
         support:
           'A shape has a line of symmetry only if folding there makes the two halves match exactly.',
       },
@@ -578,7 +578,7 @@ export const angleArchitects: GameDefinition = {
   recap: [
     'A quarter turn is 1 right angle, a half turn is 2, and a three-quarter turn is 3. Clockwise follows clock hands.',
     'Count sides and vertices on flat shapes, and faces, vertices and edges on solids.',
-    'Parallel lines stay the same distance apart. Perpendicular lines meet at a right angle. Some shapes, like a parallelogram, have no lines of symmetry.',
+    'Parallel lines stay the same distance apart. Perpendicular lines meet at a right angle. Some shapes, like a leaning parallelogram with long and short sides, have no lines of symmetry.',
   ],
   sceneNotes:
     'The crane arm turns on a compass disc, tiles and blocks show their counted properties, ladder rails and rungs line up, and panels show their fold line.',
@@ -800,7 +800,7 @@ export const angleArchitects: GameDefinition = {
     success:
       '“A panel that folds exactly in half,” says Mira. “Your own design, built on symmetry.”',
     support:
-      'Square, rectangle, equilateral triangle and isosceles triangle panels can all fold in half. A parallelogram cannot.',
+      'Square, rectangle, equilateral triangle and isosceles triangle panels can all fold in half. This leaning parallelogram cannot.',
   },
   designMisconceptions: {
     'design-no-symmetry':

@@ -6,9 +6,7 @@
   "title": "English",
   "order": 1,
   "board": "sri-lanka-national",
-  "boards": [
-    "sri-lanka-national"
-  ],
+  "boards": ["sri-lanka-national"],
   "frameworkVersion": "Sri Lanka National Curriculum, Grade 12 (English medium)",
   "gradeLevel": 12,
   "accent": "cinnabar",
@@ -25,28 +23,26 @@
           "id": "lk12-room-in-words",
           "title": "General English · Descriptive language",
           "order": 1,
-          "contentVersion": 1,
+          "contentVersion": 2,
           "assessmentVersion": 1,
           "mapping": "needs_review",
           "board": "sri-lanka-national",
-          "boards": [
-            "sri-lanka-national"
-          ],
+          "boards": ["sri-lanka-national"],
           "frameworkVersion": "Sri Lanka National Curriculum, Grade 12 (English medium)",
           "gradeLevel": 12,
           "canonicalTopicId": "lk12-descriptive-language",
           "objectives": [
             {
               "id": "order",
-              "text": "Identify and order modifiers."
+              "text": "Put describing words in their usual order before a noun."
             },
             {
               "id": "link",
-              "text": "Choose a relationship and complement."
+              "text": "Choose a linking verb that claims only what the evidence supports."
             },
             {
               "id": "direct",
-              "text": "Join reference and predication."
+              "text": "Write a sentence that picks out one object and describes it with a complement."
             }
           ],
           "narration": {
@@ -56,14 +52,14 @@
                 "id": "sec-1",
                 "textBlockId": "read-main",
                 "startMs": 0,
-                "endMs": 17000,
-                "text": "Did we change the moon, or just the light? You have eight lines to build a show. Read what the audience sees and what the crew knows. Identify and order modifiers. Choose a relationship and complement. Join reference and predication."
+                "endMs": 52250,
+                "text": "A noun can have several describing words in front of it. English usually puts them in this order: size, age, shape, colour, origin, material. “A small old round table” sounds natural. “A round old small table” does not. A linking verb joins the subject to a word or phrase that tells us about it, called the complement. The verb decides how much you claim. “The roof is grey” states a fact. “The roof looks pink” reports how it appears. “The roof remains grey” says nothing has changed, and “The roof turns pink” says something has. A clear stage direction needs both parts: a noun phrase that picks out one object, and a verb and complement that say only what you know."
               },
               {
                 "id": "sec-2",
                 "textBlockId": "callout-key",
-                "startMs": 17000,
-                "endMs": 26350,
+                "startMs": 52250,
+                "endMs": 62225,
                 "text": "Put the describing words in a clear order. Choose the verb your evidence supports. Let the complement tell us about the subject."
               }
             ]
@@ -79,10 +75,11 @@
             {
               "id": "read-main",
               "kind": "text",
-              "title": "General English · Descriptive language",
+              "title": "How it works",
               "paragraphs": [
-                "Did we change the moon, or just the light? You have eight lines to build a show. Read what the audience sees and what the crew knows.",
-                "Identify and order modifiers. Choose a relationship and complement. Join reference and predication."
+                "A noun can have several describing words in front of it. English usually puts them in this order: size, age, shape, colour, origin, material. “A small old round table” sounds natural. “A round old small table” does not.",
+                "A linking verb joins the subject to a word or phrase that tells us about it, called the complement. The verb decides how much you claim. “The roof is grey” states a fact. “The roof looks pink” reports how it appears. “The roof remains grey” says nothing has changed, and “The roof turns pink” says something has.",
+                "A clear stage direction needs both parts: a noun phrase that picks out one object, and a verb and complement that say only what you know."
               ]
             },
             {
@@ -119,6 +116,11 @@
                   "id": "term",
                   "term": "subject complement",
                   "definition": "A subject complement identifies or describes the subject after a linking verb."
+                },
+                {
+                  "id": "linking-verb",
+                  "term": "Linking verb",
+                  "definition": "A verb such as is, looks, remains or becomes that joins the subject to its complement."
                 }
               ]
             },
@@ -155,9 +157,7 @@
               ]
             }
           ],
-          "requiredChecks": [
-            "lk12-room-in-words-check"
-          ]
+          "requiredChecks": ["lk12-room-in-words-check"]
         }
       ]
     }

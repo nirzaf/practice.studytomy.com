@@ -265,9 +265,7 @@
                   "hint": "It begins with e.",
                   "workedSolution": "Evidence is the clue that proves an idea.",
                   "correctFeedback": "Correct. Evidence proves your inference.",
-                  "acceptedAnswers": [
-                    "evidence"
-                  ],
+                  "acceptedAnswers": ["evidence"],
                   "comparison": "case_insensitive_text"
                 },
                 {
@@ -506,7 +504,7 @@
                   "id": "y4story-structure-q2",
                   "kind": "multiple_choice",
                   "prompt": "Which signpost shows two things happening at the same time?",
-                  "hint": "Think of meanwhile.",
+                  "hint": "Imagine two friends in different places, both busy at once. Which word takes you from one to the other?",
                   "workedSolution": "Meanwhile shows two events at the same time.",
                   "correctFeedback": "Correct. Meanwhile links simultaneous events.",
                   "options": [
@@ -578,9 +576,7 @@
                   "hint": "It begins with r.",
                   "workedSolution": "The resolution solves the problem.",
                   "correctFeedback": "Correct. Resolution solves the problem.",
-                  "acceptedAnswers": [
-                    "resolution"
-                  ],
+                  "acceptedAnswers": ["resolution"],
                   "comparison": "case_insensitive_text"
                 },
                 {
@@ -706,7 +702,7 @@
               "title": "Clue words tell the meaning",
               "paragraphs": [
                 "When you meet a new word, look at the words around it. In 'The fragile cup cracked when it fell', cracked tells us fragile means easily broken. These are context clues.",
-                "Synonyms mean nearly the same, like big and large. Antonyms mean the opposite, like big and small. Shades of meaning go from weak to strong: big, large, huge, enormous.",
+                "Synonyms mean nearly the same, like big and large. Antonyms mean the opposite, like big and small. Shades of meaning go from weak to strong: warm, hot, boiling.",
                 "Prefixes grow at the front of a word: un- and dis- mean not, re- means again, pre- means before. Suffixes grow at the end: -ful means full of, -less means without, -ness names a quality, -ly tells how."
               ]
             },
@@ -888,40 +884,38 @@
                   "id": "y4vocabulary-q5",
                   "kind": "fill_blank",
                   "prompt": "Add a prefix to 'happy' to mean 'not happy': ____happy. Type just the prefix.",
-                  "hint": "Un- means not.",
+                  "hint": "Try un-, dis- and re- in front of happy. Which one makes a real word?",
                   "workedSolution": "Unhappy means not happy.",
                   "correctFeedback": "Correct. Un- means not.",
-                  "acceptedAnswers": [
-                    "un"
-                  ],
+                  "acceptedAnswers": ["un"],
                   "comparison": "case_insensitive_text"
                 },
                 {
                   "id": "y4vocabulary-q6",
                   "kind": "multiple_choice",
                   "prompt": "Which list goes from weakest to strongest meaning?",
-                  "hint": "Shades grow stronger.",
-                  "workedSolution": "Big, large, huge, enormous grows from weak to strongest.",
+                  "hint": "Think of a bath. Which word is the gentlest?",
+                  "workedSolution": "Warm is weaker than hot, and boiling is the strongest of the three.",
                   "correctFeedback": "Correct. Those shades grow stronger.",
                   "options": [
                     {
                       "id": "a",
-                      "label": "Enormous, huge, large, big",
+                      "label": "Boiling, hot, warm",
                       "feedback": "That goes strongest to weakest."
                     },
                     {
                       "id": "b",
-                      "label": "Big, large, huge, enormous"
+                      "label": "Warm, hot, boiling"
                     },
                     {
                       "id": "c",
-                      "label": "Huge, big, enormous, large",
-                      "feedback": "That order jumps up and down."
+                      "label": "Hot, warm, boiling",
+                      "feedback": "Warm is weaker than hot, so it comes first."
                     },
                     {
                       "id": "d",
-                      "label": "Large, enormous, big, huge",
-                      "feedback": "That order is mixed up."
+                      "label": "Warm, boiling, hot",
+                      "feedback": "Boiling is stronger than hot, so it comes last."
                     }
                   ],
                   "answerId": "b"
@@ -1043,12 +1037,12 @@
               "id": "worked-example",
               "kind": "worked_example",
               "title": "Work it through",
-              "prompt": "Forge this sentence in the past tense: Today, Mabel digs a deep hole because she needs a home.",
+              "prompt": "Forge this sentence in the past tense, starting with Yesterday: Now, Mabel digs a deep hole because she needs a home.",
               "steps": [
                 {
                   "id": "st1",
                   "title": "Change the time word",
-                  "explanation": "Today becomes yesterday."
+                  "explanation": "Now becomes yesterday."
                 },
                 {
                   "id": "st2",
@@ -1162,7 +1156,7 @@
                   "id": "y4grammar-q3",
                   "kind": "multiple_choice",
                   "prompt": "Which conjunction shows a contrast? 'I wanted to play, ____ it was raining.'",
-                  "hint": "But contrasts two ideas.",
+                  "hint": "The rain spoils the plan. Which word shows that the second idea goes against the first?",
                   "workedSolution": "But shows contrast between wanting to play and the rain.",
                   "correctFeedback": "Correct. But shows contrast.",
                   "options": [
@@ -1204,9 +1198,7 @@
                   "hint": "Regular verbs add -ed in the past.",
                   "workedSolution": "Played is the past tense of play.",
                   "correctFeedback": "Correct. Yesterday, we played.",
-                  "acceptedAnswers": [
-                    "played"
-                  ],
+                  "acceptedAnswers": ["played"],
                   "comparison": "case_insensitive_text"
                 },
                 {
@@ -1314,7 +1306,7 @@
                 "textBlockId": "callout-key",
                 "startMs": 10000,
                 "endMs": 15000,
-                "text": "It's always means it is. If you cannot say 'it is', you need its, with no apostrophe."
+                "text": "It's is short for it is or it has. If you cannot say 'it is' or 'it has', you need its, with no apostrophe."
               }
             ]
           },
@@ -1350,7 +1342,7 @@
               "kind": "callout",
               "title": "Its or it's?",
               "tone": "watch_out",
-              "text": "It's always means it is. If you cannot say 'it is', you need its, with no apostrophe."
+              "text": "It's is short for it is or it has. If you cannot say 'it is' or 'it has', you need its, with no apostrophe."
             },
             {
               "id": "worked-example",
@@ -1476,7 +1468,7 @@
                   "kind": "multiple_choice",
                   "prompt": "Which word means 'it is'?",
                   "hint": "The apostrophe shows missing letters.",
-                  "workedSolution": "It's means it is; the apostrophe replaces the missing i.",
+                  "workedSolution": "It's is short for it is. The apostrophe stands for the missing i.",
                   "correctFeedback": "Correct. It's means it is.",
                   "options": [
                     {
@@ -1513,12 +1505,16 @@
                 {
                   "id": "y4punctuation-q5",
                   "kind": "fill_blank",
-                  "prompt": "Punctuate the speech: Sam said ____ I can swim. Type the missing opening mark's name: speech marks or comma?",
-                  "hint": "Exact words need speech marks.",
-                  "workedSolution": "Speech marks wrap Sam's exact words.",
+                  "prompt": "Which marks go around the exact words someone says, as in “I can swim,” said Sam? Type their name.",
+                  "hint": "They come in pairs: one pair opens the spoken words and one pair closes them.",
+                  "workedSolution": "Speech marks wrap Sam's exact words. They are also called quotation marks or inverted commas.",
                   "correctFeedback": "Correct. Speech marks wrap exact words.",
                   "acceptedAnswers": [
-                    "speech marks"
+                    "speech marks",
+                    "speech mark",
+                    "quotation marks",
+                    "quote marks",
+                    "inverted commas"
                   ],
                   "comparison": "case_insensitive_text"
                 },
@@ -1770,7 +1766,7 @@
                     {
                       "id": "b",
                       "label": "Everyone loves the fair.",
-                      "feedback": "Everyone is an opinion claim."
+                      "feedback": "Nobody has checked what everyone feels, so this is an opinion."
                     },
                     {
                       "id": "c",
@@ -1830,9 +1826,7 @@
                   "hint": "It begins with a.",
                   "workedSolution": "The audience is who the text is for.",
                   "correctFeedback": "Correct. Audience means the readers.",
-                  "acceptedAnswers": [
-                    "audience"
-                  ],
+                  "acceptedAnswers": ["audience"],
                   "comparison": "case_insensitive_text"
                 },
                 {
@@ -2121,7 +2115,7 @@
                     },
                     {
                       "id": "d",
-                      "label": "Tall green trees",
+                      "label": "Bright green trees",
                       "feedback": "The starting sounds differ."
                     }
                   ],
@@ -2143,9 +2137,7 @@
                   "hint": "A small animal known for quietness.",
                   "workedSolution": "As quiet as a mouse is the fitting simile.",
                   "correctFeedback": "Correct. As quiet as a mouse.",
-                  "acceptedAnswers": [
-                    "mouse"
-                  ],
+                  "acceptedAnswers": ["mouse"],
                   "comparison": "case_insensitive_text"
                 },
                 {
@@ -2456,9 +2448,7 @@
                   "hint": "Drop the final e first.",
                   "workedSolution": "Smile drops the e: smiling.",
                   "correctFeedback": "Correct. Smiling drops the e.",
-                  "acceptedAnswers": [
-                    "smiling"
-                  ],
+                  "acceptedAnswers": ["smiling"],
                   "comparison": "case_insensitive_text"
                 },
                 {

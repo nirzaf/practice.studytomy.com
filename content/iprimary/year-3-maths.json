@@ -477,8 +477,8 @@
                   "options": [
                     {
                       "feedback": "That swaps digits in the columns. Exchange instead.",
-                      "id": "q373",
-                      "label": "QAR 373"
+                      "id": "q337",
+                      "label": "QAR 337"
                     },
                     {
                       "id": "q263",
@@ -1193,7 +1193,7 @@
                     {
                       "id": "five",
                       "label": "5",
-                      "feedback": "That subtracts first: 6 − 5 = 1, then 4 + 1. Do the packs first."
+                      "feedback": "5 is the number of bars eaten, not the number left."
                     },
                     {
                       "id": "twenty-nine",
@@ -1552,14 +1552,14 @@
                 {
                   "id": "y3fr-q6",
                   "kind": "matching",
-                  "prompt": "Match each fraction to the fraction that is the same amount.",
-                  "hint": "Two quarters make a half, and five tenths make a half too.",
-                  "workedSolution": "1/2 is the same as 5/10, 2/4 is the same as 1/2, and 10/10 is one whole.",
+                  "prompt": "Match each fraction to the words or fraction that show the same amount.",
+                  "hint": "Picture a bottle split into ten equal parts. How many tenths fill half of it?",
+                  "workedSolution": "2/4 is one half, and so is 5/10. 3/10 is three of ten equal parts, and 10/10 is one whole.",
                   "correctFeedback": "Well done. Each pair names the same amount.",
                   "left": [
                     {
-                      "id": "half",
-                      "label": "1/2"
+                      "id": "three-tenths",
+                      "label": "3/10"
                     },
                     {
                       "id": "two-quarters",
@@ -1580,18 +1580,18 @@
                       "label": "5/10"
                     },
                     {
-                      "id": "half-again",
-                      "label": "The same as 1/2"
+                      "id": "three-parts",
+                      "label": "Three of ten equal parts"
                     }
                   ],
                   "answer": [
                     {
-                      "leftId": "half",
-                      "rightId": "five-tenths"
+                      "leftId": "three-tenths",
+                      "rightId": "three-parts"
                     },
                     {
                       "leftId": "two-quarters",
-                      "rightId": "half-again"
+                      "rightId": "five-tenths"
                     },
                     {
                       "leftId": "ten-tenths",
@@ -1873,7 +1873,7 @@
                   "hint": "Twenty minutes takes the parade to midday. What happens after midday?",
                   "workedSolution": "The parade crosses midday, so it arrives at 12:15 pm.",
                   "correctFeedback": "Yes. After midday is pm.",
-                  "acceptedAnswers": ["pm"],
+                  "acceptedAnswers": ["pm", "p.m.", "p.m"],
                   "comparison": "case_insensitive_text"
                 },
                 {
@@ -2001,7 +2001,7 @@
                 "textBlockId": "callout-key",
                 "startMs": 10000,
                 "endMs": 15000,
-                "text": "Watch out: a parallelogram looks balanced, but it has no lines of symmetry at all."
+                "text": "Watch out: a slanted parallelogram with two long and two short sides looks balanced, but it has no lines of symmetry at all."
               }
             ]
           },
@@ -2029,7 +2029,7 @@
               "title": "Parallel, perpendicular and symmetry",
               "paragraphs": [
                 "Parallel lines never meet, however far they go, and the gap between them stays the same all along, like train tracks. Perpendicular lines meet at a right angle, like the corner of a book. The two words are easy to swap, so check whether the lines meet.",
-                "A line of symmetry is a fold line where the two halves match exactly. A square has 4, a rectangle has 2, and an isosceles triangle has 1. A parallelogram has none, even though it looks balanced: folding it never makes the slanted corners land on each other."
+                "A line of symmetry is a fold line where the two halves match exactly. A square has 4, a rectangle has 2, and an isosceles triangle has 1. A slanted parallelogram with two long sides and two short sides has none, even though it looks balanced: folding it never makes the slanted corners land on each other. A rhombus, with four equal sides, has 2."
               ]
             },
             {
@@ -2037,7 +2037,7 @@
               "kind": "callout",
               "title": "The parallelogram trick",
               "tone": "watch_out",
-              "text": "A parallelogram can look as if it folds in half, but it has 0 lines of symmetry. Always picture the fold and check where every corner lands."
+              "text": "A slanted parallelogram with two long and two short sides can look as if it folds in half, but it has 0 lines of symmetry. Always picture the fold and check where every corner lands."
             },
             {
               "id": "worked-example",
@@ -2187,10 +2187,10 @@
                 {
                   "id": "y3sh-q4",
                   "kind": "true_false",
-                  "prompt": "True or false: a parallelogram has 2 lines of symmetry because it looks balanced.",
+                  "prompt": "True or false: a slanted parallelogram with two long sides and two short sides has 2 lines of symmetry because it looks balanced.",
                   "hint": "Picture folding a slanted parallelogram. Where do the corners land?",
-                  "workedSolution": "False. A parallelogram has 0 lines of symmetry. Folding it never makes the halves match exactly.",
-                  "correctFeedback": "Correct. A parallelogram has no lines of symmetry.",
+                  "workedSolution": "False. This parallelogram has 0 lines of symmetry. Folding it never makes the halves match exactly.",
+                  "correctFeedback": "Correct. This parallelogram has no lines of symmetry.",
                   "answer": false
                 },
                 {
@@ -2208,7 +2208,7 @@
                   "kind": "matching",
                   "prompt": "Match each shape to its number of lines of symmetry.",
                   "hint": "Picture folding each shape so the halves match exactly.",
-                  "workedSolution": "A square has 4 lines of symmetry, an isosceles triangle has 1, and a parallelogram has 0.",
+                  "workedSolution": "A square has 4 lines of symmetry, an isosceles triangle has 1, and the slanted parallelogram has 0.",
                   "correctFeedback": "Well done. Each shape matches its symmetry count.",
                   "left": [
                     {
@@ -2221,7 +2221,7 @@
                     },
                     {
                       "id": "parallelogram",
-                      "label": "Parallelogram"
+                      "label": "Slanted parallelogram with two long and two short sides"
                     }
                   ],
                   "right": [

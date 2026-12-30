@@ -199,7 +199,7 @@ Problem-solving mission (stage 5). Skill: Use right angles and turns. ID: `angle
 
 Advanced mission (stage 6). Skill: Spot parallel, perpendicular and symmetry. ID: `angle-architects-l7`.
 
-**Mira says:** “This panel looks balanced, but check carefully,” warns Mira. “Its opposite sides are parallel and it leans over, with no right angles.”
+**Mira says:** “This panel looks balanced, but check carefully,” warns Mira. “Its opposite sides are parallel and it leans over, with no right angles. Two sides are long and two are short.”
 
 **Player instruction:** Choose the panel shape, say how many lines of symmetry it has, and choose its fold line.
 
@@ -211,7 +211,7 @@ Advanced mission (stage 6). Skill: Spot parallel, perpendicular and symmetry. ID
 
 **A correct setup:** Panel shape: Parallelogram; Lines of symmetry: 0; Fold line: It has no fold line
 
-**When it works:** “No symmetry at all,” says Mira. “A parallelogram can look balanced and still not fold in half.”
+**When it works:** “No symmetry at all,” says Mira. “A leaning parallelogram like this one can look balanced and still not fold in half.”
 
 **Hints, one at a time:**
 
@@ -398,7 +398,7 @@ Unscored design challenge. Skill: Spot parallel, perpendicular and symmetry. ID:
 2. A rectangle has 2 lines of symmetry and 4 right angles.
 3. Try a rectangle folded down the middle — or invent a different panel.
 
-**Another way to picture it:** Square, rectangle, equilateral triangle and isosceles triangle panels can all fold in half. A parallelogram cannot.
+**Another way to picture it:** Square, rectangle, equilateral triangle and isosceles triangle panels can all fold in half. This leaning parallelogram cannot.
 
 ## Feedback for each misconception
 
@@ -433,4 +433,4 @@ Unscored design challenge. Skill: Spot parallel, perpendicular and symmetry. ID:
 
 - A quarter turn is 1 right angle, a half turn is 2, and a three-quarter turn is 3. Clockwise follows clock hands.
 - Count sides and vertices on flat shapes, and faces, vertices and edges on solids.
-- Parallel lines stay the same distance apart. Perpendicular lines meet at a right angle. Some shapes, like a parallelogram, have no lines of symmetry.
+- Parallel lines stay the same distance apart. Perpendicular lines meet at a right angle. Some shapes, like a leaning parallelogram with long and short sides, have no lines of symmetry.

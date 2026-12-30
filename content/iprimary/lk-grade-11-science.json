@@ -157,7 +157,7 @@
                   "prompt": "A wave travels at 12 m/s with wavelength 4 m. What is its frequency?",
                   "hint": "Ask how many four-metre spacings pass in one second.",
                   "workedSolution": "Divide speed by wavelength: 12 ÷ 4 = 3 Hz.",
-                  "correctFeedback": "Yes, that is correct.",
+                  "correctFeedback": "Yes. Three 4 m waves pass in each second: 3 × 4 = 12 m/s.",
                   "options": [
                     {
                       "id": "3hz",
@@ -180,9 +180,7 @@
               ]
             }
           ],
-          "requiredChecks": [
-            "lk11-neon-ravine-check"
-          ]
+          "requiredChecks": ["lk11-neon-ravine-check"]
         }
       ]
     },
@@ -331,7 +329,7 @@
                   "prompt": "Both carriages travel together at equal speed and unchanged separation along this track. Choose the mark.",
                   "hint": "Compare the gap before and after the movement.",
                   "workedSolution": "With the alignment unchanged, the linked field has not changed, so the mark is flat.",
-                  "correctFeedback": "Yes, that is correct.",
+                  "correctFeedback": "Yes. The gap never changes, so no signal is induced.",
                   "options": [
                     {
                       "id": "up",
@@ -354,9 +352,7 @@
               ]
             }
           ],
-          "requiredChecks": [
-            "lk11-hush-line-check"
-          ]
+          "requiredChecks": ["lk11-hush-line-check"]
         }
       ]
     },
@@ -505,7 +501,7 @@
                   "prompt": "With 15,000 kJ per year at producer level, what reaches the secondary consumer in this model?",
                   "hint": "Count two transfers.",
                   "workedSolution": "One transfer gives 1,500 and the second gives 150 kJ per year.",
-                  "correctFeedback": "Yes, that is correct.",
+                  "correctFeedback": "Yes. Two transfers of one tenth turn 15,000 into 150.",
                   "options": [
                     {
                       "id": "15",
@@ -528,9 +524,7 @@
               ]
             }
           ],
-          "requiredChecks": [
-            "lk11-last-green-roof-check"
-          ]
+          "requiredChecks": ["lk11-last-green-roof-check"]
         }
       ]
     }

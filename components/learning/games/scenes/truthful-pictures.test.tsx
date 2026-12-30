@@ -142,4 +142,18 @@ describe('pictures agree with the model they stand for', () => {
       'Forged!',
     );
   });
+
+  test('the harbour lighthouse stands upright on a level base', async () => {
+    const svg = await draw('spelling-harbour', 'spelling-harbour-l1');
+    const tower =
+      /d="M(-?[\d.]+) (-?[\d.]+)L(-?[\d.]+) (-?[\d.]+)h([\d.]+)l(-?[\d.]+) (-?[\d.]+)z" fill="#ffffff"/.exec(
+        svg,
+      );
+    expect(tower).not.toBeNull();
+    const [left, base, topLeft, top, width, out, down] = tower!
+      .slice(1)
+      .map(Number);
+    expect(top + down).toBe(base);
+    expect(topLeft + width + out).toBe(-left);
+  });
 });

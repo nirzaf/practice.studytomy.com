@@ -6,9 +6,7 @@
   "title": "Science",
   "order": 2,
   "board": "sri-lanka-national",
-  "boards": [
-    "sri-lanka-national"
-  ],
+  "boards": ["sri-lanka-national"],
   "frameworkVersion": "Sri Lanka National Curriculum, Grade 8 (English medium)",
   "gradeLevel": 8,
   "accent": "orange",
@@ -29,9 +27,7 @@
           "assessmentVersion": 1,
           "mapping": "needs_review",
           "board": "sri-lanka-national",
-          "boards": [
-            "sri-lanka-national"
-          ],
+          "boards": ["sri-lanka-national"],
           "frameworkVersion": "Sri Lanka National Curriculum, Grade 8 (English medium)",
           "gradeLevel": 8,
           "canonicalTopicId": "lk8-density",
@@ -186,9 +182,7 @@
               ]
             }
           ],
-          "requiredChecks": [
-            "lk8-floating-gallery-check"
-          ]
+          "requiredChecks": ["lk8-floating-gallery-check"]
         }
       ]
     },
@@ -206,9 +200,7 @@
           "assessmentVersion": 1,
           "mapping": "needs_review",
           "board": "sri-lanka-national",
-          "boards": [
-            "sri-lanka-national"
-          ],
+          "boards": ["sri-lanka-national"],
           "frameworkVersion": "Sri Lanka National Curriculum, Grade 8 (English medium)",
           "gradeLevel": 8,
           "canonicalTopicId": "lk8-moon-phases-eclipses",
@@ -363,9 +355,7 @@
               ]
             }
           ],
-          "requiredChecks": [
-            "lk8-moon-dial-check"
-          ]
+          "requiredChecks": ["lk8-moon-dial-check"]
         }
       ]
     }

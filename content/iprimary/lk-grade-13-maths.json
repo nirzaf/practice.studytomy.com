@@ -6,9 +6,7 @@
   "title": "Maths",
   "order": 0,
   "board": "sri-lanka-national",
-  "boards": [
-    "sri-lanka-national"
-  ],
+  "boards": ["sri-lanka-national"],
   "frameworkVersion": "Sri Lanka National Curriculum, Grade 13 (English medium)",
   "gradeLevel": 13,
   "accent": "prussian",
@@ -34,17 +32,11 @@
             "sourceLocator": "Grade 13 Term I, printed pp. 5 and 26; https://nie.lk/pdffiles/tg/eALSyl%20ComMaths.pdf"
           },
           "board": "sri-lanka-national",
-          "boards": [
-            "sri-lanka-national"
-          ],
+          "boards": ["sri-lanka-national"],
           "frameworkVersion": "Sri Lanka National Curriculum, Grade 13 (English medium)",
           "gradeLevel": 13,
           "canonicalTopicId": "lk13-straight-lines",
-          "objectiveCodes": [
-            "18.1",
-            "18.2",
-            "18.4"
-          ],
+          "objectiveCodes": ["18.1", "18.2", "18.4"],
           "objectives": [
             {
               "id": "equation",
@@ -177,7 +169,7 @@
                     {
                       "id": "a",
                       "label": "y = 2x + 1",
-                      "feedback": "Recheck the change in coordinates and the stated constraint."
+                      "feedback": "This line rises, but y falls from 5 to −3. The gradient should be negative."
                     },
                     {
                       "id": "b",
@@ -186,12 +178,12 @@
                     {
                       "id": "c",
                       "label": "y = −2x − 1",
-                      "feedback": "Recheck the change in coordinates and the stated constraint."
+                      "feedback": "The gradient is right. At x = 2 this gives y = −5, not −3, so check the intercept."
                     },
                     {
                       "id": "d",
                       "label": "y = x + 3",
-                      "feedback": "Recheck the change in coordinates and the stated constraint."
+                      "feedback": "At x = −2 this gives y = 1, not 5. Divide the change in y by the change in x first."
                     }
                   ]
                 },
@@ -208,7 +200,7 @@
                     {
                       "id": "a",
                       "label": "(3, 4)",
-                      "feedback": "Recheck the change in coordinates and the stated constraint."
+                      "feedback": "This point is on y = −x + 7, but at x = 3 the first line gives y = 7."
                     },
                     {
                       "id": "b",
@@ -217,12 +209,12 @@
                     {
                       "id": "c",
                       "label": "(5, 2)",
-                      "feedback": "Recheck the change in coordinates and the stated constraint."
+                      "feedback": "The coordinates are the wrong way round. x = 2 comes first."
                     },
                     {
                       "id": "d",
                       "label": "(1, 3)",
-                      "feedback": "Recheck the change in coordinates and the stated constraint."
+                      "feedback": "This point is on y = 2x + 1, but at x = 1 the second line gives y = 6."
                     }
                   ]
                 },
@@ -239,12 +231,12 @@
                     {
                       "id": "a",
                       "label": "y = 2x + 4",
-                      "feedback": "Recheck the change in coordinates and the stated constraint."
+                      "feedback": "This line passes through (−1, 2), but 2 × ½ = 1. The product of the gradients must be −1."
                     },
                     {
                       "id": "b",
                       "label": "y = −2x + 4",
-                      "feedback": "Recheck the change in coordinates and the stated constraint."
+                      "feedback": "The gradient is right. At x = −1 this gives y = 6, not 2, so check the intercept."
                     },
                     {
                       "id": "c",
@@ -253,7 +245,7 @@
                     {
                       "id": "d",
                       "label": "y = x/2 + 5/2",
-                      "feedback": "Recheck the change in coordinates and the stated constraint."
+                      "feedback": "This line has the same gradient as the first, so it is parallel, not perpendicular."
                     }
                   ]
                 },
@@ -274,17 +266,17 @@
                     {
                       "id": "b",
                       "label": "y = 3x + 5",
-                      "feedback": "Recheck the change in coordinates and the stated constraint."
+                      "feedback": "The gradient is right. At x = 2 this gives y = 11, not 1, so check the sign of the intercept."
                     },
                     {
                       "id": "c",
                       "label": "y = −3x + 7",
-                      "feedback": "Recheck the change in coordinates and the stated constraint."
+                      "feedback": "This line passes through (2, 1), but its gradient is −3. Parallel lines have equal gradients."
                     },
                     {
                       "id": "d",
                       "label": "y = 3x + 4",
-                      "feedback": "Recheck the change in coordinates and the stated constraint."
+                      "feedback": "This is the original line. At x = 2 it gives y = 10, so it misses (2, 1)."
                     }
                   ]
                 }

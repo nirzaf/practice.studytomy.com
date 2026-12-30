@@ -468,7 +468,7 @@ export function Playground({
               ))}
             </section>
           )}
-          <NewGames games={games} />
+          <NewGames games={games} year={activeYear} />
           <Challenges sets={all.filter((a) => a.type === 'Practice')} />
           <Subjects all={scopedAll} />
           <Practice items={scopedAll} year={activeYear} />

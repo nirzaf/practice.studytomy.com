@@ -309,10 +309,10 @@
                 {
                   "id": "y2bd-q6",
                   "kind": "multiple_choice",
-                  "prompt": "A vegetarian lunch has lentil soup, yoghurt and a banana. Where is the protein?",
+                  "prompt": "A vegetarian lunch has lentil soup, yoghurt and a banana. Which food belongs in the protein foods group?",
                   "hint": "Plants can give protein too.",
-                  "workedSolution": "The lentils give protein. Yoghurt is a dairy food and a banana is a fruit.",
-                  "correctFeedback": "Well done! Lentils give protein.",
+                  "workedSolution": "Lentils are in the protein foods group. Yoghurt has some protein too, but it goes in the dairy group. A banana is a fruit.",
+                  "correctFeedback": "Well done! Lentils are a protein food.",
                   "options": [
                     {
                       "id": "banana",
@@ -322,7 +322,7 @@
                     {
                       "id": "yoghurt",
                       "label": "The yoghurt",
-                      "feedback": "Yoghurt is a dairy food."
+                      "feedback": "Yoghurt has some protein, but its group is dairy."
                     },
                     {
                       "id": "lentils",
@@ -330,7 +330,7 @@
                     },
                     {
                       "id": "none",
-                      "label": "There is no protein",
+                      "label": "None of them",
                       "feedback": "Beans and lentils are protein foods."
                     }
                   ],
@@ -578,7 +578,13 @@
                   "hint": "It is the opposite of morning.",
                   "workedSolution": "Brush teeth in the morning and at night.",
                   "correctFeedback": "Yes, morning and night.",
-                  "acceptedAnswers": ["night"],
+                  "acceptedAnswers": [
+                    "night",
+                    "bedtime",
+                    "night time",
+                    "night-time",
+                    "nighttime"
+                  ],
                   "comparison": "case_insensitive_text"
                 },
                 {
@@ -2248,7 +2254,7 @@
                   "hint": "It anchors the seedling and takes in water.",
                   "workedSolution": "The root grows down first, before the shoot grows up.",
                   "correctFeedback": "Yes — the root.",
-                  "acceptedAnswers": ["root"],
+                  "acceptedAnswers": ["root", "roots", "the root"],
                   "comparison": "case_insensitive_text"
                 },
                 {

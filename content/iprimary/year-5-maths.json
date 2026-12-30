@@ -269,7 +269,8 @@
                   "options": [
                     {
                       "id": "obtuse",
-                      "label": "145°"
+                      "label": "145°",
+                      "feedback": "145° is on the left-zero scale. Your starting ray lines up with the zero on the right."
                     },
                     {
                       "id": "acute",
@@ -277,7 +278,8 @@
                     },
                     {
                       "id": "right",
-                      "label": "90°"
+                      "label": "90°",
+                      "feedback": "90° is a right angle. Read the number where the other ray crosses the right-zero scale."
                     }
                   ],
                   "answerId": "acute",

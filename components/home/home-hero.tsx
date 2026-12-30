@@ -164,6 +164,8 @@ export function HomeHero({
                       onClick={() => pick(game.id)}
                     >
                       <GameCover game={game.game} sizes="130px" featured />
+                      {/* The short name; the label above has all of it. */}
+                      <span>{game.title.split(':')[0]}</span>
                     </button>
                   ),
               )}

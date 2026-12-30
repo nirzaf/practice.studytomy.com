@@ -10,16 +10,33 @@ import {
 } from '@/lib/discover';
 import { isGameId, type GameId } from '@/lib/games/ids';
 
-/** The newest game first, then the newest from other years and subjects. */
-export function NewGames({ games }: { games: readonly Activity[] }) {
+/**
+ * The newest game first, then the newest from other years and subjects. With
+ * a year picked, only games for that year, mixed by subject.
+ */
+export function NewGames({
+  games,
+  year,
+}: {
+  games: readonly Activity[];
+  year: string;
+}) {
+  const own = year ? games.filter((a) => a.year === year) : games;
+  const tiles = year
+    ? // The first five are already on the stage above.
+      variety(newestGames(own), (a) => a.subject, 9).slice(-4)
+    : variety(newestGames(own), (a) => a.subject + a.year, 4);
   return (
     <section id="games" className="home-wrap">
       <div className="home-title">
-        <h2>New games</h2>
-        <a href="/games">All {games.length} games</a>
+        <h2>{year ? `Games for ${year}` : 'New games'}</h2>
+        <a href={year ? `/games?year=${year.replace('Year ', '')}` : '/games'}>
+          {own.length === 1 ? '1 game' : `All ${own.length} games`}
+          {year && ` for ${year}`}
+        </a>
       </div>
       <ul className="home-tiles">
-        {variety(newestGames(games), (a) => a.subject + a.year, 4).map((a) => (
+        {tiles.map((a) => (
           <li key={a.id}>
             <a className="home-tile" href={a.url}>
               {isGameId(a.game) && (

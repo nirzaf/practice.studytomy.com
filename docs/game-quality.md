@@ -15,9 +15,11 @@ The initial audit found defects. Two consecutive full game reviews of the correc
 
 ## Register
 
-The first inventory enumerated 558,914 control combinations. Linked controls reduce these to 558,584 distinct scored setups, of which the baseline evaluators accepted 1,071. These counts detect changes in the rules. They cannot establish correctness by themselves. Unscored designs are counted separately. After the corrections the same domains produced 1,064 accepted scored setups. The revised rules reject six incorrect lunar phase settings in Orbit Station and one invalid separation in Marlow’s Salvage Lab.
+The inventory of 30 December 2026 covers 107 games, 856 core levels, 318 adaptive reviews, 107 bonuses and 414 linked practice questions. Their controls reach 926,646 distinct scored settings, of which 1,573 are accepted. These counts detect changes in the rules. They cannot establish correctness by themselves. Unscored design challenges are not counted.
 
-Each row links to the levels, controls, hints and scoring. The counts show core / review / bonus levels, distinct accepted / total scored setups, then linked questions. **Rules tested** means that a second answer key, calculation or interpretation of the task was used to check scoring. There are 592 core levels, 219 adaptive reviews, 74 bonuses and 10 unscored design challenges. The 218 practice questions use a separate assessment path.
+Each row links to the levels, controls, hints and scoring. The counts show core / review / bonus levels, distinct accepted / total scored settings, then linked questions. **Rules tested** means that a second answer key, calculation or interpretation of the task was used to check scoring. **Content read** means that every level, hint and message was read against its passage. Those answers depend on interpretation, so a teacher should confirm them.
+
+The first inventory of 74 games had 558,584 distinct scored settings and accepted 1,071. Early corrections rejected six wrong lunar phases in Orbit Station and one invalid separation in Marlow’s Salvage Lab. The later review below widened the two separating games, which had turned away orders that work.
 
 | Year | Subject | Game                                                                 |    Levels | Accepted / total | Questions | Routes                                 | Audit        |
 | ---: | ------- | -------------------------------------------------------------------- | --------: | ---------------: | --------: | -------------------------------------- | ------------ |
@@ -25,6 +27,38 @@ Each row links to the levels, controls, hints and scoring. The counts show core 
 |    1 | Science | [The Travelling Workshop](games/travelling-workshop.md)              | 8 / 3 / 1 |         12 / 910 |         6 | Core, review, bonus                    | Rules tested |
 |    1 | Science | [The Lighthouse Letter](games/lighthouse-letter.md)                  | 8 / 3 / 1 |         14 / 279 |         6 | Core, review, bonus                    | Rules tested |
 |    1 | Science | [Pip’s Moving Toy Parade](games/toy-parade.md)                       | 8 / 3 / 1 |      12 / 139476 |         6 | Core, review, bonus                    | Rules tested |
+|    2 | Maths   | [The Tens Harbour](games/tens-harbour.md)                            | 8 / 3 / 1 |        14 / 5633 |         6 | Core, review, bonus                    | Rules tested |
+|    2 | Maths   | [Sami’s Market Stall](games/market-change.md)                        | 8 / 3 / 1 |       23 / 52400 |         6 | Core, review, bonus                    | Rules tested |
+|    2 | Maths   | [The Array Orchard](games/array-orchard.md)                          | 8 / 3 / 1 |       12 / 39032 |         6 | Core, review, bonus                    | Rules tested |
+|    2 | Maths   | [The Picnic Sharing Blanket](games/picnic-sharing.md)                | 8 / 3 / 1 |       12 / 82896 |         6 | Core, review, bonus                    | Rules tested |
+|    2 | Maths   | [The Quilt Quarters](games/quilt-quarters.md)                        | 8 / 3 / 1 |        12 / 1660 |         6 | Core, review, bonus                    | Rules tested |
+|    2 | Maths   | [The Measure Workshop](games/workshop-measures.md)                   | 8 / 3 / 1 |         12 / 438 |         6 | Core, review, bonus                    | Rules tested |
+|    2 | Maths   | [The Turning Tile Yard](games/turning-tile-yard.md)                  | 8 / 3 / 1 |        12 / 2668 |         6 | Core, review, bonus                    | Rules tested |
+|    2 | Maths   | [The Birdwatch Chart](games/birdwatch-chart.md)                      | 8 / 3 / 1 |        12 / 8197 |         6 | Core, review, bonus                    | Rules tested |
+|    2 | Science | [The Rainbow Lunchbox](games/rainbow-lunchbox.md)                    | 8 / 3 / 1 |        22 / 1896 |         6 | Core, review, bonus                    | Rules tested |
+|    2 | Science | [Hana’s Healthy Habits](games/healthy-habits.md)                     | 8 / 3 / 1 |         41 / 980 |         6 | Core, review, bonus                    | Rules tested |
+|    2 | Science | [The Growing-Up Hollow](games/growing-up-hollow.md)                  | 8 / 3 / 1 |        12 / 3059 |         6 | Core, review, bonus                    | Rules tested |
+|    2 | Science | [The Texture Trail](games/texture-trail.md)                          | 8 / 3 / 1 |        14 / 4413 |         6 | Core, review, bonus                    | Rules tested |
+|    2 | Science | [The Raincoat Workshop](games/raincoat-workshop.md)                  | 8 / 3 / 1 |        12 / 1096 |         6 | Core, review, bonus                    | Rules tested |
+|    2 | Science | [Hedgerow Homes](games/hedgerow-homes.md)                            | 8 / 3 / 1 |        12 / 1044 |         6 | Core, review, bonus                    | Rules tested |
+|    2 | Science | [The Sprout Station](games/sprout-station.md)                        | 8 / 3 / 1 |         16 / 914 |         6 | Core, review, bonus                    | Rules tested |
+|    2 | Science | [The Season Wheel](games/season-wheel.md)                            | 8 / 3 / 1 |        12 / 1076 |         6 | Core, review, bonus                    | Rules tested |
+|    3 | Maths   | [The Hundreds Observatory](games/hundreds-observatory.md)            | 8 / 3 / 1 |       18 / 34366 |         6 | Core, review, bonus, design            | Rules tested |
+|    3 | Maths   | [The Parcel Post Office](games/parcel-post-office.md)                | 8 / 3 / 1 |       14 / 41125 |         6 | Core, review, bonus, design            | Rules tested |
+|    3 | Maths   | [The Honeycomb Works](games/honeycomb-works.md)                      | 8 / 3 / 1 |        13 / 8784 |         6 | Core, review, bonus, design            | Rules tested |
+|    3 | Maths   | [Expedition Supplies](games/expedition-supplies.md)                  | 8 / 3 / 1 |       13 / 15310 |         6 | Core, review, bonus, design            | Rules tested |
+|    3 | Maths   | [Potion Measures](games/potion-measures.md)                          | 8 / 3 / 1 |       26 / 16558 |         6 | Core, review, bonus, design            | Rules tested |
+|    3 | Maths   | [Festival Grounds](games/festival-grounds.md)                        | 8 / 3 / 1 |       18 / 17293 |         6 | Core, review, bonus, design            | Rules tested |
+|    3 | Maths   | [Angle Architects](games/angle-architects.md)                        | 8 / 3 / 1 |        13 / 6311 |         6 | Core, review, bonus, design            | Rules tested |
+|    3 | Maths   | [The Library Data Desk](games/library-data-desk.md)                  | 8 / 3 / 1 |       13 / 11709 |         6 | Core, review, bonus, design            | Rules tested |
+|    4 | English | [The Clue Lanterns](games/clue-lanterns.md)                          | 8 / 3 / 1 |         13 / 768 |         6 | Core, review, bonus, design            | Content read |
+|    4 | English | [The Story Bridge](games/story-bridge.md)                            | 8 / 3 / 1 |         13 / 768 |         6 | Core, review, bonus, design            | Content read |
+|    4 | English | [The Word Garden](games/word-garden.md)                              | 8 / 3 / 1 |         13 / 960 |         6 | Core, review, bonus, design            | Content read |
+|    4 | English | [The Sentence Forge](games/sentence-forge.md)                        | 8 / 3 / 1 |         13 / 768 |         6 | Core, review, bonus, design            | Content read |
+|    4 | English | [The Punctuation Post](games/punctuation-post.md)                    | 8 / 3 / 1 |         13 / 486 |         6 | Core, review, bonus, design            | Content read |
+|    4 | English | [The Noticeboard Studio](games/noticeboard-studio.md)                | 8 / 3 / 1 |         13 / 594 |         6 | Core, review, bonus, design            | Content read |
+|    4 | English | [The Simile Studio](games/simile-studio.md)                          | 8 / 3 / 1 |        13 / 2112 |         6 | Core, review, bonus, design            | Content read |
+|    4 | English | [The Spelling Harbour](games/spelling-harbour.md)                    | 8 / 3 / 1 |        13 / 1344 |         6 | Core, review, bonus, design            | Content read |
 |    4 | Maths   | [Plank Bridge Builders](games/plank-bridge.md)                       | 8 / 3 / 1 |         12 / 866 |         5 | Core, review, bonus                    | Rules tested |
 |    4 | Science | [The Key Keepers](games/key-keepers.md)                              | 8 / 3 / 1 |         18 / 812 |         6 | Core, review, bonus                    | Rules tested |
 |    4 | Science | [Clank’s Bone Workshop](games/bone-workshop.md)                      | 8 / 3 / 1 |        12 / 3628 |         6 | Core, review, bonus                    | Rules tested |
@@ -38,8 +72,8 @@ Each row links to the levels, controls, hints and scoring. The counts show core 
 |    5 | Science | [Greenhouse Rescue](games/greenhouse-rescue.md)                      | 8 / 3 / 1 |         12 / 225 |         5 | Core, review, bonus                    | Rules tested |
 |    5 | Science | [Bloom Valley](games/bloom-valley.md)                                | 8 / 3 / 1 |         13 / 369 |         6 | Core, review, bonus                    | Rules tested |
 |    5 | Science | [The Life Cycle Nursery](games/life-nursery.md)                      | 8 / 3 / 1 |        12 / 1226 |         6 | Core, review, bonus                    | Rules tested |
-|    5 | Science | [Marlow’s Salvage Lab](games/salvage-lab.md)                         | 8 / 3 / 1 |        16 / 1439 |         6 | Core, review, bonus                    | Rules tested |
-|    5 | Science | [Mixture Mission: The Coastal Science Lab](games/mixture-mission.md) | 8 / 3 / 1 |        15 / 1641 |         6 | Core, review, bonus                    | Rules tested |
+|    5 | Science | [Marlow’s Salvage Lab](games/salvage-lab.md)                         | 8 / 3 / 1 |        28 / 1439 |         6 | Core, review, bonus                    | Rules tested |
+|    5 | Science | [Mixture Mission: The Coastal Science Lab](games/mixture-mission.md) | 8 / 3 / 1 |        17 / 1641 |         6 | Core, review, bonus                    | Rules tested |
 |    5 | Science | [The Undo Machine](games/undo-machine.md)                            | 8 / 2 / 1 |         11 / 116 |         6 | Core, review, bonus                    | Rules tested |
 |    5 | Science | [The Sliding Lab](games/sliding-lab.md)                              | 8 / 3 / 1 |        17 / 1003 |         5 | Core, review, bonus                    | Rules tested |
 |    5 | Science | [Sky and Sea Rescue](games/sky-sea-rescue.md)                        | 8 / 3 / 1 |         12 / 489 |         6 | Core, review, bonus                    | Rules tested |
@@ -95,6 +129,49 @@ Each row links to the levels, controls, hints and scoring. The counts show core 
 |   12 | Science | [Carbon Tailor](games/carbon-tailor.md)                              | 8 / 3 / 1 |         22 / 716 |         1 | Core, review, bonus, alternate, design | Rules tested |
 |   12 | Science | [The Colour of Ash](games/colour-of-ash.md)                          | 8 / 3 / 1 |       14 / 15792 |         1 | Core, review, bonus, alternate, design | Rules tested |
 |   12 | Science | [The Midnight Leaf](games/midnight-leaf.md)                          | 8 / 3 / 1 |        14 / 1684 |         1 | Core, review, bonus, alternate, design | Rules tested |
+|   13 | Maths   | [Meridian Relay](games/meridian-relay.md)                            | 8 / 3 / 1 |        13 / 1404 |         4 | Core, review, bonus, design            | Rules tested |
+
+## Review of all 107 games, December 2026
+
+This review covers the 33 games added since the first register as well as the original 74.
+
+### What was wrong and is now corrected
+
+| Area                    | Correction                                                                                                                                                                                                                | Evidence                                                      |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Separating mixtures     | Marlow’s Salvage Lab and Mixture Mission turned away correct orders of separating. They now accept 28 and 17 settings, up from 16 and 15.                                                                                 | `lib/games/separating-orders.test.ts`                         |
+| Year 2 and Year 3 games | Wrong or misleading feedback, food and activity advice, clock hands, and property tests.                                                                                                                                  | `lib/games/primary-content.test.ts`                           |
+| Year 4 English games    | Grammar, spelling, vocabulary and hints that were wrong or gave the answer away.                                                                                                                                          | `lib/games/year4-english-answers.test.ts`                     |
+| Pictures                | Balance, season, supply, sharing, growth, sound, lunchbox and festival scenes disagreed with their numbers or facts. The harbour lighthouse leaned because one side was too short.                                        | `components/learning/games/scenes/truthful-pictures.test.tsx` |
+| Practice questions      | A matching question had two right answers and accepted one. Fair answers such as “bedtime”, “roots”, “p.m.” and “quotation marks” were rejected. Eight wrong choices had no feedback. Several hints gave the answer away. | `lib/iprimary/practice-answers.test.ts`                       |
+| Lesson text             | “It’s always means it is” ignored “it has”. A parallelogram was said never to have a line of symmetry, which is untrue of a rhombus. The ten Grade 12 lessons repeated the game’s opening and did not teach.              | `lib/iprimary/practice-answers.test.ts`                       |
+
+### Independent answer key
+
+`lib/games/primary-answer-key.test.ts` holds a second answer for all 288 levels of the 24 Year 2 and Year 3 games. Sums are worked out from the numbers in each story. The test scores every setting a learner can reach with both the game and the key. They agreed on every one. Changing two answers in the key on purpose made the test fail, as it should.
+
+### Pictures
+
+38 games gained illustrated scenery and the eight English games were redrawn. The eight English games also had plain block models as covers. They now have drawn covers with Tomy and each game’s own character. All 107 covers were viewed side by side.
+
+### Still open
+
+- The eight Year 4 English games need a teacher’s confirmation, because their answers depend on reading a passage.
+- Curriculum mapping is still marked `needs_review`. No exam board has approved the content.
+- The third hint for the eardrum in Echo’s Sound Studio says the eardrum is “the last thing to vibrate”. The middle ear bones and inner ear vibrate after it. The hint is recorded speech, so changing it needs a new recording.
+- These models are simplified on purpose: Orbit Station uses a 28-day Moon cycle, Sky and Sea Rescue uses 10 N per kg, Sugarwing Studio uses 22/7 for π and Skykeepers’ sundial is at a northern site.
+- The covers of the eight English games are simpler drawings than the painted covers of the other 99.
+- Checks ran in Chromium with emulated phone sizes. No physical phone, tablet or screen reader was used.
+
+### Results
+
+| Check                                                 | Result                                                     |
+| ----------------------------------------------------- | ---------------------------------------------------------- |
+| `bun run check`                                       | Passed: curriculum, unit tests, types, lint and formatting |
+| Quality suite                                         | 428 passed, 0 failed                                       |
+| Full browser suite against the built site             | 211 passed, 0 failed                                       |
+| `bun run test:design`                                 | 8 passed, 0 failed, in the installed Chrome                |
+| Home page with axe at 320, 390, 768, 1024 and 1440 px | No overflow and no undersized control                      |
 
 ## Corrections to scoring and feedback
 

@@ -1542,7 +1542,7 @@
                 {
                   "id": "y2fr-q5",
                   "kind": "fill_blank",
-                  "prompt": "A quilt has 4 equal patches and 3 of them are blue. The fraction is 3/4. Type the bottom number.",
+                  "prompt": "A quilt has 4 equal patches and 3 of them are blue. What is the bottom number of the fraction that is blue?",
                   "hint": "The bottom number counts all the equal patches.",
                   "workedSolution": "The bottom number is 4 because the quilt is split into 4 equal patches.",
                   "correctFeedback": "Yes. The bottom number is 4.",

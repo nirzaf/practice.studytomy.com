@@ -192,6 +192,25 @@ for (const width of [1280, 390]) {
       page.getByRole('heading', { name: 'Practise for Year 5' }),
     ).toBeVisible();
 
+    // The games row follows the year, without repeating the stage above it.
+    const row = page.locator('#games');
+    await expect(
+      row.getByRole('heading', { name: 'Games for Year 5' }),
+    ).toBeVisible();
+    await expect(row.locator('li')).toHaveCount(4);
+    await expect(row.locator('li small')).toHaveText(
+      Array.from({ length: 4 }, () => /· Year 5$/),
+    );
+    const shown = await more
+      .getByRole('button')
+      .evaluateAll((all) => all.map((b) => b.getAttribute('aria-label')));
+    for (const name of await row.locator('li strong').allTextContents())
+      expect(shown).not.toContain(name);
+    await expect(row.getByRole('link', { name: /games for/ })).toHaveAttribute(
+      'href',
+      '/games?year=5',
+    );
+
     // The choice is remembered, and search results take the place of the games.
     await page.reload();
     await expect(five).toHaveAttribute('aria-pressed', 'true');

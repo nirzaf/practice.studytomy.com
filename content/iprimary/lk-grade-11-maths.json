@@ -157,7 +157,7 @@
                   "prompt": "How much does a cone hold if its radius is 3 dm and its height is 6 dm?",
                   "hint": "Start with the circular base.",
                   "workedSolution": "One third of π × 3² × 6 is 18π dm³.",
-                  "correctFeedback": "Yes, that is correct.",
+                  "correctFeedback": "Yes. A third of π × 9 × 6 is 18π dm³.",
                   "options": [
                     {
                       "id": "6pi",
@@ -180,9 +180,7 @@
               ]
             }
           ],
-          "requiredChecks": [
-            "lk11-hollow-sea-check"
-          ]
+          "requiredChecks": ["lk11-hollow-sea-check"]
         }
       ]
     },
@@ -331,7 +329,7 @@
                   "prompt": "Where does y = (x + 2)(x − 3) cross the horizontal axis?",
                   "hint": "Set each factor equal to zero.",
                   "workedSolution": "The first factor needs x = −2 and the second needs x = 3.",
-                  "correctFeedback": "Yes, that is correct.",
+                  "correctFeedback": "Yes. Each value of x makes one of the brackets zero.",
                   "options": [
                     {
                       "id": "neg2-3",
@@ -354,9 +352,7 @@
               ]
             }
           ],
-          "requiredChecks": [
-            "lk11-afterimage-harbour-check"
-          ]
+          "requiredChecks": ["lk11-afterimage-harbour-check"]
         }
       ]
     },
@@ -505,7 +501,7 @@
                   "prompt": "A row reads 1, 4. The length column reads 3 above 2. What is the product entry?",
                   "hint": "Pair entries in order.",
                   "workedSolution": "One lot of three plus four lots of two gives 11.",
-                  "correctFeedback": "Yes, that is correct.",
+                  "correctFeedback": "Yes. 1 × 3 + 4 × 2 = 11.",
                   "options": [
                     {
                       "id": "11",
@@ -528,9 +524,7 @@
               ]
             }
           ],
-          "requiredChecks": [
-            "lk11-foldaway-sky-check"
-          ]
+          "requiredChecks": ["lk11-foldaway-sky-check"]
         }
       ]
     }

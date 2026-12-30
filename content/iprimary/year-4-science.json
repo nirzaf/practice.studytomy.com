@@ -1570,7 +1570,8 @@
                   "options": [
                     {
                       "id": "freezing",
-                      "label": "Freezing"
+                      "label": "Freezing",
+                      "feedback": "Freezing goes the other way: liquid water becomes solid ice."
                     },
                     {
                       "id": "melting",
@@ -1578,7 +1579,8 @@
                     },
                     {
                       "id": "condensation",
-                      "label": "Condensation"
+                      "label": "Condensation",
+                      "feedback": "Condensation starts with a gas. The ice cube started as a solid."
                     }
                   ],
                   "answerId": "melting"
@@ -1978,7 +1980,15 @@
                   "hint": "Think of the temperature at which pure liquid water freezes.",
                   "workedSolution": "At normal atmospheric pressure, pure ice melts and pure liquid water freezes at 0 °C.",
                   "correctFeedback": "Yes, 0 °C.",
-                  "acceptedAnswers": ["0", "0 °c", "zero"],
+                  "acceptedAnswers": [
+                    "0",
+                    "0 °c",
+                    "zero",
+                    "0°c",
+                    "0°",
+                    "0 degrees",
+                    "zero degrees"
+                  ],
                   "comparison": "case_insensitive_text"
                 }
               ]
@@ -2289,7 +2299,7 @@
                   "hint": "Opposite of conductor.",
                   "workedSolution": "Plastic is an electrical insulator that stops current reaching your hand.",
                   "correctFeedback": "Yes, insulator!",
-                  "acceptedAnswers": ["insulator"],
+                  "acceptedAnswers": ["insulator", "insulators"],
                   "comparison": "case_insensitive_text"
                 }
               ]

@@ -157,7 +157,7 @@
                   "prompt": "The hall is ready and my bus is due in twenty minutes. Why am I doodling?",
                   "hint": "Who is behind schedule?",
                   "workedSolution": "Nobody needs a delay or has work to catch up on, so the doodling passes the waiting time.",
-                  "correctFeedback": "Yes, that is correct.",
+                  "correctFeedback": "Yes. You are only waiting for the bus, so the doodling passes the time.",
                   "options": [
                     {
                       "id": "pass",
@@ -180,9 +180,7 @@
               ]
             }
           ],
-          "requiredChecks": [
-            "lk11-borrowed-minute-check"
-          ]
+          "requiredChecks": ["lk11-borrowed-minute-check"]
         }
       ]
     },
@@ -331,7 +329,7 @@
                   "prompt": "Which word explicitly gives the reason in “I chose this track … it has the widest bend”?",
                   "hint": "Look for the answer to why.",
                   "workedSolution": "Because answers why. But signals a contrast and while marks time or contrast.",
-                  "correctFeedback": "Yes, that is correct.",
+                  "correctFeedback": "Yes. “Because” answers the question why.",
                   "options": [
                     {
                       "id": "because",
@@ -354,9 +352,7 @@
               ]
             }
           ],
-          "requiredChecks": [
-            "lk11-tandem-drift-check"
-          ]
+          "requiredChecks": ["lk11-tandem-drift-check"]
         }
       ]
     },
@@ -505,7 +501,7 @@
                   "prompt": "The only possible desks are East and West. A verified receipt rules out West. The item … be at East.",
                   "hint": "Count remaining destinations.",
                   "workedSolution": "Only East survives, so must is the strongest warranted statement.",
-                  "correctFeedback": "Yes, that is correct.",
+                  "correctFeedback": "Yes. West is ruled out, so only East is left.",
                   "options": [
                     {
                       "id": "must",
@@ -528,9 +524,7 @@
               ]
             }
           ],
-          "requiredChecks": [
-            "lk11-parcel-zero-check"
-          ]
+          "requiredChecks": ["lk11-parcel-zero-check"]
         }
       ]
     }

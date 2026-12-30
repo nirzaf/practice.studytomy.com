@@ -260,7 +260,8 @@
                   "options": [
                     {
                       "id": "four-sixths",
-                      "label": "4/6"
+                      "label": "4/6",
+                      "feedback": "Four sixths is one piece shorter than five sixths."
                     },
                     {
                       "id": "five-sixths",
@@ -268,7 +269,8 @@
                     },
                     {
                       "id": "same-length",
-                      "label": "They are the same length"
+                      "label": "They are the same length",
+                      "feedback": "The ribbons started the same length, but one piece has four sixths and the other has five."
                     }
                   ],
                   "answerId": "five-sixths"

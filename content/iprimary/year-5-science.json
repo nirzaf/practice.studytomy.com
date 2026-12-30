@@ -196,11 +196,13 @@
                     },
                     {
                       "id": "stem",
-                      "label": "A thick stem"
+                      "label": "A thick stem",
+                      "feedback": "A stem is part of a plant, not the place where it lives."
                     },
                     {
                       "id": "leaf",
-                      "label": "A floating leaf"
+                      "label": "A floating leaf",
+                      "feedback": "The floating leaf is part of the waterlily. Where does the whole plant live?"
                     }
                   ],
                   "answerId": "pond"
@@ -2153,7 +2155,8 @@
                   "options": [
                     {
                       "id": "right",
-                      "label": "To the right"
+                      "label": "To the right",
+                      "feedback": "That is the way the block slides. Friction acts against the slide."
                     },
                     {
                       "id": "left",
@@ -2161,7 +2164,8 @@
                     },
                     {
                       "id": "up",
-                      "label": "Straight up"
+                      "label": "Straight up",
+                      "feedback": "The desk does push up on the block, but that push is not friction. Friction acts along the surface."
                     }
                   ],
                   "answerId": "left"
@@ -2349,7 +2353,7 @@
               "title": "Gravity, upthrust, and drag forces",
               "paragraphs": [
                 "Mass is measured in grams (g) or kilograms (kg). Weight is a force measured in newtons (N) using a newton-meter (forcemeter).",
-                "Air resistance and water resistance are friction-like drag forces opposing motion through air or water. Wider parachutes trap more air resistance; pointed streamlined shapes reduce water resistance."
+                "Air resistance and water resistance are friction-like drag forces opposing motion through air or water. A wider parachute meets more air resistance. A pointed, streamlined shape meets less water resistance."
               ]
             },
             {
@@ -2372,7 +2376,7 @@
               "id": "worked-enquiry",
               "kind": "worked_example",
               "title": "Spotting an anomalous parachute reading",
-              "prompt": "A 10 cm² parachute fell in 1.2 s; a 20 cm² parachute fell in 2.1 s, 2.0 s, and 0.6 s.",
+              "prompt": "A 100 cm² parachute fell in 1.2 s. A 200 cm² parachute carrying the same load from the same height fell in 2.1 s, 2.0 s and 0.6 s.",
               "steps": [
                 {
                   "id": "st1",
@@ -2382,7 +2386,7 @@
                 {
                   "id": "st2",
                   "title": "Conclusion",
-                  "explanation": "Ignoring the anomaly, doubling area roughly doubled fall time due to greater air resistance."
+                  "explanation": "Leave out the unusual result and repeat that trial. The larger parachute took longer to fall because it met more air resistance."
                 }
               ]
             },
@@ -2469,11 +2473,11 @@
                   "options": [
                     {
                       "id": "stream",
-                      "label": "The pointed hull travelled 1 m faster in this test"
+                      "label": "The pointed hull took the least time in this test"
                     },
                     {
                       "id": "flat-fast",
-                      "label": "The flat hull travelled 1 m faster in this test",
+                      "label": "The flat hull took the least time in this test",
                       "feedback": "Flat hulls took ~3.0 s compared to 1.4 s for the pointed hull."
                     }
                   ],
@@ -2877,7 +2881,14 @@
                   "hint": "Think about the length of a year.",
                   "workedSolution": "Earth orbits the Sun in 365.25 days.",
                   "correctFeedback": "Yes, ~365.25 days.",
-                  "acceptedAnswers": ["365", "365.25"],
+                  "acceptedAnswers": [
+                    "365",
+                    "365.25",
+                    "365 1/4",
+                    "365¼",
+                    "365 and a quarter",
+                    "365 days"
+                  ],
                   "comparison": "case_insensitive_text"
                 }
               ]

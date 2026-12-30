@@ -90,12 +90,15 @@ function Lighthouse({ x, y }: { x: number; y: number }) {
   return (
     <g transform={`translate(${x} ${y})`}>
       <path
-        d="M-15 70L-9 -34h18l6 70z"
+        d="M-15 70L-9 -34h18l6 104z"
         fill="#ffffff"
         stroke={ink}
         strokeWidth="2"
       />
-      <path d="M-12 8h24l2 18h-28zM-10 -22h20l1 14h-22z" fill="#c0392b" />
+      <path
+        d="M-11.4 8h22.8l1.1 18h-25zM-9.7 -22h19.4l.8 14h-21z"
+        fill="#c0392b"
+      />
       <rect
         x="-9"
         y="-48"
