@@ -50,11 +50,67 @@ function Paper({
     >
       <g key={String(card.back)} className="hotel-turn">
         <path
+          d="M3 5H224V39a8 8 0 0 0 0 16V89H3V55a8 8 0 0 0 0-16Z"
+          fill="#120a1c"
+          opacity=".55"
+          aria-hidden="true"
+          style={{ pointerEvents: 'none' }}
+        />
+        <path
           d="M0 0H221V34a8 8 0 0 0 0 16V84H0V50a8 8 0 0 0 0-16Z"
           fill={paper}
           stroke={active ? mint : gold}
           strokeWidth={active ? 4 : 1.3}
         />
+        <g aria-hidden="true" style={{ pointerEvents: 'none' }}>
+          <path d="M0 0H221V26H0Z" fill="#f7d894" opacity=".55" />
+          <rect
+            x="6"
+            y="5"
+            width="209"
+            height="74"
+            rx="5"
+            fill="none"
+            stroke="#b97f4c"
+            strokeDasharray="2 4"
+            opacity=".7"
+          />
+          <path
+            d="M80 38L98 52 80 66 62 52Z"
+            fill="none"
+            stroke="#c98a4b"
+            strokeWidth="2"
+            opacity=".18"
+          />
+          <path
+            d="M14 70Q50 58 86 70T158 70"
+            fill="none"
+            stroke="#c98a4b"
+            strokeWidth="1.2"
+            opacity=".3"
+          />
+          {list(6).map((i) => (
+            <circle
+              key={i}
+              cx="160"
+              cy={38 + i * 8}
+              r="1.7"
+              fill="#8a5a2b"
+              opacity=".75"
+            />
+          ))}
+          {[
+            [10, 10],
+            [211, 10],
+            [10, 74],
+            [211, 74],
+          ].map(([x, y]) => (
+            <g key={x + ',' + y}>
+              <circle cx={x} cy={y} r="3" fill="#b97f4c" />
+              <circle cx={x - 0.9} cy={y - 0.9} r="1.1" fill="#ffe9ad" />
+            </g>
+          ))}
+        </g>
         <path
           d="M13 32H207 M160 32V84"
           stroke="#a45939"
@@ -101,6 +157,15 @@ function cabin(x: number, y: number) {
         fill="none"
         strokeWidth="1.5"
       />
+      <ellipse
+        cy="22"
+        rx="24"
+        ry="5"
+        fill="#ffdf94"
+        opacity=".22"
+        aria-hidden="true"
+        style={{ pointerEvents: 'none' }}
+      />
       <rect
         x="-20"
         y="-13"
@@ -113,14 +178,61 @@ function cabin(x: number, y: number) {
       />
       <path d="M-21-14L-12-22H12L21-14Z" fill={gold} />
       <path
+        d="M-18-15H18"
+        stroke="#fff3c4"
+        strokeWidth="1.6"
+        aria-hidden="true"
+        style={{ pointerEvents: 'none' }}
+      />
+      <path
         d="M-13 13V-4a13 11 0 0 1 26 0V13Z"
         fill="#ffe899"
         stroke={navy}
         strokeWidth="1.5"
       />
+      <g aria-hidden="true" style={{ pointerEvents: 'none' }}>
+        <path
+          d="M-13 13V-4a13 11 0 0 1 7-10L-4 13Z"
+          fill="#fff6c9"
+          opacity=".8"
+        />
+        <path
+          d="M13 13V-4a13 11 0 0 0-7-10L4 13Z"
+          fill="#f7b95c"
+          opacity=".55"
+        />
+        <circle cy="1" r="4.6" fill="#5a3350" />
+        <path d="M-7 13Q-6 6 0 6Q6 6 7 13Z" fill="#5a3350" />
+        <path d="M-5-3H5L3-7H-3Z" fill={navy} />
+        <path
+          d="M-13-6Q-9-2-13 4M13-6Q9-2 13 4"
+          fill="none"
+          stroke="#8a2f4b"
+          strokeWidth="3"
+        />
+        {[-17, 17].map((x) => (
+          <g key={x}>
+            <circle cx={x} cy="-2" r="6" fill="#ffdf94" opacity=".28" />
+            <circle cx={x} cy="-2" r="2.6" fill="#fff3c4" />
+            <path
+              d={'M' + (x - 3) + ' -7H' + (x + 3) + 'L' + x + ' -11Z'}
+              fill={gold}
+            />
+          </g>
+        ))}
+      </g>
       <path d="M0-15V14M-14-2H14M-22 18H22" stroke="#874733" strokeWidth="2" />
+      <path
+        d="M-20 15H20"
+        stroke={gold}
+        strokeWidth="1.6"
+        strokeDasharray="2 3"
+        aria-hidden="true"
+        style={{ pointerEvents: 'none' }}
+      />
       <circle cy="-25" r="4" fill={navy} stroke={gold} strokeWidth="2" />
-      <path d="M-16 0L0-5 16 0 0 5Z" fill={navy} />
+      <circle cy="-25" r="1.4" fill="#fff3c4" aria-hidden="true" />
+      <path d="M-10 0L0-4 10 0 0 4Z" fill={navy} opacity=".88" />
     </g>
   );
 }
@@ -142,10 +254,25 @@ function Atrium({
   return (
     <>
       <defs>
-        <linearGradient id={id} x2="0" y2="1">
-          <stop stopColor="#191b45" />
-          <stop offset="1" stopColor="#3b3351" />
+        <linearGradient id={id} x2=".35" y2="1">
+          <stop stopColor="#141738" />
+          <stop offset=".42" stopColor="#23204e" />
+          <stop offset=".76" stopColor="#3b2a4a" />
+          <stop offset="1" stopColor="#4a2c40" />
         </linearGradient>
+        <linearGradient id={id + '-shaft'} x2="0" y2="1">
+          <stop stopColor="#1d3a52" />
+          <stop offset=".55" stopColor="#12283e" />
+          <stop offset="1" stopColor="#0b1a2c" />
+        </linearGradient>
+        <linearGradient id={id + '-desk'} x2=".3" y2="1">
+          <stop stopColor="#3d2340" />
+          <stop offset=".55" stopColor="#2d1b35" />
+          <stop offset="1" stopColor="#1e1226" />
+        </linearGradient>
+        <clipPath id={id + '-panel'}>
+          <rect x="236" y="4" width="235" height="252" rx="15" />
+        </clipPath>
       </defs>
       <rect
         className="chem-wide"
@@ -153,8 +280,115 @@ function Atrium({
         height="260"
         fill={'url(#' + id + ')'}
       />
+      <g aria-hidden="true" style={{ pointerEvents: 'none' }}>
+        {list(7).map((row) =>
+          list(7).map((col) => (
+            <path
+              key={row + ',' + col}
+              d={
+                'M' +
+                (18 + col * 36 + (row % 2) * 18) +
+                ' ' +
+                (16 + row * 36) +
+                'l7 9-7 9-7-9Z'
+              }
+              fill="none"
+              stroke={gold}
+              strokeWidth=".9"
+              opacity=".1"
+            />
+          )),
+        )}
+        <rect
+          x="0"
+          y="234"
+          width="240"
+          height="26"
+          fill="#1c1226"
+          opacity=".88"
+        />
+        {list(8).map((i) => (
+          <path
+            key={'tile' + i}
+            d={
+              'M' +
+              (i * 32 - 8) +
+              ' 260L' +
+              (i * 32 + 8) +
+              ' 240L' +
+              (i * 32 + 24) +
+              ' 260Z'
+            }
+            fill={i % 2 ? '#f3dfae' : '#5a3350'}
+            opacity=".2"
+          />
+        ))}
+        <line
+          x1="0"
+          x2="240"
+          y1="234"
+          y2="234"
+          stroke={gold}
+          strokeWidth="1.6"
+          opacity=".7"
+        />
+        {[72, 182].map((y, i) => (
+          <g
+            key={y}
+            className="hotel-sconce"
+            style={{ animationDelay: i * 1100 + 'ms' }}
+          >
+            <circle cx="230" cy={y} r="14" fill="#ffdf94" opacity=".15" />
+            <path
+              d={
+                'M224 ' +
+                (y + 6) +
+                'Q230 ' +
+                (y - 10) +
+                ' 236 ' +
+                (y + 6) +
+                'L233 ' +
+                (y + 14) +
+                'H227Z'
+              }
+              fill={gold}
+              stroke="#8a5a2b"
+            />
+            <circle cx="230" cy={y + 2} r="3" fill="#fff3c4" />
+            <line
+              x1="230"
+              y1={y + 14}
+              x2="230"
+              y2={y + 26}
+              stroke="#8a5a2b"
+              strokeWidth="2.4"
+            />
+          </g>
+        ))}
+        {list(14).map((i) => (
+          <circle
+            key={'dust' + i}
+            className="hotel-dust"
+            style={{ animationDelay: i * 470 + 'ms' }}
+            cx={24 + ((i * 67) % 200)}
+            cy={36 + ((i * 53) % 190)}
+            r={i % 4 ? 1.2 : 1.9}
+            fill={i % 3 ? paper : mint}
+          />
+        ))}
+      </g>
       {list(6).map((i) => (
         <g key={i} transform={'translate(207 ' + (i * 44 + 8) + ')'}>
+          {i % 3 === 1 && (
+            <path
+              className="hotel-window"
+              style={{ animationDelay: i * 800 + 'ms' }}
+              d="M-19 34V14A19 19 0 0 1 19 14V34Z"
+              fill="#ffda8b"
+              opacity=".2"
+              aria-hidden="true"
+            />
+          )}
           <path
             d="M-14 31V14A14 14 0 0 1 14 14V31Z"
             fill={i % 3 === 1 ? '#ffda8b' : '#473f58'}
@@ -162,18 +396,89 @@ function Atrium({
             strokeWidth="2"
           />
           <path
+            d="M-14 31V14A14 14 0 0 1 0 0V31Z"
+            fill="#ffffff"
+            opacity={i % 3 === 1 ? '.22' : '.07'}
+            aria-hidden="true"
+            style={{ pointerEvents: 'none' }}
+          />
+          <path
             d="M0 0V31M-14 15H14M-17 32H17"
             stroke="#624057"
             strokeWidth="3"
           />
+          <path
+            d="M-17 32H17"
+            stroke={gold}
+            strokeWidth="1.4"
+            aria-hidden="true"
+            style={{ pointerEvents: 'none' }}
+          />
         </g>
       ))}
+      <g aria-hidden="true" style={{ pointerEvents: 'none' }}>
+        {[76, 186].map((x) => (
+          <g key={x}>
+            <rect x={x} y="34" width="7" height="202" fill="#3a2a4a" />
+            <rect
+              x={x + 1.5}
+              y="34"
+              width="1.6"
+              height="202"
+              fill="#8a6a9a"
+              opacity=".7"
+            />
+            <rect x={x - 2} y="26" width="11" height="9" rx="2" fill={gold} />
+            <rect x={x - 2} y="234" width="11" height="9" rx="2" fill={gold} />
+          </g>
+        ))}
+      </g>
       <path
         d="M84 255V49Q84 4 134 4T184 49V255Z"
-        fill="#102438"
+        fill={'url(#' + id + '-shaft)'}
         stroke="#a06b46"
         strokeWidth="4"
       />
+      <g aria-hidden="true" style={{ pointerEvents: 'none' }}>
+        <path
+          d="M92 255V52Q92 14 134 14Q150 14 160 26L160 255Z"
+          fill="#ffffff"
+          opacity=".045"
+        />
+        <circle
+          cx="134"
+          cy="20"
+          r="10"
+          fill="none"
+          stroke={gold}
+          strokeWidth="2.4"
+        />
+        <circle cx="134" cy="20" r="2.6" fill={gold} />
+        <path
+          d="M134 10V30M124 20H144M127 13L141 27M141 13L127 27"
+          stroke="#ad895d"
+          strokeWidth="1.4"
+        />
+        <line
+          x1="172"
+          y1="26"
+          x2="172"
+          y2="64"
+          stroke="#eed0a4"
+          strokeWidth="1.4"
+        />
+        <rect
+          x="166"
+          y="64"
+          width="12"
+          height="30"
+          rx="3"
+          fill="#8a5a2b"
+          stroke={gold}
+        />
+        <path d="M166 74H178M166 84H178" stroke={gold} strokeWidth="1.4" />
+        <path d="M126 8L134 1 142 8 134 15Z" fill={gold} />
+      </g>
       <path
         d="M91 255V49Q91 12 134 12T177 49V255 M109 255V20 M159 255V20"
         stroke="#ad895d"
@@ -248,7 +553,7 @@ export function Scene(p: SceneProps) {
     <>
       <style>
         {stackPanels +
-          `@media(prefers-reduced-motion:no-preference){.hotel-turn,.hotel-unfold{transform-box:fill-box;transform-origin:center;animation:hotel-turn .42s ease-out}.hotel-ride{animation:hotel-ride 1.3s cubic-bezier(.22,.8,.4,1)}.hotel-unfold{animation-delay:.8s;animation-fill-mode:both}@keyframes hotel-turn{from{transform:scaleX(.05);opacity:.3}}@keyframes hotel-ride{0%{transform:translateY(var(--hotel-begin))}45%,55%{transform:translateY(var(--hotel-stop))}100%{transform:translateY(0)}}}`}
+          `@media(prefers-reduced-motion:no-preference){.hotel-turn,.hotel-unfold{transform-box:fill-box;transform-origin:center;animation:hotel-turn .42s ease-out}.hotel-ride{animation:hotel-ride 1.3s cubic-bezier(.22,.8,.4,1)}.hotel-unfold{animation-delay:.8s;animation-fill-mode:both}.hotel-dust{animation:hotel-dust 6s ease-in-out infinite}.hotel-sconce{animation:hotel-sconce 3.6s ease-in-out infinite}.hotel-window{animation:hotel-window 5s ease-in-out infinite}.hotel-sweep{animation:hotel-sweep 9s ease-in-out infinite}.hotel-burst{transform-box:fill-box;transform-origin:center;animation:hotel-burst 1.3s ease-out both}.hotel-halo{transform-box:fill-box;transform-origin:center;animation:hotel-halo 1.6s ease-out both}@keyframes hotel-turn{from{transform:scaleX(.05);opacity:.3}}@keyframes hotel-ride{0%{transform:translateY(var(--hotel-begin))}45%,55%{transform:translateY(var(--hotel-stop))}100%{transform:translateY(0)}}@keyframes hotel-dust{0%,100%{transform:translateY(0);opacity:.14}50%{transform:translateY(-8px);opacity:.65}}@keyframes hotel-sconce{0%,100%{opacity:.78}38%{opacity:1}56%{opacity:.86}72%{opacity:.96}}@keyframes hotel-window{0%,100%{opacity:.1}50%{opacity:.3}}@keyframes hotel-sweep{0%,60%{transform:translateX(-270px)}90%,100%{transform:translateX(270px)}}@keyframes hotel-burst{0%{transform:scale(0) rotate(-40deg);opacity:0}45%{transform:scale(1.55) rotate(12deg);opacity:1}100%{transform:scale(.75) rotate(30deg);opacity:.6}}@keyframes hotel-halo{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.35);opacity:0}}}`}
       </style>
       <g className="chem-upper">
         <Atrium
@@ -333,6 +638,60 @@ export function Scene(p: SceneProps) {
               ))}
             </g>
           ))}
+        {outcome === 'solved' && !design && (
+          <g aria-hidden="true" style={{ pointerEvents: 'none' }}>
+            <path
+              d="M86 34Q134 52 182 34"
+              fill="none"
+              stroke={gold}
+              strokeWidth="1.8"
+            />
+            {list(7).map((i) => {
+              const x = 94 + i * 13.4,
+                y = 38 + Math.sin((i / 6) * Math.PI) * 8;
+              return (
+                <path
+                  key={i}
+                  d={'M' + x + ' ' + y + 'h11l-5.5 11Z'}
+                  fill={[mint, gold, coral][i % 3]}
+                  opacity=".92"
+                />
+              );
+            })}
+            <circle
+              className="hotel-halo"
+              cx="134"
+              cy={y(stop)}
+              r="34"
+              fill="none"
+              stroke={gold}
+              strokeWidth="2.4"
+            />
+            {list(12).map((i) => {
+              const a = (i / 12) * Math.PI * 2,
+                r = 40 + (i % 2) * 9;
+              return (
+                <g
+                  key={'burst' + i}
+                  transform={
+                    'translate(' +
+                    (134 + Math.cos(a) * r) +
+                    ' ' +
+                    (y(stop) + Math.sin(a) * r) +
+                    ')'
+                  }
+                >
+                  <path
+                    className="hotel-burst"
+                    style={{ animationDelay: i * 65 + 'ms' }}
+                    d="M0-6L1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6Z"
+                    fill={i % 3 ? '#fff3c4' : mint}
+                  />
+                </g>
+              );
+            })}
+          </g>
+        )}
         {!design && (
           <>
             <g
@@ -374,14 +733,66 @@ export function Scene(p: SceneProps) {
       </g>
       <g className="chem-lower">
         <rect
+          x="240"
+          y="9"
+          width="235"
+          height="252"
+          rx="15"
+          fill="#0d0714"
+          opacity=".55"
+          aria-hidden="true"
+          style={{ pointerEvents: 'none' }}
+        />
+        <rect
           x="236"
           y="4"
           width="235"
           height="252"
           rx="15"
-          fill="#2d1b35"
+          fill={'url(#' + id + '-desk)'}
           stroke="#91603e"
         />
+        <g aria-hidden="true" style={{ pointerEvents: 'none' }}>
+          <rect
+            x="243"
+            y="11"
+            width="221"
+            height="238"
+            rx="11"
+            fill="none"
+            stroke={gold}
+            strokeDasharray="1 6"
+            opacity=".55"
+          />
+          {list(6).map((i) =>
+            [250, 458].map((x) => (
+              <path
+                key={i + ',' + x}
+                d={'M' + x + ' ' + (44 + i * 36) + 'l6 8-6 8-6-8Z'}
+                fill="none"
+                stroke={i % 2 ? coral : mint}
+                strokeWidth="1.2"
+                opacity=".3"
+              />
+            )),
+          )}
+          <circle cx="252" cy="20" r="12" fill="#ffdf94" opacity=".14" />
+          <circle cx="252" cy="20" r="4" fill="#fff3c4" opacity=".85" />
+          {outcome === 'solved' &&
+            list(9).map((i) => (
+              <g
+                key={'confetti' + i}
+                transform={'translate(' + (262 + i * 23) + ' 14)'}
+              >
+                <path
+                  className="hotel-burst"
+                  style={{ animationDelay: i * 80 + 'ms' }}
+                  d="M0-5L1.4-1.4 5 0 1.4 1.4 0 5-1.4 1.4-5 0-1.4-1.4Z"
+                  fill={[mint, gold, coral][i % 3]}
+                />
+              </g>
+            ))}
+        </g>
         {r ? (
           <>
             <Label x={351} y={27} size={15} fill={paper}>
@@ -429,6 +840,15 @@ export function Scene(p: SceneProps) {
                       stroke={gold}
                       strokeWidth="3"
                     />
+                    <ellipse
+                      cy="26"
+                      rx="27"
+                      ry="5"
+                      fill="#0d0714"
+                      opacity=".55"
+                      aria-hidden="true"
+                      style={{ pointerEvents: 'none' }}
+                    />
                     <rect
                       x="-25"
                       y="-12"
@@ -440,10 +860,53 @@ export function Scene(p: SceneProps) {
                       fill="#ae5939"
                     />
                     <path
+                      d="M-25-4H25"
+                      stroke="#d98a5c"
+                      strokeWidth="2"
+                      aria-hidden="true"
+                      style={{ pointerEvents: 'none' }}
+                    />
+                    <path
                       d="M-14-12V22M14-12V22"
                       stroke="#683449"
                       strokeWidth="4"
                     />
+                    <g aria-hidden="true" style={{ pointerEvents: 'none' }}>
+                      <circle
+                        cx="-19"
+                        cy="14"
+                        r="4.4"
+                        fill={mint}
+                        opacity=".9"
+                      />
+                      <circle
+                        cx="19"
+                        cy="-6"
+                        r="3.6"
+                        fill={coral}
+                        opacity=".9"
+                      />
+                      <rect
+                        x="13"
+                        y="12"
+                        width="9"
+                        height="6"
+                        rx="1.5"
+                        fill={paper}
+                        opacity=".9"
+                      />
+                      {[-23, 23].map((x) =>
+                        [-10, 20].map((y) => (
+                          <circle
+                            key={x + ',' + y}
+                            cx={x}
+                            cy={y}
+                            r="1.8"
+                            fill={gold}
+                          />
+                        )),
+                      )}
+                    </g>
                     <Label x={0} y={10} fill={paper} size={14}>
                       {String(r.first.batch)}
                     </Label>
@@ -474,6 +937,19 @@ export function Scene(p: SceneProps) {
             </Label>
             {paths.map((path, i) => (
               <g key={i}>
+                <rect
+                  x="262"
+                  y={48 + 90 * i}
+                  width="184"
+                  height="72"
+                  rx="12"
+                  fill="#170d22"
+                  opacity=".66"
+                  stroke={i ? coral : mint}
+                  strokeDasharray="1 6"
+                  aria-hidden="true"
+                  style={{ pointerEvents: 'none' }}
+                />
                 <Label
                   x={354}
                   y={76 + 90 * i}
@@ -489,6 +965,32 @@ export function Scene(p: SceneProps) {
             ))}
           </>
         )}
+        <g
+          clipPath={'url(#' + id + '-panel)'}
+          aria-hidden="true"
+          style={{ pointerEvents: 'none' }}
+        >
+          <g className="hotel-sweep">
+            <rect
+              x="330"
+              y="-30"
+              width="42"
+              height="320"
+              fill="#fff6d8"
+              opacity=".06"
+              transform="rotate(16 351 130)"
+            />
+            <rect
+              x="382"
+              y="-30"
+              width="11"
+              height="320"
+              fill="#ffffff"
+              opacity=".05"
+              transform="rotate(16 351 130)"
+            />
+          </g>
+        </g>
       </g>
     </>
   );
@@ -816,16 +1318,119 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
       );
     }
   }
+  // Grand lobby set dressing around the lift shaft.
+  for (let i = 0; i < 8; i++)
+    for (let j = 0; j < 2; j++)
+      solids.push(
+        box3(
+          [-2.1 + i * 0.6, 0.015, 1.28 + j * 0.6],
+          [0.58, 0.03, 0.58],
+          (i + j) % 2 ? '#e8d5ae' : '#3a2a4a',
+          {
+            rough: 0.35,
+          },
+        ),
+      );
+  solids.push(
+    box3([0, 0.045, 1.58], [1.15, 0.035, 1.25], '#7a2440', { rough: 1 }),
+    box3([-0.62, 0.05, 1.58], [0.07, 0.04, 1.25], gold, { metal: true }),
+    box3([0.62, 0.05, 1.58], [0.07, 0.04, 1.25], gold, { metal: true }),
+  );
+  for (const side of [-1, 1]) {
+    const x = side * 2.08;
+    solids.push(
+      disc3([x, 1.62, 0.72], 0.34, 3.1, '#4a3560', { rough: 0.5 }),
+      disc3([x, 3.24, 0.72], 0.52, 0.18, gold, { metal: true }),
+      disc3([x, 0.12, 0.72], 0.54, 0.24, gold, { metal: true }),
+      ball3([x - side * 0.24, 2.25, 0.92], 0.17, '#fff3c4', { glow: 1 }),
+      // Side reception desks, kept low and clear of the cabin's path.
+      box3([side * 1.48, 0.27, 1.32], [1.08, 0.54, 0.52], '#523145', {
+        rough: 0.7,
+      }),
+      box3([side * 1.48, 0.57, 1.32], [1.2, 0.07, 0.62], gold, {
+        metal: true,
+      }),
+      box3([side * 1.48, 0.3, 1.6], [0.86, 0.34, 0.04], '#70364b'),
+      // Planter with folded paper leaves.
+      disc3([side * 2.18, 0.24, 1.55], 0.52, 0.48, '#ae5939', {
+        taper: 0.72,
+        sides: 8,
+      }),
+    );
+    for (let i = 0; i < 5; i++)
+      solids.push(
+        ball3(
+          [side * 2.18 + (i - 2) * 0.11, 0.78 + (i % 2) * 0.14, 1.55],
+          0.2,
+          i % 2 ? '#52cb99' : '#2e8f6e',
+          { size: [0.13, 0.52, 0.18], turn: [0, 0, (i - 2) * 17] },
+        ),
+      );
+  }
+  solids.push(
+    // Porter's bell and guest ledger on the desks.
+    disc3([1.48, 0.63, 1.32], 0.3, 0.05, gold, { metal: true }),
+    ball3([1.48, 0.72, 1.32], 0.24, gold, { metal: true, rough: 0.2 }),
+    box3([-1.48, 0.64, 1.32], [0.56, 0.07, 0.4], paper, { rough: 0.85 }),
+    box3([-1.48, 0.685, 1.32], [0.04, 0.02, 0.4], '#a45939'),
+    // Stacked luggage waiting by the left column.
+    box3([-1.78, 0.24, 0.95], [0.72, 0.48, 0.34], '#ae5939', { rough: 0.8 }),
+    box3([-1.78, 0.24, 1.14], [0.74, 0.1, 0.04], '#683449'),
+    box3([-1.74, 0.66, 0.95], [0.58, 0.36, 0.3], '#257571', { rough: 0.8 }),
+    box3([-1.74, 0.66, 1.12], [0.6, 0.09, 0.04], gold, { metal: true }),
+    // Lobby clock between the towers.
+    disc3([0, 3.52, -0.18], 0.62, 0.09, gold, {
+      metal: true,
+      turn: [0, 90, 0],
+    }),
+    disc3([0, 3.52, -0.12], 0.52, 0.05, paper, { turn: [0, 90, 0] }),
+    stick([0, 3.52, -0.08], [0, 3.72, -0.08], 0.035, navy),
+    stick([0, 3.52, -0.08], [0.15, 3.42, -0.08], 0.035, navy),
+    ball3([0, 3.52, -0.07], 0.07, coral, { glow: 0.4 }),
+    // Chandelier ring with candles, high in the foreground.
+    stick([0, 4.15, 1.05], [0, 3.72, 1.05], 0.03, gold, { metal: true }),
+    {
+      shape: 'torus',
+      at: [0, 3.66, 1.05],
+      size: [1.15, 0.07, 1.15],
+      color: gold,
+      metal: true,
+    },
+  );
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    solids.push(
+      ball3(
+        [Math.cos(a) * 0.54, 3.78, 1.05 + Math.sin(a) * 0.54],
+        0.11,
+        '#fff3c4',
+        {
+          glow: 1.1,
+        },
+      ),
+    );
+  }
+  // Brass dentils under the roof line.
+  for (let i = 0; i < 12; i++)
+    solids.push(
+      box3([-1.65 + i * 0.3, 2.96, 0.26], [0.16, 0.12, 0.08], gold, {
+        metal: true,
+      }),
+    );
   return {
     solids,
     lighting: 'night',
     focus: [0, 1.75, 0],
     distance: 7.2,
-    sky: '#1d1d3d',
+    sky: '#141738',
     horizon: '#98604a',
+    stars: true,
+    shadowSpan: 4,
     lamps: [
       { at: [0, 3.2, 1.3], color: gold, power: 4 },
       { at: [1, 0.46, 1.5], color: mint, power: 1.8 },
+      { at: [0, 3.7, 1.6], color: '#ffdf94', power: 2.4 },
+      { at: [-2, 2.3, 1.4], color: coral, power: 1.4 },
     ],
     sun: [-3, 5, 6],
   };
@@ -852,8 +1457,51 @@ export function Opening() {
  @keyframes vimo-up{0%,12%{transform:translateY(68px)}80%{transform:translateY(-4px)}}
  @keyframes vimo-down{0%,24%{transform:translateY(-34px)}85%{transform:translateY(4px)}}
  @keyframes vimo-garden{0%,60%{opacity:.25}85%{opacity:1}}
+ .vimo-dust{animation:vimo-dust 5.6s ease-in-out infinite}.vimo-sconce{animation:vimo-sconce 3.6s ease-in-out infinite}
+ @keyframes vimo-dust{0%,100%{transform:translateY(0);opacity:.14}50%{transform:translateY(-6px);opacity:.65}}
+ @keyframes vimo-sconce{0%,100%{opacity:.78}40%{opacity:1}60%{opacity:.86}}
  }`}</style>
       <rect width="480" height="180" fill={'url(#' + glow + ')'} />
+      <g aria-hidden="true" style={{ pointerEvents: 'none' }}>
+        {list(26).map((i) => (
+          <circle
+            key={i}
+            className="vimo-dust"
+            style={{ animationDelay: i * 310 + 'ms' }}
+            cx={18 + ((i * 89) % 444)}
+            cy={14 + ((i * 41) % 140)}
+            r={i % 5 ? 1.2 : 2}
+            fill={i % 3 ? paper : mint}
+          />
+        ))}
+        {[80, 400].map((x, i) => (
+          <g
+            key={x}
+            className="vimo-sconce"
+            style={{ animationDelay: i * 1000 + 'ms' }}
+          >
+            <circle cx={x} cy="58" r="14" fill="#ffdf94" opacity=".16" />
+            <path
+              d={
+                'M' +
+                (x - 6) +
+                ' 64Q' +
+                x +
+                ' 48 ' +
+                (x + 6) +
+                ' 64L' +
+                (x + 3) +
+                ' 72H' +
+                (x - 3) +
+                'Z'
+              }
+              fill={gold}
+              stroke="#8a5a2b"
+            />
+            <circle cx={x} cy="60" r="3" fill="#fff3c4" />
+          </g>
+        ))}
+      </g>
       {[0, 1].map((i) => (
         <g key={i} transform={i ? 'translate(480 0) scale(-1 1)' : undefined}>
           <path
@@ -911,6 +1559,36 @@ export function Opening() {
           />
         </g>
       ))}
+      <g aria-hidden="true" style={{ pointerEvents: 'none' }}>
+        <path d="M204 180L226 162H254L276 180Z" fill="#7a2440" opacity=".9" />
+        <path
+          d="M216 180L233 164M264 180L247 164"
+          stroke={gold}
+          strokeWidth="2"
+          opacity=".8"
+        />
+        <line x1="240" y1="0" x2="240" y2="13" stroke={gold} strokeWidth="2" />
+        <ellipse
+          cx="240"
+          cy="19"
+          rx="32"
+          ry="7.5"
+          fill="none"
+          stroke={gold}
+          strokeWidth="2.4"
+        />
+        {list(7).map((i) => (
+          <circle
+            key={i}
+            className="vimo-sconce"
+            style={{ animationDelay: i * 420 + 'ms' }}
+            cx={214 + i * 8.7}
+            cy={14 - Math.sin((i / 6) * Math.PI) * 4}
+            r="2.6"
+            fill="#fff3c4"
+          />
+        ))}
+      </g>
       {['Glasshouse', 'Garden', 'Lobby', 'Cellar'].map((text, i) => (
         <g
           key={text}

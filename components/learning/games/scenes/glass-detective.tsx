@@ -138,6 +138,17 @@ function Print({
   return (
     <>
       <rect
+        x={cx - 100}
+        y="140"
+        width="208"
+        height="119"
+        rx="8"
+        fill="#140d24"
+        opacity=".55"
+        aria-hidden="true"
+        pointerEvents="none"
+      />
+      <rect
         x={cx - 104}
         y="135"
         width="208"
@@ -147,6 +158,35 @@ function Print({
         stroke="#ad7851"
         strokeWidth="2"
       />
+      <g aria-hidden="true" pointerEvents="none">
+        <rect
+          x={cx - 99}
+          y="140"
+          width="198"
+          height="109"
+          rx="6"
+          fill="none"
+          stroke="#f6ba60"
+          strokeOpacity=".28"
+        />
+        {[-92, 92].map((dx) =>
+          [147, 242].map((y) => (
+            <g key={`${dx}-${y}`}>
+              <circle cx={cx + dx} cy={y} r="3.2" fill="#c98a4b" />
+              <path
+                d={`M${cx + dx - 2} ${y}h4`}
+                stroke="#5d3418"
+                strokeWidth="1.1"
+              />
+            </g>
+          )),
+        )}
+        <path
+          d={`M${cx - 104} 254L${cx - 30} 135h34L${cx - 70} 254Z`}
+          fill="#ffffff"
+          opacity=".045"
+        />
+      </g>
       <Label x={cx} y={154} size={14} fill={paper}>
         {caption}
       </Label>
@@ -324,6 +364,73 @@ function BenchView({
       <Label x={468} y={20} fill={blue} anchor="end" size={14}>
         {'Height enlarged'}
       </Label>
+      <g aria-hidden="true" pointerEvents="none">
+        <defs>
+          <radialGradient id={id + 'halo'}>
+            <stop stopColor="#ffe9a8" stopOpacity=".85" />
+            <stop offset=".45" stopColor="#f6ba60" stopOpacity=".32" />
+            <stop offset="1" stopColor="#f6ba60" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id={id + 'beam'} x2="1" y2="0">
+            <stop stopColor="#ffe9a8" stopOpacity=".34" />
+            <stop offset=".55" stopColor="#9feeff" stopOpacity=".13" />
+            <stop offset="1" stopColor="#fff6d8" stopOpacity=".26" />
+          </linearGradient>
+        </defs>
+        <polygon
+          points={`${start},${axis + tall} ${lens},${axis - 34} ${screen},${axis - 38} ${screen},${axis + 38} ${lens},${axis + 34}`}
+          fill={`url(#${id}beam)`}
+          className="gd-beam"
+        />
+        <ellipse
+          cx={start}
+          cy={axis}
+          rx="34"
+          ry="46"
+          fill={`url(#${id}halo)`}
+        />
+        <ellipse
+          cx={lens}
+          cy={axis}
+          rx="30"
+          ry="44"
+          fill={`url(#${id}halo)`}
+          opacity=".8"
+        />
+        <ellipse
+          cx={screen}
+          cy={axis}
+          rx="26"
+          ry="42"
+          fill={`url(#${id}halo)`}
+          opacity=".65"
+        />
+        {list(9).map((i) => (
+          <ellipse
+            key={i}
+            cx={lens + 18 + i * ((screen - lens) / 9)}
+            cy={104 + (i % 3) * 3}
+            rx={13 + (i % 4) * 4}
+            ry="2.6"
+            fill="#9feeff"
+            opacity={0.1 + (i % 3) * 0.05}
+            className="gd-caustic"
+            style={{ animationDelay: `${i * 0.37}s` }}
+          />
+        ))}
+        {list(26).map((i) => (
+          <circle
+            key={i}
+            cx={start + ((i * 53) % 420)}
+            cy={40 + ((i * 29) % 62)}
+            r={0.9 + (i % 3) * 0.55}
+            fill="#fff3c4"
+            opacity={0.25 + (i % 4) * 0.13}
+            className="gd-dust"
+            style={{ animationDelay: `${(i % 9) * 0.8}s` }}
+          />
+        ))}
+      </g>
       <path
         d="M16 74H464"
         stroke="#947e9c"
@@ -381,6 +488,26 @@ function BenchView({
         stroke={blue}
         strokeWidth="1.5"
       />
+      <g aria-hidden="true" pointerEvents="none">
+        <path
+          d={`M${lens - 5} 46Q${lens - 9} 74 ${lens - 5} 102`}
+          fill="none"
+          stroke="#eaffff"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          opacity=".85"
+        />
+        <path
+          d={`M${lens + 6} 52Q${lens + 9} 74 ${lens + 6} 96`}
+          fill="none"
+          stroke="#f6ba60"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          opacity=".7"
+        />
+        <circle cx={lens - 3} cy="55" r="2.2" fill="#ffffff" opacity=".9" />
+        <path d={`M${screen - 4} 34h3v72h-3Z`} fill="#ffffff" opacity=".55" />
+      </g>
       <rect x={lens - 13} y="105" width="26" height="8" rx="2" fill={gold} />
       <g clipPath={`url(#${id})`} fill="none" strokeWidth="2.2">
         <path
@@ -478,14 +605,96 @@ export function Scene(props: SceneProps) {
   const show = clamp((fraction - 0.65) / 0.35, 0, 1);
   return (
     <>
+      <style>{`@media (prefers-reduced-motion: no-preference) {
+    @keyframes gd-dust {0% {transform:translate(0,0);opacity:.15} 50% {opacity:.75} 100% {transform:translate(9px,-11px);opacity:.15}}
+    @keyframes gd-caustic {0%,100% {opacity:.08} 50% {opacity:.3}}
+    @keyframes gd-beam {0%,100% {opacity:.72} 50% {opacity:1}}
+    @keyframes gd-spark {0% {transform:scale(.2) rotate(0deg);opacity:0} 35% {opacity:1} 100% {transform:scale(1.25) rotate(70deg);opacity:0}}
+    @keyframes gd-flare {0% {transform:scaleX(.1);opacity:0} 30% {opacity:.85} 100% {transform:scaleX(1);opacity:0}}
+    @keyframes gd-ring {0% {transform:scale(.55);opacity:.9} 100% {transform:scale(1.35);opacity:0}}
+    .gd-dust {animation:gd-dust 7s ease-in-out infinite alternate}
+    .gd-caustic {animation:gd-caustic 3.4s ease-in-out infinite}
+    .gd-beam {animation:gd-beam 5s ease-in-out infinite}
+    .gd-spark {transform-box:fill-box;transform-origin:center;animation:gd-spark 1.9s ease-out both}
+    .gd-flare {transform-origin:240px 74px;animation:gd-flare 1.6s ease-out both}
+    .gd-ring {transform-origin:119px 205px;animation:gd-ring 1.8s ease-out both}
+  }`}</style>
       <defs>
         <linearGradient id={id} x2="0" y2="1">
-          <stop stopColor="#211b3b" />
-          <stop offset=".6" stopColor="#4f304d" />
+          <stop stopColor="#171233" />
+          <stop offset=".34" stopColor="#2c2148" />
+          <stop offset=".62" stopColor="#4f304d" />
+          <stop offset=".85" stopColor="#7a433f" />
           <stop offset="1" stopColor="#925437" />
         </linearGradient>
+        <radialGradient id={id + 'vig'} cx=".5" cy=".42" r=".78">
+          <stop offset=".68" stopColor="#000000" stopOpacity="0" />
+          <stop offset="1" stopColor="#0d0820" stopOpacity=".36" />
+        </radialGradient>
+        <radialGradient id={id + 'glow'}>
+          <stop stopColor="#ffdf9e" stopOpacity=".5" />
+          <stop offset="1" stopColor="#ffdf9e" stopOpacity="0" />
+        </radialGradient>
       </defs>
       <rect width="480" height="260" fill={`url(#${id})`} />
+      <g aria-hidden="true" pointerEvents="none">
+        {/* cabinet arches and specimen shelves behind the bench */}
+        {list(6).map((i) => (
+          <path
+            key={i}
+            d={`M${14 + i * 78} 132V52Q${14 + i * 78} 30 ${42 + i * 78} 30Q${70 + i * 78} 30 ${70 + i * 78} 52V132`}
+            fill="none"
+            stroke="#0f0b26"
+            strokeOpacity=".34"
+            strokeWidth="7"
+          />
+        ))}
+        {list(6).map((i) => (
+          <path
+            key={i}
+            d={`M${14 + i * 78} 132V52Q${14 + i * 78} 30 ${42 + i * 78} 30Q${70 + i * 78} 30 ${70 + i * 78} 52V132`}
+            fill="none"
+            stroke="#f6ba60"
+            strokeOpacity=".13"
+            strokeWidth="1.6"
+          />
+        ))}
+        <ellipse cx="70" cy="70" rx="150" ry="86" fill={`url(#${id}glow)`} />
+        <ellipse
+          cx="420"
+          cy="64"
+          rx="130"
+          ry="78"
+          fill={`url(#${id}glow)`}
+          opacity=".55"
+        />
+        {/* hanging archive lamps */}
+        {[86, 240, 394].map((x) => (
+          <g key={x}>
+            <path
+              d={`M${x} 0v16`}
+              stroke="#0f0b26"
+              strokeWidth="3"
+              opacity=".6"
+            />
+            <path
+              d={`M${x - 13} 27L${x} 14L${x + 13} 27Z`}
+              fill="#241a3d"
+              opacity=".75"
+            />
+            <circle cx={x} cy="29" r="3.4" fill="#ffe9a8" opacity=".8" />
+          </g>
+        ))}
+        <rect
+          x="0"
+          y="128"
+          width="480"
+          height="4"
+          fill="#140d24"
+          opacity=".45"
+        />
+        <path d="M0 132H480" stroke="#f6ba60" strokeOpacity=".22" />
+      </g>
       <BenchView
         props={props}
         o={read}
@@ -525,7 +734,44 @@ export function Scene(props: SceneProps) {
         />
       ) : (
         <g>
+          <rect
+            x="262"
+            y="140"
+            width="208"
+            height="119"
+            fill="#140d24"
+            opacity=".5"
+            rx="7"
+            aria-hidden="true"
+            pointerEvents="none"
+          />
           <rect x="258" y="135" width="208" height="119" fill={paper} rx="7" />
+          <g aria-hidden="true" pointerEvents="none">
+            <rect
+              x="264"
+              y="141"
+              width="196"
+              height="107"
+              rx="5"
+              fill="none"
+              stroke="#ac6828"
+              strokeOpacity=".55"
+            />
+            <path
+              d="M258 254L332 135h30L288 254Z"
+              fill="#ffffff"
+              opacity=".16"
+            />
+            {list(7).map((i) => (
+              <path
+                key={i}
+                d={`M272 ${166 + i * 12}h${34 + (i % 3) * 9}`}
+                stroke="#c99a5b"
+                strokeOpacity=".35"
+                strokeWidth="1.4"
+              />
+            ))}
+          </g>
           <Label
             x={362}
             y={156}
@@ -545,6 +791,68 @@ export function Scene(props: SceneProps) {
           </Label>
         </g>
       )}
+      {outcome === 'solved' && (
+        <g aria-hidden="true" pointerEvents="none">
+          <ellipse
+            cx="119"
+            cy="205"
+            rx="112"
+            ry="62"
+            fill="none"
+            stroke="#ffe9a8"
+            strokeWidth="3"
+            className="gd-ring"
+          />
+          <path
+            d="M20 74H460"
+            stroke="#fff3c4"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            className="gd-flare"
+          />
+          <path
+            d="M70 74H410"
+            stroke="#7fe6fa"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+            opacity=".7"
+            className="gd-flare"
+          />
+          {list(18).map((i) => {
+            const x = 22 + i * 25.5;
+            const y = i % 2 ? 126 : 256;
+            return (
+              <path
+                key={i}
+                className="gd-spark"
+                style={{ animationDelay: `${(i % 6) * 0.16}s` }}
+                transform={`translate(${x} ${y})`}
+                d="M0-7L1.8-1.8L7 0L1.8 1.8L0 7L-1.8 1.8L-7 0L-1.8-1.8Z"
+                fill={i % 3 ? '#ffe9a8' : '#7fe6fa'}
+              />
+            );
+          })}
+          <path
+            d="M236 121a9 9 0 1 0 6 15a11 11 0 1 1-6-15Z"
+            fill="#f6ba60"
+            opacity=".9"
+          />
+        </g>
+      )}
+      <g aria-hidden="true" pointerEvents="none">
+        <rect width="480" height="260" fill={`url(#${id}vig)`} />
+        <path d="M0 260V214Q10 240 24 260Z" fill="#0d0820" opacity=".5" />
+        <path d="M480 260V214Q470 240 456 260Z" fill="#0d0820" opacity=".5" />
+        <rect x="0" y="0" width="5" height="260" fill="#0d0820" opacity=".45" />
+        <rect
+          x="475"
+          y="0"
+          width="5"
+          height="260"
+          fill="#0d0820"
+          opacity=".45"
+        />
+      </g>
     </>
   );
 }
@@ -639,7 +947,7 @@ export function Tools(props: SceneProps) {
 }
 
 export function model({ level: l, setup: s, outcome }: ModelProps) {
-  const { solids, box, ball, ring, rod, disc } = bench();
+  const { solids, box, ball, ring, rod, disc, cone } = bench();
   const metal = { metal: true };
   const sealed = !l.goal.u;
   const a = optics(l, s);
@@ -775,6 +1083,62 @@ export function model({ level: l, setup: s, outcome }: ModelProps) {
         '#137775',
       );
   }
+  // Cinematic cabinet set dressing (decorative solids only).
+  box(0, 1.05, -1.08, 4.9, 2.5, 0.14, '#2c2148');
+  box(0, 2.32, -1.0, 4.9, 0.14, 0.3, brass, metal);
+  for (const px of [-2.32, -1.16, 0, 1.16, 2.32]) {
+    box(px, 1.05, -0.97, 0.13, 2.34, 0.1, '#4a2f43');
+    ball(px, 2.24, -0.94, 0.11, 0.11, 0.08, gold, metal);
+  }
+  for (const sy of [1.62, 2.02]) {
+    box(0, sy, -0.88, 4.55, 0.055, 0.3, '#6b4034');
+    for (let i = 0; i < 9; i++) {
+      const jx = -2 + i * 0.5 + (sy > 1.8 ? 0.14 : 0);
+      disc(
+        jx,
+        sy + 0.16,
+        -0.88,
+        0.19,
+        0.27,
+        0.19,
+        i % 3 ? '#7fb7ad' : '#c98a4b',
+        {
+          clear: i % 3 ? 0.42 : 0,
+          rough: 0.18,
+        },
+      );
+      disc(jx, sy + 0.315, -0.88, 0.2, 0.04, 0.2, brass, metal);
+    }
+  }
+  for (const lx of [-1.55, 0, 1.55]) {
+    disc(lx, 2.18, -0.35, 0.035, 0.42, 0.035, ink);
+    cone(lx, 1.94, -0.35, 0.42, 0.24, 0.42, '#241a3d', metal);
+    ball(lx, 1.82, -0.35, 0.13, 0.13, 0.13, paper, { glow: 0.95 });
+  }
+  for (const dx of [-1.55, 0, 1.55]) {
+    box(dx, -0.34, 0.72, 1.34, 0.42, 0.34, '#4a2c33');
+    box(dx, -0.34, 0.9, 1.18, 0.3, 0.03, '#6b4034');
+    disc(dx, -0.34, 0.94, 0.09, 0.05, 0.09, gold, {
+      ...metal,
+      turn: [90, 0, 0],
+    });
+  }
+  for (const lx of [-2.15, 2.15])
+    for (const lz of [-0.72, 0.72])
+      box(lx, -0.42, lz, 0.14, 0.62, 0.14, '#3a2430');
+  for (let i = 0; i < 22; i++)
+    ball(
+      -2.1 + ((i * 37) % 42) / 10,
+      0.55 + ((i * 23) % 13) / 10,
+      -0.55 + ((i * 17) % 11) / 10,
+      0.022,
+      0.022,
+      0.022,
+      '#ffe9a8',
+      { glow: 0.75 },
+    );
+  for (let i = 0; i < 8; i++)
+    disc(-1.6 + i * 0.46, 0.185, 0.42, 0.3, 0.012, 0.13, blue, { glow: 0.3 });
   rail(a, l.mode === 'viewer' ? -0.43 : 0);
   if (l.mode === 'viewer') rail(optics(l, s, true), 0.43);
   return {
@@ -787,6 +1151,8 @@ export function model({ level: l, setup: s, outcome }: ModelProps) {
     lamps: [
       { at: [-1.7, 1.6, 0.18] as const, color: paper, power: 2 },
       { at: [1.1, 1.6, 0.95] as const, color: blue, power: 2.5 },
+      { at: [0, 2.05, -0.3] as const, color: gold, power: 1.7 },
+      { at: [2.05, 0.9, 0.75] as const, color: '#ff9d6b', power: 1.2 },
     ],
   };
 }
@@ -817,6 +1183,26 @@ export function Opening() {
         </linearGradient>
       </defs>
       <rect width="480" height="180" fill={`url(#${id})`} />
+      <g aria-hidden="true" pointerEvents="none">
+        <polygon
+          points="60,0 210,0 330,180 130,180"
+          fill="#ffe9a8"
+          opacity=".1"
+        />
+        <polygon
+          points="330,0 410,0 480,140 480,180 430,180"
+          fill="#7fe6fa"
+          opacity=".07"
+        />
+        <ellipse
+          cx="240"
+          cy="86"
+          rx="210"
+          ry="86"
+          fill="#ffdf9e"
+          opacity=".12"
+        />
+      </g>
       {list(32).map((i) => (
         <circle
           key={i}
