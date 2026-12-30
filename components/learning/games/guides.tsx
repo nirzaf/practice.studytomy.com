@@ -8,6 +8,14 @@ import { portrait as carbonTailor } from './portraits/carbon-tailor';
 import { portrait as colourOfAsh } from './portraits/colour-of-ash';
 import { portrait as midnightLeaf } from './portraits/midnight-leaf';
 import { portrait as roomInWords } from './portraits/room-in-words';
+import { portrait as hundredsObservatory } from './portraits/hundreds-observatory';
+import { portrait as parcelPostOffice } from './portraits/parcel-post-office';
+import { portrait as honeycombWorks } from './portraits/honeycomb-works';
+import { portrait as expeditionSupplies } from './portraits/expedition-supplies';
+import { portrait as potionMeasures } from './portraits/potion-measures';
+import { portrait as festivalGrounds } from './portraits/festival-grounds';
+import { portrait as angleArchitects } from './portraits/angle-architects';
+import { portrait as libraryDataDesk } from './portraits/library-data-desk';
 import type { ReactNode } from 'react';
 import type { GameId } from '@/lib/games/ids';
 import { portrait as bitwingCinema } from './portraits/bitwing-cinema';
@@ -67,6 +75,14 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
       <path d="M20 19L40 3 60 19 40 12Z" fill="#f7c966" />
     </g>
   ),
+  'hundreds-observatory': hundredsObservatory,
+  'parcel-post-office': parcelPostOffice,
+  'honeycomb-works': honeycombWorks,
+  'expedition-supplies': expeditionSupplies,
+  'potion-measures': potionMeasures,
+  'festival-grounds': festivalGrounds,
+  'angle-architects': angleArchitects,
+  'library-data-desk': libraryDataDesk,
   'plank-bridge': (
     <g>
       <circle cx="20" cy="24" r="8" fill="#7a4a2b" />

@@ -548,6 +548,270 @@
       ]
     },
     {
+      "lesson": "y3-place-value",
+      "id": "y3pv-q1",
+      "answer": "seventy",
+      "options": [
+        "seven",
+        "seventy",
+        "seven-hundred",
+        "seventeen"
+      ]
+    },
+    {
+      "lesson": "y3-place-value",
+      "id": "y3pv-q2",
+      "answer": "nine-hundred-eight",
+      "options": [
+        "nine-hundred-eight",
+        "eight-nine-nine",
+        "same",
+        "cannot-tell"
+      ]
+    },
+    {
+      "lesson": "y3-place-value",
+      "id": "y3pv-q3",
+      "answer": "seven-fifteen",
+      "options": [
+        "eight-oh-five",
+        "seven-fifteen",
+        "seven-oh-five",
+        "six-fifteen"
+      ]
+    },
+    {
+      "lesson": "y3-addition-subtraction",
+      "id": "y3as-q1",
+      "answer": "eight-four-three",
+      "options": [
+        "seven-three-three",
+        "eight-four-three",
+        "eight-three-three",
+        "seven-four-three"
+      ]
+    },
+    {
+      "lesson": "y3-addition-subtraction",
+      "id": "y3as-q2",
+      "answer": "two-two-four",
+      "options": [
+        "two-three-six",
+        "two-two-four",
+        "two-three-four",
+        "eight-six-zero"
+      ]
+    },
+    {
+      "lesson": "y3-addition-subtraction",
+      "id": "y3as-q3",
+      "answer": "q263",
+      "options": [
+        "q373",
+        "q263",
+        "q237",
+        "q363"
+      ]
+    },
+    {
+      "lesson": "y3-multiplication-division",
+      "id": "y3md-q1",
+      "answer": "fifty-six",
+      "options": [
+        "fifteen",
+        "fifty-six",
+        "forty-eight",
+        "sixty-four"
+      ]
+    },
+    {
+      "lesson": "y3-multiplication-division",
+      "id": "y3md-q2",
+      "answer": "six",
+      "options": [
+        "forty",
+        "six",
+        "eight",
+        "seven"
+      ]
+    },
+    {
+      "lesson": "y3-multiplication-division",
+      "id": "y3md-q3",
+      "answer": "twelve",
+      "options": [
+        "seven",
+        "twelve",
+        "sixteen",
+        "one"
+      ]
+    },
+    {
+      "lesson": "y3-four-operations",
+      "id": "y3fo-q1",
+      "answer": "six",
+      "options": [
+        "twenty-eight",
+        "six",
+        "twenty",
+        "four"
+      ]
+    },
+    {
+      "lesson": "y3-four-operations",
+      "id": "y3fo-q2",
+      "answer": "q36",
+      "options": [
+        "q46",
+        "q36",
+        "q164",
+        "q35"
+      ]
+    },
+    {
+      "lesson": "y3-four-operations",
+      "id": "y3fo-q3",
+      "answer": "nineteen",
+      "options": [
+        "twenty-four",
+        "nineteen",
+        "five",
+        "twenty-nine"
+      ]
+    },
+    {
+      "lesson": "y3-fractions",
+      "id": "y3fr-q1",
+      "answer": "three-tenths",
+      "options": [
+        "three-tenths",
+        "ten-thirds",
+        "one-third",
+        "seven-tenths"
+      ]
+    },
+    {
+      "lesson": "y3-fractions",
+      "id": "y3fr-q2",
+      "answer": "five-tenths",
+      "options": [
+        "two-tenths",
+        "five-tenths",
+        "one-quarter",
+        "nine-tenths"
+      ]
+    },
+    {
+      "lesson": "y3-fractions",
+      "id": "y3fr-q3",
+      "answer": "fifteen",
+      "options": [
+        "five",
+        "fifteen",
+        "seventeen",
+        "sixty"
+      ]
+    },
+    {
+      "lesson": "y3-measure",
+      "id": "y3me-q1",
+      "answer": "twenty-four",
+      "options": [
+        "twelve",
+        "twenty-four",
+        "twenty-seven",
+        "eighteen"
+      ]
+    },
+    {
+      "lesson": "y3-measure",
+      "id": "y3me-q2",
+      "answer": "two-fifty-five",
+      "options": [
+        "two-fifty-five",
+        "three-ten",
+        "two-forty-five",
+        "two-fifty-five-am"
+      ]
+    },
+    {
+      "lesson": "y3-measure",
+      "id": "y3me-q3",
+      "answer": "two-thousand-five-hundred",
+      "options": [
+        "seven-hundred",
+        "two-thousand-five-hundred",
+        "two-hundred-fifty",
+        "two-thousand-fifty"
+      ]
+    },
+    {
+      "lesson": "y3-shape-position",
+      "id": "y3sh-q1",
+      "answer": "east",
+      "options": [
+        "west",
+        "east",
+        "south",
+        "north"
+      ]
+    },
+    {
+      "lesson": "y3-shape-position",
+      "id": "y3sh-q2",
+      "answer": "three",
+      "options": [
+        "one",
+        "two",
+        "three",
+        "four"
+      ]
+    },
+    {
+      "lesson": "y3-shape-position",
+      "id": "y3sh-q3",
+      "answer": "prism",
+      "options": [
+        "cube",
+        "pyramid",
+        "prism",
+        "cuboid"
+      ]
+    },
+    {
+      "lesson": "y3-statistics",
+      "id": "y3st-q1",
+      "answer": "twenty",
+      "options": [
+        "four",
+        "twenty",
+        "nine",
+        "twenty-five"
+      ]
+    },
+    {
+      "lesson": "y3-statistics",
+      "id": "y3st-q2",
+      "answer": "seven",
+      "options": [
+        "seventy",
+        "seven",
+        "ten",
+        "four"
+      ]
+    },
+    {
+      "lesson": "y3-statistics",
+      "id": "y3st-q3",
+      "answer": "fifteen",
+      "options": [
+        "thirty",
+        "fifteen",
+        "twenty-five",
+        "forty-five"
+      ]
+    },
+    {
       "lesson": "y4-compare-fractions",
       "id": "find-longer",
       "answer": "five-sixths",
