@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { GAME_IDS } from '../../lib/games/ids';
 
 function expectedCover(name: string) {
@@ -189,40 +189,13 @@ test('the games page lists every game by year and opens one with the keyboard', 
     }),
   ).toBeVisible();
   for (const group of [
-    'Year 1 Science',
-    'Year 2 Maths',
-    'Year 2 Science',
-    'Year 3 Maths',
-    'Year 4 English',
-    'Year 4 Maths',
-    'Year 4 Science',
-    'Year 5 Maths',
-    'Year 5 Science',
-    'Sri Lanka · Grade 6 English',
-    'Sri Lanka · Grade 6 Maths',
-    'Sri Lanka · Grade 6 Science',
-    'Sri Lanka · Grade 7 English',
-    'Sri Lanka · Grade 7 Maths',
-    'Sri Lanka · Grade 7 Science',
-    'Sri Lanka · Grade 8 English',
-    'Sri Lanka · Grade 8 Maths',
-    'Sri Lanka · Grade 8 Science',
-    'Sri Lanka · Grade 9 English',
-    'Sri Lanka · Grade 9 Maths',
-    'Sri Lanka · Grade 9 Science',
-    'Sri Lanka · Grade 10 English',
-    'Sri Lanka · Grade 10 Maths',
-    'Sri Lanka · Grade 10 Science',
-    'Sri Lanka · Grade 11 English',
-    'Sri Lanka · Grade 11 Maths',
-    'Sri Lanka · Grade 11 Science',
-    'Sri Lanka · Grade 12 English',
-    'Sri Lanka · Grade 12 Maths',
-    'Sri Lanka · Grade 12 Science',
-    'Sri Lanka · Grade 13 Maths',
+    ...[1, 2, 3, 4, 5].map((year) => `Year ${year}`),
+    ...[6, 7, 8, 9, 10, 11, 12, 13].map(
+      (grade) => `Sri Lanka · Grade ${grade}`,
+    ),
   ])
     await expect(
-      main.getByRole('heading', { name: group, level: 2 }),
+      main.getByRole('heading', { name: group, level: 2, exact: true }),
     ).toBeVisible();
   await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(107);
   const play = main.getByRole('link', {
@@ -283,6 +256,7 @@ test('learners can add Edexcel, Cambridge, or Sri Lankan National Syllabus to fi
   const syllabus = main.getByRole('group', { name: 'Syllabus options' });
 
   await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(107);
+  await main.getByText('Syllabus: All').click();
   await expect(
     syllabus.getByRole('button', { name: /All syllabuses/ }),
   ).toHaveAttribute('aria-pressed', 'true');
@@ -299,8 +273,9 @@ test('learners can add Edexcel, Cambridge, or Sri Lankan National Syllabus to fi
 
   // Saved syllabus persists across reloads and also filters the homepage.
   await page.reload();
-  await expect(slButton).toHaveAttribute('aria-pressed', 'true');
   await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(103);
+  await main.getByText('Syllabus: Sri Lanka').click();
+  await expect(slButton).toHaveAttribute('aria-pressed', 'true');
 
   // Adding Cambridge alongside Sri Lankan National Syllabus widens the games shown.
   const cambridgeButton = syllabus.getByRole('button', { name: /Cambridge/ });
@@ -343,6 +318,99 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     ).toBeLessThanOrEqual(width);
     for (const anchor of await page.getByRole('main').getByRole('link').all())
       expect((await anchor.boundingBox())?.height).toBeGreaterThanOrEqual(24);
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(results.violations).toEqual([]);
+  });
+}
+
+const plays = (page: Page) =>
+  page.getByRole('main').getByRole('link', { name: /^Play / });
+
+test('subject, year and search narrow the games, and the address keeps them', async ({
+  page,
+}) => {
+  await page.goto('/games');
+  const form = page.getByRole('search', { name: 'Find a game' });
+  await form.getByRole('button', { name: /^Maths, \d+ games$/ }).click();
+  await expect(page).toHaveURL(/\/games\?subject=maths$/);
+  await form.getByRole('button', { name: /^Year 3, \d+ games$/ }).click();
+  await expect(page).toHaveURL(/\/games\?subject=maths&year=3$/);
+  const count = await plays(page).count();
+  expect(count).toBeGreaterThan(0);
+  await expect(page.getByRole('main').getByRole('status')).toHaveText(
+    `${count} Year 3 maths games`,
+  );
+  await expect(
+    page.getByRole('main').getByRole('heading', { level: 2 }),
+  ).toHaveText([/^Year 3/]);
+
+  await form.getByRole('searchbox').fill('fractions');
+  await expect(page).toHaveURL(/\/games\?q=fractions&subject=maths&year=3$/);
+  await expect(plays(page).first()).toHaveAccessibleName(
+    'Play now: Potion Measures',
+  );
+  const narrowed = await plays(page).count();
+  expect(narrowed).toBeLessThan(count);
+
+  // A shared or reloaded address shows the same games, also before scripts run.
+  await page.reload();
+  await expect(form.getByRole('searchbox')).toHaveValue('fractions');
+  await expect(plays(page)).toHaveCount(narrowed);
+
+  // Coming back from a game keeps the filters.
+  await page
+    .getByRole('link', { name: 'Potion Measures', exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/games\/potion-measures$/);
+  await page.goBack();
+  await expect(plays(page)).toHaveCount(narrowed);
+  await expect(form.getByRole('button', { name: /^Year 3, / })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await expect(page).toHaveURL(/\/games$/);
+  await expect(plays(page)).toHaveCount(GAME_IDS.length);
+  await expect(form.getByRole('searchbox')).toBeFocused();
+});
+
+test('a search with no games offers one change that finds some', async ({
+  page,
+}) => {
+  await page.goto('/games?q=magnets&year=3');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { name: /no games/i })).toBeVisible();
+  await expect(plays(page)).toHaveCount(0);
+  await main
+    .getByRole('button', { name: /^\d+ games? for “magnets”$/ })
+    .click();
+  await expect(page).toHaveURL(/\/games\?q=magnets$/);
+  expect(await plays(page).count()).toBeGreaterThan(0);
+});
+
+test('the slash key starts a search, and unknown filters are ignored', async ({
+  page,
+}) => {
+  await page.goto('/games?subject=cooking&year=99&syllabus=none');
+  await expect(plays(page)).toHaveCount(GAME_IDS.length);
+  await page.getByRole('heading', { level: 1 }).focus();
+  await page.keyboard.press('/');
+  const box = page.getByRole('searchbox', { name: 'Search games' });
+  await expect(box).toBeFocused();
+  await expect(box).toHaveValue('');
+});
+
+for (const width of [320, 1440]) {
+  test(`filtered games page passes axe at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/games?subject=science&year=2&q=light');
+    await page.getByRole('main').getByText('Syllabus: All').click();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();

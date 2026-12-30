@@ -146,7 +146,8 @@ test('the home page leads to the newest games and every year group', async ({
   await years.getByRole('link', { name: 'Year 13', exact: true }).click();
   await expect(page).toHaveURL(/\/discover\/year-13$/);
   await expect(page.getByRole('link', { name: 'Play now' })).toHaveCount(1);
-  await page.goto('/games');
+  // The games page has its own search, so the bar offers one from other pages.
+  await page.goto('/games/toy-parade');
   const search = page.getByRole('banner').getByRole('searchbox', {
     name: 'Search lessons and games',
   });

@@ -143,7 +143,9 @@ export function useClearance(
       const visible: Box[] = [];
       if (!panel || target) {
         document.querySelectorAll(protect).forEach((control) => {
-          if (dock.contains(control)) return;
+          // Controls inside a closed menu still report a box, but nobody sees it.
+          if (dock.contains(control) || control.checkVisibility?.() === false)
+            return;
           const rect = control.getBoundingClientRect();
           if (rect.width && rect.height && rect.bottom > 0 && rect.top < height)
             visible.push(rect);

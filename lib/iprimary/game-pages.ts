@@ -21,6 +21,8 @@ export interface GamePage {
   readonly unitTitle: string;
   /** Every syllabus this game aligns with. */
   readonly boards: readonly CurriculumBoard[];
+  /** What the game practises, in a few words each. Used to search the games. */
+  readonly skills: readonly string[];
   /** A short label for the group the game belongs to, such as “Year 1 Science”. */
   readonly group: string;
 }
@@ -64,6 +66,7 @@ export function gamePages(catalogue: LearningCatalogue): GamePage[] {
       subjectTitle,
       unitTitle: entry.unitTitle,
       boards: [...entry.boards],
+      skills: game.skills.map((skill) => skill.label),
       group:
         entry.board === 'sri-lanka-national'
           ? `Sri Lanka · Grade ${gradeLevel} ${subjectTitle}`

@@ -44,8 +44,8 @@ export function PlayNav() {
       (resolvedLocation ?? location).pathname,
   });
   const box = useRef<HTMLInputElement>(null);
-  // The home page has its own large search box, so the bar leaves search to it.
-  const home = pathname === '/';
+  // The home and games pages have their own search box, so the bar leaves search to it.
+  const ownSearch = pathname === '/' || pathname === '/games';
   const current = currentLink(pathname, hash);
 
   useEffect(() => {
@@ -56,7 +56,7 @@ export function PlayNav() {
   }, [pathname]);
 
   useEffect(() => {
-    if (home) return;
+    if (ownSearch) return;
     // “/” jumps to the search box, as on many search sites.
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== '/' || e.metaKey || e.ctrlKey || typing(e.target)) return;
@@ -66,7 +66,7 @@ export function PlayNav() {
     };
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
-  }, [home]);
+  }, [ownSearch]);
 
   return (
     <header className="play-head">
@@ -83,7 +83,7 @@ export function PlayNav() {
           <img src="/studytomy-logo.png" width="40" height="40" alt="" />
           Studytomy
         </Link>
-        {!home && (
+        {!ownSearch && (
           <form
             id="play-head-search"
             className="play-head-search"
@@ -113,7 +113,7 @@ export function PlayNav() {
           </form>
         )}
         <span className="play-head-tools">
-          {!home && (
+          {!ownSearch && (
             <button
               type="button"
               aria-label="Search"
