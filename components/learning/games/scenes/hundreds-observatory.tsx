@@ -7,9 +7,9 @@ import {
   type ModelProps,
   type SceneProps,
 } from '../scene-kit';
+import { Night } from './backdrops';
 import { bench, clamp } from './physics-kit';
 
-const night = '#1d2a52';
 const gold = '#f2c14e';
 const teal = '#2f8f83';
 const coral = '#e2574c';
@@ -34,18 +34,7 @@ function Owl({ x, y }: { x: number; y: number }) {
 function Sky() {
   return (
     <>
-      <rect width="480" height="260" fill={night} />
-      {list(28).map((i) => (
-        <circle
-          key={i}
-          cx={18 + ((i * 67) % 444)}
-          cy={14 + ((i * 37) % 90)}
-          r={i % 5 === 0 ? 3 : 2}
-          fill="#ffe9a8"
-        />
-      ))}
-      <circle cx="438" cy="34" r="18" fill="#f7e8b0" />
-      <rect y="224" width="480" height="36" fill="#2e4a3a" />
+      <Night horizon={224} moon={[438, 34]} />
     </>
   );
 }

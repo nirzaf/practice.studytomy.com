@@ -5,6 +5,7 @@ import { plankLength } from '@/lib/games/plank-bridge';
 import { travel, type WaterState } from '@/lib/games/droplet-journey';
 import { BLOCK_LENGTH, distance, SURFACES } from '@/lib/games/sliding-lab';
 import { Arrow, Label, ink, list, type SceneProps } from './scene-kit';
+import { Outdoor, Room } from './scenes/backdrops';
 
 /* Plank Bridge Builders */
 
@@ -53,8 +54,7 @@ function BridgeScene({ level, setup, outcome, onSet }: SceneProps) {
     const width = 340 / steps.length;
     return (
       <>
-        <rect width="480" height="260" fill="#e3f3ea" />
-        <rect y="222" width="480" height="38" fill="#7fae62" />
+        <Outdoor look="river" horizon={222} />
         {steps.map((key, i) => {
           const height = (Number(setup[key]) / Number(goal.parts)) * 175;
           return (
@@ -86,7 +86,7 @@ function BridgeScene({ level, setup, outcome, onSet }: SceneProps) {
     const fell = outcome === 'try-again' || outcome === 'unchanged';
     return (
       <>
-        <rect width="480" height="260" fill="#e3f3ea" />
+        <Outdoor look="river" horizon={160} />
         <Label x={60} y={26} anchor="start">
           Board
         </Label>
@@ -99,8 +99,21 @@ function BridgeScene({ level, setup, outcome, onSet }: SceneProps) {
           onTake={tapped}
         />
         <rect y="222" width="480" height="38" fill="#5fb4d8" />
-        <path d="M0 160H60V260H0z" fill="#7fae62" />
-        <path d={`M${edge} 160H480V260H${edge}z`} fill="#7fae62" />
+        <path d={`M60 160H${edge}V222H60z`} fill="#c5e4ef" />
+        <path
+          d={`M60 226q16-7 32 0${'t32 0'.repeat(12)}`}
+          fill="none"
+          stroke="#fff"
+          strokeWidth="3"
+          opacity=".6"
+        />
+        <path d="M0 160H60V260H0z" fill="#86bd6a" />
+        <path d={`M${edge} 160H480V260H${edge}z`} fill="#86bd6a" />
+        <path
+          d={`M48 172h12v88H48zM${edge} 172h12v88h-12z`}
+          fill="#8a6a4a"
+          opacity=".55"
+        />
         <rect x={post} y="112" width="10" height="50" fill="#5b4632" />
         <Label x={edge - 4} y={190} anchor="end">
           {`${goal.above}/${goal.parts}`}
@@ -144,7 +157,7 @@ function BridgeScene({ level, setup, outcome, onSet }: SceneProps) {
   const marker = Number(goal.gap ?? goal.beat);
   return (
     <>
-      <rect width="480" height="260" fill="#e3f3ea" />
+      <Room look="workshop" floor={260} furnished={false} />
       {(['short', 'long'] as const).map((board, i) => (
         <g key={board}>
           <Label x={40} y={42 + i * 76} anchor="start">
@@ -279,7 +292,7 @@ function WaterScene({ level, setup, outcome }: SceneProps) {
   }
   return (
     <>
-      <rect width="480" height="260" fill="#dff1fb" />
+      <Outdoor look="camp" horizon={250} clouds={false} />
       <path d="M0 260L85 95L175 260z" fill="#8aa0b3" />
       <path d="M85 95L58 148L76 140L88 152L102 138L115 152z" fill="#fff" />
       <path d="M160 260Q240 195 330 260z" fill="#4aa8dc" />
@@ -463,7 +476,7 @@ function PlantScene({ level, setup, outcome, misconception }: SceneProps) {
     ] as const;
     return (
       <>
-        <rect width="480" height="260" fill="#edf6ef" />
+        <Room look="greenhouse" floor={260} />
         <g transform="translate(120 190)">
           {parts ? (
             <Plant {...parts} />
@@ -535,11 +548,21 @@ function PlantScene({ level, setup, outcome, misconception }: SceneProps) {
       : 'rotate(24deg) scaleY(0.82)';
   return (
     <>
-      <rect width="480" height="260" fill={pond ? '#e4f4fb' : '#fdeecb'} />
-      <circle cx="420" cy="46" r="26" fill="#ffc933" />
+      <Outdoor
+        look={pond ? 'river' : 'dry'}
+        horizon={pond ? 98 : 200}
+        sun={[420, 46]}
+      />
       {pond ? (
         <>
-          <rect y="98" width="480" height="162" fill="#8fcbe6" />
+          <rect y="98" width="480" height="162" fill="#7fc3e2" />
+          <path
+            d={`M0 100q15-7 30 0${'t30 0'.repeat(15)}`}
+            fill="none"
+            stroke="#fff"
+            strokeWidth="3"
+            opacity=".7"
+          />
           <rect y="214" width="480" height="46" fill="#7b5a3c" />
           <Label x={16} y={122} anchor="start">
             Surface
@@ -727,7 +750,11 @@ function SlidingScene({ level, setup, outcome }: SceneProps) {
     const reach = air ? 56 : 74;
     return (
       <>
-        <rect width="480" height="260" fill={above ? '#d9b88a' : '#eef4f8'} />
+        {above ? (
+          <rect width="480" height="260" fill="#d9b88a" />
+        ) : (
+          <Room look="lab" floor={190} furnished={false} />
+        )}
         {!above && (
           <rect y="190" width="480" height="70" fill="#d9b88a" stroke={ink} />
         )}
@@ -778,7 +805,7 @@ function SlidingScene({ level, setup, outcome }: SceneProps) {
     const pushed = setup.release === 'push' ? 6 : 0;
     return (
       <>
-        <rect width="480" height="260" fill="#eef4f8" />
+        <Room look="lab" floor={260} furnished={false} />
         <Track
           y={88}
           surface={String(goal.surface)}
@@ -809,7 +836,7 @@ function SlidingScene({ level, setup, outcome }: SceneProps) {
     const to = cm(Number(goal.max));
     return (
       <>
-        <rect width="480" height="260" fill="#eef4f8" />
+        <Room look="lab" floor={260} furnished={false} />
         <rect x={from} y="96" width={to - from} height="88" fill="#ffd65c" />
         <Label x={(from + to) / 2} y={88}>
           Bell
@@ -827,7 +854,7 @@ function SlidingScene({ level, setup, outcome }: SceneProps) {
   }
   return (
     <>
-      <rect width="480" height="260" fill="#eef4f8" />
+      <Room look="lab" floor={260} furnished={false} />
       <Track
         y={150}
         surface={String(goal.b)}

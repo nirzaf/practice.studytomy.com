@@ -8,9 +8,9 @@ import {
   type ModelProps,
   type SceneProps,
 } from '../scene-kit';
+import { Outdoor } from './backdrops';
 import { bench, clamp } from './physics-kit';
 
-const GRASS = '#b7dd9a';
 const FENCE = '#b9770e';
 
 /** Felix the fox, festival keeper, with his tape measure. */
@@ -48,7 +48,7 @@ function Felix({ x, y }: { x: number; y: number }) {
 
 function Bunting() {
   return (
-    <g>
+    <g transform="translate(0 -22)">
       <path
         d="M0 26q120 34 240 0t240 0"
         fill="none"
@@ -125,8 +125,7 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
   const tested = wasTested(outcome);
   const background = (
     <>
-      <rect width="480" height="260" fill="#eaf6fb" />
-      <rect y="196" width="480" height="64" fill={GRASS} />
+      <Outdoor look="festival" horizon={196} />
       <Bunting />
       <Felix x={424} y={118} />
     </>
@@ -341,11 +340,11 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
   if (level.mode === 'lshape') {
     const width = clamp(Number(setup.width) || 5, 5, 11);
     const height = clamp(Number(setup.height) || 5, 5, 11);
-    const scale = 24;
+    const scale = 17;
     const w = width * scale;
     const h = height * scale;
     const x = 185 - w / 2;
-    const y = 134 - h / 2;
+    const y = 140 - h / 2;
     const notchW = w * 0.42;
     const notchH = h * 0.45;
     const points = [

@@ -13,6 +13,7 @@ import {
   wasTested,
   type SceneProps,
 } from '../scene-kit';
+import { Room } from './backdrops';
 
 const water = '#4aa3d6';
 
@@ -40,7 +41,7 @@ function Jar({
   ] as const;
   return (
     <>
-      <rect width="480" height="260" fill="#e6eef5" />
+      <Room look="lab" floor={260} />
       <rect
         x="40"
         y="40"
@@ -120,7 +121,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     const air = setup.contents === 'air';
     return (
       <>
-        <rect width="480" height="260" fill="#e6eef5" />
+        <Room look="lab" floor={260} />
         <rect
           x="90"
           y="84"
@@ -323,8 +324,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   if (level.mode === 'kettle')
     return (
       <>
-        <rect width="480" height="260" fill="#f3ecdf" />
-        <rect y="212" width="480" height="48" fill="#b98a5b" />
+        <Room look="lab" floor={212} />
         <path
           d="M40 210V150q0-34 44-34t44 34l30-26 8 10-34 40v36z"
           fill="#8fa3b0"
@@ -385,7 +385,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   ] as const;
   return (
     <>
-      <rect width="480" height="260" fill="#d9edf8" />
+      <Room look="lab" floor={260} />
       <path d="M0 230L90 116 190 230z" fill="#8fae6c" />
       <path d="M150 222q140-14 330 0v38H150z" fill={water} />
       <path

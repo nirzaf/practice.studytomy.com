@@ -7,6 +7,7 @@ import {
   wasTested,
   type SceneProps,
 } from '../scene-kit';
+import { Outdoor, Room } from './backdrops';
 
 const ORDER = ['spring', 'summer', 'autumn', 'winter'] as const;
 
@@ -187,34 +188,54 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
       'medium-low': 84,
       medium: 112,
       high: 148,
-      'never-rises': 8,
     };
     const h = heights[String(setup.sunPath)] ?? 80;
     const hours = Number(setup.dayLength);
+    const neverRises = setup.sunPath === 'never-rises';
     return (
       <>
-        <rect width="480" height="260" fill="#dff0f8" />
-        <rect y="196" width="480" height="64" fill="#a8cf8f" />
-        <path
-          d={`M52 196 Q240 ${196 - h * 2} 428 196`}
-          fill="none"
-          stroke="#e08a3c"
-          strokeWidth="5"
-          strokeDasharray="10 8"
-        />
-        <circle
-          cx="240"
-          cy={196 - h}
-          r="24"
-          fill="#ffc933"
-          stroke={ink}
-          strokeWidth="3"
-        />
-        <Label x={240} y={196 - h - 36} size={16}>
-          Sun’s path
+        <Outdoor look="meadow" horizon={196} />
+        {!neverRises && (
+          <path
+            d={`M52 196 Q240 ${196 - h * 2} 428 196`}
+            fill="none"
+            stroke="#e08a3c"
+            strokeWidth="5"
+            strokeDasharray="10 8"
+          />
+        )}
+        {neverRises ? (
+          <circle
+            cx="240"
+            cy="226"
+            r="18"
+            fill="#ffc933"
+            fillOpacity=".35"
+            stroke={ink}
+            strokeWidth="2"
+            strokeDasharray="4 4"
+          />
+        ) : (
+          <circle
+            cx="240"
+            cy={196 - h}
+            r="24"
+            fill="#ffc933"
+            stroke={ink}
+            strokeWidth="3"
+          />
+        )}
+        <Label
+          x={neverRises ? 330 : 240}
+          y={neverRises ? 150 : 160 - h}
+          size={16}
+        >
+          {neverRises ? 'Sun stays below the horizon' : 'Sun’s path'}
         </Label>
-        <Fox x={128} y={150} coat={String(setup.coat)} />
-        <Label x={128} y={238} size={15}>
+        <g transform="translate(98 158) scale(.8)">
+          <Fox x={0} y={0} coat={String(setup.coat)} />
+        </g>
+        <Label x={112} y={238} size={15}>
           {COATS[String(setup.coat)] ?? 'Alba’s coat'}
         </Label>
         <rect
@@ -246,7 +267,7 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
     const temp = Number(setup.temperature);
     return (
       <>
-        <rect width="480" height="260" fill="#f3e9d2" />
+        <Room look="home" floor={260} furnished={false} />
         <rect
           x="42"
           y="28"
@@ -335,7 +356,7 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
         : 'patchy';
   return (
     <>
-      <rect width="480" height="260" fill="#eef5e6" />
+      <Room look="home" floor={260} furnished={false} />
       <Wheel active={season} />
       {ORDER.map((s, i) => (
         <rect

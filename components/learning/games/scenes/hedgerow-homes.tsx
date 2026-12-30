@@ -265,7 +265,10 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
         {creatureLabel(creature)}
       </Label>
       {list(Math.min(6, qty)).map((i) => (
-        <g key={i} transform={`translate(${cx - 50 + i * 20} 240)`}>
+        <g
+          key={i}
+          transform={`translate(${Math.min(cx - 50, 206) + i * 20} 240)`}
+        >
           <circle r="8" fill="#fff" stroke={ink} strokeWidth="2" />
           <path
             d="M-4 2 q4 -8 8 0"

@@ -16,6 +16,7 @@ import {
   wasTested,
   type SceneProps,
 } from '../scene-kit';
+import { Outdoor, Room } from './backdrops';
 
 function Hana({
   x,
@@ -71,8 +72,7 @@ function Hana({
 function Home() {
   return (
     <>
-      <rect width="480" height="260" fill="#fdf1dc" />
-      <rect y="202" width="480" height="58" fill="#cfe8b8" />
+      <Outdoor look="meadow" horizon={202} />
       <path d="M28 202q90-34 190-8t234 4v62H28z" fill="#e8dcc0" />
     </>
   );
@@ -97,8 +97,8 @@ function Cards({
             stroke="#7b5b36"
             strokeWidth="4"
           />
-          <Lines x={102 + i * 146} y={156} text={title} size={15} width={15} />
-          <Lines x={102 + i * 146} y={190} text={value} size={16} width={14} />
+          <Lines x={102 + i * 146} y={153} text={title} size={15} width={16} />
+          <Lines x={102 + i * 146} y={191} text={value} size={15} width={16} />
         </g>
       ))}
     </>
@@ -116,7 +116,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         <circle cx="434" cy="38" r="22" fill="#ffc933" />
         <Hana x={150} y={104} active={active} />
         {tested && active && (
-          <g transform="translate(268 66)">
+          <g transform="translate(290 44)">
             <path
               d="M0 18C-34-8-12-38 0-20 12-38 34-8 0 18z"
               fill="#e2574c"
@@ -173,7 +173,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
       const steps = [setup.first, setup.second, setup.third];
       return (
         <>
-          <rect width="480" height="260" fill="#e3f2f8" />
+          <Room look="clinic" floor={260} />
           <rect
             x="150"
             y="118"
@@ -231,11 +231,11 @@ export function Scene({ level, setup, outcome }: SceneProps) {
                 {i + 1}
               </text>
               <Lines
-                x={112 + i * 146}
+                x={118 + i * 146}
                 y={214}
                 text={STEP_SHORT[String(step)] ?? 'Step'}
-                size={15}
-                width={10}
+                size={14}
+                width={9}
               />
             </g>
           ))}
@@ -246,7 +246,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
       const moments = String(level.goal.moments ?? '').split(',');
       return (
         <>
-          <rect width="480" height="260" fill="#e3f2f8" />
+          <Room look="clinic" floor={260} />
           <Hana x={240} y={66} />
           <Label x={240} y={126} size={17}>
             When should Hana wash?
@@ -269,7 +269,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     }
     return (
       <>
-        <rect width="480" height="260" fill="#efe9fb" />
+        <Room look="bedroom" floor={260} />
         <Hana x={118} y={82} />
         <g transform="translate(330 78) rotate(-18)">
           <rect
@@ -325,7 +325,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   if (level.goal.kind === 'outside') {
     return (
       <>
-        <rect width="480" height="260" fill="#d5ecf8" />
+        <Outdoor look="meadow" horizon={216} />
         <circle cx="58" cy="42" r="26" fill="#ffc933" />
         <rect y="196" width="480" height="64" fill="#8fce6e" />
         <path d="M356 196V92" stroke="#7b5b36" strokeWidth="14" />
@@ -353,7 +353,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
             strokeWidth="2"
           />
         ))}
-        <Label x={262} y={126} size={15}>
+        <Label x={262} y={66} size={15}>
           unknown berries
         </Label>
         <Cards
@@ -376,7 +376,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   }
   return (
     <>
-      <rect width="480" height="260" fill="#fdf1dc" />
+      <Room look="home" floor={260} furnished={false} />
       <rect
         x="286"
         y="28"

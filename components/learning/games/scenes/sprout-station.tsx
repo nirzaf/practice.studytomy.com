@@ -8,6 +8,7 @@ import {
   wasTested,
   type SceneProps,
 } from '../scene-kit';
+import { Room } from './backdrops';
 
 function Sprout({
   x,
@@ -106,8 +107,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   const tested = wasTested(outcome);
   const bg = (
     <>
-      <rect width="480" height="260" fill="#eef5e6" />
-      <rect y="206" width="480" height="54" fill="#c9a876" />
+      <Room look="greenhouse" floor={206} />
       <path d="M0 206 H480" stroke="#8a6a45" strokeWidth="5" />
     </>
   );

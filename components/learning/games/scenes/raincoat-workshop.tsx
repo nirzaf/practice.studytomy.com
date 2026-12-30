@@ -1,5 +1,6 @@
 import { MATERIALS, materialLabel } from '@/lib/games/raincoat-workshop';
 import { Label, ink, list, wasTested, type SceneProps } from '../scene-kit';
+import { Room } from './backdrops';
 
 const colour = (key: unknown) => MATERIALS[String(key)]?.colour ?? '#cccccc';
 const absorbent = (key: unknown) => MATERIALS[String(key)]?.absorbent ?? false;
@@ -168,8 +169,7 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
   const tested = wasTested(outcome);
   const bg = (
     <>
-      <rect width="480" height="260" fill="#f3e9d2" />
-      <rect y="216" width="480" height="44" fill="#c9a876" />
+      <Room look="workshop" floor={216} furnished={false} />
     </>
   );
 

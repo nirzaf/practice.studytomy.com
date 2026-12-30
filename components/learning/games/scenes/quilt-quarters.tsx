@@ -1,5 +1,6 @@
 import { LABELS, NAMES } from '@/lib/games/quilt-quarters';
 import { Label, ink, list, wasTested, type SceneProps } from '../scene-kit';
+import { Room } from './backdrops';
 
 const FABRIC = [
   '#f6c453',
@@ -117,8 +118,7 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
   const tested = wasTested(outcome);
   const background = (
     <>
-      <rect width="480" height="260" fill="#fdf3e3" />
-      <rect y="222" width="480" height="38" fill="#d9b382" />
+      <Room look="sewing" floor={222} />
       <Rosa x={418} y={92} />
     </>
   );

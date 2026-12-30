@@ -9,6 +9,7 @@ import {
   wasTested,
   type SceneProps,
 } from '../scene-kit';
+import { Room } from './backdrops';
 
 const colours: Readonly<Record<string, string>> = {
   copper: '#c8743a',
@@ -360,7 +361,7 @@ export function Scene(props: SceneProps) {
     const sleeve = String(setup.sleeve);
     return (
       <>
-        <rect width="480" height="260" fill="#dfe8ef" />
+        <Room look="workshop" floor={260} furnished={false} />
         <rect
           x="150"
           y="82"
@@ -431,8 +432,7 @@ export function Scene(props: SceneProps) {
   const step = 480 / objects.length;
   return (
     <>
-      <rect width="480" height="260" fill="#dfe8ef" />
-      <rect y="174" width="480" height="86" fill="#c9a676" />
+      <Room look="lab" floor={174} furnished={false} />
       {objects.map((id, i) => {
         const x = step * (i + 0.5);
         return (

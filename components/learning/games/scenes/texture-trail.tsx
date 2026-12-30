@@ -14,6 +14,7 @@ import {
   wasTested,
   type SceneProps,
 } from '../scene-kit';
+import { Outdoor, Room } from './backdrops';
 
 function Skye({ x, y }: { x: number; y: number }) {
   return (
@@ -52,7 +53,7 @@ function Skye({ x, y }: { x: number; y: number }) {
 function Trail() {
   return (
     <>
-      <rect width="480" height="260" fill="#dff0d8" />
+      <Outdoor look="woodland" horizon={216} />
       <path d="M0 260q150-70 250-58t230 30v28z" fill="#e8dcc0" />
       {list(5).map((i) => (
         <g key={i} transform={`translate(${36 + i * 112} 0)`}>
@@ -182,8 +183,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     const water = Number(setup.water);
     return (
       <>
-        <rect width="480" height="260" fill="#fdf6e3" />
-        <rect y="196" width="480" height="64" fill="#b08954" />
+        <Room look="lab" floor={196} />
         <Skye x={54} y={96} />
         {['Paper towel', 'Cloth'].map((name, i) => (
           <g key={name}>
@@ -216,23 +216,21 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           </g>
         ))}
         <Label x={290} y={40} size={17}>
-          Same water, height and time
+          Which soaks up more?
         </Label>
-        <Lines
-          x={290}
-          y={238}
-          text={`Height: ${FAIR_SHORT[String(setup.height)] ?? 'same'} · Time: ${FAIR_SHORT[String(setup.time)] ?? 'same'}`}
-          size={15}
-          width={38}
-        />
+        <Label x={290} y={234} size={14}>
+          {`Height: ${FAIR_SHORT[String(setup.height)] ?? 'same'}`}
+        </Label>
+        <Label x={290} y={252} size={14}>
+          {`Time: ${FAIR_SHORT[String(setup.time)] ?? 'same'}`}
+        </Label>
       </>
     );
   }
   const strips = [setup.first, setup.second];
   return (
     <>
-      <rect width="480" height="260" fill="#fdf6e3" />
-      <rect y="204" width="480" height="56" fill="#b08954" />
+      <Room look="lab" floor={204} />
       <Skye x={52} y={100} />
       <Label x={272} y={36} size={18}>
         Test bench

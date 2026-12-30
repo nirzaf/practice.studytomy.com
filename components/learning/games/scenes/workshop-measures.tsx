@@ -1,5 +1,6 @@
 import { shortHandAngle } from '@/lib/games/workshop-measures';
 import { Label, ink, list, wasTested, type SceneProps } from '../scene-kit';
+import { Room } from './backdrops';
 
 /** Bruno the beaver builder in his workshop. */
 function Bruno({ x, y }: { x: number; y: number }) {
@@ -160,11 +161,15 @@ function RulerScene({ level, setup }: SceneProps) {
   );
 }
 
+/** Degrees clockwise, so the heavier side goes down. The load is on the left. */
+export const balanceTilt = (loadKg: number, weightsKg: number) =>
+  Math.max(-9, Math.min(9, (weightsKg - loadKg) * 4)) || 0;
+
 function BalanceScene({ level, setup, outcome }: SceneProps) {
   const weights = Math.max(0, Math.min(8, Number(setup.weights) || 0));
   const needed = Number(level.goal.massKg) || 0;
   const tested = wasTested(outcome);
-  const tilt = tested ? Math.max(-9, Math.min(9, (needed - weights) * 4)) : 0;
+  const tilt = tested ? balanceTilt(needed, weights) : 0;
   const bigBox = 'heavier' in setup;
   return (
     <>
@@ -201,33 +206,21 @@ function BalanceScene({ level, setup, outcome }: SceneProps) {
         {bigBox ? (
           <g>
             <rect
-              x="72"
-              y="78"
-              width="86"
-              height="56"
-              fill="#e3c298"
-              stroke="#7b5233"
+              x="78"
+              y="102"
+              width="74"
+              height="32"
+              fill="#c4593f"
+              stroke={ink}
               strokeWidth="3"
             />
             <path
-              d="M72 78l14 -14h86l-14 14M158 78l14 -14v56l-14 14"
-              fill="#d9b382"
-              stroke="#7b5233"
+              d="M82 108h66M96 114v8M115 114v8M134 114v8"
+              stroke="#8f3a28"
               strokeWidth="3"
+              strokeLinecap="round"
             />
-            <Label x={115} y={66} size={15}>
-              Empty box
-            </Label>
-            <rect
-              x="292"
-              y="112"
-              width="46"
-              height="22"
-              fill="#b5533c"
-              stroke={ink}
-              strokeWidth="2"
-            />
-            <Label x={315} y={104} size={15}>
+            <Label x={115} y={84} size={15}>
               Brick
             </Label>
           </g>
@@ -268,6 +261,20 @@ function BalanceScene({ level, setup, outcome }: SceneProps) {
           </g>
         ))}
       </g>
+      {bigBox && (
+        <g>
+          <path
+            d="M20 150h72v58H20zM20 150l14-14h72l-14 14M92 150l14-14v58l-14 14"
+            fill="#e3c298"
+            stroke="#7b5233"
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          <Label x={63} y={184} size={15}>
+            Empty box
+          </Label>
+        </g>
+      )}
       <path d="M215 92l-22 92h44z" fill="#7b5233" />
       <rect x="168" y="184" width="94" height="12" fill="#5d3d24" />
       <Label x={315} y={222} size={16}>
@@ -279,7 +286,7 @@ function BalanceScene({ level, setup, outcome }: SceneProps) {
         </Label>
       )}
       {bigBox && (
-        <Label x={215} y={222} size={16}>
+        <Label x={156} y={246} size={16}>
           {setup.heavier === 'brick'
             ? 'Heavier: the brick'
             : setup.heavier === 'bigbox'
@@ -373,8 +380,7 @@ export function Scene(props: SceneProps) {
   const { level, setup, onSet } = props;
   const background = (
     <>
-      <rect width="480" height="260" fill="#f3e9d7" />
-      <rect y="226" width="480" height="34" fill="#b98a5a" />
+      <Room look="workshop" floor={226} />
       <Bruno x={430} y={150} />
     </>
   );

@@ -1,4 +1,5 @@
 import { Label, ink, list, wasTested, type SceneProps } from '../scene-kit';
+import { Room } from './backdrops';
 
 function Cat({ x, y }: { x: number; y: number }) {
   return (
@@ -76,7 +77,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         : String(level.goal.equation);
   return (
     <>
-      <rect width="480" height="260" fill="#fdf3e0" />
+      <Room look="market" floor={260} />
       {list(8).map((i) => (
         <path
           key={i}
@@ -101,7 +102,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         {headline}
       </Label>
       <Money tens={Number(setup.tens)} ones={Number(setup.ones)} />
-      <Cat x={44} y={196} />
+      <Cat x={40} y={200} />
       <rect
         x="330"
         y="210"

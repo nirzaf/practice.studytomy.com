@@ -8,9 +8,8 @@ import {
   type ModelProps,
   type SceneProps,
 } from '../scene-kit';
+import { Outdoor } from './backdrops';
 
-const sky = '#dceef7';
-const ground = '#cfe3b8';
 const canvas = '#e07a3f';
 const teal = '#147689';
 
@@ -51,23 +50,30 @@ function Pack({ x, y, kind }: { x: number; y: number; kind: 'oat' | 'date' }) {
   );
 }
 
-function CrateDots({ count, x, y }: { count: number; x: number; y: number }) {
-  const shown = Math.min(Math.max(count, 0), 36);
+/** Every crate is drawn, in fives and tens, so the picture can be counted. */
+function CrateDots({ count, y }: { count: number; y: number }) {
+  const shown = Math.min(Math.max(count, 0), 100);
+  const perRow = shown > 60 ? 20 : 10;
+  const step = shown > 60 ? 13 : shown > 30 ? 13 : 17;
+  const width = perRow * step + (perRow / 5 - 1) * 5;
   return (
     <g>
-      {list(shown).map((i) => (
-        <rect
-          key={i}
-          x={x + (i % 12) * 17}
-          y={y + Math.floor(i / 12) * 17}
-          width="13"
-          height="13"
-          rx="3"
-          fill={i % 2 ? teal : '#f2c14e'}
-          stroke={ink}
-          strokeWidth="1"
-        />
-      ))}
+      {list(shown).map((i) => {
+        const col = i % perRow;
+        return (
+          <rect
+            key={i}
+            x={240 - width / 2 + col * step + Math.floor(col / 5) * 5}
+            y={y + Math.floor(i / perRow) * step}
+            width={step - 3}
+            height={step - 3}
+            rx="2.5"
+            fill={Math.floor(i / 10) % 2 ? teal : '#f2c14e'}
+            stroke={ink}
+            strokeWidth="1"
+          />
+        );
+      })}
     </g>
   );
 }
@@ -82,8 +88,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     const budget = level.mode === 'plan' ? 42 : 57;
     return (
       <>
-        <rect width="480" height="260" fill={sky} />
-        <rect y="196" width="480" height="64" fill={ground} />
+        <Outdoor look="camp" horizon={196} />
         <Tent x={58} y={150} s={0.85} />
         <Label x={270} y={32} size={17}>
           {`Need ${target} bars · at most QAR ${budget}`}
@@ -102,11 +107,11 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         <Label x={205} y={182} size={16}>
           {`Date packs: ${date} (6 bars, QAR 9)`}
         </Label>
-        {list(Math.min(date, 5)).map((i) => (
+        {list(date).map((i) => (
           <Pack
             key={`d${i}`}
-            x={112 + (i % 5) * 56}
-            y={212 + Math.floor(i / 5) * 0}
+            x={112 + i * (date > 5 ? 34 : 56)}
+            y={212}
             kind="date"
           />
         ))}
@@ -140,15 +145,13 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         : `Two steps: ${OP_SYMBOL[String(setup.op1)] ?? '?'} then ${OP_SYMBOL[String(setup.op2)] ?? '?'}`;
   return (
     <>
-      <rect width="480" height="260" fill={sky} />
-      <circle cx="442" cy="32" r="19" fill="#ffc933" />
-      <rect y="196" width="480" height="64" fill={ground} />
+      <Outdoor look="camp" horizon={196} sun={[442, 32]} />
       <Tent x={66} y={148} />
       <Tent x={414} y={156} s={0.75} />
       <rect
-        x="128"
+        x="112"
         y="44"
-        width="224"
+        width="256"
         height="72"
         rx="10"
         fill="#fffdf4"
@@ -164,7 +167,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
       <Label x={240} y={140} size={16}>
         {`Your amount: ${amount}`}
       </Label>
-      <CrateDots count={amount} x={142} y={150} />
+      <CrateDots count={amount} y={148} />
       <Label x={240} y={242} size={16}>
         {tested
           ? 'Noor checks the board against the story'

@@ -7,6 +7,7 @@ import {
   wasTested,
   type SceneProps,
 } from '../scene-kit';
+import { Room } from './backdrops';
 
 const bone = { fill: '#fbf6e9', stroke: '#8b7a5c', strokeWidth: 3 } as const;
 
@@ -51,7 +52,7 @@ function Limb({ level, setup, outcome }: SceneProps) {
   };
   return (
     <>
-      <rect width="480" height="260" fill="#eaf2f6" />
+      <Room look="clinic" floor={260} />
       <rect x="196" y="6" width="88" height="22" rx="8" fill="#8fa3b0" />
       <g transform="translate(240 36)">
         <Bone length={92} />
@@ -318,8 +319,7 @@ export function Scene(props: SceneProps) {
   if (level.mode === 'plan')
     return (
       <>
-        <rect width="480" height="260" fill="#fdf3e1" />
-        <rect y="150" width="480" height="110" fill="#e4c79c" />
+        <Room look="kitchen" floor={150} />
         <Food id={String(setup.bone)} x={82} label="For bones" />
         <Food id={String(setup.muscle)} x={230} label="For muscles" />
         <Child activity={String(setup.activity)} />
@@ -331,7 +331,7 @@ export function Scene(props: SceneProps) {
   const used = Object.values(setup).map(String);
   return (
     <>
-      <rect width="480" height="260" fill="#eaf2f6" />
+      <Room look="clinic" floor={260} />
       <Body used={used} />
       {Object.entries(setup).map(([slot, part], i, all) => {
         const y = 130 + (i - (all.length - 1) / 2) * (all.length > 4 ? 46 : 54);

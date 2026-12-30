@@ -7,6 +7,7 @@ import {
   wasTested,
   type SceneProps,
 } from '../scene-kit';
+import { Outdoor, Room } from './backdrops';
 
 const spots: Readonly<Record<string, readonly [number, number]>> = {
   petal: [120, 66],
@@ -290,7 +291,7 @@ function Travel({ level, setup, outcome }: SceneProps) {
   const gone = outcome === 'solved';
   return (
     <>
-      <rect width="480" height="260" fill="#d9edf8" />
+      <Outdoor look="meadow" horizon={230} />
       <path
         d={
           place === 'hill'
@@ -352,7 +353,7 @@ function Travel({ level, setup, outcome }: SceneProps) {
 export function Scene(props: SceneProps) {
   const { level, setup, outcome, onSet } = props;
   const tested = wasTested(outcome);
-  const sky = <rect width="480" height="260" fill="#e2f1f7" />;
+  const sky = <Outdoor look="meadow" horizon={238} />;
   switch (level.mode) {
     case 'pollen':
       return (
@@ -431,7 +432,6 @@ export function Scene(props: SceneProps) {
       return (
         <>
           {sky}
-          <rect y="238" width="480" height="22" fill="#8fbf6a" />
           <WholeFlower setup={setup} />
           {level.goal.by === 'wind' ? (
             <Wind x={330} y={50} />
@@ -457,7 +457,6 @@ export function Scene(props: SceneProps) {
       return (
         <>
           {sky}
-          <rect y="238" width="480" height="22" fill="#8fbf6a" />
           <WholeFlower
             setup={
               bee
@@ -487,8 +486,10 @@ export function Scene(props: SceneProps) {
       const dark = setup.light === 'dark';
       return (
         <>
-          <rect width="480" height="260" fill={dark ? '#4b5661' : '#fdeec5'} />
-          <rect y="206" width="480" height="54" fill="#b98a5b" />
+          <Room look="greenhouse" floor={206} />
+          {dark && (
+            <rect width="480" height="260" fill="#2f3a47" opacity=".82" />
+          )}
           {!dark && <circle cx="420" cy="48" r="24" fill="#ffc933" />}
           <path
             d="M100 160H380L356 210H124z"

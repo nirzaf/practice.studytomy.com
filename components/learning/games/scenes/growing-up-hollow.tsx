@@ -8,6 +8,7 @@ import {
   STAGE_SHORT,
 } from '@/lib/games/growing-up-hollow';
 import { Label, Lines, ink, list, type SceneProps } from '../scene-kit';
+import { Outdoor, Room } from './backdrops';
 
 function Uma({ x, y }: { x: number; y: number }) {
   return (
@@ -47,7 +48,7 @@ function Uma({ x, y }: { x: number; y: number }) {
 function Hollow() {
   return (
     <>
-      <rect width="480" height="260" fill="#e6f2df" />
+      <Outdoor look="woodland" horizon={216} />
       <path d="M196 260V66q44-52 88 0v194z" fill="#8a5a33" />
       <ellipse cx="240" cy="118" rx="34" ry="46" fill="#4a3220" />
       <path
@@ -64,85 +65,192 @@ function Hollow() {
   );
 }
 
+const FUR: Readonly<Record<string, string>> = {
+  calf: '#c98d5e',
+  foal: '#9a6238',
+  lamb: '#f3ddc2',
+  kitten: '#e8a04c',
+  puppy: '#d8b384',
+};
+
+/** Each young animal keeps the features that link it to its parent. */
 function BabyShape({ baby, x, y }: { baby: string; x: number; y: number }) {
-  const bird = baby === 'chick' || baby === 'duckling';
+  const line = {
+    stroke: ink,
+    strokeWidth: 3,
+    strokeLinejoin: 'round',
+  } as const;
+  const fur = FUR[baby] ?? '#c98d5e';
   return (
-    <g transform={`translate(${x} ${y})`}>
-      {bird ? (
+    <g transform={`translate(${x} ${y})`} {...line}>
+      {baby === 'chick' || baby === 'duckling' ? (
         <>
-          <ellipse
-            rx="24"
-            ry="20"
-            fill="#f7d154"
-            stroke={ink}
-            strokeWidth="3"
-          />
-          <circle
-            cx="16"
-            cy="-14"
-            r="13"
-            fill="#f7d154"
-            stroke={ink}
-            strokeWidth="3"
-          />
           <path
-            d="M28-14l14 4-14 6z"
+            d={
+              baby === 'chick'
+                ? 'M-6 18v11m-5 0h10M6 18v11m-5 0h10'
+                : 'M-6 18v9M6 18v9'
+            }
+            stroke="#d9771b"
+            fill="none"
+          />
+          {baby === 'duckling' && (
+            <path
+              d="M-12 30l6-6 5 6zM1 30l6-6 5 6z"
+              fill="#f28c28"
+              strokeWidth="2"
+            />
+          )}
+          <path d="M-20-4l-12-7 3 14z" fill="#f7d154" />
+          <ellipse rx="24" ry="19" fill="#f7d154" />
+          <path d="M-12-2q8 12 18 2" fill="none" stroke="#c9971f" />
+          <circle cx="17" cy="-16" r="13" fill="#f7d154" />
+          <path
+            d={
+              baby === 'chick'
+                ? 'M29-18l11 4-11 5z'
+                : 'M27-18q8-3 17 1q2 5-3 6q-7 2-14-1z'
+            }
             fill="#f28c28"
-            stroke={ink}
             strokeWidth="2"
           />
-          <circle cx="19" cy="-17" r="3" fill={ink} />
+          <circle cx="20" cy="-19" r="2.6" fill={ink} stroke="none" />
         </>
       ) : baby === 'baby' ? (
         <>
-          <circle cy="-16" r="16" fill="#f3c6a5" stroke={ink} strokeWidth="3" />
-          <path
-            d="M-20 22q4-26 20-26t20 26z"
-            fill="#7fc4e8"
-            stroke={ink}
-            strokeWidth="3"
-          />
-          <circle cx="-6" cy="-18" r="3" fill={ink} />
-          <circle cx="6" cy="-18" r="3" fill={ink} />
+          <path d="M-20 26q2-26 20-26t20 26z" fill="#7fc4e8" />
+          <circle cy="-14" r="16" fill="#f3c6a5" />
+          <path d="M-3-29q8-7 7 3" fill="none" />
+          <circle cx="-6" cy="-15" r="2.6" fill={ink} stroke="none" />
+          <circle cx="6" cy="-15" r="2.6" fill={ink} stroke="none" />
+          <path d="M-5-7q5 5 10 0" fill="none" strokeWidth="2" />
         </>
       ) : (
         <>
-          <ellipse
-            rx="28"
-            ry="20"
-            fill={baby === 'lamb' ? '#fff' : '#c98d5e'}
-            stroke={ink}
-            strokeWidth="3"
-          />
-          <circle
-            cx="28"
-            cy="-12"
-            r="14"
-            fill={baby === 'lamb' ? '#f3ddc2' : '#c98d5e'}
-            stroke={ink}
-            strokeWidth="3"
-          />
-          <circle cx="32" cy="-15" r="3" fill={ink} />
           <path
-            d="M-16 18v14M16 18v14"
-            stroke={ink}
-            strokeWidth="5"
+            d={
+              baby === 'foal'
+                ? 'M-18 10v20M-9 12v18M10 12v18M19 10v20'
+                : 'M-17 12v16M-8 14v14M9 14v14M18 12v16'
+            }
+            stroke={fur}
+            strokeWidth="8"
+            fill="none"
+          />
+          <path
+            d={
+              baby === 'foal'
+                ? 'M-25-4q-13 6-9 24'
+                : baby === 'lamb'
+                  ? 'M-26 0q-8 2-8 9'
+                  : 'M-26-4q-10 8-8 18'
+            }
+            fill="none"
+            stroke={baby === 'foal' ? '#4a2c18' : ink}
+            strokeWidth={baby === 'foal' ? 6 : 3}
             strokeLinecap="round"
           />
-          {baby === 'lamb' &&
-            list(5).map((i) => (
-              <circle
-                key={i}
-                cx={-20 + i * 11}
-                cy={-14 + (i % 2) * 8}
-                r="8"
-                fill="#fff"
-                stroke="#d9c8a3"
+          {baby === 'lamb' ? (
+            <path
+              d="M-22-12q4-10 13-6q8-8 16 0q12-4 13 6q10 4 5 13q0 12-12 11q-7 7-15 1q-9 6-15-1q-13 0-11-12q-4-8 6-12z"
+              fill="#fff"
+            />
+          ) : (
+            <ellipse rx="28" ry="17" fill={fur} />
+          )}
+          {baby === 'calf' && (
+            <path
+              d="M-14-14q12 0 10 10t-14 6q-6-8 4-16zM10-2q10 0 8 9t-13 5q-2-10 5-14z"
+              fill="#fff"
+              stroke="none"
+            />
+          )}
+          {baby === 'foal' ? (
+            <>
+              <path d="M14-6l10-26 14 3 10 13-5 6-12-5-4 14z" fill={fur} />
+              <path d="M12-8l9-26 5 1-7 26z" fill="#4a2c18" strokeWidth="2" />
+              <path d="M24-31l1-9 6 8z" fill={fur} strokeWidth="2" />
+              <circle cx="33" cy="-24" r="2.4" fill={ink} stroke="none" />
+            </>
+          ) : (
+            <>
+              <path
+                d={
+                  baby === 'kitten'
+                    ? 'M18-22l2-12 8 7zM32-26l8-8 2 13z'
+                    : 'M18-20q-12-4-11 6q6 5 12 0z'
+                }
+                fill={fur}
+              />
+              <ellipse cx="29" cy="-13" rx="15" ry="13" fill={fur} />
+              <ellipse
+                cx="37"
+                cy="-8"
+                rx="8"
+                ry="6"
+                fill={baby === 'calf' ? '#f3c6b8' : '#fbeedd'}
                 strokeWidth="2"
               />
-            ))}
+              <circle cx="28" cy="-16" r="2.6" fill={ink} stroke="none" />
+            </>
+          )}
         </>
       )}
+    </g>
+  );
+}
+
+/** One stage of growing up: bodies change in size and in proportion. */
+function StageFigure({ stage }: { stage: string }) {
+  const line = {
+    stroke: ink,
+    strokeWidth: 2.5,
+    strokeLinejoin: 'round',
+  } as const;
+  const sheep = { newborn: 0.62, growing: 0.8, young: 1 }[stage];
+  if (sheep)
+    return (
+      <g transform={`scale(${sheep})`}>
+        <BabyShape baby="lamb" x={-4} y={-28} />
+      </g>
+    );
+  if (stage === 'egg')
+    return (
+      <path
+        d="M0-34q14 14 14 22a14 12 0 0 1-28 0q0-8 14-22z"
+        fill="#fff7e6"
+        {...line}
+      />
+    );
+  if (stage === 'baby')
+    return (
+      <g {...line}>
+        <path d="M-24-4q0-12 14-12h12q12 0 12 12z" fill="#7fc4e8" />
+        <circle cx="16" cy="-16" r="11" fill="#f3c6a5" />
+        <circle cx="19" cy="-17" r="1.8" fill={ink} stroke="none" />
+      </g>
+    );
+  const [height, head, shirt] = {
+    toddler: [30, 9.5, '#f2b01e'],
+    child: [38, 9, '#e2574c'],
+    teenager: [47, 8.5, '#5da85f'],
+    adult: [52, 8.5, '#2f6f9f'],
+  }[stage] ?? [38, 9, '#e2574c'];
+  const h = Number(height);
+  const r = Number(head);
+  const neck = -(h - r * 2);
+  return (
+    <g {...line}>
+      <path d={`M-4 0V${neck * 0.45}M4 0V${neck * 0.45}`} strokeWidth="6" />
+      <path
+        d={`M-7 ${neck * 0.4}V${neck}h14V${neck * 0.4}z`}
+        fill={String(shirt)}
+      />
+      <path
+        d={`M-8 ${neck + 3}l-6 ${h * 0.24}M8 ${neck + 3}l6 ${h * 0.24}`}
+        strokeLinecap="round"
+      />
+      <circle cy={-(h - r)} r={r} fill="#f3c6a5" />
     </g>
   );
 }
@@ -153,7 +261,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     return (
       <>
         <Hollow />
-        <Uma x={240} y={104} />
+        <Uma x={240} y={62} />
         {['a', 'b', 'c'].map((key, i) => (
           <g key={key}>
             <ellipse
@@ -165,23 +273,32 @@ export function Scene({ level, setup, outcome }: SceneProps) {
               stroke="#7b5b36"
               strokeWidth="4"
             />
-            <BabyShape baby={babies[i]} x={92 + i * 148} y={160} />
-            <Label x={92 + i * 148} y={132} size={16}>
+            <BabyShape baby={babies[i]} x={92 + i * 148} y={164} />
+            <rect
+              x={40 + i * 148}
+              y="103"
+              width="104"
+              height="24"
+              rx="12"
+              fill="#fff"
+              opacity=".88"
+            />
+            <Label x={92 + i * 148} y={120} size={16}>
               {BABY_LABELS[babies[i]] ?? 'Baby'}
             </Label>
             <rect
               x={40 + i * 148}
-              y="208"
+              y="206"
               width="104"
-              height="36"
+              height="42"
               rx="10"
               fill="#01304c"
             />
             <Lines
               x={92 + i * 148}
-              y={216}
+              y={225}
               text={ADULT_LABELS[String(setup[key])] ?? 'Adult'}
-              size={15}
+              size={14}
               width={13}
               fill="#fff"
             />
@@ -199,40 +316,40 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     return (
       <>
         <Hollow />
-        <Uma x={240} y={92} />
+        <Uma x={240} y={84} />
         <rect
           x="148"
-          y="144"
+          y="130"
           width="184"
           height="28"
           rx="14"
           fill="#fff"
           opacity="0.88"
         />
-        <Label x={240} y={164} size={17}>
+        <Label x={240} y={150} size={17}>
           Pack the care kit
         </Label>
         {cards.map(([title, value, colour], i) => (
           <g key={title}>
             <rect
               x={36 + i * 146}
-              y="176"
+              y="166"
               width="132"
-              height="68"
+              height="80"
               rx="14"
               fill={colour}
               stroke="#7b5b36"
               strokeWidth="4"
             />
-            <Label x={102 + i * 146} y={196} size={15}>
+            <Label x={102 + i * 146} y={188} size={15}>
               {title}
             </Label>
             <Lines
               x={102 + i * 146}
-              y={224}
+              y={212}
               text={value}
               size={15}
-              width={14}
+              width={15}
             />
           </g>
         ))}
@@ -244,7 +361,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     const y = 224 - (height - 100) * 7;
     return (
       <>
-        <rect width="480" height="260" fill="#fdf6e3" />
+        <Room look="home" floor={260} furnished={false} />
         <rect
           x="292"
           y="24"
@@ -266,7 +383,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           );
         })}
         <path
-          d={`M282 ${y}h112`}
+          d={`M212 ${y}h182`}
           stroke="#e2574c"
           strokeWidth="6"
           strokeLinecap="round"
@@ -274,44 +391,46 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         <Label x={338} y={18} size={15}>
           cm
         </Label>
-        <g transform="translate(168 224)">
-          <circle
-            cy={-(height - 62) * 2.2}
-            r="22"
-            fill="#f3c6a5"
-            stroke={ink}
-            strokeWidth="3"
-          />
+        <clipPath id="gu-chart">
+          <rect x="204" y="24" width="86" height="212" />
+        </clipPath>
+        <g clipPath="url(#gu-chart)" stroke={ink} strokeWidth="3">
           <path
-            d={`M0 ${-(height - 62) * 2.2 + 22}V-52M0-86l-38 26M0-86l38 26M0-52l-28 52M0-52l28 52`}
-            stroke="#2f6f9f"
-            strokeWidth="11"
-            fill="none"
-            strokeLinecap="round"
+            d={`M210 ${y + 150}v-62q0-30 28-30h20q28 0 28 30v62z`}
+            fill="#2f6f9f"
           />
+          <path d={`M241 ${y + 48}h14v14h-14z`} fill="#f3c6a5" />
+          <circle cx="248" cy={y + 27} r="25" fill="#f3c6a5" />
+          <path
+            d={`M223 ${y + 25}q2-24 25-24t25 24q-12-13-25-12t-25 12z`}
+            fill="#5b3a22"
+          />
+          <circle cx="240" cy={y + 29} r="2.5" fill={ink} stroke="none" />
+          <circle cx="256" cy={y + 29} r="2.5" fill={ink} stroke="none" />
+          <path d={`M242 ${y + 39}q6 5 12 0`} fill="none" strokeWidth="2" />
         </g>
-        <Uma x={62} y={66} />
+        <Uma x={54} y={64} />
         <rect
-          x="24"
+          x="14"
           y="150"
-          width="196"
+          width="184"
           height="86"
           rx="14"
           fill="#fff"
           stroke="#7b5b36"
           strokeWidth="4"
         />
-        <Label x={122} y={180} size={17}>{`Now: ${height} cm`}</Label>
+        <Label x={106} y={180} size={17}>{`Now: ${height} cm`}</Label>
         <Lines
-          x={122}
+          x={106}
           y={206}
           text={`${CHANGE_SHORT[String(setup.change)] ?? ''} · ${CHANGE_SHORT[String(setup.other)] ?? ''}`}
           size={15}
           width={20}
         />
         {outcome === 'solved' && (
-          <Label x={122} y={132} size={16}>
-            Grew 7 cm!
+          <Label x={420} y={y - 10} size={16}>
+            +7 cm!
           </Label>
         )}
       </>
@@ -321,33 +440,28 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   return (
     <>
       <Hollow />
-      <Uma x={240} y={92} />
+      <Uma x={240} y={64} />
       {stages.map((stage, i) => (
         <g key={i}>
           <rect
             x={42 + i * 142}
-            y="150"
+            y="134"
             width="124"
-            height="82"
+            height="110"
             rx="14"
             fill={['#fde8e8', '#fff3d6', '#e2f2df'][i]}
             stroke="#7b5b36"
             strokeWidth="4"
           />
-          <circle
-            cx={104 + i * 142}
-            cy={178}
-            r={13 + i * 5}
-            fill="#f3c6a5"
-            stroke={ink}
-            strokeWidth="3"
-          />
+          <g transform={`translate(${104 + i * 142} 202)`}>
+            <StageFigure stage={String(stage)} />
+          </g>
           <Lines
             x={104 + i * 142}
-            y={216}
+            y={224}
             text={STAGE_SHORT[String(stage)] ?? 'Stage'}
-            size={16}
-            width={13}
+            size={15}
+            width={16}
           />
           {i < 2 && (
             <path
@@ -360,7 +474,16 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           )}
         </g>
       ))}
-      <Label x={240} y={144} size={16}>
+      <rect
+        x="156"
+        y="106"
+        width="168"
+        height="24"
+        rx="12"
+        fill="#fff"
+        opacity=".88"
+      />
+      <Label x={240} y={124} size={16}>
         Youngest to oldest
       </Label>
     </>

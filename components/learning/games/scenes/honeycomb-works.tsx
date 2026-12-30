@@ -8,6 +8,7 @@ import {
   type ModelProps,
   type SceneProps,
 } from '../scene-kit';
+import { Room } from './backdrops';
 
 const amber = '#f2b01e';
 const deep = '#b54708';
@@ -193,7 +194,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   if (level.mode === 'design-frames') {
     return (
       <>
-        <rect width="480" height="260" fill={cream} />
+        <Room look="hive" floor={260} />
         <Label x={125} y={32} size={17}>
           {`Set A: ${setup.framesA} frames of ${setup.perA}`}
         </Label>
@@ -239,8 +240,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         : 'bowls';
   return (
     <>
-      <rect width="480" height="260" fill={cream} />
-      <circle cx="442" cy="32" r="19" fill="#ffc933" />
+      <Room look="hive" floor={260} />
       <rect
         x="34"
         y="46"

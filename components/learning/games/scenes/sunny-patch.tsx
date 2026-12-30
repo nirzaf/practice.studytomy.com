@@ -1,6 +1,7 @@
 import { growth, potA } from '@/lib/games/sunny-patch';
 import type { Setup } from '@/lib/games/types';
 import { Label, ink, list, wasTested, type SceneProps } from '../scene-kit';
+import { Outdoor, Room } from './backdrops';
 
 /** A pot with a plant whose height, colour and droop come from the growth model. */
 function Pot({
@@ -186,7 +187,7 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
     const plain = { ...level, goal: {} };
     return (
       <>
-        <rect width="480" height="260" fill="#eef5e6" />
+        <Room look="greenhouse" floor={260} />
         {level.mode === 'fair' ? (
           <>
             <Pot
@@ -235,10 +236,18 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
   }
   const soil = (
     <>
-      <rect width="480" height="260" fill="#d5ecf8" />
-      <circle cx="430" cy="42" r="22" fill="#ffc933" />
-      <rect y="176" width="480" height="84" fill="#7b5233" />
-      <rect y="170" width="480" height="8" fill="#7fae62" />
+      <Outdoor look="meadow" horizon={172} sun={[430, 42]} />
+      <rect y="178" width="480" height="82" fill="#7b5233" />
+      <path
+        d="M0 178q20 8 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0z"
+        fill="#8cc06f"
+      />
+      <path
+        d="M40 214h7M110 240h9M168 206h6M322 246h8M372 208h7M438 230h9M20 250h6M456 200h6"
+        stroke="#a5784f"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
     </>
   );
   if (level.mode === 'job')

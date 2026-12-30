@@ -10,6 +10,7 @@ import {
   wasTested,
   type SceneProps,
 } from '../scene-kit';
+import { Room } from './backdrops';
 
 /** Each material before the change, and after it. */
 function Stuff({ id, undone }: { id: string; undone: boolean }) {
@@ -240,7 +241,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
       tested && CHANGES[change].undo === 'none' && setup.action !== 'none';
     return (
       <>
-        <rect width="480" height="260" fill="#f2e8d6" />
+        <Room look="kitchen" floor={260} />
         <rect
           x="70"
           y="40"
@@ -309,8 +310,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     const gas = tested && result === 'gas';
     return (
       <>
-        <rect width="480" height="260" fill="#f2e8d6" />
-        <rect y="224" width="480" height="36" fill="#b98a5b" />
+        <Room look="kitchen" floor={224} />
         <path
           d="M218 74h44v40q42 20 42 62v32q0 16-16 16h-96q-16 0-16-16v-32q0-42 42-62z"
           fill="#f8fcff"
@@ -453,8 +453,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   const wet = setup.water === 'wet';
   return (
     <>
-      <rect width="480" height="260" fill="#f2e8d6" />
-      <rect y="224" width="480" height="36" fill="#b98a5b" />
+      <Room look="kitchen" floor={224} />
       <path
         d="M150 50V206q0 14 14 14H316q14 0 14-14V50"
         fill="#fff"

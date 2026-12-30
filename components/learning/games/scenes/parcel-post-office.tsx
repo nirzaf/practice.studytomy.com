@@ -7,10 +7,9 @@ import {
   type ModelProps,
   type SceneProps,
 } from '../scene-kit';
+import { Room as Backdrop } from './backdrops';
 import { bench, clamp } from './physics-kit';
 
-const wall = '#f3e2c2';
-const brown = '#a9743f';
 const darkBrown = '#6b4423';
 const blue = '#2f6f8f';
 const gold = '#f2c14e';
@@ -44,9 +43,7 @@ function Mole({ x, y }: { x: number; y: number }) {
 function Room() {
   return (
     <>
-      <rect width="480" height="260" fill={wall} />
-      <rect y="204" width="480" height="56" fill={brown} />
-      <rect y="196" width="480" height="12" fill={darkBrown} />
+      <Backdrop look="post" floor={204} />
       <rect
         x="356"
         y="18"

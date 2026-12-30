@@ -9,6 +9,7 @@ import {
   wasTested,
   type SceneProps,
 } from '../scene-kit';
+import { Room } from './backdrops';
 
 const looks: Readonly<Record<string, { fill: string; r: number }>> = {
   iron: { fill: '#3d4650', r: 3.5 },
@@ -88,8 +89,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     const heat = Number(setup.heat);
     return (
       <>
-        <rect width="480" height="260" fill="#e6f0f2" />
-        <rect y="222" width="480" height="38" fill="#c9a676" />
+        <Room look="lab" floor={222} />
         <path
           d="M60 50V206q0 14 14 14H206q14 0 14-14V50"
           fill="#fff"
@@ -198,7 +198,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     const drop = Math.sin((tilt * Math.PI) / 180) * 140;
     return (
       <>
-        <rect width="480" height="260" fill="#e6f0f2" />
+        <Room look="lab" floor={260} />
         <path
           d="M240 90V226M190 230H290"
           stroke="#33475a"
@@ -284,8 +284,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   const row = all.length > 3 ? 2 : 3;
   return (
     <>
-      <rect width="480" height="260" fill="#e6f0f2" />
-      <rect y="222" width="480" height="38" fill="#c9a676" />
+      <Room look="lab" floor={222} />
       <path
         d="M30 60V206q0 14 14 14H136q14 0 14-14V60"
         fill="#fff"

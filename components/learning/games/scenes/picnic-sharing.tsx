@@ -1,4 +1,5 @@
 import { Label, ink, list, wasTested, type SceneProps } from '../scene-kit';
+import { Lawn } from './backdrops';
 
 function Mouse({ x, y }: { x: number; y: number }) {
   return (
@@ -78,7 +79,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   const tested = wasTested(outcome);
   const blanket = (
     <>
-      <rect width="480" height="260" fill="#bfe3b4" />
+      <Lawn />
       {list(6).map((r) =>
         list(8).map((c) => (
           <rect
@@ -151,7 +152,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           ? `${level.goal.total} berries to share`
           : `${level.goal.total} rolls to pack`}
       </Label>
-      {list(Math.min(count, 10)).map((i) =>
+      {list(count).map((i) =>
         isShare ? (
           <Plate
             key={i}
@@ -160,12 +161,12 @@ export function Scene({ level, setup, outcome }: SceneProps) {
             count={each}
           />
         ) : (
-          <Bag
+          <g
             key={i}
-            x={86 + (i % 5) * 78}
-            y={92 + Math.floor(i / 5) * 88}
-            count={each}
-          />
+            transform={`translate(${86 + (i % 5) * 78} ${count > 10 ? 72 + Math.floor(i / 5) * 58 : 80 + Math.floor(i / 5) * 84}) scale(${count > 10 ? 0.7 : 1})`}
+          >
+            <Bag x={0} y={0} count={each} />
+          </g>
         ),
       )}
       {count === 0 && (

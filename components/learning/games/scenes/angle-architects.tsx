@@ -14,6 +14,7 @@ import {
   type ModelProps,
   type SceneProps,
 } from '../scene-kit';
+import { Room } from './backdrops';
 
 const clamp = (value: unknown, min: number, max: number) =>
   Math.max(min, Math.min(max, Number(value) || 0));
@@ -213,9 +214,7 @@ const TURN_DEGREES: Record<string, number> = {
 export function Scene({ level, setup, onSet }: SceneProps) {
   const background = (
     <>
-      <rect width="480" height="260" fill="#fdf0d5" />
-      <circle cx="446" cy="32" r="19" fill="#ffc933" />
-      <rect y="226" width="480" height="34" fill="#d9b380" />
+      <Room look="drawing" floor={226} furnished={false} />
       <rect
         x="18"
         y="52"

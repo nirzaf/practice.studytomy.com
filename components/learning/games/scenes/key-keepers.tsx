@@ -1,6 +1,7 @@
 import { CREATURES, GROUPS, caught, trays } from '@/lib/games/key-keepers';
 import { items } from '@/lib/games/level';
 import { Label, ink, list, wasTested, type SceneProps } from '../scene-kit';
+import { Room } from './backdrops';
 
 function Plant({ flowers }: { flowers?: boolean }) {
   return (
@@ -259,7 +260,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   if (level.mode === 'label')
     return (
       <>
-        <rect width="480" height="260" fill="#f3ecdf" />
+        <Room look="library" floor={260} />
         <rect
           x="24"
           y="36"
@@ -298,8 +299,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     const inNet = tested ? caught(level, setup) : [];
     return (
       <>
-        <rect width="480" height="260" fill="#f3ecdf" />
-        <rect y="196" width="480" height="64" fill="#cfae82" />
+        <Room look="library" floor={196} />
         <Label x={240} y={32}>
           {tested
             ? 'Yellow circles show what the net collected'
@@ -332,7 +332,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   const spots = wide ? [62, 180, 300, 418] : [100, 100, 262, 400];
   return (
     <>
-      <rect width="480" height="260" fill="#f3ecdf" />
+      <Room look="library" floor={260} />
       <path
         d={`M240 78L${wide ? 121 : 100} ${wide ? 122 : 176}M240 78L${wide ? 359 : 331} 122`}
         stroke={ink}

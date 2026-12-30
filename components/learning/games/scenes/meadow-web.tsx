@@ -8,6 +8,7 @@ import {
   wasTested,
   type SceneProps,
 } from '../scene-kit';
+import { Outdoor } from './backdrops';
 
 const look: Readonly<
   Record<
@@ -238,7 +239,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   const tested = wasTested(outcome);
   const sky = (
     <>
-      <rect width="480" height="260" fill="#e2f1f7" />
+      <Outdoor look="meadow" horizon={216} />
       <path d="M0 210q120-40 240-8t240-10v68H0z" fill="#b9d79a" />
     </>
   );

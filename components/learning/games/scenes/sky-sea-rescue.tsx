@@ -8,6 +8,7 @@ import {
   wasTested,
   type SceneProps,
 } from '../scene-kit';
+import { Outdoor, Room, Sea } from './backdrops';
 
 const downColour = '#a3160f';
 const upColour = '#0b4f7a';
@@ -60,10 +61,12 @@ function Balance({ level, setup, outcome }: SceneProps) {
   const raft = object === 'raft';
   return (
     <>
-      <rect width="480" height="260" fill={raft ? '#d9edf8' : '#f6efe2'} />
       {raft ? (
-        <rect y="140" width="480" height="120" fill="#6bb7e0" />
+        <Sea surface={140} />
       ) : (
+        <Room look="home" floor={260} furnished={false} />
+      )}
+      {!raft && (
         <path
           d="M50 150H270V166H250V260H232V166H88V260H70V166H50z"
           fill="#a97b4b"
@@ -133,8 +136,7 @@ export function Scene(props: SceneProps) {
       const time = fallTime(setup);
       return (
         <>
-          <rect width="480" height="260" fill="#d9edf8" />
-          <rect y="232" width="480" height="28" fill="#8fbf6a" />
+          <Outdoor look="meadow" horizon={232} />
           <path
             d="M40 232V30M90 232V30M40 70L90 110M90 70L40 110M40 150L90 190M90 150L40 190M30 30H130"
             stroke="#7b8894"
@@ -214,8 +216,7 @@ export function Scene(props: SceneProps) {
       }[String(setup.hull)];
       return (
         <>
-          <rect width="480" height="260" fill="#d9edf8" />
-          <rect y="146" width="480" height="114" fill="#6bb7e0" />
+          <Sea surface={146} />
           <g
             className="ls-game-slide"
             style={{
@@ -274,7 +275,7 @@ export function Scene(props: SceneProps) {
       const stretch = tested ? mass * 5 : 0;
       return (
         <>
-          <rect width="480" height="260" fill="#eef1ea" />
+          <Room look="lab" floor={260} furnished={false} />
           <path d="M80 16H280" stroke="#7b5b36" strokeWidth="12" />
           <g
             className="ls-game-ease"
@@ -430,9 +431,7 @@ export function Scene(props: SceneProps) {
       const sinks = outcome === 'solved';
       return (
         <>
-          <rect width="480" height="260" fill="#d9edf8" />
-          <rect y="36" width="480" height="224" fill="#6bb7e0" />
-          <path d="M0 236q120-14 240 0t240 0v24H0z" fill="#d9c27a" />
+          <Sea surface={36} deep />
           <g
             className="ls-game-slide"
             style={{ transform: `translate(140px, ${sinks ? 168 : 108}px)` }}

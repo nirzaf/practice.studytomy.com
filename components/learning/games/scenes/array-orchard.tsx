@@ -1,4 +1,5 @@
 import { Label, ink, list, wasTested, type SceneProps } from '../scene-kit';
+import { Outdoor } from './backdrops';
 
 function Tree({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
   return (
@@ -43,8 +44,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
       ));
     return (
       <>
-        <rect width="480" height="260" fill="#e6f4e0" />
-        <circle cx="438" cy="34" r="20" fill="#ffc933" />
+        <Outdoor look="orchard" horizon={54} clouds={false} sun={[438, 34]} />
         <ellipse
           cx="240"
           cy="226"
@@ -84,8 +84,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   const cellY = rows > 0 ? Math.min(34, 150 / Math.max(rows, 1)) : 34;
   return (
     <>
-      <rect width="480" height="260" fill="#e6f4e0" />
-      <circle cx="438" cy="34" r="20" fill="#ffc933" />
+      <Outdoor look="orchard" horizon={54} clouds={false} sun={[438, 34]} />
       <rect
         x="36"
         y="42"

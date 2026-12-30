@@ -9,6 +9,7 @@ import {
   wasTested,
   type SceneProps,
 } from '../scene-kit';
+import { Room } from './backdrops';
 
 /** A wave with more peaks for a higher pitch and taller peaks for more volume. */
 function wave(
@@ -136,23 +137,83 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     const top = level.start.tightness === undefined ? 5 : 10;
     return (
       <>
-        <rect width="480" height="260" fill="#2b2440" />
-        <rect x="46" y="62" width="388" height="64" rx="12" fill="#a8713d" />
+        <defs>
+          <linearGradient id="ss-wall" x2="0" y2="1">
+            <stop stopColor="#1d1833" />
+            <stop offset="1" stopColor="#3d3263" />
+          </linearGradient>
+          <linearGradient id="ss-wood" x2="0" y2="1">
+            <stop stopColor="#c98d50" />
+            <stop offset="1" stopColor="#8f5a2b" />
+          </linearGradient>
+        </defs>
+        <rect width="480" height="260" fill="url(#ss-wall)" />
+        <path
+          d="M70 0h50l70 260H-40zM360 0h50l110 260H290z"
+          fill="#fff"
+          opacity=".05"
+        />
+        <rect
+          x="46"
+          y="58"
+          width="388"
+          height="60"
+          rx="14"
+          fill="url(#ss-wood)"
+          stroke="#5f3a1a"
+          strokeWidth="2"
+        />
+        <path
+          d="M58 70h364M58 82q180 8 364 0M58 96q180-8 364 0M58 108h364"
+          stroke="#fff"
+          opacity=".12"
+          fill="none"
+        />
+        <circle
+          cx="240"
+          cy="88"
+          r="19"
+          fill="#4b2c12"
+          stroke="#f0c48a"
+          strokeWidth="3"
+        />
+        {/* A plucked string swings mainly as one loop. Pitch is how fast it swings, not how many waves fit on it. */}
         <path
           d={
             tested
-              ? wave(60, 94, length, Math.max(1, note), height)
-              : `M60 94H${60 + length}`
+              ? `M60 88Q${60 + length / 2} ${88 - height * 1.6} ${60 + length} 88Q${60 + length / 2} ${88 + height * 1.6} 60 88z`
+              : `M60 88H${60 + length}`
           }
-          fill="none"
+          fill={tested ? '#fff' : 'none'}
+          fillOpacity=".25"
           stroke="#fff"
           strokeWidth={setup.tightness === 'loose' ? 4.5 : 3}
         />
-        <rect x="52" y="70" width="8" height="48" fill="#f3ecdf" />
-        <rect x={60 + length} y="70" width="8" height="48" fill="#f3ecdf" />
+        <rect x="60" y="124" width="355" height="36" rx="8" fill="#120e22" />
+        {tested ? (
+          <path
+            d={wave(68, 142, 339, Math.max(1, note) * 2, height * 0.55)}
+            fill="none"
+            stroke="#8be0b5"
+            strokeWidth="2.5"
+          />
+        ) : (
+          <Label x={238} y={147} size={14} fill="#cfc7ea">
+            Pluck to see the sound wave
+          </Label>
+        )}
+        <rect x="52" y="66" width="8" height="44" rx="2" fill="#f3ecdf" />
+        <rect
+          x={60 + length}
+          y="66"
+          width="8"
+          height="44"
+          rx="2"
+          fill="#f3ecdf"
+        />
         <Label
           x={60 + length / 2}
-          y={48}
+          y={46}
           size={16}
           fill="#fff"
         >{`${setup.length} cm`}</Label>
@@ -206,7 +267,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     const works = ringing && PATHS[setup.path].speed > 0;
     return (
       <>
-        <rect width="480" height="260" fill="#e9e6f3" />
+        <Room look="studio" floor={260} />
         <Bell x={70} y={124} ringing={ringing && tested} />
         <Material
           id={String(setup.path)}
@@ -253,7 +314,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     const lanes = ['air', 'water', 'steel', 'empty'];
     return (
       <>
-        <rect width="480" height="260" fill="#e9e6f3" />
+        <Room look="studio" floor={260} />
         <Label x={240} y={21} size={15}>
           {tested
             ? 'Sound travel in the same time'
@@ -320,7 +381,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     const spots = { vibrate: 78, pass: 240, ear: 404 };
     return (
       <>
-        <rect width="480" height="260" fill="#e9e6f3" />
+        <Room look="studio" floor={260} />
         <g transform="translate(78 120)">
           <rect
             x="-44"
@@ -387,7 +448,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   }
   return (
     <>
-      <rect width="480" height="260" fill="#e9e6f3" />
+      <Room look="studio" floor={260} />
       {(['A', 'B'] as const).map((side, i) => {
         const high = setup[`pitch${side}`] === 'high';
         const loud = setup[`volume${side}`] === 'loud';

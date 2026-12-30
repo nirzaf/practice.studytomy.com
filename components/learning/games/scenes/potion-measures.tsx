@@ -12,6 +12,7 @@ import {
   type ModelProps,
   type SceneProps,
 } from '../scene-kit';
+import { Room } from './backdrops';
 import { bench, clamp } from './physics-kit';
 
 const MOON = '#3a86c8';
@@ -130,10 +131,9 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
   const tested = wasTested(outcome);
   const background = (
     <>
-      <rect width="480" height="260" fill="#f3ecfb" />
-      <rect y="222" width="480" height="38" fill="#c9a86a" />
+      <Room look="potion" floor={222} />
       <path
-        d="M0 34q60 26 120 0t120 0 120 0 120 0"
+        d="M0 6q60 22 120 0t120 0 120 0 120 0"
         fill="none"
         stroke="#7a5c9e"
         strokeWidth="4"
@@ -142,8 +142,8 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
         <circle
           key={i}
           cx={30 + i * 60}
-          cy={44 + (i % 2) * 8}
-          r="7"
+          cy={i % 2 ? 4 : 19}
+          r="5"
           fill={i % 2 ? BERRY : '#f2b01e'}
         />
       ))}

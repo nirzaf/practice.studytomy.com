@@ -1,5 +1,6 @@
 import { STAGES } from '@/lib/games/life-nursery';
 import { Arrow, Label, Lines, ink, list, type SceneProps } from '../scene-kit';
+import { Outdoor, Room } from './backdrops';
 
 function StagePicture({ stage, animal }: { stage: string; animal: string }) {
   switch (stage) {
@@ -278,7 +279,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   if (level.mode === 'cycle')
     return (
       <>
-        <rect width="480" height="260" fill="#e9f3dd" />
+        <Outdoor look="meadow" horizon={216} />
         <Track
           stages={Object.values(setup).map(String)}
           animal={String(level.goal.animal)}
@@ -295,7 +296,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     ];
     return (
       <>
-        <rect width="480" height="260" fill="#e9f3dd" />
+        <Outdoor look="meadow" horizon={216} />
         <g transform="translate(0 4) scale(1 0.98)">
           <Track
             stages={line(setup.beetle)}
@@ -324,7 +325,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     };
     return (
       <>
-        <rect width="480" height="260" fill="#fdf3e1" />
+        <Room look="home" floor={260} furnished={false} />
         {entries.map(([need, food], i) => (
           <g key={need} transform={`translate(${84 + i * 156} 118)`}>
             <circle

@@ -26,6 +26,15 @@ export const ink = '#172b3a';
 export const list = (count: number) =>
   Array.from({ length: count }, (_, i) => i);
 
+/** A soft pale edge keeps dark labels easy to read over scenery. */
+const halo = {
+  stroke: '#fff',
+  strokeOpacity: 0.6,
+  strokeWidth: 3.5,
+  strokeLinejoin: 'round',
+  paintOrder: 'stroke',
+} as const;
+
 export function Label({
   x,
   y,
@@ -49,6 +58,7 @@ export function Label({
       fontSize={size}
       fontWeight="700"
       fill={fill}
+      {...(fill === ink && halo)}
     >
       {children}
     </text>
@@ -137,6 +147,7 @@ export function Lines({
       fontSize={size}
       fontWeight="700"
       fill={fill}
+      {...(fill === ink && halo)}
     >
       {lines.map((line, i) => (
         <tspan key={`${i}-${line}`} x={x} dy={i === 0 ? 0 : size * 1.2}>

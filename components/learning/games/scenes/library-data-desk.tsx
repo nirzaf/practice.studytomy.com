@@ -7,6 +7,7 @@ import {
   type ModelProps,
   type SceneProps,
 } from '../scene-kit';
+import { Room } from './backdrops';
 
 const clamp = (value: unknown, min: number, max: number) =>
   Math.max(min, Math.min(max, Number(value) || 0));
@@ -107,13 +108,12 @@ function BookIcon({ x, y, colour }: { x: number; y: number; colour: string }) {
 function Shelves() {
   return (
     <>
-      <rect width="480" height="260" fill="#f3e9d2" />
-      <rect y="228" width="480" height="32" fill="#a67c44" />
+      <Room look="library" floor={228} />
       {list(3).map((shelf) => (
         <g key={shelf}>
           <rect
             x="14"
-            y={26 + shelf * 62}
+            y={44 + shelf * 60}
             width="58"
             height="6"
             fill="#7b5233"
@@ -122,7 +122,7 @@ function Shelves() {
             <rect
               key={i}
               x={17 + i * 9}
-              y={2 + shelf * 62 + (i % 3) * 3}
+              y={20 + shelf * 60 + (i % 3) * 3}
               width="7"
               height={24 - (i % 3) * 3}
               fill={ROW_COLOURS[(i + shelf) % 3]}

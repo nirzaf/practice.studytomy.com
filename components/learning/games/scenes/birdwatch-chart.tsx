@@ -1,4 +1,5 @@
 import { Label, ink, list, type SceneProps } from '../scene-kit';
+import { Outdoor } from './backdrops';
 
 const BIRD_COLOURS: Record<
   string,
@@ -157,9 +158,7 @@ function TallyMarks({
 export function Scene({ level, setup, onSet }: SceneProps) {
   const background = (
     <>
-      <rect width="480" height="260" fill="#dcefd8" />
-      <circle cx="442" cy="34" r="20" fill="#ffc933" />
-      <rect y="228" width="480" height="32" fill="#7fae62" />
+      <Outdoor look="meadow" horizon={228} sun={[442, 34]} />
       <Fern x={428} y={168} />
     </>
   );
@@ -249,7 +248,7 @@ export function Scene({ level, setup, onSet }: SceneProps) {
         </Label>
         {rows.map(([species, pics], row) => (
           <g key={species}>
-            <Label x={104} y={104 + row * 48} size={16} anchor="end">
+            <Label x={112} y={103 + row * 48} size={15} anchor="end">
               {BIRD_COLOURS[species].label}
             </Label>
             {list(Math.min(10, Math.max(0, pics))).map((i) =>

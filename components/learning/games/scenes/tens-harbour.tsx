@@ -1,4 +1,5 @@
 import { Label, ink, list, wasTested, type SceneProps } from '../scene-kit';
+import { Sea } from './backdrops';
 
 function Seal({ x, y }: { x: number; y: number }) {
   return (
@@ -117,15 +118,7 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
   const tested = wasTested(outcome);
   const sea = (
     <>
-      <rect width="480" height="260" fill="#d9f0f7" />
-      <circle cx="438" cy="36" r="20" fill="#ffc933" />
-      <rect y="196" width="480" height="64" fill="#3d8fb5" />
-      <path
-        d="M0 210q30-12 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0"
-        fill="none"
-        stroke="#bfe6f2"
-        strokeWidth="4"
-      />
+      <Sea surface={196} sun={[438, 36]} />
     </>
   );
   if (level.mode === 'compare') {
@@ -200,9 +193,9 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
   const total = Number(setup.tens) * 10 + Number(setup.ones);
   return (
     <>
-      <rect width="480" height="260" fill="#e8f4f8" />
-      <rect y="202" width="480" height="58" fill="#3d8fb5" />
-      <rect y="188" width="480" height="16" fill="#a9743f" />
+      <Sea surface={202} />
+      <rect y="188" width="480" height="16" fill="#b98350" />
+      <path d="M0 190H480" stroke="#e2b98a" strokeWidth="3" />
       <Crates tens={Number(setup.tens)} ones={Number(setup.ones)} />
       <rect
         x="158"
