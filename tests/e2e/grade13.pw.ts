@@ -5,6 +5,7 @@ for (const width of [390, 1280]) {
   test(
     'Meridian Relay visual evidence at ' + width + 'px',
     async ({ page }, testInfo) => {
+      test.setTimeout(60_000);
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto('/games/meridian-relay');
@@ -54,15 +55,23 @@ for (const width of [390, 1280]) {
           .getByRole('button', { name: '3D model', exact: true })
           .click();
         await expect(figure.locator('figcaption')).toContainText('y = 2x + 1');
+        // Software-rendered CI can finish creating the WebGL context after
+        // the default assertion budget. Still require a ready model or the
+        // explicit flat fallback, rather than treating a spinner as success.
         await expect(
           figure
             .locator('.ls-game-3d[data-ready="true"]')
             .or(figure.getByText(/Showing the flat picture instead/)),
-        ).toBeVisible();
+        ).toBeVisible({ timeout: 20_000 });
         await testInfo.attach('meridian-3d-' + width, {
           body: await figure.screenshot(),
           contentType: 'image/png',
         });
+        await viewer
+          .getByRole('button', { name: 'Flat picture', exact: true })
+          .click();
+        await expect(figure.locator('.ls-game-scene')).toBeVisible();
+        await expect(figure.locator('figcaption')).toContainText('y = 2x + 1');
       }
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
