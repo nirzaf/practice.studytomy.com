@@ -7,6 +7,7 @@
  */
 import { pathToFileURL } from 'node:url';
 import { games } from '../lib/games';
+import { allLevels } from '../lib/games/engine';
 import {
   audienceForGame,
   clueTitle,
@@ -73,7 +74,7 @@ export async function tomyLines(): Promise<readonly string[]> {
         lines.add(clueTitle(audience, number, total));
   for (const game of Object.values(games)) {
     add(audienceForGame(game.id), 'game', game.testLabel);
-    for (const level of game.levels)
+    for (const level of allLevels(game))
       for (const hint of level.hints) lines.add(hint);
   }
   const catalogue = await learningRepository.load();

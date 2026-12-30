@@ -218,3 +218,19 @@ ol.ls-game-list {
 .ls-game-3d[data-ready='false'] .ls-game-3d-canvas {
   opacity: 0.4;
 }
+.ls-game-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--ls-space-3);
+}
+.ls-game-compare-card {
+  display: grid;
+  gap: var(--ls-space-2);
+  padding: var(--ls-space-3);
+  border: 1px solid var(--ls-border);
+  border-radius: var(--ls-radius-control);
+  background: var(--ls-surface);
+}
+.ls-game-compare-card strong {
+  color: var(--ls-ink);
+}
