@@ -12,7 +12,11 @@ import {
 } from 'lucide-react';
 import { curriculumManifest } from '@/lib/curriculum/manifest';
 import type { MasteryStatus } from '@/lib/curriculum/types';
-import type { CurriculumBoard, ScienceStrand } from '@/lib/iprimary/schema';
+import {
+  CURRICULUM_BOARDS,
+  type CurriculumBoard,
+  type ScienceStrand,
+} from '@/lib/iprimary/schema';
 import { BOARD_LABELS } from '@/lib/iprimary/navigation';
 import {
   exportUnifiedProgressJson,
@@ -60,11 +64,11 @@ export function ProgressDashboard() {
   const [boardFilter, setBoardFilter] = useState<CurriculumBoard | 'all'>(
     'all',
   );
-  const [gradeFilter, setGradeFilter] = useState<'all' | '1' | '4' | '5'>(
+  const [gradeFilter, setGradeFilter] = useState<'all' | '1' | '4' | '5' | '6'>(
     'all',
   );
   const [subjectFilter, setSubjectFilter] = useState<
-    'all' | 'maths' | 'science'
+    'all' | 'maths' | 'science' | 'english'
   >('all');
   const [strandFilter, setStrandFilter] = useState<ScienceStrand | 'all'>(
     'all',
@@ -80,7 +84,10 @@ export function ProgressDashboard() {
     (boardFilter === 'all' || boardFilter === 'edexcel-iprimary') &&
     strandFilter === 'all';
 
-  const showScience = subjectFilter === 'all' || subjectFilter === 'science';
+  const showScience =
+    subjectFilter === 'all' ||
+    subjectFilter === 'science' ||
+    subjectFilter === 'english';
 
   const filteredScienceRecords = useMemo(() => {
     if (!masteryReady) return [];
@@ -95,7 +102,9 @@ export function ProgressDashboard() {
       }
       if (subjectFilter === 'maths' && record.subjectId !== 'maths')
         return false;
-      if (subjectFilter === 'science' && record.subjectId === 'maths')
+      if (subjectFilter === 'science' && record.subjectId !== 'science')
+        return false;
+      if (subjectFilter === 'english' && record.subjectId !== 'english')
         return false;
       if (strandFilter !== 'all' && record.strand !== strandFilter)
         return false;
@@ -237,8 +246,9 @@ export function ProgressDashboard() {
             Mastery & Progress Dashboard
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            Track Year 5 Maths mastery alongside Grade 1, 4 & 5 multi-board
-            Science (Pearson Edexcel iPrimary & Cambridge Primary 0097).
+            Track Year 5 Maths mastery alongside Grade 1, 4, 5 &amp; 6
+            multi-board Maths, Science and English (Pearson Edexcel iPrimary,
+            Cambridge Primary 0097 &amp; Sri Lankan National Syllabus).
           </p>
         </div>
       </div>
@@ -258,8 +268,11 @@ export function ProgressDashboard() {
             className="min-h-11 rounded-lg border border-slate-300 bg-white px-2.5 text-sm font-medium text-slate-900"
           >
             <option value="all">All Boards</option>
-            <option value="edexcel-iprimary">Pearson Edexcel iPrimary</option>
-            <option value="cambridge-primary">Cambridge Primary (0097)</option>
+            {CURRICULUM_BOARDS.map((board) => (
+              <option key={board} value={board}>
+                {BOARD_LABELS[board]}
+              </option>
+            ))}
           </select>
         </label>
         <label className="flex flex-col gap-1 text-xs font-semibold text-slate-700">
@@ -267,7 +280,9 @@ export function ProgressDashboard() {
           <select
             value={gradeFilter}
             onChange={(e) =>
-              setGradeFilter(e.currentTarget.value as 'all' | '1' | '4' | '5')
+              setGradeFilter(
+                e.currentTarget.value as 'all' | '1' | '4' | '5' | '6',
+              )
             }
             className="min-h-11 rounded-lg border border-slate-300 bg-white px-2.5 text-sm font-medium text-slate-900"
           >
@@ -275,6 +290,7 @@ export function ProgressDashboard() {
             <option value="1">Grade 1 (Year 1)</option>
             <option value="4">Grade 4 (Year 4 / Stage 4)</option>
             <option value="5">Grade 5 (Year 5 / Stage 5)</option>
+            <option value="6">Grade 6 (Sri Lanka)</option>
           </select>
         </label>
         <label className="flex flex-col gap-1 text-xs font-semibold text-slate-700">
@@ -283,7 +299,8 @@ export function ProgressDashboard() {
             value={subjectFilter}
             onChange={(e) =>
               setSubjectFilter(
-                e.currentTarget.value as 'all' | 'maths' | 'science',
+                e.currentTarget.value as
+                  'all' | 'maths' | 'science' | 'english',
               )
             }
             className="min-h-11 rounded-lg border border-slate-300 bg-white px-2.5 text-sm font-medium text-slate-900"
@@ -291,6 +308,7 @@ export function ProgressDashboard() {
             <option value="all">All Subjects</option>
             <option value="maths">Maths</option>
             <option value="science">Science</option>
+            <option value="english">English</option>
           </select>
         </label>
         <label className="flex flex-col gap-1 text-xs font-semibold text-slate-700">

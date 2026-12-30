@@ -287,6 +287,46 @@
         "dark",
         "fabric"
       ]
+    },
+    {
+      "lesson": "lk6-mosaic-ferry",
+      "id": "lk6-mosaic-ferry-check",
+      "answer": "16cm",
+      "options": [
+        "15cm",
+        "16cm",
+        "8cm"
+      ]
+    },
+    {
+      "lesson": "lk6-puppet-post",
+      "id": "lk6-puppet-post-check",
+      "answer": "opt1",
+      "options": [
+        "opt1",
+        "opt2",
+        "opt3"
+      ]
+    },
+    {
+      "lesson": "lk6-firefly-freight",
+      "id": "lk6-firefly-freight-check",
+      "answer": "s",
+      "options": [
+        "n",
+        "s",
+        "iron"
+      ]
+    },
+    {
+      "lesson": "lk6-rainline-radio",
+      "id": "lk6-rainline-radio-check",
+      "answer": "15mm",
+      "options": [
+        "21mm",
+        "27mm",
+        "15mm"
+      ]
     }
   ]
 }

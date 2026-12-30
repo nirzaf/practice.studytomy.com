@@ -82,7 +82,12 @@ async function buildIndex(catalogue: LearningCatalogue) {
         ? topic?.game?.mission
         : objectives[0];
     const level =
-      (a.board === 'Cambridge' ? a.year.replace('Year', 'Stage') : a.year) +
+      (a.boards.length === 1 && a.boards[0] === 'Cambridge'
+        ? a.year.replace('Year', 'Stage')
+        : a.boards.length === 1 &&
+            a.boards[0] === 'Sri Lankan National Syllabus'
+          ? a.year.replace('Year', 'Grade')
+          : a.year) +
       ' ' +
       a.subject;
     const summary = overview ?? a.topic;
@@ -90,7 +95,8 @@ async function buildIndex(catalogue: LearningCatalogue) {
       title: a.title,
       type: a.type,
       level,
-      board: a.board,
+      board: a.boards.join(', '),
+      boards: a.boards,
       subject: a.subject,
       topic: a.topic,
       summary,

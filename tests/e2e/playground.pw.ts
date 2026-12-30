@@ -114,9 +114,9 @@ test('the home page leads to the newest games and every year group', async ({
 }) => {
   await page.goto('/');
   const newest = page.locator('#games .activity').first();
-  await expect(newest).toContainText('Pip’s Moving Toy Parade');
+  await expect(newest).toContainText('The Rainline Radio Club');
   const years = page.getByRole('navigation', { name: 'Years' });
-  for (const year of ['Year 1', 'Year 4', 'Year 5'])
+  for (const year of ['Year 1', 'Year 4', 'Year 5', 'Year 6'])
     await expect(years.getByRole('link', { name: year })).toBeVisible();
   await years.getByRole('link', { name: 'Year 1' }).click();
   await expect(page).toHaveURL(/\/discover\/year-1$/);

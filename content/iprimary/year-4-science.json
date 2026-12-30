@@ -27,6 +27,7 @@
           "assessmentVersion": 1,
           "mapping": "needs_review",
           "board": "edexcel-iprimary",
+          "boards": ["edexcel-iprimary", "cambridge-primary"],
           "frameworkVersion": "Edexcel iPrimary Science (2018)",
           "gradeLevel": 4,
           "strand": "biology",
@@ -334,6 +335,11 @@
           "assessmentVersion": 1,
           "mapping": "needs_review",
           "board": "edexcel-iprimary",
+          "boards": [
+            "edexcel-iprimary",
+            "cambridge-primary",
+            "sri-lanka-national"
+          ],
           "frameworkVersion": "Edexcel iPrimary Science (2018)",
           "gradeLevel": 4,
           "strand": "biology",
@@ -688,6 +694,11 @@
           "assessmentVersion": 1,
           "mapping": "needs_review",
           "board": "edexcel-iprimary",
+          "boards": [
+            "edexcel-iprimary",
+            "cambridge-primary",
+            "sri-lanka-national"
+          ],
           "frameworkVersion": "Edexcel iPrimary Science (2018)",
           "gradeLevel": 4,
           "strand": "biology",
@@ -1051,6 +1062,11 @@
           "assessmentVersion": 1,
           "mapping": "needs_review",
           "board": "edexcel-iprimary",
+          "boards": [
+            "edexcel-iprimary",
+            "cambridge-primary",
+            "sri-lanka-national"
+          ],
           "frameworkVersion": "Edexcel iPrimary Science (2018)",
           "gradeLevel": 4,
           "strand": "biology",
@@ -1350,6 +1366,11 @@
           "assessmentVersion": 1,
           "mapping": "needs_review",
           "board": "edexcel-iprimary",
+          "boards": [
+            "edexcel-iprimary",
+            "cambridge-primary",
+            "sri-lanka-national"
+          ],
           "frameworkVersion": "Edexcel iPrimary Science (2018)",
           "gradeLevel": 4,
           "strand": "chemistry",
@@ -1671,6 +1692,11 @@
           "assessmentVersion": 1,
           "mapping": "needs_review",
           "board": "edexcel-iprimary",
+          "boards": [
+            "edexcel-iprimary",
+            "cambridge-primary",
+            "sri-lanka-national"
+          ],
           "frameworkVersion": "Edexcel iPrimary Science (2018)",
           "gradeLevel": 4,
           "strand": "chemistry",
@@ -1984,6 +2010,11 @@
           "assessmentVersion": 1,
           "mapping": "needs_review",
           "board": "edexcel-iprimary",
+          "boards": [
+            "edexcel-iprimary",
+            "cambridge-primary",
+            "sri-lanka-national"
+          ],
           "frameworkVersion": "Edexcel iPrimary Science (2018)",
           "gradeLevel": 4,
           "strand": "physics",
@@ -2290,6 +2321,11 @@
           "assessmentVersion": 1,
           "mapping": "needs_review",
           "board": "edexcel-iprimary",
+          "boards": [
+            "edexcel-iprimary",
+            "cambridge-primary",
+            "sri-lanka-national"
+          ],
           "frameworkVersion": "Edexcel iPrimary Science (2018)",
           "gradeLevel": 4,
           "strand": "physics",

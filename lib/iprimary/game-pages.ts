@@ -1,6 +1,7 @@
 import { games } from '@/lib/games';
 import type { GameId } from '@/lib/games/ids';
 import { inferGradeLevel, type LearningCatalogue } from './catalogue';
+import type { CurriculumBoard } from './schema';
 
 /**
  * Every playable game has its own page under /games. Each one is drawn from a
@@ -17,6 +18,8 @@ export interface GamePage {
   readonly subjectId: string;
   readonly subjectTitle: string;
   readonly unitTitle: string;
+  /** Every syllabus this game aligns with. */
+  readonly boards: readonly CurriculumBoard[];
   /** A short label for the group the game belongs to, such as “Year 1 Science”. */
   readonly group: string;
 }
@@ -24,6 +27,16 @@ export interface GamePage {
 export const gameHref = (gameId: string) => `/games/${gameId}`;
 export const groupAnchor = (group: string) =>
   group.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+/** Filters games to those aligned with at least one selected syllabus (or all when none selected). */
+export function filterGamePagesByBoards(
+  pages: readonly GamePage[],
+  selectedBoards: readonly CurriculumBoard[],
+): GamePage[] {
+  if (!selectedBoards.length) return [...pages];
+  const wanted = new Set(selectedBoards);
+  return pages.filter((page) => page.boards.some((board) => wanted.has(board)));
+}
 
 /** The game pages, ordered by year, then subject, then the order of the units. */
 export function gamePages(catalogue: LearningCatalogue): GamePage[] {
@@ -48,7 +61,11 @@ export function gamePages(catalogue: LearningCatalogue): GamePage[] {
       subjectId: entry.subjectId,
       subjectTitle,
       unitTitle: entry.unitTitle,
-      group: `Year ${gradeLevel} ${subjectTitle}`,
+      boards: [...entry.boards],
+      group:
+        entry.board === 'sri-lanka-national'
+          ? `Sri Lanka · Grade ${gradeLevel} ${subjectTitle}`
+          : `Year ${gradeLevel} ${subjectTitle}`,
     });
   }
   // allLessons keeps each subject's unit order, so a stable sort by year and subject is enough.

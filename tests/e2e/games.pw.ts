@@ -95,6 +95,18 @@ const lessons: readonly (readonly [GameId, string, number])[] = [
   ],
   ['lighthouse-letter', 'year-1/science/light-dark/y1-lighthouse-letter', 390],
   ['toy-parade', 'year-1/science/pushes-pulls/y1-toy-parade', 1024],
+  ['mosaic-ferry', 'lk-grade-6/maths/area/lk6-mosaic-ferry', 320],
+  [
+    'moonlit-puppet-post',
+    'lk-grade-6/english/where-is-everything/lk6-puppet-post',
+    390,
+  ],
+  ['firefly-freight', 'lk-grade-6/science/magnets/lk6-firefly-freight', 768],
+  [
+    'rainline-radio',
+    'lk-grade-6/science/weather-and-climate/lk6-rainline-radio',
+    1280,
+  ],
 ];
 
 /** Opens a game's page. Each game lives at /games/<id>; the path is its lesson in the content. */

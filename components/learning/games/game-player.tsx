@@ -267,7 +267,9 @@ function LoadedPlayer({
   const next = () => {
     const after = reduce(game, session, { type: 'next' });
     if (after.phase === 'recap') {
-      const updated = finishGame(game, save, after);
+      const updated = finishGame(game, save, after, {
+        countFinish: level?.stage !== 8,
+      });
       setSave(updated);
       setStored(storeSave(game.id, updated));
     }
@@ -332,6 +334,9 @@ function LoadedPlayer({
   if (!level) {
     const badges = earnedBadges(game, session);
     const secure = badges.includes(game.badges.secure);
+    const independentCore = game.levels.filter(
+      ({ id }) => session.results[id]?.independent,
+    ).length;
     return (
       <LearningCard className="ls-game">
         <h3>{game.title}</h3>
@@ -340,8 +345,9 @@ function LoadedPlayer({
         </h4>
         <p>
           You earned {sessionXp(session)} XP and collected{' '}
-          {Object.keys(session.results).length} {game.collectible}s. Your
-          personal best is {save.bestXp} XP.
+          {Object.keys(session.results).length} {game.collectible}s (
+          {independentCore} of {game.levels.length} core challenges solved on
+          the first try without hints). Your personal best is {save.bestXp} XP.
         </p>
         <div
           className="ls-viewer-controls"
@@ -500,6 +506,8 @@ function LoadedPlayer({
             outcome={session.outcome}
             misconception={session.misconception}
             onSet={(key, value) => dispatch({ type: 'set', key, value })}
+            supported={supported}
+            runs={session.runs}
           />
         </svg>
         <figcaption>{game.describe(level, session.setup)}</figcaption>

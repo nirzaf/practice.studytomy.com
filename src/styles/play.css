@@ -713,3 +713,114 @@
     min-width: 150px;
   }
 }
+
+/* Learner syllabus selector and per-game syllabus badges. */
+.syllabus-bar {
+  margin: 18px 0;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: #f7f9fc;
+  border: 1px solid #d5dfeb;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.syllabus-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+.syllabus-head strong {
+  font-family: 'Outfit Variable', sans-serif;
+  font-size: 1rem;
+  font-weight: 750;
+  color: #01304c;
+}
+.syllabus-note {
+  font-size: 0.88rem;
+  color: #40556b;
+}
+.syllabus-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.syllabus-bar .syllabus-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #9db0c7;
+  background: #ffffff;
+  color: #01304c;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  max-width: 100%;
+  text-align: left;
+}
+.syllabus-bar .syllabus-chip:hover {
+  border-color: #423191;
+  background: #f4f0ff;
+}
+.syllabus-bar .syllabus-chip:focus-visible {
+  outline: 3px solid #f27b1f;
+  outline-offset: 2px;
+}
+.syllabus-bar .syllabus-chip[aria-pressed='true'] {
+  background: #01304c;
+  border-color: #01304c;
+  color: #ffffff;
+}
+.syllabus-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #e9eff6;
+  color: #01304c;
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+.syllabus-bar .syllabus-chip[aria-pressed='true'] .syllabus-count {
+  background: #235375;
+  color: #ffffff;
+}
+.syllabus-status {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #40556b;
+}
+.syllabus-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.syllabus-tags li {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #eef3f9;
+  color: #1d3c57;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+@media (max-width: 680px) {
+  .syllabus-bar {
+    padding: 14px;
+    border-radius: 16px;
+  }
+  .syllabus-chip {
+    font-size: 0.84rem;
+    padding: 7px 12px;
+  }
+}

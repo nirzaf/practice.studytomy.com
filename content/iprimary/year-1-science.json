@@ -27,6 +27,11 @@
           "assessmentVersion": 1,
           "mapping": "needs_review",
           "board": "edexcel-iprimary",
+          "boards": [
+            "edexcel-iprimary",
+            "cambridge-primary",
+            "sri-lanka-national"
+          ],
           "frameworkVersion": "Pearson International Primary Science Year 1 (2023)",
           "gradeLevel": 1,
           "strand": "biology",
@@ -377,6 +382,11 @@
           "assessmentVersion": 1,
           "mapping": "needs_review",
           "board": "edexcel-iprimary",
+          "boards": [
+            "edexcel-iprimary",
+            "cambridge-primary",
+            "sri-lanka-national"
+          ],
           "frameworkVersion": "Pearson International Primary Science Year 1 (2023)",
           "gradeLevel": 1,
           "strand": "chemistry",
@@ -729,6 +739,11 @@
           "assessmentVersion": 1,
           "mapping": "needs_review",
           "board": "edexcel-iprimary",
+          "boards": [
+            "edexcel-iprimary",
+            "cambridge-primary",
+            "sri-lanka-national"
+          ],
           "frameworkVersion": "Pearson International Primary Science Year 1 (2023)",
           "gradeLevel": 1,
           "strand": "physics",
@@ -1040,6 +1055,11 @@
           "assessmentVersion": 1,
           "mapping": "needs_review",
           "board": "edexcel-iprimary",
+          "boards": [
+            "edexcel-iprimary",
+            "cambridge-primary",
+            "sri-lanka-national"
+          ],
           "frameworkVersion": "Pearson International Primary Science Year 1 (2023)",
           "gradeLevel": 1,
           "strand": "physics",

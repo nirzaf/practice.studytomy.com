@@ -25,6 +25,10 @@ import { gardenOfDiscovery } from './garden-of-discovery';
 import { travellingWorkshop } from './travelling-workshop';
 import { lighthouseLetter } from './lighthouse-letter';
 import { toyParade } from './toy-parade';
+import { mosaicFerry } from './mosaic-ferry';
+import { moonlitPuppetPost } from './moonlit-puppet-post';
+import { fireflyFreight } from './firefly-freight';
+import { rainlineRadio } from './rainline-radio';
 
 /** Every game, for tests and specifications. The app loads one at a time. */
 export const games: Readonly<Record<GameId, GameDefinition>> = {
@@ -53,4 +57,8 @@ export const games: Readonly<Record<GameId, GameDefinition>> = {
   'travelling-workshop': travellingWorkshop,
   'lighthouse-letter': lighthouseLetter,
   'toy-parade': toyParade,
+  'mosaic-ferry': mosaicFerry,
+  'moonlit-puppet-post': moonlitPuppetPost,
+  'firefly-freight': fireflyFreight,
+  'rainline-radio': rainlineRadio,
 };

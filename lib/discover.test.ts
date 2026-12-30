@@ -5,6 +5,7 @@ import {
   didYouMean,
   distance,
   findActivities,
+  groups,
   newestGames,
   parseQuery,
   variety,
@@ -89,4 +90,39 @@ test('every game can be found, and the newest game is listed first', () => {
 test('a varied list takes one item from each group in turn', () => {
   const picked = variety(['a1', 'a2', 'b1', 'c1', 'c2'], (s) => s[0], 4);
   expect(picked).toEqual(['a1', 'b1', 'c1', 'a2']);
+});
+
+test('discovery filters and groups support Edexcel, Cambridge, and Sri Lankan National Syllabus', () => {
+  const sriLankaGames = findActivities(rows, {
+    board: 'Sri Lankan National Syllabus',
+    type: 'Game',
+  });
+  const cambridgeGames = findActivities(rows, {
+    board: 'Cambridge',
+    type: 'Game',
+  });
+  const combinedGames = findActivities(rows, {
+    board: 'cambridge-primary,sri-lanka-national',
+    type: 'Game',
+  });
+
+  expect(sriLankaGames).toHaveLength(25);
+  expect(cambridgeGames).toHaveLength(24);
+  expect(combinedGames).toHaveLength(GAME_IDS.length);
+  expect(titles('sri lankan').length).toBeGreaterThan(0);
+
+  const collections = groups(rows);
+  expect(
+    collections.get('/discover/board-edexcel')?.items.length,
+  ).toBeGreaterThan(0);
+  expect(
+    collections.get('/discover/board-cambridge')?.items.length,
+  ).toBeGreaterThan(0);
+  expect(
+    collections.get('/discover/board-sri-lankan-national-syllabus')?.title,
+  ).toBe('Sri Lankan National Syllabus maths and science activities');
+  expect(
+    collections.get('/discover/subject-english')?.items.length,
+  ).toBeGreaterThan(0);
+  expect(collections.get('/discover/year-6')?.items.length).toBeGreaterThan(0);
 });

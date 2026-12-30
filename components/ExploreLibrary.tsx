@@ -58,6 +58,8 @@ const SCIENCE_STRAND_LABELS: Readonly<Record<ScienceStrand, string>> = {
 };
 
 function boardBadgeLabel(topic: HomeLibraryTopic): string {
+  if (topic.board === 'sri-lanka-national')
+    return `Sri Lanka Grade ${topic.gradeLevel}`;
   return topic.board === 'cambridge-primary'
     ? `Cambridge Stage ${topic.gradeLevel}`
     : `Edexcel Year ${topic.gradeLevel}`;

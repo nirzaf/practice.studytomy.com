@@ -331,12 +331,146 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
       <circle cx="40" cy="4" r="3" fill="#3a7bd5" />
     </g>
   ),
+  'mosaic-ferry': (
+    <g>
+      {/* Pipiri: emerald Sri Lankan day gecko with golden spots and rolled paper measure */}
+      <path d="M10 66q12-16 30-16t30 16v14H10z" fill="#2ea89c" />
+      <ellipse
+        cx="40"
+        cy="42"
+        rx="26"
+        ry="24"
+        fill="#2bb673"
+        stroke="#175e3a"
+        strokeWidth="2"
+      />
+      <circle cx="24" cy="28" r="3.5" fill="#ffd166" />
+      <circle cx="56" cy="28" r="3.5" fill="#ffd166" />
+      <circle cx="40" cy="22" r="3" fill="#e85d3a" />
+      <rect
+        x="52"
+        y="54"
+        width="22"
+        height="9"
+        rx="4"
+        fill="#fff4d6"
+        stroke="#8a5d32"
+        strokeWidth="1.5"
+      />
+      <line
+        x1="58"
+        y1="54"
+        x2="58"
+        y2="59"
+        stroke="#8a5d32"
+        strokeWidth="1.2"
+      />
+      <line
+        x1="64"
+        y1="54"
+        x2="64"
+        y2="59"
+        stroke="#8a5d32"
+        strokeWidth="1.2"
+      />
+    </g>
+  ),
+  'moonlit-puppet-post': (
+    <g>
+      {/* Ruu: folded origami swift in ivory & midnight blue with crimson feather seal */}
+      <polygon points="4,36 30,28 24,56" fill="#2d4375" />
+      <polygon points="76,36 50,28 56,56" fill="#2d4375" />
+      <polygon
+        points="40,12 64,46 40,70 16,46"
+        fill="#f7f2e4"
+        stroke="#1e2d52"
+        strokeWidth="2"
+      />
+      <polygon points="40,12 52,32 40,44 28,32" fill="#dce5f2" />
+      <circle
+        cx="62"
+        cy="60"
+        r="6"
+        fill="#b5374a"
+        stroke="#fff2b5"
+        strokeWidth="1.5"
+      />
+    </g>
+  ),
+  'firefly-freight': (
+    <g>
+      {/* Lumi: glowing twilight firefly with pearlescent wings and striped satchel */}
+      <ellipse
+        cx="18"
+        cy="40"
+        rx="14"
+        ry="8"
+        transform="rotate(-24 18 40)"
+        fill="#dbeafe"
+        opacity="0.85"
+      />
+      <ellipse
+        cx="62"
+        cy="40"
+        rx="14"
+        ry="8"
+        transform="rotate(24 62 40)"
+        fill="#dbeafe"
+        opacity="0.85"
+      />
+      <circle
+        cx="40"
+        cy="44"
+        r="24"
+        fill="#1e3656"
+        stroke="#0f172a"
+        strokeWidth="2"
+      />
+      <ellipse cx="40" cy="66" rx="16" ry="8" fill="#ffd166" />
+      <path
+        d="M32 22q-4-10-10-10M48 22q4-10 10-10"
+        stroke="#ffd166"
+        strokeWidth="2.5"
+        fill="none"
+        strokeLinecap="round"
+      />
+      <circle cx="22" cy="12" r="3" fill="#fff7b2" />
+      <circle cx="58" cy="12" r="3" fill="#fff7b2" />
+    </g>
+  ),
+  'rainline-radio': (
+    <g>
+      {/* Nila: radio presenter with navy headphones and tucked yellow pencil */}
+      <path d="M12 80q28-24 56 0z" fill="#3a6b60" />
+      <path
+        d="M14 42a26 26 0 0 1 52 0"
+        fill="none"
+        stroke="#1d3557"
+        strokeWidth="6"
+      />
+      <circle cx="40" cy="44" r="24" fill="#c98b5e" />
+      <path d="M16 40q2-24 24-24t24 24q-10-12-24-12T16 40z" fill="#231f20" />
+      <rect x="8" y="34" width="9" height="20" rx="4" fill="#1d3557" />
+      <rect x="63" y="34" width="9" height="20" rx="4" fill="#1d3557" />
+      <line
+        x1="65"
+        y1="36"
+        x2="76"
+        y2="14"
+        stroke="#ffd166"
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+      <polygon points="76,14 78,10 73,12" fill="#f7c8a8" />
+    </g>
+  ),
 };
 /** Characters with a beak rather than a smile. */
 const beaks: Partial<Record<GameId, string>> = {
   'beam-keeper': 'M34 48h12l-6 11z',
   'sliding-lab': 'M34 48h12l-6 11z',
   'sky-sea-rescue': 'M30 46h20l-6 26q-4 4-8 0z',
+  'moonlit-puppet-post': 'M34 48h12l-6 10z',
 };
 
 /** Original line-drawn characters, one for each game. */

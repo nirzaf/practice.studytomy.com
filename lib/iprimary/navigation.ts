@@ -1,3 +1,4 @@
+import { BOARD_LABELS } from './boards';
 import {
   inferGradeLevel,
   resolveBoard,
@@ -22,7 +23,7 @@ export const MAX_LEARNING_PATH_LENGTH =
   MAX_SEGMENTS * MAX_CONTENT_ID_LENGTH + MAX_SEGMENTS - 1;
 
 export type BoardFilter = CurriculumBoard | 'combined';
-export type GradeFilter = '1' | '4' | '5' | 'all';
+export type GradeFilter = '1' | '4' | '5' | '6' | 'all';
 
 export interface LearningNavigationOptions {
   readonly board?: BoardFilter;
@@ -64,10 +65,7 @@ export interface LearningNavigation {
   next?: LinkItem;
 }
 
-export const BOARD_LABELS: Readonly<Record<CurriculumBoard, string>> = {
-  'edexcel-iprimary': 'Pearson Edexcel iPrimary',
-  'cambridge-primary': 'Cambridge Primary (0097)',
-};
+export { BOARD_LABELS } from './boards';
 
 const link = (path: string, { title }: Entry): LinkItem => ({
   path,
@@ -100,6 +98,7 @@ function parseGradeSlug(part: string): GradeLevel | undefined {
   if (part === 'grade-1' || part === 'year-1' || part === 'stage-1') return 1;
   if (part === 'grade-4' || part === 'year-4' || part === 'stage-4') return 4;
   if (part === 'grade-5' || part === 'year-5' || part === 'stage-5') return 5;
+  if (part === 'grade-6' || part === 'year-6' || part === 'stage-6') return 6;
   return undefined;
 }
 
@@ -108,9 +107,9 @@ function gradeSlugForBoard(board: CurriculumBoard, grade: GradeLevel): string {
 }
 
 function gradeLabelForBoard(board: CurriculumBoard, grade: GradeLevel): string {
-  return board === 'cambridge-primary'
-    ? `Stage ${grade} (Grade ${grade})`
-    : `Year ${grade} (Grade ${grade})`;
+  if (board === 'cambridge-primary') return `Stage ${grade} (Grade ${grade})`;
+  if (board === 'sri-lanka-national') return `Grade ${grade}`;
+  return `Year ${grade} (Grade ${grade})`;
 }
 
 function resolveYearForBoardGrade(
@@ -353,7 +352,7 @@ export function buildLearningNavigation(
       title: home.label,
       eyebrow:
         boardFilter === 'combined'
-          ? 'Studytomy · Grades 1, 4 and 5 (Pearson Edexcel & Cambridge 0097)'
+          ? 'Studytomy · Grades 1, 4, 5 and 6 (Edexcel, Cambridge & Sri Lankan National Syllabus)'
           : `Studytomy · ${BOARD_LABELS[boardFilter]}`,
       introduction: 'Choose your year or stage to find a subject.',
       breadcrumbs: [home],
