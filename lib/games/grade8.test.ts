@@ -37,6 +37,28 @@ const audit = {
   'moon-dial': { settings: 992, accepted: 14 },
 } as const;
 
+test('Lantern Arcade reads two-digit bead counts and the transition to hundreds aloud', () => {
+  const game = games['lantern-arcade'];
+  const level = game.levels[5];
+  for (const [beads, words] of [
+    [59, 'fifty-nine'],
+    [60, 'sixty'],
+    [64, 'sixty-four'],
+    [66, 'sixty-six'],
+    [99, 'ninety-nine'],
+    [100, 'one hundred'],
+    [144, 'one hundred and forty-four'],
+  ] as const) {
+    const caption = game.describe(level, { ...level.solution, beads });
+    assert.ok(caption.includes(`The reel holds ${words} beads.`), caption);
+  }
+  assert.ok(
+    game
+      .describe(game.bonus, game.bonus.solution)
+      .includes('a box of sixty-five beads'),
+  );
+});
+
 for (const [id, expected] of Object.entries(audit)) {
   const game = games[id as keyof typeof audit];
   test(`${id}: reaches the scripted number of settings and accepts the scripted few`, () => {

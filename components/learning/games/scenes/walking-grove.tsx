@@ -2260,7 +2260,7 @@ function SteerSupport({
   short: string;
 }) {
   const panel = (x: number, children: ReactNode) => (
-    <g>
+    <g key={x}>
       <rect
         x={x}
         y={170}
@@ -3318,8 +3318,9 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
     return {
       ...look,
       solids: [...floor3(false), ...gather3(data, setup, outcome, short)],
-      focus: [0.05, 0.8, 0.25],
-      distance: 3.8,
+      // Keep Fig’s spotted coat in frame as the front row turns towards us.
+      focus: [0.15, 0.75, 0.4],
+      distance: 4.4,
       lamps: [{ at: [0.75, 1.5, 0.1], color: '#ffd38a', power: 0.8, reach: 2 }],
     };
   if (data.mode === 'shelter')

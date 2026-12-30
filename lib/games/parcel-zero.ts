@@ -257,7 +257,8 @@ function judge(data: ParcelData, short: string, setup: Setup): Verdict {
         return no('parcel-l5-leaf');
       if (short === 'l6' && locker === 'D' && !isOpen)
         return no('parcel-l6-both');
-      if (short === 'l8') return no('parcel-l8-wheel');
+      if (short === 'l8' && locker === 'B' && !isOpen)
+        return no('parcel-l8-wheel');
       if (short === 'r1' && locker === 'C' && !isOpen)
         return no('parcel-r1-wheel');
       if (short === 'r3' && locker === 'B' && isOpen)
@@ -283,7 +284,7 @@ function judge(data: ParcelData, short: string, setup: Setup): Verdict {
     const rows = data.reports.filter(([locker]) => locker === setup.locker);
     if (rows.length === 0) return no('parcel-locker');
     if (!rows.some(([, modal]) => modal === setup.modal)) {
-      if (short === 'l8') return no('parcel-l8-wheel');
+      if (short === 'l8') return no('parcel-modal');
       if (short === 'bonus') return no('parcel-bonus-carrier');
       return no('parcel-modal');
     }
@@ -666,7 +667,8 @@ export const parcelZero: GameDefinition = {
   misconceptions: {
     'parcel-closed': 'Which record excludes this closed route?',
     'parcel-open': 'Which record contradicts this open route?',
-    'parcel-locker': 'Locate the locker named in the brief.',
+    'parcel-locker':
+      'Check the parcel brief and the recorded evidence against the locker you chose.',
     'parcel-modal': 'Count the alternatives still possible.',
     'parcel-pin': 'Pin the verified sentence that settles this claim.',
     ...SPECIFIC,

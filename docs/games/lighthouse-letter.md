@@ -381,6 +381,7 @@ Bonus mission (stage 8). Skill: Day and night. ID: `ll-bonus`.
 - `sun-gives`: The Sun gives us light and warmth.
 - `sun-safety`: Never look straight at the Sun. It can hurt your eyes.
 - `still-day`: The museum still faces the Sun. Keep turning the globe.
+- `day-edge`: Both places are on the edge between day and night. Turn the museum a little farther into the dark half.
 - `sun-off`: The Sun does not switch off. Earth turns, so places face away from it.
 - `moon-glows`: The Moon does not make light. It reflects sunlight.
 - `letter-skies`: Look at the two windows again: our sky has stars, theirs is sunny.

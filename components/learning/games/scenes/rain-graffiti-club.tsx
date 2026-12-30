@@ -3,7 +3,7 @@ import { formatRule, pointWet } from '@/lib/games/rain-graffiti-club';
 import type { Model3D, Solid } from '@/lib/three-d/model';
 import type { ModelProps, SceneProps } from '../scene-kit';
 import { Shadow, Tab, ball3, box3, useSvgId } from './grade7-kit';
-import { stick, table } from './grade7-props';
+import { place, stick, table } from './grade7-props';
 
 const GRID_L = 148;
 const GRID_T = 26;
@@ -880,54 +880,107 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
     // Rain curtain header gantry
     box3([0, 2.94, -0.58], [3.65, 0.16, 0.3], '#2a4d69', { metal: true }),
   ];
-  // Falling rain rods
-  for (let i = -3; i <= 3; i += 1) {
-    solids.push(
-      stick(
-        [i * 0.44, 2.82, -0.52],
-        [i * 0.44, 2.45 - (Math.abs(i) % 2) * 0.2, -0.52],
-        0.025,
-        '#5bb5e0',
-        { clear: 0.3 },
-      ),
-    );
-  }
-  const stopPos = (Number(setup.stop ?? setup.xStop ?? 0) / 5) * 1.45;
-  const horiz = level.goal.fixedAxis === 'y' || setup.axis === 'y';
-  solids.push(
-    box3(
-      [horiz ? 0 : stopPos, horiz ? 1.85 + stopPos * 0.58 : 1.85, -0.56],
-      horiz ? [3.1, 0.07, 0.12] : [0.07, 1.9, 0.12],
-      solved ? '#1d6b3a' : '#1d6fa3',
-    ),
-  );
-  if (level.mode === 'river') {
-    solids.push(
-      box3(
-        [0, 1.85, -0.62],
-        [2.65, 0.07, 0.09],
-        setup.diagClip === 'in' ? '#1d6fa3' : '#ffffff',
-        { turn: [0, 0, 45] },
-      ),
-    );
-    if (solved && level.id === 'rain-graffiti-club-l8') {
+
+  // A square array of test drops. One step has exactly the same length
+  // along either axis, including the diagonal shutter shared by both banks.
+  const one = level.mode === 'sign',
+    step = one ? 0.295 : 0.174;
+  const grid = (x: number, y: number, z: number): [number, number, number] => [
+    step * x,
+    1.85 + step * y,
+    z,
+  ];
+  const first = one ? -1 : -5,
+    last = one ? 1 : 5;
+  for (let x = -5; x <= 5; x++)
+    for (let y = first; y <= last; y++) {
+      if (one && y !== 0) continue;
+      const wet = pointWet(level, setup, x, y);
+      const pos = grid(x, y, -0.485);
       solids.push(
-        setup.diagSide === 'above'
-          ? ball3([0.35, 2.28, -0.32], 0.52, '#e76f51')
-          : {
-              shape: 'capsule',
-              at: [0.65, 1.38, -0.32],
-              size: [0.34, 0.78, 0.34],
-              color: '#f4c430',
-              turn: [0, 0, 90],
-            },
+        ball3(pos, (wet ? 0.58 : 0.25) * step, wet ? '#056483' : '#908473', {
+          rough: wet ? 0.27 : 0.7,
+        }),
       );
     }
+  const steel = '#536472';
+  solids.push(stick(grid(-5.2, 0, -0.652), grid(5.2, 0, -0.652), 0.018, steel));
+  if (!one)
+    solids.push(
+      stick(grid(0, -5.2, -0.652), grid(0, 5.2, -0.652), 0.018, steel),
+    );
+  function shutter(axis: string, stop: number, clip: unknown) {
+    const point = (n: number) =>
+      axis === 'x'
+        ? grid(stop, n, -0.59)
+        : axis === 'y'
+          ? grid(n, stop, -0.59)
+          : grid(n, n, -0.568);
+    const color =
+      axis === 'x' ? '#205790' : axis === 'y' ? '#af4d1e' : '#684993';
+    if (clip === 'in')
+      solids.push(stick(point(first), point(last), 0.042, color));
+    else
+      for (let k = first; k < last; k += 0.5)
+        solids.push(stick(point(k), point(k + 0.28), 0.036, color));
+  }
+  if (level.mode === 'corner') {
+    shutter('x', Number(setup.xStop), setup.xClip);
+    shutter('y', Number(setup.yStop), setup.yClip);
+  } else {
+    shutter(
+      String(level.goal.fixedAxis ?? setup.axis ?? 'x'),
+      Number(setup.stop),
+      setup.clip,
+    );
+    if (level.mode === 'river') shutter('diagonal', 0, setup.diagClip);
+  }
+  for (const side of [-1, 1]) {
+    const x = side * 1.285;
+    if (!one)
+      for (let k = 0; k < 7; k++)
+        solids.push(
+          stick(
+            [x, 2.78 - k * 0.255, -0.536],
+            [x, 2.64 - k * 0.255, -0.536],
+            0.035,
+            '#5bb5e0',
+            { clear: 0.22 },
+          ),
+        );
+    solids.push(
+      box3(
+        [side * 1.62, 2.93, -0.423],
+        [0.163, 0.112, 0.086],
+        solved ? '#22d49c' : '#f7c854',
+        { glow: 0.57 },
+      ),
+    );
+  }
+  if (solved && level.id === 'rain-graffiti-club-l8') {
+    if (setup.diagSide === 'above') {
+      solids.push(
+        ball3([1.23, 2.22, -0.344], 0.419, '#e76f51'),
+        stick([1.23, 2.06, -0.34], [1.23, 1.77, -0.34], 0.014, steel),
+        box3([1.23, 1.74, -0.34], [0.146, 0.136, 0.126], '#a16541'),
+      );
+    } else
+      solids.push(
+        {
+          shape: 'capsule',
+          at: [1.24, 1.46, -0.32],
+          size: [0.273, 0.568, 0.273],
+          color: '#f4c430',
+          turn: [0, 0, 90],
+        },
+        ball3([1.23, 1.493, -0.18], 0.121, '#326384'),
+      );
   }
   return {
-    solids,
-    focus: [0, 1.65, -0.3],
-    distance: 4.9,
+    // Face the initial camera squarely so distances are comparable on both sides.
+    solids: place(solids, [0, 0, 0], 25),
+    focus: [0, 1.24, 0],
+    distance: 5.8,
     lighting: 'day',
     sky: '#d9ecf7',
     horizon: '#eef4f7',

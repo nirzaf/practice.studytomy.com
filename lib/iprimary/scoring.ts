@@ -141,17 +141,62 @@ export function scorePractice(
     }
     case 'manipulative_task': {
       if (!isRecord(answer)) return 'incomplete';
-      if (!Object.hasOwn(answer, question.expectedKey)) return 'incomplete';
+      // A manipulative response contains only changed fields. In the lamp
+      // task the initially selected copper and closed switch are valid too.
+      const circuit =
+        question.manipulativeId === 'circuit-builder' &&
+        question.expectedKey === 'cells' &&
+        question.secondExpectedKey === 'testMaterial';
+      const solution =
+        question.manipulativeId === 'particle-model-lab' &&
+        question.secondExpectedKey === 'dissolved';
+      const values: Readonly<Record<string, string>> = circuit
+        ? { testMaterial: 'copper', switchClosed: 'true', ...answer }
+        : solution
+          ? { state: 'liquid', ...answer }
+          : answer;
       if (
-        question.secondExpectedKey &&
-        !Object.hasOwn(answer, question.secondExpectedKey)
-      ) {
+        !Object.hasOwn(values, question.expectedKey) ||
+        (question.secondExpectedKey &&
+          !Object.hasOwn(values, question.secondExpectedKey))
+      )
         return 'incomplete';
+      if (circuit && values.switchClosed !== 'true') return 'incorrect';
+      if (solution && values.tempC !== undefined) {
+        const temperature = Number(values.tempC);
+        if (
+          !Number.isFinite(temperature) ||
+          temperature < 0 ||
+          temperature >= 100
+        )
+          return 'incorrect';
       }
-      const firstOk = answer[question.expectedKey] === question.expectedValue;
+      // The force canvas lets the learner change either arrow. A correct
+      // magnitude alone does not balance a reversed or altered force.
+      let firstOk = values[question.expectedKey] === question.expectedValue;
+      if (
+        question.manipulativeId === 'force-arrow-canvas' &&
+        question.scenario === 'falling-parachute' &&
+        question.expectedKey === 'up:mag'
+      ) {
+        if (values['up:mag'] === '' || values['down:mag'] === '')
+          return 'incomplete';
+        const target = Number(question.expectedValue);
+        firstOk =
+          Number(values['up:mag']) === target &&
+          Number(values['down:mag'] ?? target) === target &&
+          (values['up:dir'] ?? 'up') === 'up' &&
+          (values['down:dir'] ?? 'down') === 'down';
+      }
+      if (
+        question.manipulativeId === 'earth-orbit-and-layers' &&
+        question.expectedKey === 'moonDay' &&
+        values.viewMode === 'layers'
+      )
+        return 'incorrect';
       const secondOk =
         !question.secondExpectedKey ||
-        answer[question.secondExpectedKey] === question.secondExpectedValue;
+        values[question.secondExpectedKey] === question.secondExpectedValue;
       correct = firstOk && secondOk;
       break;
     }

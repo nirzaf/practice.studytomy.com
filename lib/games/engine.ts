@@ -146,10 +146,7 @@ export function reduce(
     case 'set': {
       if (solved) return session;
       const changed = { ...session.setup, [action.key]: action.value };
-      if (
-        game.design &&
-        !validSetup(game.controls(level, session.setup), changed)
-      )
+      if (!validSetup(game.controls(level, session.setup), changed))
         return session;
       return {
         ...session,
@@ -163,10 +160,7 @@ export function reduce(
         : { ...session, hints: session.hints + 1 };
     case 'test': {
       if (solved) return session;
-      if (
-        game.design &&
-        !validSetup(game.controls(level, level.start), session.setup)
-      )
+      if (!validSetup(game.controls(level, level.start), session.setup))
         return session;
       const print = fingerprint(session.setup);
       // Testing the same setup again is not new evidence.

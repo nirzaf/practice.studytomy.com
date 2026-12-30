@@ -1,5 +1,10 @@
 import type { ReactNode } from 'react';
-import { PLANETS, litPart, planetName } from '@/lib/games/orbit-station';
+import {
+  MODEL_BALLS,
+  PLANETS,
+  litPart,
+  planetName,
+} from '@/lib/games/orbit-station';
 import {
   Label,
   Lines,
@@ -165,7 +170,12 @@ function MoonOrbit({
         fill="#fff"
       />
       {shown ? (
-        <MoonFace x={68} y={138} r={38} day={day} />
+        <>
+          <MoonFace x={68} y={132} r={38} day={day} />
+          <Label x={68} y={192} size={16} fill="#fff">
+            {Math.round(litPart(day) * 100) + '% lit'}
+          </Label>
+        </>
       ) : (
         <>
           <circle
@@ -274,10 +284,10 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           <circle cx={sunX} cy={sunY} r="22" fill="#ffb81c" />
           {tested && (
             <path
-              d={`M240 212L${240 + away * Math.max(8, length)} 212`}
+              d={`M240 212L${240 + away * length} 212`}
               stroke="#33475a"
               strokeWidth="11"
-              strokeLinecap="round"
+              strokeLinecap="butt"
             />
           )}
           <path d="M240 212V122" stroke="#7b5b36" strokeWidth="8" />
@@ -289,42 +299,89 @@ export function Scene({ level, setup, outcome }: SceneProps) {
             West
           </Label>
           <Label x={240} y={246} size={16}>
-            {tested ? 'Shadow' : 'How long is the shadow?'}
+            {tested
+              ? hour === 12
+                ? 'Sun directly overhead'
+                : 'Shadow'
+              : 'How long is the shadow?'}
           </Label>
         </>
       );
     }
     case 'model': {
-      const size = { grain: 5, bead: 15, giant: 74 };
       return (
         <Space>
+          <Label x={240} y={24} size={16} fill="#cfe6f5">
+            Ball widths to scale · enlarged views in rings
+          </Label>
           {(
             [
-              ['sun', 'Sun', '#ffc933', 110],
-              ['earth', 'Earth', '#3f8fd0', 270],
-              ['moon', 'Moon', '#d9d9d2', 400],
+              ['sun', 'Sun', '#ffc933', 80],
+              ['earth', 'Earth', '#5abdff', 240],
+              ['moon', 'Moon', '#f7f3df', 400],
             ] as const
-          ).map(([key, name, colour, x]) => (
-            <g key={key}>
-              <circle
-                cx={x}
-                cy="118"
-                r={
-                  size[String(setup[key]) as keyof typeof size] *
-                  (key === 'sun' ? 1 : 0.86)
-                }
-                fill={colour}
-              />
-              <Label x={x} y={222} size={17} fill="#fff">
-                {name}
-              </Label>
-              <Label x={x} y={244} size={15} fill="#cfe6f5">
-                {{ grain: 'Seed', bead: 'Bead', giant: 'Giant ball' }[
-                  String(setup[key])
-                ] ?? ''}
-              </Label>
-            </g>
-          ))}
+          ).map(([key, name, colour, x]) => {
+            const ball = MODEL_BALLS[setup[key]];
+            const radius =
+              (68 * ball.diameterMm) / MODEL_BALLS.giant.diameterMm;
+            return (
+              <g key={key}>
+                <rect
+                  x={x - 76}
+                  y={34}
+                  width="152"
+                  height="218"
+                  rx="12"
+                  fill="#14243f"
+                  stroke="#31496b"
+                />
+                <circle
+                  cx={x}
+                  cy={radius < 1 ? 157 : 108}
+                  r={radius}
+                  fill={colour}
+                />
+                {radius < 1 && (
+                  <>
+                    <circle
+                      cx={x}
+                      cy="157"
+                      r="6"
+                      fill="none"
+                      stroke="#8b97ad"
+                    />
+                    <path
+                      d={`M${x - 6} 157h-52v-77h20`}
+                      fill="none"
+                      stroke="#8b97ad"
+                      strokeDasharray="4 3"
+                    />
+                    <circle
+                      cx={x}
+                      cy="77"
+                      r="38"
+                      fill="#172e50"
+                      stroke="#b0ddff"
+                      strokeWidth="2"
+                    />
+                    <circle cx={x} cy="77" r={radius * 50} fill={colour} />
+                    <Label x={x} y={139} size={16} fill="#cfe6f5">
+                      ×50
+                    </Label>
+                  </>
+                )}
+                <Label x={x} y={201} size={19} fill="#fff">
+                  {name}
+                </Label>
+                <Label x={x} y={222} size={15} fill="#cfe6f5">
+                  {ball.name}
+                </Label>
+                <Label x={x} y={241} size={15} fill="#fff">
+                  {ball.width}
+                </Label>
+              </g>
+            );
+          })}
         </Space>
       );
     }
@@ -345,7 +402,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           <circle r={r} fill={colour} stroke="#fff" strokeWidth="2" />
         </g>
       );
-      const words = { day: '24 hours', month: '28 days', year: '365 days' };
+      const words = { day: '24 hours', month: '27.3 days', year: '365 days' };
       const all = [
         ['spins', 'Earth spins', 84, 44, '#3f7fb5'],
         ['moonOrbit', 'Moon’s orbit', 236, 50, '#5d6a80'],

@@ -53,7 +53,7 @@ Tutorial (stage 2). Skill: Plant parts. ID: `gd-parts`.
 
 **Hints, one at a time:**
 
-1. Roots grow down into the soil.
+1. This plant’s roots grow down into the soil.
 2. Leaves catch the light. The stem holds the plant up.
 3. Roots under the soil. Leaves catch light to make food. The stem holds the plant up.
 
@@ -245,7 +245,7 @@ One is added before the final challenge when a learner needs more practice with 
 
 Challenge (stage 4). Skill: Plant parts. ID: `gd-parts-review`.
 
-**Pip says:** Sam has a rose in pieces now. It has thorns on its stem.
+**Pip says:** Sam has a rose in pieces now. It has prickles on its stem.
 
 **Player instruction:** Put the roots in the right place, and choose the jobs of the leaves and the stem.
 
@@ -257,11 +257,11 @@ Challenge (stage 4). Skill: Plant parts. ID: `gd-parts-review`.
 
 **A correct setup:** Roots go: Under the soil; Leaves: Catch light to make food; The stem: Holds the plant up
 
-**When it works:** The rose stands tall. Its thorns help to stop animals eating it.
+**When it works:** The rose stands tall. Its prickles help to stop animals eating it.
 
 **Hints, one at a time:**
 
-1. Roots always go down into the soil.
+1. This rose has its roots in the soil.
 2. Leaves are where the plant catches light.
 3. Roots under the soil. Leaves catch light. The stem holds it up.
 
@@ -299,22 +299,22 @@ Challenge (stage 4). Skill: Growing plants. ID: `gd-growing-review`.
 
 **Pip says:** This plant is drooping. Its soil is dry. Another plant is leaning towards the window.
 
-**Player instruction:** Choose what the drooping plant needs, and which way a plant grows.
+**Player instruction:** Choose what the drooping plant needs and which way the other shoot grows.
 
 - **The drooping plant needs:** Water / More light / More air
-- **Plants grow:** Towards the light / Away from the light / Straight down
+- **The shoot grows:** Towards the light / Away from the light / Straight down
 
-**Starting setup:** The drooping plant needs: More light; Plants grow: Away from the light
+**Starting setup:** The drooping plant needs: More light; The shoot grows: Away from the light
 
-**A correct setup:** The drooping plant needs: Water; Plants grow: Towards the light
+**A correct setup:** The drooping plant needs: Water; The shoot grows: Towards the light
 
-**When it works:** Watered! Plants need water, air and light, and they grow towards the light.
+**When it works:** Watered! Plants need water, air and light. The shoot grows towards the light.
 
 **Hints, one at a time:**
 
 1. Feel the soil. Is it wet or dry?
-2. Plants grow towards the light.
-3. It needs water. Plants grow towards the window.
+2. Look for the light that reaches the shoot.
+3. It needs water. The shoot grows towards the window.
 
 **Another way to picture it:** What do you do when a plant’s soil is dry?
 
@@ -350,7 +350,7 @@ Bonus mission (stage 8). Skill: Growing plants. ID: `gd-bonus`.
 
 ## Feedback for each misconception
 
-- `roots-place`: Roots grow down into the soil, not above it.
+- `roots-place`: This plant takes in water through its roots in the soil.
 - `leaf-job`: Leaves catch light so the plant can make its food.
 - `stem-job`: The stem holds the plant up, like a strong pole.
 - `first-clue`: Look at the leaf again for the first question.
@@ -371,7 +371,7 @@ Bonus mission (stage 8). Skill: Growing plants. ID: `gd-bonus`.
 - `not-fair`: Use the same seeds and the same dishes, so the test is fair.
 - `look-for`: Look for the seeds that start to grow, and count them.
 - `wrong-need`: Look at the soil. It is dry, so the plant needs water.
-- `light-way`: Plants grow towards the light from the window.
+- `light-way`: The shoot grows towards the light from the window.
 - `food-source`: Think again about which food comes from each crop.
 - `carrot-part`: The orange part of a carrot grows under the ground. It is a root.
 
@@ -384,4 +384,4 @@ Bonus mission (stage 8). Skill: Growing plants. ID: `gd-bonus`.
 
 - Roots hold a plant in the ground and take in water. The stem holds it up. Leaves catch light.
 - A key helps us name a leaf by looking at clues like edges and colour.
-- Seeds need water and warmth to start growing. Plants need water, air and light.
+- These seeds need water, air and a suitable temperature to sprout. Green plants also need light to make food.

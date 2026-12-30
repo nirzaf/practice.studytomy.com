@@ -266,7 +266,7 @@
               "title": "The receiver goes first",
               "paragraphs": [
                 "In a passive report the subject receives the action. “The team drew the flags” becomes “The flags were drawn by the team.” The receiver, the flags, moves to the front, and the phrase beginning with by names the doer.",
-                "The helper must match the new subject: one receiver takes was, several take were, and a future report uses will be."
+                "For a simple past report, match the helper to the new subject. Use was with a singular noun and were with a plural noun. A report with will uses will be."
               ]
             },
             {
@@ -299,7 +299,7 @@
                 {
                   "id": "st2",
                   "title": "2. Choose the helper",
-                  "explanation": "The flags is plural and past, so use were."
+                  "explanation": "“The flags” is plural and “drew” is in the past, so use “were”."
                 },
                 {
                   "id": "st3",

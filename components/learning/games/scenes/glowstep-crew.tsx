@@ -331,9 +331,11 @@ function Route({
                 }
                 y={
                   my +
-                  (move.dir === 'east' || move.dir === 'west'
-                    ? -10 - lane * 9
-                    : 0)
+                  (move.dir === 'west' && moves[i - 1]?.dir === 'east'
+                    ? 12
+                    : move.dir === 'east' || move.dir === 'west'
+                      ? -10 - lane * 9
+                      : 0)
                 }
                 text={`${move.m} m`}
                 fill="rgba(27,29,64,0.9)"

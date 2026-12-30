@@ -16,7 +16,7 @@ import {
   type ModelProps,
   type SceneProps,
 } from '../scene-kit';
-import { Shadow, Tab, ball3, box3, useSvgId } from './grade7-kit';
+import { Shadow, Tab, ball3, box3, disc3, useSvgId } from './grade7-kit';
 import { stick } from './grade7-props';
 
 /*
@@ -38,7 +38,7 @@ const ink = '#101c2e';
 const PLOT = { x0: 58, x1: 452, midY: 116, axisY: 208, cm: 8.6 };
 
 function useReducedMotion() {
-  const [reduced, setReduced] = useState(false);
+  const [reduced, setReduced] = useState(true);
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReduced(query.matches);
@@ -311,31 +311,89 @@ function Backdrop({
   );
 }
 
-/** The glowing cord itself: halo, body and bright core, plus a travelling crest. */
-function Cord({
-  d,
-  reduced,
-  travelSeconds,
-}: {
-  d: string;
-  reduced: boolean;
-  travelSeconds?: number;
-}) {
+/** The same static stroke is used on both the distance and time graphs. */
+function Cord({ d }: { d: string }) {
   return (
     <g fill="none" strokeLinecap="round">
-      <path d={d} stroke={cyan} strokeWidth="11" opacity="0.16" />
-      <path d={d} stroke={cyan} strokeWidth="5" opacity="0.55" />
+      <path d={d} stroke={cyan} strokeWidth="11" opacity=".16" />
+      <path d={d} stroke={cyan} strokeWidth="5" opacity=".55" />
       <path d={d} stroke={cyanCore} strokeWidth="2.2" />
-      {!reduced && travelSeconds && (
-        <circle r="5" fill="#ffffff" opacity="0.9">
-          <animateMotion
-            dur={`${travelSeconds}s`}
-            repeatCount="indefinite"
-            path={d}
-          />
-        </circle>
-      )}
     </g>
+  );
+}
+
+/** Slow one model second down to four seconds. A whole number of cycles
+ * returns the pattern to its starting position for accurate measurement. */
+function TravellingCord({
+  speed,
+  extent,
+  lift,
+  spacing,
+  animate,
+  missed,
+}: {
+  speed: number;
+  extent: number;
+  lift: number;
+  spacing: number;
+  animate: boolean;
+  missed: boolean;
+}) {
+  const [elapsed, setElapsed] = useState(0);
+  useEffect(() => {
+    if (!animate) return;
+    const start = performance.now();
+    let raf = 0;
+    function tick(now: number) {
+      const t = Math.min(1, Math.max(0, (now - start) / 4000));
+      setElapsed(t);
+      if (t < 1) raf = requestAnimationFrame(tick);
+    }
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [animate]);
+  const travel = animate && elapsed < 1 ? elapsed * speed : 0;
+  const xAt = (m: number) => PLOT.x0 + (m / extent) * (PLOT.x1 - PLOT.x0);
+  const yAt = (m: number) =>
+    PLOT.midY - launchDisplacement(lift, spacing, m, travel) * PLOT.cm;
+  const points = list(193).map((i) => {
+    const x = (i * extent) / 192;
+    return [xAt(x), yAt(x)] as const;
+  });
+  return (
+    <>
+      <Cord d={wavePath(points)} />
+      <Tags
+        xs={list(extent + 1).map(xAt)}
+        yAt={(x) => yAt(((x - PLOT.x0) * extent) / (PLOT.x1 - PLOT.x0))}
+        highlight={0}
+      />
+      {list(Math.floor(extent / spacing) + 1).map((i) => {
+        const m = (travel % spacing) + i * spacing;
+        return (
+          m <= extent && (
+            <circle
+              key={i}
+              cx={xAt(m)}
+              cy={PLOT.midY - lift * PLOT.cm}
+              r="5.5"
+              fill="none"
+              stroke={missed ? coral : cyanCore}
+              strokeWidth="2.2"
+            />
+          )
+        );
+      })}
+      {animate && elapsed < 1 && (
+        <Tab
+          x={342}
+          y={244}
+          fill="#1d2b45"
+          text="Playback · ¼ speed"
+          size={11}
+        />
+      )}
+    </>
   );
 }
 
@@ -448,7 +506,7 @@ function MetreAxis({
       ))}
       <Tab
         x={PLOT.x0 + 52}
-        y={PLOT.axisY - 13}
+        y={244}
         text="distance · metres"
         fill="#5e4514"
         size={9.5}
@@ -521,7 +579,7 @@ function TickAxis({
       ))}
       <Tab
         x={PLOT.x0 + 86}
-        y={PLOT.axisY - 14}
+        y={244}
         text="elapsed time · ticks (12 per second)"
         fill="#4a3577"
         size={9.5}
@@ -599,7 +657,7 @@ function CmGauge({
           x="10"
           y={PLOT.midY - (i + 1) * PLOT.cm - PLOT.cm / 2}
           width="42"
-          height={PLOT.cm + 5}
+          height={PLOT.cm}
           fill="transparent"
           onClick={() => onPick(i + 1)}
         />
@@ -627,7 +685,7 @@ function DriveWheel({
   onPick: (hz: number) => void;
 }) {
   const cx = 448;
-  const cy = 52;
+  const cy = 32;
   return (
     <g>
       <circle
@@ -738,11 +796,9 @@ function Bracket({
 function FreezeScene({
   data,
   props,
-  reduced,
 }: {
   data: Extract<RavineData, { mode: 'freeze' }>;
   props: SceneProps;
-  reduced: boolean;
 }) {
   const { setup, outcome, onSet, supported } = props;
   const solved = outcome === 'solved';
@@ -759,7 +815,7 @@ function FreezeScene({
   const anchorY = yAt(data.anchor);
   const dir = data.anchorKind === 'crest' ? -1 : 1;
   const gaugeY = PLOT.midY + dir * height * PLOT.cm;
-  const bridgeEndX = xAt(Math.min(data.anchor + bridge, data.extent));
+  const bridgeEndX = xAt(data.anchor + bridge);
   const bracketY =
     PLOT.midY + dir * (Math.max(data.amplitude, height) * PLOT.cm + 24);
   return (
@@ -819,7 +875,7 @@ function FreezeScene({
           )}
         </g>
       )}
-      <Cord d={wavePath(points)} reduced={reduced} travelSeconds={5} />
+      <Cord d={wavePath(points)} />
       <Tags
         xs={list(data.extent + 1).map(xAt)}
         yAt={(x) => yAt(((x - PLOT.x0) / (PLOT.x1 - PLOT.x0)) * data.extent)}
@@ -855,8 +911,8 @@ function FreezeScene({
         <line x1={anchorX - 26} y1={gaugeY} x2={anchorX - 14} y2={gaugeY} />
       </g>
       <Tab
-        x={anchorX - 20}
-        y={(PLOT.midY + gaugeY) / 2}
+        x={281}
+        y={24}
         text={`${height} cm`}
         fill={amber}
         color={ink}
@@ -1035,10 +1091,7 @@ function LoopScene({
       <rect
         x={xAt(data.startTick)}
         y={PLOT.midY - 48}
-        width={Math.max(
-          4,
-          xAt(Math.min(cutTick, data.extent)) - xAt(data.startTick),
-        )}
+        width={Math.max(4, xAt(cutTick) - xAt(data.startTick))}
         height="96"
         fill={violet}
         opacity="0.13"
@@ -1070,7 +1123,7 @@ function LoopScene({
           />
         </g>
       )}
-      <Cord d={wavePath(points)} reduced={reduced} />
+      <Cord d={wavePath(points)} />
       <path
         d={wavePath(loopPoints)}
         fill="none"
@@ -1082,8 +1135,10 @@ function LoopScene({
       {!reduced && (
         <circle r="6" fill="#fff" stroke={brass} strokeWidth="2">
           <animateMotion
-            dur={`${Math.max(1.2, duration / 3)}s`}
-            repeatCount="indefinite"
+            dur={`${duration / 3}s`}
+            calcMode="linear"
+            repeatCount="1"
+            fill="freeze"
             path={wavePath(loopPoints)}
           />
         </circle>
@@ -1098,9 +1153,9 @@ function LoopScene({
         strokeWidth="2.6"
       />
       <line
-        x1={xAt(Math.min(cutTick, data.extent))}
+        x1={xAt(cutTick)}
         y1={PLOT.midY - 56}
-        x2={xAt(Math.min(cutTick, data.extent))}
+        x2={xAt(cutTick)}
         y2={PLOT.axisY}
         stroke={missed ? coral : violet}
         strokeWidth="2.6"
@@ -1130,7 +1185,7 @@ function LoopScene({
       </g>
       <TickAxis
         extent={data.extent}
-        cutX={xAt(Math.min(cutTick, data.extent))}
+        cutX={xAt(cutTick)}
         onPick={(t) =>
           !solved &&
           t > data.startTick &&
@@ -1168,15 +1223,9 @@ function LaunchScene({
   const lift = Number(setup.lift);
   const drive = Number(setup.drive);
   const peg = Number(setup.peg);
-  const extent = Math.max(...data.rows.map((r) => r.extent));
+  const extent = Math.max(12, ...data.rows.map((r) => r.extent));
   const spacing = launchSpacing(data.speed, drive);
   const xAt = (m: number) => PLOT.x0 + (m / extent) * (PLOT.x1 - PLOT.x0);
-  const yAt = (m: number) =>
-    PLOT.midY - launchDisplacement(lift, spacing, m) * PLOT.cm;
-  const points = list(161).map((i) => {
-    const m = (i / 160) * extent;
-    return [xAt(m), yAt(m)] as const;
-  });
   const chosen = rowForLift(data, lift);
   return (
     <g>
@@ -1219,8 +1268,8 @@ function LaunchScene({
               </g>
             ))}
             <Tab
-              x={196}
-              y={PLOT.midY - row.lift * PLOT.cm - 24}
+              x={ri === 0 ? 134 : 316}
+              y={48}
               text={`${row.name} · ${row.lift} cm · every ${row.spacing} m`}
               fill={ri === 0 ? '#8a5a1d' : '#4a3577'}
               size={9.5}
@@ -1228,9 +1277,9 @@ function LaunchScene({
             <rect
               className="ls-game-touch"
               x={PLOT.x0}
-              y={PLOT.midY - row.lift * PLOT.cm - 20}
+              y={PLOT.midY - row.lift * PLOT.cm - 8}
               width={PLOT.x1 - PLOT.x0}
-              height="26"
+              height="16"
               fill="transparent"
               onClick={() => !solved && onSet('lift', row.lift)}
             />
@@ -1248,35 +1297,20 @@ function LaunchScene({
           />
         </g>
       )}
-      <Cord
-        d={wavePath(points)}
-        reduced={reduced}
-        travelSeconds={Math.max(1.6, 6 / drive)}
-      />
-      <Tags
-        xs={list(extent + 1).map(xAt)}
-        yAt={(x) => yAt(((x - PLOT.x0) / (PLOT.x1 - PLOT.x0)) * extent)}
-        highlight={0}
-      />
-      {/* Actual crests, so an extra crest between posts is visible */}
-      {list(Math.floor(extent / spacing) + 1).map((i) => (
-        <circle
-          key={i}
-          cx={xAt(i * spacing)}
-          cy={PLOT.midY - lift * PLOT.cm}
-          r="5.5"
-          fill="none"
-          stroke={missed ? coral : cyanCore}
-          strokeWidth="2.2"
+      <g pointerEvents="none">
+        <TravellingCord
+          key={props.level.id + '-' + outcome + '-' + props.runs}
+          speed={data.speed}
+          extent={extent}
+          lift={lift}
+          spacing={spacing}
+          animate={
+            !reduced && wasTested(outcome) && !props.readOnly && !!props.runs
+          }
+          missed={missed}
         />
-      ))}
-      <Tab
-        x={xAt(0) + 34}
-        y={PLOT.midY - lift * PLOT.cm - 16}
-        text={`lift ${lift} cm`}
-        fill="#1d2b45"
-        size={9.5}
-      />
+      </g>
+      <Tab x={344} y={24} text={`lift ${lift} cm`} fill="#1d2b45" size={9.5} />
       <CmGauge
         value={lift}
         onPick={(cm) => !solved && onSet('lift', cm)}
@@ -1284,7 +1318,7 @@ function LaunchScene({
       />
       <MetreAxis
         extent={extent}
-        pegX={xAt(Math.min(peg, extent))}
+        pegX={xAt(peg)}
         onPick={(m) => !solved && onSet('peg', Math.min(12, m))}
       />
       <DriveWheel
@@ -1320,9 +1354,7 @@ export function Scene(props: SceneProps) {
         : null;
   return (
     <Backdrop id={id} ending={ending}>
-      {data.mode === 'freeze' && (
-        <FreezeScene data={data} props={props} reduced={reduced} />
-      )}
+      {data.mode === 'freeze' && <FreezeScene data={data} props={props} />}
       {data.mode === 'loop' && (
         <LoopScene data={data} props={props} reduced={reduced} />
       )}
@@ -1403,7 +1435,7 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
       ? data.extent
       : data.mode === 'freeze'
         ? data.extent
-        : Math.max(...data.rows.map((r) => r.extent));
+        : Math.max(12, ...data.rows.map((r) => r.extent));
   const lift =
     data.mode === 'launch'
       ? Number(setup.lift)
@@ -1460,6 +1492,47 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
       ),
       ball3([side * 3.05, 1.12, -0.35], 0.11, '#ffd166', { glow: 0.9 }),
     );
+  // The selected measurement stays visible in the optional bench too.
+  const start =
+    data.mode === 'freeze'
+      ? data.anchor
+      : data.mode === 'loop'
+        ? data.startTick
+        : 0;
+  const end = start + Number(setup.bridge ?? setup.duration ?? setup.peg);
+  for (const x of [xAt(start), xAt(end)]) {
+    solids.push(
+      stick([x, 0.03, -0.25], [x, 1.53, -0.25], 0.026, amber),
+      ball3([x, 1.53, -0.25], 0.09, amber),
+    );
+  }
+  solids.push(
+    stick([xAt(start), 1.53, -0.25], [xAt(end), 1.53, -0.25], 0.03, violet),
+  );
+  if (data.mode === 'freeze') {
+    const x = xAt(start) - 0.12;
+    solids.push(
+      stick(
+        [x, 0.85, -0.25],
+        [
+          x,
+          0.85 +
+            Number(setup.height) *
+              0.11 *
+              (data.anchorKind === 'trough' ? -1 : 1),
+          -0.25,
+        ],
+        0.047,
+        amber,
+      ),
+    );
+  }
+  if (data.mode === 'loop') {
+    for (let i = 0; i < Number(setup.drive); i++)
+      solids.push(
+        disc3([-0.85 + i * 0.29, 0.05, 0.1], 0.15, 0.1, amber, { metal: true }),
+      );
+  }
   // Rini with her lantern on the left ledge
   solids.push(
     box3([-2.75, -0.05, 0.45], [0.24, 0.55, 0.2], '#7a3b69', { rough: 0.8 }),

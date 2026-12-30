@@ -97,7 +97,7 @@
                 {
                   "id": "st1",
                   "title": "1. Curved arc",
-                  "explanation": "A quarter of 2 × (22/7) × 14 = 88 cm is 22 cm."
+                  "explanation": "The circumference is 2 × (22/7) × 14 cm = 88 cm. A quarter of it is 88 cm ÷ 4 = 22 cm."
                 },
                 {
                   "id": "st2",
@@ -291,11 +291,14 @@
                   "correctFeedback": "Yes, −2. Subtract four from two.",
                   "answerId": "minus-2",
                   "options": [
-                    { "id": "minus-2", "label": "−2" },
                     {
                       "id": "plus-2",
                       "label": "2",
                       "feedback": "A positive 2 reverses the division."
+                    },
+                    {
+                      "id": "minus-2",
+                      "label": "−2"
                     },
                     {
                       "id": "plus-6",
@@ -435,7 +438,6 @@
                   "correctFeedback": "Yes, (1, 3) meets both conditions.",
                   "answerId": "one-three",
                   "options": [
-                    { "id": "one-three", "label": "(1, 3)" },
                     {
                       "id": "one-one",
                       "label": "(1, 1)",
@@ -445,6 +447,10 @@
                       "id": "minus-one-four",
                       "label": "(−1, 4)",
                       "feedback": "A negative first coordinate misses x ≥ 0."
+                    },
+                    {
+                      "id": "one-three",
+                      "label": "(1, 3)"
                     }
                   ]
                 }

@@ -1,10 +1,9 @@
-import type { ComponentType, PointerEvent } from 'react';
+import type { ComponentType } from 'react';
 import type { GameId } from '@/lib/games/ids';
 import type { Value } from '@/lib/games/types';
 import { plankLength } from '@/lib/games/plank-bridge';
 import { travel, type WaterState } from '@/lib/games/droplet-journey';
-import { beamFromRight } from '@/lib/games/beam-keeper';
-import { BLOCK_LENGTH, distance } from '@/lib/games/sliding-lab';
+import { BLOCK_LENGTH, distance, SURFACES } from '@/lib/games/sliding-lab';
 import { Arrow, Label, ink, list, type SceneProps } from './scene-kit';
 
 /* Plank Bridge Builders */
@@ -364,163 +363,6 @@ function WaterScene({ level, setup, outcome }: SceneProps) {
   );
 }
 
-/* The Beam Keeper */
-
-const centre = [240, 232] as const;
-const point = (degrees: number, radius: number) => {
-  const a = (degrees * Math.PI) / 180;
-  return [
-    centre[0] + radius * Math.cos(a),
-    centre[1] - radius * Math.sin(a),
-  ] as const;
-};
-
-function Protractor({ zero }: { zero?: Value }) {
-  return (
-    <g>
-      <path
-        d="M50 232A190 190 0 0 1 430 232z"
-        fill="#f7fbff"
-        fillOpacity="0.94"
-        stroke={ink}
-        strokeWidth="2"
-      />
-      {list(37).map((i) => {
-        const [x1, y1] = point(i * 5, 190);
-        const [x2, y2] = point(i * 5, i % 2 ? 183 : 178);
-        return (
-          <line
-            key={i}
-            x1={x1}
-            y1={y1}
-            x2={x2}
-            y2={y2}
-            stroke={ink}
-            strokeWidth="1.5"
-          />
-        );
-      })}
-      {list(19).map((i) => {
-        const right = point(i * 10, 142);
-        const left = point(i * 10, 167);
-        const nudge = i === 0 || i === 18 ? -5 : 5;
-        return (
-          <g key={i} fontSize="13" fontWeight="700" textAnchor="middle">
-            <text
-              x={left[0]}
-              y={left[1] + nudge}
-              fill="#a13a00"
-              opacity={zero === 'right' ? 0.3 : 1}
-            >
-              {180 - i * 10}
-            </text>
-            <text
-              x={right[0]}
-              y={right[1] + nudge}
-              fill="#0b4f7a"
-              opacity={zero === 'left' ? 0.3 : 1}
-            >
-              {i * 10}
-            </text>
-          </g>
-        );
-      })}
-      <path d="M232 232h16M240 224v8" stroke={ink} strokeWidth="2" />
-    </g>
-  );
-}
-
-function BeamScene({ level, setup, outcome, onSet }: SceneProps) {
-  const left = level.goal.ray === 'left';
-  const degrees = beamFromRight(level, setup);
-  const wallEnd = left ? 45 : 435;
-  const long = level.goal.length === 2;
-  const tip = point(degrees, long ? 222 : 196);
-  const drag = (event: PointerEvent<SVGRectElement>) => {
-    if (event.type === 'pointermove' && !(event.buttons & 1)) return;
-    const box = event.currentTarget.ownerSVGElement?.getBoundingClientRect();
-    if (!box?.width) return;
-    event.currentTarget.setPointerCapture(event.pointerId);
-    const x = ((event.clientX - box.left) / box.width) * 480 - centre[0];
-    const y = centre[1] - ((event.clientY - box.top) / box.height) * 260;
-    const angle = (Math.atan2(Math.max(0, y), x) * 180) / Math.PI;
-    onSet('beam', Math.min(180, Math.max(0, Math.round(angle / 5) * 5)));
-  };
-  const slip = { vertex: 0, middle: 95, end: 190 }[String(setup.centre)] ?? 0;
-  const moved =
-    level.mode === 'line-up'
-      ? `translate(${left ? -slip : slip} 0) rotate(${
-          setup.baseline === 'beam' ? (left ? 50 : -50) : 0
-        } ${centre[0]} ${centre[1]})`
-      : undefined;
-  return (
-    <>
-      <rect width="480" height="260" fill="#26415c" />
-      <rect y="232" width="480" height="28" fill="#123047" />
-      <g transform={moved} className="ls-game-ease">
-        <Protractor
-          zero={
-            level.mode !== 'draw'
-              ? setup.zero
-              : level.stage === 2
-                ? level.goal.ray
-                : undefined
-          }
-        />
-      </g>
-      <line
-        x1="240"
-        y1="232"
-        x2={wallEnd}
-        y2="232"
-        stroke="#8a5a33"
-        strokeWidth="9"
-      />
-      <line
-        x1="240"
-        y1="232"
-        x2={tip[0]}
-        y2={tip[1]}
-        stroke={outcome === 'solved' ? '#e09a00' : '#c2410c'}
-        strokeWidth={outcome === 'solved' ? 9 : 5}
-        strokeLinecap="round"
-      />
-      <circle
-        cx="240"
-        cy="232"
-        r="8"
-        fill="#ffc933"
-        stroke={ink}
-        strokeWidth="2"
-      />
-      {(level.mode === 'read' || outcome === 'solved') && (
-        <g transform={`translate(${tip[0]} ${Math.max(18, tip[1])})`}>
-          <path
-            d="M-16 4H16L9 15H-9z"
-            fill="#b3261e"
-            stroke="#fff"
-            strokeWidth="1.5"
-          />
-          <path d="M0 3V-14L12 1z" fill="#fff" stroke={ink} />
-        </g>
-      )}
-      <Label x={left ? 90 : 390} y={253} fill="#fff" size={15}>
-        Harbour wall
-      </Label>
-      {level.mode === 'draw' && (
-        <rect
-          width="480"
-          height="260"
-          fill="transparent"
-          className="ls-game-drag"
-          onPointerDown={drag}
-          onPointerMove={drag}
-        />
-      )}
-    </>
-  );
-}
-
 /* Greenhouse Rescue */
 
 function Plant({
@@ -753,12 +595,18 @@ function Track({
   title: string;
   metal?: boolean;
 }) {
-  const rise = height * 3.4;
+  // The two trial tracks share a 75 cm scale. Even a pushed block on card
+  // at the highest setting (72 cm) stays visible. The ruler tasks use 50 cm.
+  const comparison = title === 'Trial 1' || title === 'Trial 2';
+  const scale = comparison ? 350 / 75 : 7;
+  const rise = height * scale;
   const at = front ?? null;
   return (
     <g>
       <Label x={472} y={y - 48} anchor="end">
-        {title}
+        {comparison
+          ? `${title} · ${SURFACES[surface]} · ${height} cm ramp`
+          : title}
       </Label>
       <path
         d={`M20 ${y}V${y - rise}L110 ${y}z`}
@@ -775,18 +623,47 @@ function Track({
         stroke={ink}
         strokeWidth="2"
       />
+      {comparison && (
+        <g>
+          {list(16).map((i) => (
+            <path
+              key={i}
+              d={`M${110 + scale * 5 * i} ${y + 14}v${i % 3 === 0 ? 10 : 5}`}
+              stroke={ink}
+              strokeWidth="1.5"
+            />
+          ))}
+          {list(6).map((i) => (
+            <Label key={i} x={110 + scale * 15 * i} y={y + 40} size={15}>
+              {String(i * 15)}
+            </Label>
+          ))}
+          <Label x={94} y={y + 40} size={15} anchor="end">
+            cm
+          </Label>
+          {at !== null && (
+            <path
+              d={`M${110 + at * scale} ${y - 28}v55`}
+              stroke="#8e260c"
+              strokeWidth="2"
+              strokeDasharray="4 2"
+            />
+          )}
+        </g>
+      )}
       <g
         className="ls-game-slide"
+        data-track-front={front}
         style={{
           transform:
             at === null
-              ? `translate(24px, ${y - rise * 0.95}px) rotate(${(Math.atan(rise / 90) * 180) / Math.PI}deg)`
-              : `translate(${cm(at - BLOCK_LENGTH)}px, ${y - 1}px)`,
+              ? `translate(24px, ${y - (rise * 86) / 90}px) rotate(${(Math.atan(rise / 90) * 180) / Math.PI}deg)`
+              : `translate(${110 + scale * (at - BLOCK_LENGTH)}px, ${y - 1}px)`,
         }}
       >
         <rect
           y="-24"
-          width={BLOCK_LENGTH * 7}
+          width={BLOCK_LENGTH * scale}
           height="24"
           rx="3"
           fill={metal ? '#aab6c0' : '#c5763a'}
@@ -843,8 +720,11 @@ function SlidingScene({ level, setup, outcome }: SceneProps) {
     const cy = above ? 130 : 150;
     const lift = above
       ? 0
-      : ({ above: -44, touching: 34, air: 0 }[String(setup.where)] ?? 0);
-    const reach = above ? 38 : 62;
+      : ({ above: -40, touching: 40, air: 12 }[String(setup.where)] ?? 0);
+    const air = setup.where === 'air';
+    const originX = 240 + (above ? 28 : air ? mx * 90 : 0);
+    const originY = cy + lift + (above && air ? my * 56 : 0);
+    const reach = air ? 56 : 74;
     return (
       <>
         <rect width="480" height="260" fill={above ? '#d9b88a' : '#eef4f8'} />
@@ -868,15 +748,17 @@ function SlidingScene({ level, setup, outcome }: SceneProps) {
           dashed
         />
         <Arrow
-          from={[
-            240 + (above ? 28 : 0) + fx * (above ? 0 : 8),
-            cy + lift + fy * 8,
-          ]}
-          to={[
-            240 + (above ? 28 : 0) + fx * (above ? 90 : reach + 40),
-            cy + lift + fy * 80,
-          ]}
+          from={[originX, originY]}
+          to={[originX + fx * reach, originY + fy * reach]}
           color="#a3160f"
+        />
+        <circle
+          cx={originX}
+          cy={originY}
+          r="4.5"
+          fill="#a3160f"
+          stroke="#fff"
+          strokeWidth="1.5"
         />
         <Label x={14} y={26} anchor="start" fill="#0b4f7a">
           Dashed: sliding
@@ -885,8 +767,8 @@ function SlidingScene({ level, setup, outcome }: SceneProps) {
           Solid: friction
         </Label>
         {above && (
-          <Label x={14} y={250} anchor="start">
-            Seen from above
+          <Label x={14} y={250} anchor="start" size={15}>
+            {`Top view · ${setup.where === 'air' ? 'in front' : setup.where === 'above' ? 'on the top face' : 'underneath at the table'}`}
           </Label>
         )}
       </>
@@ -901,7 +783,7 @@ function SlidingScene({ level, setup, outcome }: SceneProps) {
           y={88}
           surface={String(goal.surface)}
           height={Number(goal.height)}
-          front={Math.min(50, distance(goal.surface, goal.height))}
+          front={distance(goal.surface, goal.height)}
           title="Trial 1"
         />
         <Track
@@ -909,21 +791,16 @@ function SlidingScene({ level, setup, outcome }: SceneProps) {
           surface={String(setup.surface)}
           height={Number(setup.height)}
           front={
-            ran
-              ? Math.min(50, distance(setup.surface, setup.height) + pushed)
-              : undefined
+            ran ? distance(setup.surface, setup.height) + pushed : undefined
           }
           title="Trial 2"
           metal={setup.block === 'metal'}
         />
-        {setup.release === 'push' && !ran && (
-          <Label x={96} y={150} anchor="start">
+        {setup.release === 'push' && (
+          <Label x={96} y={151} anchor="start" size={15}>
             Push!
           </Label>
         )}
-        <Label x={14} y={252} anchor="start" size={15}>
-          The block starts at the top of the ramp
-        </Label>
       </>
     );
   }
@@ -933,18 +810,18 @@ function SlidingScene({ level, setup, outcome }: SceneProps) {
     return (
       <>
         <rect width="480" height="260" fill="#eef4f8" />
-        <rect x={from} y="96" width={to - from} height="74" fill="#ffd65c" />
+        <rect x={from} y="96" width={to - from} height="88" fill="#ffd65c" />
         <Label x={(from + to) / 2} y={88}>
           Bell
         </Label>
         <Track
-          y={170}
+          y={184}
           surface="felt"
           height={Number(setup.height)}
-          front={ran ? Math.min(50, distance('felt', setup.height)) : undefined}
+          front={ran ? distance('felt', setup.height) : undefined}
           title=""
         />
-        <Ruler y={196} />
+        <Ruler y={200} />
       </>
     );
   }
@@ -975,11 +852,10 @@ function SlidingScene({ level, setup, outcome }: SceneProps) {
   );
 }
 
-/** The first five games. Later games each have a file in ./scenes/. */
+/** Shared early games. The remaining scenes load individually. */
 export const scenes = {
   'plank-bridge': BridgeScene,
   'droplet-journey': WaterScene,
-  'beam-keeper': BeamScene,
   'greenhouse-rescue': PlantScene,
   'sliding-lab': SlidingScene,
 } satisfies Partial<Record<GameId, ComponentType<SceneProps>>>;

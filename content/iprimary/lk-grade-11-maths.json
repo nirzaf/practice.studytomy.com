@@ -239,7 +239,7 @@
                 "textBlockId": "callout-key",
                 "startMs": 12000,
                 "endMs": 18000,
-                "text": "Reverse the bend and the two crossings stay where they were. Only the turning point changes sides."
+                "text": "Multiply the whole expression by minus one. Every height changes sign, so the two crossings stay at zero height."
               }
             ]
           },
@@ -266,7 +266,7 @@
               "title": "Factors and crossings",
               "paragraphs": [
                 "In y = (x + 2)(x − 3), each factor fixes a crossing: set a factor to zero and x is −2 or 3. Swapping the factors changes nothing.",
-                "Changing the leading sign reflects the graph in the horizontal axis: the crossings stay fixed while the turning point moves to the other side."
+                "Replacing y = (x + 2)(x − 3) with y = −(x + 2)(x − 3) reflects the graph in the horizontal axis. The crossings stay fixed. Every other point moves to the opposite side."
               ]
             },
             {
@@ -274,7 +274,7 @@
               "kind": "callout",
               "title": "Crossings stay, the turn moves",
               "tone": "tip",
-              "text": "Reverse the bend and the two crossings stay where they were. Only the turning point changes sides."
+              "text": "Multiply the whole expression by minus one. Every height changes sign, so the two crossings stay at zero height."
             },
             {
               "id": "worked-example",
@@ -440,7 +440,7 @@
               "title": "Rows meet columns",
               "paragraphs": [
                 "A matrix product pairs each row of the first matrix with each column of the next. A row of 3 ribs and 2 links with lengths 2 and 4 gives reach 3 × 2 + 2 × 4 = 14.",
-                "Both arms meet the same length column, so swapping the two lengths can move the longer arm to the other side while the total reach stays the same."
+                "If the two arms together use as many ribs as links, swapping the rib and link lengths keeps the total reach the same. The longer arm can change sides."
               ]
             },
             {

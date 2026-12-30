@@ -64,6 +64,7 @@ export function spokenForm(line: string): string {
       .replace(/NH₃/g, 'one nitrogen atom and three hydrogen atoms')
       .replace(/CO₂/g, 'one carbon atom and two oxygen atoms')
       .replace(/CH₄/g, 'one carbon atom and four hydrogen atoms')
+      .replace(/C₇H₁₆/g, 'seven carbon atoms and sixteen hydrogen atoms')
       .replace(/[“”"]/g, '')
       .replace(/’/g, "'")
       .replace(/, \.\.\./g, ' and so on')

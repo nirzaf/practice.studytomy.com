@@ -14,6 +14,8 @@ import {
   type ScienceManipulativeKind,
   type ScienceManipulativeResponse,
 } from '@/components/manipulatives/registry';
+import { deriveParticleState } from '@/components/manipulatives/ParticleModelLab';
+import { AssessmentDiagram, hasAssessmentDiagram } from './assessment-diagrams';
 import { LearningButton, LearningCard } from './primitives';
 import './practise.css';
 
@@ -40,7 +42,7 @@ function ChoiceInput({
   return (
     <div className="ls-practice-options">
       {options.map(({ id, label, value }) => (
-        <label key={id} className="ls-practice-choice">
+        <label key={id} className="ls-practice-choice" data-tomy-avoid="">
           <input
             type="radio"
             name={name}
@@ -209,6 +211,9 @@ function DiagramLabelInput({
     'anatomy-diagram-labeler',
     question.diagramKind,
   );
+  const illustrated = hasAssessmentDiagram(question.diagramKind)
+    ? question.diagramKind
+    : null;
   const svgLabels: Record<string, string> = {};
   for (const [hotspotId, termId] of Object.entries(labels)) {
     const term = question.terms.find((t) => t.id === termId);
@@ -217,26 +222,38 @@ function DiagramLabelInput({
 
   return (
     <div className="ls-practice-options">
-      <svg
-        viewBox="80 80 1120 560"
-        className="ls-science-svg"
-        role="img"
-        aria-label={question.prompt}
-      >
-        <ScienceManipulativeSvg
-          spec={spec}
-          response={svgLabels}
-          onChange={() => {}}
-          onSpecChange={() => {}}
-          disabled={true}
-          idPrefix={`diag-${question.id}`}
-          reducedMotion={false}
-          renderMode="live"
+      {illustrated ? (
+        <AssessmentDiagram
+          kind={illustrated}
+          spots={question.hotspots}
+          labels={svgLabels}
+          prompt={question.prompt}
         />
-      </svg>
-      {question.hotspots.map((spot) => (
+      ) : (
+        <svg
+          viewBox="80 80 1120 560"
+          className="ls-science-svg"
+          role="img"
+          aria-label={question.prompt}
+        >
+          <ScienceManipulativeSvg
+            spec={spec}
+            response={svgLabels}
+            onChange={() => {}}
+            onSpecChange={() => {}}
+            disabled={true}
+            idPrefix={`diag-${question.id}`}
+            reducedMotion={false}
+            renderMode="live"
+          />
+        </svg>
+      )}
+      {question.hotspots.map((spot, index) => (
         <label key={spot.id} className="ls-match-field">
-          <span>{spot.label}</span>
+          <span>
+            {illustrated && String(index + 1) + '. '}
+            {spot.label}
+          </span>
           <select
             value={labels[spot.id] ?? ''}
             onChange={(e) => {
@@ -306,9 +323,39 @@ function ManipulativeTaskInput({
       question.scenario,
     ),
   );
-  const [state, setState] = useState<ScienceManipulativeResponse>({});
+  const [state, setState] = useState<ScienceManipulativeResponse>(
+    (): ScienceManipulativeResponse => {
+      // The exploration preset opens at full Moon. Start the task at new Moon.
+      if (
+        spec.kind === 'earth-orbit-and-layers' &&
+        question.expectedKey === 'moonDay'
+      )
+        return { moonDay: '0' };
+      return {};
+    },
+  );
 
   function updateState(next: ScienceManipulativeResponse) {
+    if (spec.kind === 'particle-model-lab') {
+      // The initial liquid is already selected. Submit what the diagram shows,
+      // including on a first tap of Dissolve or after moving the thermometer.
+      const phase = deriveParticleState(
+        Number(next.tempC ?? spec.tempC),
+        false,
+      ).state;
+      if (next.tempC !== state.tempC || !next.state)
+        next = { ...next, state: phase };
+      else if (next.state !== phase)
+        next = {
+          ...next,
+          tempC:
+            next.state === 'solid'
+              ? '-10'
+              : next.state === 'gas'
+                ? '100'
+                : '20',
+        };
+    }
     setState(next);
     choose(next);
   }
@@ -359,6 +406,18 @@ function DataInterpretationInput({
   const padB = 42;
   const plotW = chartW - padL - 24;
   const plotH = chartH - padB - 24;
+  // Ages need a continuous axis. Two years and six years must span different distances.
+  const positions = question.rows.map((row) => Number.parseFloat(row.label));
+  const numeric = positions.every(
+    (x, i) => Number.isFinite(x) && (i === 0 || x > positions[i - 1]),
+  );
+  const lineX = (i: number) => {
+    const last = positions.length - 1;
+    const fraction = numeric
+      ? (positions[i] - positions[0]) / (positions[last] - positions[0])
+      : i / last;
+    return padL + fraction * (plotW - 20) + 10;
+  };
 
   function emit(optionId: string, anomalyId: string) {
     if (question.anomalyRowId) {
@@ -397,7 +456,12 @@ function DataInterpretationInput({
           viewBox={`0 0 ${chartW} ${chartH}`}
           className="ls-science-svg"
           role="img"
-          aria-label={question.title}
+          aria-label={[
+            question.title,
+            ...question.rows.map(
+              (row) => row.label + ' ' + row.value + ' ' + question.unit,
+            ),
+          ].join(', ')}
         >
           <rect
             width={chartW}
@@ -469,25 +533,28 @@ function DataInterpretationInput({
                 strokeWidth="3"
                 points={question.rows
                   .map((row, idx) => {
-                    const x =
-                      padL +
-                      (idx / Math.max(1, question.rows.length - 1)) *
-                        (plotW - 20) +
-                      10;
+                    const x = lineX(idx);
                     const y = chartH - padB - (row.value / maxVal) * plotH;
                     return `${x},${y}`;
                   })
                   .join(' ')}
               />
               {question.rows.map((row, idx) => {
-                const x =
-                  padL +
-                  (idx / Math.max(1, question.rows.length - 1)) * (plotW - 20) +
-                  10;
+                const x = lineX(idx);
                 const y = chartH - padB - (row.value / maxVal) * plotH;
                 return (
                   <g key={row.id}>
                     <circle cx={x} cy={y} r="5" fill="#0f172a" />
+                    <text
+                      x={x}
+                      y={y - 9}
+                      textAnchor="middle"
+                      fontSize="15"
+                      fontWeight="700"
+                      fill="#0f172a"
+                    >
+                      {row.value}
+                    </text>
                     <text
                       x={x}
                       y={chartH - 18}
@@ -528,7 +595,7 @@ function DataInterpretationInput({
 
       <div className="ls-practice-options">
         {question.options.map((opt) => (
-          <label key={opt.id} className="ls-practice-choice">
+          <label key={opt.id} className="ls-practice-choice" data-tomy-avoid="">
             <input
               type="radio"
               name={name}
@@ -597,7 +664,7 @@ function PracticeCard({
         }}
       >
         <fieldset className="ls-practice-field" aria-describedby={feedbackId}>
-          <legend>{question.prompt}</legend>
+          <legend data-tomy-avoid="">{question.prompt}</legend>
           {(question.kind === 'multiple_choice' ||
             question.kind === 'true_false') && (
             <ChoiceInput question={question} choose={choose} />
@@ -637,7 +704,12 @@ function PracticeCard({
           )}
 
           <LearningButton type="submit">Check answer</LearningButton>
-          <div id={feedbackId} role="status" className="ls-practice-feedback">
+          <div
+            id={feedbackId}
+            role="status"
+            className="ls-practice-feedback"
+            data-tomy-avoid=""
+          >
             {message ? (
               <p>{message}</p>
             ) : saved?.last === 'correct' && !unsubmitted ? (

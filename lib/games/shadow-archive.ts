@@ -855,7 +855,7 @@ export const shadowArchive: GameDefinition = {
   recap: [
     'Find the exact moment: the past continuous describes an action in progress at a past time.',
     'Match was or were to the subject, add not for something that was not happening, and use the -ing form.',
-    'Move the helper to the front to ask, and answer with the same helper: “Yes, she was.” “No, they weren’t.”',
+    'Move the helper to the front to ask. Match the helper to the subject in your answer. “Were you painting?” “Yes, I was.”',
   ],
   sceneNotes:
     'Silent black-and-white film frames with original characters Mira and the twins. Each frame carries a literal caption and still movement traces, so a muted still frame shows every clue. Captions are built automatically with capitals and punctuation from one phrase table.',

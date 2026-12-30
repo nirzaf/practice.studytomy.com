@@ -559,7 +559,9 @@ export const colourOfAsh: GameDefinition = {
     return `Parents with ${caption(start)}. On ${g.strip}, each dark adult contributes ${rate(g.strip)[0]}, each pale adult contributes ${rate(g.strip)[1]}. Your fans show ${s.dark} dark and ${s.pale} pale. Trend set to ${s.trend}.`;
   },
   successLine: (level, s) =>
-    level.stage === 7 ? `${filmEnding(s)} ${level.success}` : level.success,
+    level.stage === 7 && level.mode === 'splice'
+      ? `${filmEnding(s)} ${level.success}`
+      : level.success,
   compareEndings: {
     buttonLabel: 'Believe the other witness',
     prompt:

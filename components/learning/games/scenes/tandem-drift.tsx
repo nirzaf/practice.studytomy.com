@@ -749,15 +749,17 @@ export function Scene(props: SceneProps) {
             strokeWidth="2.4"
             opacity="0.8"
           />
-          <Tab
-            x={240}
-            y={140}
-            text={data.score.asha}
-            size={9.5}
-            padding={5}
-            fill={ink}
-            color="#ffd9d4"
-          />
+          {!solved && (
+            <Tab
+              x={240}
+              y={140}
+              text={data.score.asha}
+              size={9.5}
+              padding={5}
+              fill={ink}
+              color="#ffd9d4"
+            />
+          )}
         </g>
       )}
 
@@ -893,7 +895,7 @@ export function Scene(props: SceneProps) {
           fill="#9fc6d8"
           letterSpacing="1"
         >
-          MOVEMENT SCORE · MARKS 0–8
+          MARKS 0–8
         </text>
         {Array.from({ length: 9 }, (_, mark) => (
           <g key={mark}>
@@ -908,7 +910,7 @@ export function Scene(props: SceneProps) {
             />
             <text
               x={markX(mark)}
-              y="216"
+              y="218"
               textAnchor="middle"
               fontSize="9.5"
               fontWeight="700"
@@ -948,7 +950,7 @@ export function Scene(props: SceneProps) {
               key={mark}
               x={markX(mark) - 19}
               y="194"
-              width={markX(mark + 2) - markX(mark) + 8}
+              width={38}
               height="22"
               fill="transparent"
               onClick={solved ? undefined : () => onSet('start', String(mark))}
@@ -958,7 +960,7 @@ export function Scene(props: SceneProps) {
         {data.mode !== 'fork' && (
           <rect
             x={markX(start)}
-            y="197"
+            y="194"
             width={markX(start + 2) - markX(start)}
             height="15"
             rx="7.5"
@@ -972,7 +974,7 @@ export function Scene(props: SceneProps) {
         {data.mode !== 'fork' && (
           <text
             x={(markX(start) + markX(start + 2)) / 2}
-            y="208.5"
+            y="205.5"
             textAnchor="middle"
             fontSize="9"
             fontWeight="800"
@@ -1075,7 +1077,7 @@ export function Scene(props: SceneProps) {
         {data.mode === 'fork' && (
           <Tab
             x={300}
-            y={196}
+            y={202}
             text={`Lane ${lane} chosen · Ren rides 3 → 5 above`}
             size={9.5}
             padding={5}
@@ -1118,9 +1120,9 @@ export function Scene(props: SceneProps) {
       <g>
         <rect
           x="10"
-          y="222"
+          y="220"
           width="460"
-          height="32"
+          height="38"
           rx="9"
           fill={paper}
           stroke={ink}
@@ -1134,26 +1136,27 @@ export function Scene(props: SceneProps) {
           padding={4}
           fill={coral}
         />
-        {wrap(lines.join(' '), 42)
-          .slice(0, 3)
-          .map((line, i, all) => (
-            <text
-              key={i}
-              x="96"
-              y={
-                all.length === 1
-                  ? 242
-                  : all.length === 2
-                    ? 236 + i * 12
-                    : 231 + i * 11
-              }
-              fontSize={all.length === 3 ? 10.5 : 11.5}
-              fontWeight="700"
-              fill={ink}
-            >
-              {line}
-            </text>
-          ))}
+        {wrap(
+          lines.join(' '),
+          data.mode === 'score' || data.mode === 'fork' ? 46 : 40,
+        ).map((line, i, all) => (
+          <text
+            key={i}
+            x="87"
+            y={
+              all.length === 1
+                ? 242
+                : all.length === 2
+                  ? 236 + i * 12
+                  : 231 + i * 11
+            }
+            fontSize={data.mode === 'score' || data.mode === 'fork' ? 11 : 10.5}
+            fontWeight="700"
+            fill={ink}
+          >
+            {line}
+          </text>
+        ))}
         {data.mode !== 'fork' && (
           <g
             onClick={cycleTime}
@@ -1502,7 +1505,7 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
   return {
     solids,
     focus: [0, 0.35, -0.2],
-    distance: 5.0,
+    distance: 6.2,
     sky: '#0a1f2c',
     horizon: '#173a4d',
     lighting: 'stage',

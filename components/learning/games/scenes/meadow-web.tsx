@@ -257,8 +257,27 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     return (
       <>
         {sky}
-        <circle cx={first} cy="34" r="20" fill="#ffc933" />
-        <Arrow from={[first, 58]} to={[first, 78]} color="#a66a00" />
+        {/* Only feeding links use arrows. Sunlight supplies the producer. */}
+        <g transform={`translate(${first} 36)`}>
+          <circle r="20" fill="#ffc933" />
+          <path
+            d="M0-26v-6M-26 0h-6M26 0h6M-18-18l-5-5M18-18l5-5"
+            fill="none"
+            stroke="#bd7100"
+            strokeLinecap="round"
+            strokeWidth="4"
+          />
+          <Label x={46} y={6} size={18} anchor="start">
+            Sunlight
+          </Label>
+          {tested && good[0] && (
+            <path
+              d="M-14 22l-21 40h14l12-38ZM-3 26l-4 36H7L3 26ZM14 22l21 40H21L9 24Z"
+              fill="#f4b52c"
+              aria-label="Sunlight reaching the plant"
+            />
+          )}
+        </g>
         {order.map((id, i) => (
           <g key={`${i}-${id}`}>
             <Card

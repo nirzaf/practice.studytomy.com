@@ -1970,7 +1970,7 @@ function CameraEvidence({
               />
               <Tab
                 x={276}
-                y={30}
+                y={44}
                 text="follows"
                 fill="#123c66"
                 size={10}
@@ -2451,9 +2451,9 @@ function HandoverScene({
             />
             {wrongEvent && i !== data.target && (
               <Tab
-                x={x + 111}
+                x={x + 158}
                 y={126}
-                text="true — but the other event"
+                text="Other event"
                 fill="#b95e14"
                 size={10.5}
                 padding={6}

@@ -1,6 +1,6 @@
 # Curriculum gap register — increment 1
 
-Baseline: cloud main `3849f85` (30 December 2026). The baseline contained 74 distinct games; this branch adds one new game, Meridian Relay, without removing or renaming old games. Count game IDs, not levels, questions or board tags.
+Initial baseline: cloud main `3849f85` (30 December 2026). This increment was subsequently synchronised with main `6617bc5`, including the upstream visual, scoring and Tomy improvements. The baseline contained 74 distinct games; this branch adds one new game, Meridian Relay, without removing or renaming old games. Count game IDs, not levels, questions or board tags.
 
 The generated [authored-objective matrix](../records/curriculum-gap-matrix.csv) records each existing authored objective, its primary curriculum, grade, subject, unit, lesson, associated game, reference information and review status. Regenerate with `bun run scripts/build-curriculum-gap-matrix.ts` after any lesson change. The separate 147 Year 5 Maths Practice Lab objectives are included as practice-and-assessment, not counted as individual games. Official codes in the game rows are lesson-level references, not automatically one-to-one matches.
 

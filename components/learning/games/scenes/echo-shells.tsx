@@ -3,7 +3,7 @@ import { crossGrid, gametes, type Genotype } from '@/lib/games/echo-shells';
 import type { Model3D, Solid } from '@/lib/three-d/model';
 import type { ModelProps, SceneProps } from '../scene-kit';
 import { Shadow, Tab, ball3, box3, useSvgId } from './grade7-kit';
-import { table } from './grade7-props';
+import { place, stick, table } from './grade7-props';
 
 const torus3 = (
   at: readonly [number, number, number],
@@ -160,14 +160,7 @@ function BandArc({
   );
 }
 
-export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
-  const id = useSvgId('es');
-  const [markingsOnly, setMarkingsOnly] = useState(
-    Number(level.goal.hideLetters ?? 0) === 1,
-  );
-  const solved = outcome === 'solved';
-  const failed = outcome === 'try-again';
-
+function poolState(level: ModelProps['level'], setup: ModelProps['setup']) {
   const rowLabels: [string, string] =
     level.mode === 'crossings'
       ? [String(level.goal.r0), String(level.goal.r1)]
@@ -202,6 +195,21 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
       ? Number(setup.mixed)
       : cells.filter((c) => c === 'Ss').length;
 
+  return { rowLabels, colLabels, cells, outerQ, innerQ };
+}
+
+export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
+  const id = useSvgId('es');
+  const [markingsOnly, setMarkingsOnly] = useState(
+    Number(level.goal.hideLetters ?? 0) === 1,
+  );
+  const solved = outcome === 'solved';
+  const failed = outcome === 'try-again';
+
+  const { rowLabels, colLabels, cells, outerQ, innerQ } = poolState(
+    level,
+    setup,
+  );
   const cellKeys = ['tl', 'tr', 'bl', 'br'] as const;
 
   return (
@@ -438,23 +446,10 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
 
 export function model({ level, setup, outcome }: ModelProps): Model3D {
   const solved = outcome === 'solved';
-  const rowLabels: [string, string] =
-    level.mode === 'crossings'
-      ? [String(level.goal.r0), String(level.goal.r1)]
-      : level.mode === 'bands'
-        ? gametes(level.goal.left as Genotype)
-        : gametes(setup.left as Genotype);
-  const colLabels: [string, string] =
-    level.mode === 'crossings'
-      ? [String(level.goal.c0), String(level.goal.c1)]
-      : level.mode === 'bands'
-        ? gametes(level.goal.right as Genotype)
-        : gametes(setup.right as Genotype);
-  const cells =
-    level.mode === 'crossings'
-      ? [setup.tl, setup.tr, setup.bl, setup.br]
-      : crossGrid(rowLabels, colLabels);
-
+  const { rowLabels, colLabels, cells, outerQ, innerQ } = poolState(
+    level,
+    setup,
+  );
   const solids: Solid[] = [
     ...table({
       width: 5.0,
@@ -469,12 +464,40 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
       clear: 0.3,
       rough: 0.12,
     }),
-    // Upright concentric probability bands
-    torus3([1.48, 1.42, -0.32], 1.15, 0.12, solved ? '#1d6b3a' : '#1d5c63', {
-      turn: [0, 90, 0],
-    }),
-    torus3([1.48, 1.42, -0.28], 0.78, 0.09, '#c97e38', { turn: [0, 90, 0] }),
+    stick([1.45, 0.8, -0.47], [1.45, 1.6, -0.47], 0.14, '#8c765a'),
+    {
+      shape: 'cylinder',
+      at: [1.45, 1.62, -0.39],
+      size: [1.62, 0.08, 1.62],
+      turn: [0, 90],
+      color: '#273f4b',
+    },
+    ball3([1.45, 1.62, -0.304], 0.115, solved ? '#4cdda4' : '#fff6da'),
   ];
+  // Four visibly separated quarters on each dial. Preserve the learner's
+  // prediction even if a different outcome follows from the parent shells.
+  function band(radius: number, fraction: number, color: string) {
+    const point = (q: number): [number, number, number] => [
+      1.45 + radius * Math.sin((q * Math.PI) / 2),
+      1.62 + radius * Math.cos((q * Math.PI) / 2),
+      -0.318,
+    ];
+    for (let q = 0; q < 4; q++) {
+      for (let segment = 0; segment < 8; segment++) {
+        const from = q + 0.069 + segment * 0.108;
+        solids.push(
+          stick(
+            point(from),
+            point(from + 0.108),
+            0.136,
+            q < fraction ? color : '#91a9af',
+          ),
+        );
+      }
+    }
+  }
+  band(0.669, outerQ, '#3cdec4');
+  band(0.399, innerQ, '#ffb555');
   // Distinct square S pillars vs round s pebbles for column parent labels
   colLabels.forEach((lbl, i) => {
     const cx = -0.84 + i * 0.86;
@@ -504,14 +527,27 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
         rough: 0.32,
       }),
     );
+    for (const [j, allele] of [...g].entries()) {
+      const p: [number, number, number] = [
+        cx + (j ? 0.104 : -0.104),
+        1.472,
+        cz,
+      ];
+      solids.push(
+        allele === 'S'
+          ? box3(p, [0.142, 0.136, 0.142], '#0c4c57')
+          : ball3(p, 0.152, '#fffcf4'),
+      );
+    }
     if (striped) {
       solids.push(torus3([cx, 1.18, cz], 0.61, 0.055, '#f4ede1'));
     }
   });
   return {
-    solids,
-    focus: [0, 1.18, 0],
-    distance: 4.95,
+    // Face the initial camera squarely so distances are comparable on both sides.
+    solids: place(solids, [0, 0, 0], 25),
+    focus: [0, 0.91, 0],
+    distance: 5.29,
     lighting: 'day',
     sky: '#d9ecef',
     horizon: '#f4ede1',

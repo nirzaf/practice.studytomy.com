@@ -5,7 +5,13 @@
  * badges, review queue or saved progress.
  */
 import type { Session } from './engine';
-import type { GameDefinition, Level, Setup, Value } from './types';
+import {
+  validSetup,
+  type GameDefinition,
+  type Level,
+  type Setup,
+  type Value,
+} from './types';
 
 /** The final core level, whose solved setup is the learner’s ending. */
 export function finaleOf(game: GameDefinition): Level {
@@ -96,6 +102,8 @@ export function reducePractice(
     case 'set': {
       if (solved) return state;
       const changed = { ...state.setup, [action.key]: action.value };
+      if (!validSetup(game.controls(finale, state.setup), changed))
+        return state;
       return {
         ...state,
         setup: game.settle ? game.settle(finale, changed) : changed,
@@ -108,7 +116,11 @@ export function reducePractice(
         ? state
         : { ...state, hints: state.hints + 1 };
     case 'test': {
-      if (solved) return state;
+      if (
+        solved ||
+        !validSetup(game.controls(finale, finale.start), state.setup)
+      )
+        return state;
       const print = fingerprint(state.setup);
       if (print === state.lastTested) return { ...state, outcome: 'unchanged' };
       const verdict = game.evaluate(finale, state.setup);

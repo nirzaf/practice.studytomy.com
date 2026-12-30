@@ -215,24 +215,24 @@
                 {
                   "kind": "multiple_choice",
                   "objectiveCode": "Y1T4.1",
-                  "prompt": "Where do roots grow?",
-                  "hint": "Look at the bottom of the plant.",
-                  "workedSolution": "Roots grow under the soil.",
-                  "correctFeedback": "Yes!",
+                  "prompt": "Where are the roots of the plant in our garden pot?",
+                  "hint": "Think about where this plant takes in water.",
+                  "workedSolution": "The roots grow down into the soil in the pot.",
+                  "correctFeedback": "The soil covers the roots of this plant.",
                   "options": [
-                    {
-                      "id": "under",
-                      "label": "Under the soil"
-                    },
                     {
                       "id": "top",
                       "label": "At the top of the plant",
                       "feedback": "That is where flowers and leaves are."
                     },
                     {
+                      "id": "under",
+                      "label": "In the soil"
+                    },
+                    {
                       "id": "air",
                       "label": "In the air",
-                      "feedback": "Roots need to be in the soil."
+                      "feedback": "Some plants have roots in the air. Our plant has its roots in the soil."
                     }
                   ],
                   "answerId": "under",
@@ -241,10 +241,10 @@
                 {
                   "kind": "true_false",
                   "objectiveCode": "Y1T4.2",
-                  "prompt": "True or false: a cherry flower has 5 petals.",
-                  "hint": "Count them one by one.",
-                  "workedSolution": "True. The cherry flower has 5 petals.",
-                  "correctFeedback": "Good counting!",
+                  "prompt": "The cherry flower in the garden game has 5 petals. Is that true or false?",
+                  "hint": "Start at the top of the flower. Count each petal once as you go round.",
+                  "workedSolution": "The flower in the game has five round petals. Other cherry flowers can have more.",
+                  "correctFeedback": "You counted the five petals on this flower.",
                   "answer": true,
                   "id": "y1gd-q3"
                 },
@@ -519,22 +519,22 @@
                 {
                   "kind": "matching",
                   "objectiveCode": "Y1T5.1",
-                  "prompt": "Match each object to its material.",
-                  "hint": "How does each one look and feel?",
-                  "workedSolution": "Spoon and fork: metal. Fence: wood. Bucket: plastic.",
-                  "correctFeedback": "Great matching!",
+                  "prompt": "Match each object from the workshop to its material.",
+                  "hint": "Look for clues. Which object came from a tree?",
+                  "workedSolution": "The steel spoon and fork are metal. The fence is made of wood. The light, bendy bucket is plastic.",
+                  "correctFeedback": "You matched the three workshop objects to their materials.",
                   "left": [
                     {
                       "id": "cutlery",
-                      "label": "Spoon and fork"
+                      "label": "Steel spoon and fork"
                     },
                     {
                       "id": "fence",
-                      "label": "Fence"
+                      "label": "Fence made from tree trunks"
                     },
                     {
                       "id": "bucket",
-                      "label": "Bucket"
+                      "label": "Light, bendy beach bucket"
                     }
                   ],
                   "right": [
@@ -576,10 +576,6 @@
                   "correctFeedback": "Yes!",
                   "options": [
                     {
-                      "id": "animals",
-                      "label": "Sheep and goats"
-                    },
-                    {
                       "id": "plants",
                       "label": "Plants",
                       "feedback": "Cotton comes from plants."
@@ -588,6 +584,10 @@
                       "id": "oil",
                       "label": "Oil",
                       "feedback": "Plastic is made from oil."
+                    },
+                    {
+                      "id": "animals",
+                      "label": "Sheep and goats"
                     }
                   ],
                   "answerId": "animals",
@@ -622,10 +622,10 @@
                 {
                   "kind": "true_false",
                   "objectiveCode": "Y1T5.2",
-                  "prompt": "True or false: a rough step stops shoes slipping.",
-                  "hint": "Which surface grips?",
-                  "workedSolution": "True. Rough surfaces grip.",
-                  "correctFeedback": "Correct!",
+                  "prompt": "A rough step can help your shoes grip. Is that true or false?",
+                  "hint": "Think of the bumps on the bottom of a shoe.",
+                  "workedSolution": "A rough surface can help a shoe grip. A wet step can still be slippery.",
+                  "correctFeedback": "A rough surface can help your shoes grip.",
                   "answer": true,
                   "id": "y1tw-q4"
                 },
@@ -693,13 +693,13 @@
                   "correctFeedback": "Yes, in the middle!",
                   "options": [
                     {
-                      "id": "both",
-                      "label": "In the middle, in both"
-                    },
-                    {
                       "id": "soft",
                       "label": "Only on the soft mat",
                       "feedback": "It is blue too."
+                    },
+                    {
+                      "id": "both",
+                      "label": "In the middle, in both"
                     },
                     {
                       "id": "neither",
@@ -937,13 +937,13 @@
                   "correctFeedback": "Yes, our eyes!",
                   "options": [
                     {
-                      "id": "eyes",
-                      "label": "Our eyes"
-                    },
-                    {
                       "id": "ears",
                       "label": "Our ears",
                       "feedback": "We hear with our ears."
+                    },
+                    {
+                      "id": "eyes",
+                      "label": "Our eyes"
                     },
                     {
                       "id": "nose",
@@ -958,33 +958,33 @@
                   "kind": "true_false",
                   "objectiveCode": "Y1T6.2",
                   "prompt": "True or false: a mirror makes its own light.",
-                  "hint": "Cover the mirror. Does the light stay?",
-                  "workedSolution": "False. A mirror reflects light. It does not make it.",
-                  "correctFeedback": "Correct!",
+                  "hint": "Imagine a room with no light at all. Could you see yourself in the mirror?",
+                  "workedSolution": "A mirror reflects light that shines on it. In a dark room there is no light for the mirror to reflect.",
+                  "correctFeedback": "A mirror needs light to shine on it.",
                   "answer": false,
                   "id": "y1ll-q3"
                 },
                 {
                   "kind": "multiple_choice",
                   "objectiveCode": "Y1T6.2",
-                  "prompt": "Which light is bright?",
-                  "hint": "Which would make you squint?",
-                  "workedSolution": "Floodlights are bright. Candles are dim.",
-                  "correctFeedback": "Yes!",
+                  "prompt": "Which light could light up a whole football pitch at night?",
+                  "hint": "Which light can reach both goals?",
+                  "workedSolution": "Bright floodlights can light the whole pitch. A candle or a small paper lantern lights a much smaller space.",
+                  "correctFeedback": "Floodlights help the players see across the pitch.",
                   "options": [
-                    {
-                      "id": "flood",
-                      "label": "Floodlights"
-                    },
                     {
                       "id": "candle",
                       "label": "A candle",
-                      "feedback": "A candle gives a soft, dim light."
+                      "feedback": "One candle can only light a small space."
                     },
                     {
                       "id": "lantern",
-                      "label": "A paper lantern",
-                      "feedback": "A paper lantern is dim."
+                      "label": "A small paper lantern",
+                      "feedback": "A small lantern lights the area close to it."
+                    },
+                    {
+                      "id": "flood",
+                      "label": "Floodlights"
                     }
                   ],
                   "answerId": "flood",
@@ -1192,9 +1192,9 @@
                 {
                   "kind": "classify_sort",
                   "objectiveCode": "Y1T7.2",
-                  "prompt": "Sort these into push and pull.",
-                  "hint": "Is it moving away from the person or towards them?",
-                  "workedSolution": "A pushchair and a scooter are pushed. A rope and an open door are pulled.",
+                  "prompt": "Sort each action into a push or a pull.",
+                  "hint": "Are you pressing something away from you or drawing it towards you?",
+                  "workedSolution": "You push the chair away and press down on the scooter brake. You pull the rope and the door towards you.",
                   "correctFeedback": "Well sorted!",
                   "buckets": [
                     {
@@ -1209,19 +1209,19 @@
                   "items": [
                     {
                       "id": "pushchair",
-                      "label": "Pushchair"
+                      "label": "Moving a pushchair away from you"
                     },
                     {
                       "id": "rope",
-                      "label": "Rope held tight"
+                      "label": "Tugging a rope towards you"
                     },
                     {
                       "id": "scooter",
-                      "label": "Scooter foot on the ground"
+                      "label": "Pressing down on a scooter brake"
                     },
                     {
                       "id": "door",
-                      "label": "Door opened towards you"
+                      "label": "Opening a door towards you"
                     }
                   ],
                   "answer": [
@@ -1253,10 +1253,6 @@
                   "correctFeedback": "Yes, forces!",
                   "options": [
                     {
-                      "id": "forces",
-                      "label": "Forces"
-                    },
-                    {
                       "id": "speeds",
                       "label": "Speeds",
                       "feedback": "Speed is how fast something goes."
@@ -1265,6 +1261,10 @@
                       "id": "turns",
                       "label": "Turns",
                       "feedback": "A turn is a way of moving."
+                    },
+                    {
+                      "id": "forces",
+                      "label": "Forces"
                     }
                   ],
                   "answerId": "forces",
@@ -1273,24 +1273,24 @@
                 {
                   "kind": "multiple_choice",
                   "objectiveCode": "Y1T7.1",
-                  "prompt": "A walker and a runner go along the same path. Who gets to the end first?",
-                  "hint": "Which is faster?",
-                  "workedSolution": "The runner, because running is faster than walking.",
-                  "correctFeedback": "Yes!",
+                  "prompt": "A walker and a runner start together on the same path. The runner moves faster all the way. Who finishes first?",
+                  "hint": "Both travel the same distance. Who takes less time?",
+                  "workedSolution": "They start together. The faster runner takes less time to reach the end.",
+                  "correctFeedback": "The runner moves faster and reaches the end first.",
                   "options": [
+                    {
+                      "id": "walker",
+                      "label": "The walker",
+                      "feedback": "This walker moves more slowly than the runner."
+                    },
                     {
                       "id": "runner",
                       "label": "The runner"
                     },
                     {
-                      "id": "walker",
-                      "label": "The walker",
-                      "feedback": "Walking is slower than running."
-                    },
-                    {
                       "id": "same",
                       "label": "They arrive together",
-                      "feedback": "One of them is faster."
+                      "feedback": "They start together, but the runner moves faster."
                     }
                   ],
                   "answerId": "runner",
@@ -1299,10 +1299,10 @@
                 {
                   "kind": "true_false",
                   "objectiveCode": "Y1T7.2",
-                  "prompt": "True or false: two equal pushes from opposite sides keep a stone still.",
-                  "hint": "Press your hands together.",
-                  "workedSolution": "True. Equal and opposite pushes balance.",
-                  "correctFeedback": "Correct!",
+                  "prompt": "A stone is still. Two children push straight towards each other on opposite sides of it. They push equally hard. Does the stone stay still?",
+                  "hint": "Which side has the stronger push?",
+                  "workedSolution": "The pushes are equal and opposite. They balance, so the stone stays still.",
+                  "correctFeedback": "The two pushes balance.",
                   "answer": true,
                   "id": "y1tp-q4"
                 },
@@ -1315,10 +1315,6 @@
                   "correctFeedback": "Yes!",
                   "options": [
                     {
-                      "id": "pinwheel",
-                      "label": "A pinwheel"
-                    },
-                    {
                       "id": "kite",
                       "label": "A kite",
                       "feedback": "A kite flies in the wind."
@@ -1327,6 +1323,10 @@
                       "id": "horse",
                       "label": "A rocking horse",
                       "feedback": "A rocking horse goes back and forth."
+                    },
+                    {
+                      "id": "pinwheel",
+                      "label": "A pinwheel"
                     }
                   ],
                   "answerId": "pinwheel",

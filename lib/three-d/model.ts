@@ -24,6 +24,10 @@ export interface Solid {
   readonly size: readonly [number, number, number];
   /** Hex colour, such as #d9a441. */
   readonly color: string;
+  /** Painted planetary surface, wrapped around a globe in the optional 3D view. */
+  readonly surface?: 'sun' | 'earth' | 'moon' | 'jupiter';
+  /** Diagrams and markers can opt out of casting a second, misleading shadow. */
+  readonly castShadow?: boolean;
   /**
    * Rotation in degrees: about the vertical Y axis, then the X axis, then
    * the Z axis, applied to the solid in the reverse order (Z first).
@@ -70,6 +74,8 @@ export interface Model3D {
   readonly sky?: string;
   /** A second sky colour at the horizon, drawn as a soft gradient behind the scene. */
   readonly horizon?: string;
+  /** A distant star field for astronomical views. */
+  readonly stars?: boolean;
   readonly lighting?: Lighting;
   readonly lamps?: readonly Lamp[];
   /** Half the width, in metres, that the sun's shadows cover. Defaults to 3. */

@@ -1,6 +1,9 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   BUGS,
+  deliveredEnergy,
+  EATEN_BY,
+  FEEDS_ON,
   BUG_NAMES,
   HUNTERS,
   HUNTER_NAMES,
@@ -9,7 +12,6 @@ import {
   PLANT_RATES,
   primaryEnergy,
   roofData,
-  routeEnergy,
   secondaryEnergy,
   terraceEnergy,
   type Bug,
@@ -618,7 +620,10 @@ function SpeciesCard({
   accent: string;
 }) {
   return (
-    <g transform={`translate(${x} ${y})`} opacity={dimmed ? 0.38 : 1}>
+    <g
+      transform={`translate(${x} ${y}) scale(.88 .73)`}
+      opacity={dimmed ? 0.38 : 1}
+    >
       <Shadow dx={3} dy={4} opacity={selected ? 0.3 : 0.16}>
         <rect x="-44" y="-34" width="88" height="72" rx="10" />
       </Shadow>
@@ -705,7 +710,8 @@ function ThreadArrow({
         strokeLinecap="round"
       />
       <path
-        d="M-5 -8 L12 0 L-5 8 Z"
+        d="M-5 -6 L8 0 L-5 6 Z"
+        data-roof="arrowhead"
         fill={colour}
         transform={`translate(${mx + 8} ${my}) rotate(${angle})`}
       />
@@ -728,17 +734,17 @@ function ThreadScene({
   const bug = setup.bug as Bug;
   const hunter = setup.hunter as Hunter;
   const up = setup.arrows === 'up';
-  const plantPos: [number, number] = [TIER_X[PLANTS.indexOf(plant)], 196];
-  const bugPos: [number, number] = [TIER_X[BUGS.indexOf(bug)], 128];
+  const plantPos: [number, number] = [TIER_X[PLANTS.indexOf(plant)], 206];
+  const bugPos: [number, number] = [TIER_X[BUGS.indexOf(bug)], 131];
   const hunterPos: [number, number] = [TIER_X[HUNTERS.indexOf(hunter)], 58];
   return (
     <g>
       {/* Tier shelves */}
-      {[58, 128, 196].map((y) => (
+      {[58, 131, 206].map((y) => (
         <g key={y}>
           <rect
             x="66"
-            y={y + 38}
+            y={y + 28}
             width="348"
             height="7"
             rx="3"
@@ -746,7 +752,7 @@ function ThreadScene({
           />
           <rect
             x="66"
-            y={y + 38}
+            y={y + 28}
             width="348"
             height="2.6"
             rx="1.3"
@@ -762,23 +768,17 @@ function ThreadScene({
         size={10.5}
       />
       {supported && (
-        <Tab
-          x={240}
-          y={250}
-          text="arrows point from food to feeder"
-          fill={brass}
-          size={9.5}
-        />
+        <Tab x={240} y={250} text="food → feeder" fill={brass} size={9.5} />
       )}
       <ThreadArrow
-        from={[plantPos[0], plantPos[1] - 36]}
-        to={[bugPos[0], bugPos[1] + 40]}
+        from={[plantPos[0], plantPos[1] - 25]}
+        to={[bugPos[0], bugPos[1] + 28]}
         up={up}
         colour={leaf}
       />
       <ThreadArrow
-        from={[bugPos[0], bugPos[1] - 36]}
-        to={[hunterPos[0], hunterPos[1] + 40]}
+        from={[bugPos[0], bugPos[1] - 25]}
+        to={[hunterPos[0], hunterPos[1] + 28]}
         up={up}
         colour="#c47b35"
       />
@@ -799,7 +799,7 @@ function ThreadScene({
         <SpeciesCard
           key={b}
           x={TIER_X[i]}
-          y={128}
+          y={131}
           label={BUG_NAMES[b]}
           accent={BUG_COLOUR[b]}
           selected={bug === b}
@@ -812,8 +812,8 @@ function ThreadScene({
         <SpeciesCard
           key={p}
           x={TIER_X[i]}
-          y={196}
-          label={`${PLANT_NAMES[p]} · ${PLANT_RATES[p] / 1000},000`}
+          y={206}
+          label={PLANT_NAMES[p]}
           accent={PLANT_COLOUR[p]}
           selected={plant === p}
           onPick={() => !solved && onSet('plant', p)}
@@ -822,27 +822,7 @@ function ThreadScene({
         </SpeciesCard>
       ))}
       {data.blocked && (
-        <g
-          transform={`translate(${(TIER_X[PLANTS.indexOf(data.blocked[0])] + TIER_X[BUGS.indexOf(data.blocked[1])]) / 2} 162)`}
-        >
-          <rect
-            x="-30"
-            y="-13"
-            width="60"
-            height="26"
-            rx="5"
-            fill="#8a8f96"
-            stroke="#4a4f55"
-            strokeWidth="2"
-          />
-          <path
-            d="M-24 -8 L24 8 M24 -8 L-24 8"
-            stroke={coral}
-            strokeWidth="3.4"
-            strokeLinecap="round"
-          />
-          <Tab x={0} y={24} text="covered link" fill="#4a4f55" size={8.5} />
-        </g>
+        <Tab x={83} y={249} text="Bean → Spot closed" fill={coral} size={9.5} />
       )}
       {/* Arrow direction switch */}
       <g transform="translate(452 128)">
@@ -880,7 +860,7 @@ function ThreadScene({
             />
           </g>
         ))}
-        <Tab x={0} y={-44} text="arrows" fill={deepLeaf} size={9} />
+        <Tab x={0} y={-59} text="arrows" fill={deepLeaf} size={9} />
       </g>
       <Yumi x={34} y={196} lit={solved} />
     </g>
@@ -901,7 +881,6 @@ function TerraceScene({
   const energy = terraceEnergy(data, area);
   const primary = primaryEnergy(energy);
   const secondary = secondaryEnergy(energy);
-  const bandScale = 168 / 30000;
   return (
     <g>
       <Tab
@@ -1012,17 +991,17 @@ function TerraceScene({
       <g transform="translate(268 44)">
         <Tab
           x={84}
-          y={-14}
+          y={-9}
           text="10% per transfer in this model"
           fill={brass}
           size={9.5}
         />
         {/* Secondary band */}
-        <g transform="translate(84 22)">
+        <g transform="translate(84 19)">
           <rect
-            x={-Math.max(14, secondary * bandScale * 10) / 2}
+            x={-26}
             y="-15"
-            width={Math.max(14, secondary * bandScale * 10)}
+            width={52}
             height="30"
             rx="6"
             fill={secondary === data.target ? '#e0a32e' : '#c9b489'}
@@ -1034,7 +1013,7 @@ function TerraceScene({
           </g>
           <Tab
             x={0}
-            y={30}
+            y={28}
             text={`secondary ${secondary.toLocaleString('en-GB')} kJ/year`}
             fill="#8a5a1d"
             size={9.5}
@@ -1083,9 +1062,9 @@ function TerraceScene({
           />
           {supported && (
             <Tab
-              x={-150}
-              y={20}
-              text={`the bed gives ${primary.toLocaleString('en-GB')} kJ/year here`}
+              x={-229}
+              y={72}
+              text={`Bed · ${primary.toLocaleString('en-GB')} kJ/year`}
               fill={coral}
               size={9.5}
             />
@@ -1094,9 +1073,9 @@ function TerraceScene({
         {/* Producer band */}
         <g transform="translate(84 168)">
           <rect
-            x={-Math.max(30, energy * bandScale) / 2}
+            x={-94}
             y="-16"
-            width={Math.max(30, energy * bandScale)}
+            width={188}
             height="32"
             rx="6"
             fill={PLANT_COLOUR[data.plant]}
@@ -1107,7 +1086,7 @@ function TerraceScene({
             <PlantArt plant={data.plant} />
           </g>
           <text
-            x="14"
+            x="16"
             y="5"
             textAnchor="middle"
             fontSize="12.5"
@@ -1119,13 +1098,13 @@ function TerraceScene({
           <Tab
             x={0}
             y={30}
-            text="producers · rest used elsewhere"
+            text="producers · diagram not to scale"
             fill={deepLeaf}
             size={8.5}
           />
         </g>
         <path
-          d="M84 40 v14 M84 116 v22"
+          d="M84 140 v10"
           stroke={brass}
           strokeWidth="3"
           strokeDasharray="2 5"
@@ -1158,14 +1137,27 @@ function RouteColumn({
   dimBug: boolean;
   colour: string;
 }) {
+  const delivered = deliveredEnergy(plant, bug, hunter, area);
   return (
     <g>
-      <Tab x={x} y={30} text={label} fill={colour} size={10} />
-      <ThreadArrow from={[x, 196]} to={[x, 152]} up colour={leaf} />
-      <ThreadArrow from={[x, 108]} to={[x, 82]} up colour="#c47b35" />
+      <Tab x={x} y={33} text={label} fill={colour} size={10} />
+      <ThreadArrow
+        from={[x, 181]}
+        to={[x, 164]}
+        up
+        colour={leaf}
+        dashed={!FEEDS_ON[plant].includes(bug)}
+      />
+      <ThreadArrow
+        from={[x, 111]}
+        to={[x, 95]}
+        up
+        colour="#c47b35"
+        dashed={!EATEN_BY[bug].includes(hunter)}
+      />
       <SpeciesCard
         x={x}
-        y={62}
+        y={67}
         label={HUNTER_NAMES[hunter]}
         accent={HUNTER_COLOUR[hunter]}
         selected={false}
@@ -1174,7 +1166,7 @@ function RouteColumn({
       </SpeciesCard>
       <SpeciesCard
         x={x}
-        y={128}
+        y={136}
         label={BUG_NAMES[bug]}
         accent={BUG_COLOUR[bug]}
         selected={false}
@@ -1184,7 +1176,7 @@ function RouteColumn({
       </SpeciesCard>
       <SpeciesCard
         x={x}
-        y={196}
+        y={206}
         label={`${PLANT_NAMES[plant]} · ${area} m²`}
         accent={PLANT_COLOUR[plant]}
         selected={false}
@@ -1195,7 +1187,9 @@ function RouteColumn({
       <Tab
         x={x}
         y={246}
-        text={`${routeEnergy(plant, area)} kJ/year alone`}
+        text={
+          delivered ? `${delivered} kJ/year alone` : 'Missing link · 0 kJ/year'
+        }
         fill={colour}
         size={9.5}
       />
@@ -1268,105 +1262,109 @@ function RefugeScene({
         fill={deepLeaf}
         size={10.5}
       />
-      {/* New plant and bug pickers */}
-      <g transform="translate(420 62)">
-        <text
-          x={-50}
-          y={0}
-          textAnchor="middle"
-          fontSize="10"
-          fontWeight="800"
-          fill={deepLeaf}
-          transform="rotate(-90 -50 0)"
-        >
-          new plant
-        </text>
-        {PLANTS.map((p, i) => (
-          <g key={p} transform={`translate(0 ${(i - 1) * 44})`}>
-            <rect
-              x="-40"
-              y="-19"
-              width="80"
-              height="38"
-              rx="9"
-              fill={plant === p ? '#e6f5df' : paper}
-              stroke={plant === p ? PLANT_COLOUR[p] : '#c9b489'}
-              strokeWidth={plant === p ? 3 : 1.5}
-            />
-            <g transform="translate(-22 3) scale(0.42)">
-              <PlantArt plant={p} />
-            </g>
+      {!(solved && isFinale) && (
+        <>
+          {/* New plant and bug pickers */}
+          <g transform="translate(420 64)">
             <text
-              x="14"
-              y="5"
+              x={-50}
+              y={0}
               textAnchor="middle"
-              fontSize="12"
+              fontSize="10"
               fontWeight="800"
-              fill={ink}
+              fill={deepLeaf}
+              transform="rotate(-90 -50 0)"
             >
-              {PLANT_NAMES[p]}
+              new plant
             </text>
-            <rect
-              className="ls-game-touch"
-              x="-43"
-              y="-22"
-              width="86"
-              height="44"
-              fill="transparent"
-              onClick={() => !solved && onSet('plant', p)}
-            />
+            {PLANTS.map((p, i) => (
+              <g key={p} transform={`translate(0 ${(i - 1) * 43})`}>
+                <rect
+                  x="-40"
+                  y="-19"
+                  width="80"
+                  height="38"
+                  rx="9"
+                  fill={plant === p ? '#e6f5df' : paper}
+                  stroke={plant === p ? PLANT_COLOUR[p] : '#c9b489'}
+                  strokeWidth={plant === p ? 3 : 1.5}
+                />
+                <g transform="translate(-22 3) scale(0.42)">
+                  <PlantArt plant={p} />
+                </g>
+                <text
+                  x="14"
+                  y="5"
+                  textAnchor="middle"
+                  fontSize="12"
+                  fontWeight="800"
+                  fill={ink}
+                >
+                  {PLANT_NAMES[p]}
+                </text>
+                <rect
+                  className="ls-game-touch"
+                  x="-43"
+                  y="-22"
+                  width="86"
+                  height="44"
+                  fill="transparent"
+                  onClick={() => !solved && onSet('plant', p)}
+                />
+              </g>
+            ))}
           </g>
-        ))}
-      </g>
-      <g transform="translate(420 172)">
-        <text
-          x={-50}
-          y={0}
-          textAnchor="middle"
-          fontSize="10"
-          fontWeight="800"
-          fill={deepLeaf}
-          transform="rotate(-90 -50 0)"
-        >
-          new bug
-        </text>
-        {BUGS.map((b, i) => (
-          <g key={b} transform={`translate(0 ${(i - 1) * 44})`}>
-            <rect
-              x="-40"
-              y="-19"
-              width="80"
-              height="38"
-              rx="9"
-              fill={bug === b ? '#fdf0e2' : paper}
-              stroke={bug === b ? BUG_COLOUR[b] : '#c9b489'}
-              strokeWidth={bug === b ? 3 : 1.5}
-            />
-            <g transform="translate(-22 2) scale(0.42)">
-              <BugArt bug={b} />
-            </g>
+          <g transform="translate(420 194)">
             <text
-              x="14"
-              y="5"
+              x={-50}
+              y={0}
               textAnchor="middle"
-              fontSize="12"
+              fontSize="10"
               fontWeight="800"
-              fill={ink}
+              fill={deepLeaf}
+              transform="rotate(-90 -50 0)"
             >
-              {BUG_NAMES[b]}
+              new bug
             </text>
-            <rect
-              className="ls-game-touch"
-              x="-43"
-              y="-22"
-              width="86"
-              height="44"
-              fill="transparent"
-              onClick={() => !solved && onSet('bug', b)}
-            />
+            {BUGS.map((b, i) => (
+              <g key={b} transform={`translate(0 ${(i - 1) * 43})`}>
+                <rect
+                  x="-40"
+                  y="-19"
+                  width="80"
+                  height="38"
+                  rx="9"
+                  fill={bug === b ? '#fdf0e2' : paper}
+                  stroke={bug === b ? BUG_COLOUR[b] : '#c9b489'}
+                  strokeWidth={bug === b ? 3 : 1.5}
+                />
+                <g transform="translate(-22 2) scale(0.42)">
+                  <BugArt bug={b} />
+                </g>
+                <text
+                  x="14"
+                  y="5"
+                  textAnchor="middle"
+                  fontSize="12"
+                  fontWeight="800"
+                  fill={ink}
+                >
+                  {BUG_NAMES[b]}
+                </text>
+                <rect
+                  className="ls-game-touch"
+                  x="-43"
+                  y="-22"
+                  width="86"
+                  height="44"
+                  fill="transparent"
+                  onClick={() => !solved && onSet('bug', b)}
+                />
+              </g>
+            ))}
           </g>
-        ))}
-      </g>
+        </>
+      )}
       {/* New area squares */}
       <g transform="translate(209 172)">
         {list(6).map((i) => (
@@ -1405,7 +1403,7 @@ function RefugeScene({
       </g>
       {/* The chosen ending: meadow seats or canopy seats */}
       {solved && isFinale && (
-        <g>
+        <g transform="translate(112 0)">
           {plant === 'vine' ? (
             <g>
               <path
@@ -1621,6 +1619,36 @@ function hunter3(hunter: Hunter): Solid[] {
   ];
 }
 
+function energyArrow(
+  start: Solid['at'],
+  end: Solid['at'],
+  colour: string,
+  forward: boolean,
+) {
+  const [a, b] = forward ? [start, end] : [end, start];
+  const centre: Solid['at'] = [
+    (a[0] + b[0]) / 2,
+    (a[1] + b[1]) / 2,
+    (a[2] + b[2]) / 2,
+  ];
+  return [
+    stick(a, b, 0.03, colour, { glow: 0.25 }),
+    ...[-1, 1].map((dir) =>
+      stick(
+        centre,
+        [
+          centre[0] - 0.18 * (b[0] - a[0]),
+          centre[1] - 0.18 * (b[1] - a[1]) + dir * 0.095,
+          centre[2] - 0.18 * (b[2] - a[2]),
+        ],
+        0.044,
+        colour,
+        { glow: 0.45 },
+      ),
+    ),
+  ];
+}
+
 export function model({ level, setup, outcome }: ModelProps): Model3D {
   const data = roofData(level);
   const solved = outcome === 'solved';
@@ -1689,13 +1717,18 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
     );
     solids.push(...place(hunter3(hunter), [1.35, 0.85, -0.1], -18, 1.6));
     solids.push(
-      stick([-1.15, 0.25, 0.4], [-0.45, 0.42, 0.2], 0.025, leaf, {
-        glow: 0.25,
-      }),
-      stick([0.05, 0.55, 0.1], [1.05, 0.9, -0.05], 0.025, '#c47b35', {
-        glow: 0.25,
-      }),
-      ball3([1.18, 0.92, -0.07], 0.09, '#c47b35', { glow: 0.4 }),
+      ...energyArrow(
+        [-1.15, 0.25, 0.4],
+        [-0.45, 0.42, 0.2],
+        leaf,
+        setup.arrows === 'up',
+      ),
+      ...energyArrow(
+        [0.05, 0.55, 0.1],
+        [1.05, 0.9, -0.05],
+        '#c47b35',
+        setup.arrows === 'up',
+      ),
     );
     // The other species wait in their field-book rows
     PLANTS.filter((p) => p !== plant).forEach((p, i) =>
@@ -1716,30 +1749,19 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
     // Energy pyramid steps on the right
     const energy = terraceEnergy(data, area);
     solids.push(
-      box3(
-        [1.55, -0.05, 0.35],
-        [Math.max(0.5, energy / 14000), 0.22, 1.15],
-        PLANT_COLOUR[data.plant],
-        { rough: 0.8 },
-      ),
-      box3(
-        [1.55, 0.2, 0.35],
-        [Math.max(0.34, blocks / 16), 0.2, 0.95],
-        '#5da3c9',
-        { rough: 0.7 },
-      ),
-      box3(
-        [1.55, 0.43, 0.35],
-        [Math.max(0.24, secondaryEnergy(energy) / 260), 0.18, 0.7],
-        '#e0a32e',
-        { glow: secondaryEnergy(energy) === data.target ? 0.55 : 0.1 },
-      ),
+      box3([1.55, -0.05, 0.35], [2.1, 0.22, 1.15], PLANT_COLOUR[data.plant], {
+        rough: 0.8,
+      }),
+      box3([1.55, 0.2, 0.35], [1.74, 0.2, 0.95], '#5da3c9', { rough: 0.7 }),
+      box3([1.55, 0.43, 0.35], [1.1, 0.18, 0.7], '#e0a32e', {
+        glow: secondaryEnergy(energy) === data.target ? 0.55 : 0.1,
+      }),
       ...place(hunter3('jet'), [1.55, 0.52, 0.35], 10, 1.1),
     );
-    for (let i = 0; i < Math.min(blocks, 20); i += 1)
+    for (let i = 0; i < blocks; i += 1)
       solids.push(
         box3(
-          [0.85 + (i % 10) * 0.155, 0.32 + Math.floor(i / 10) * 0.02, 0.92],
+          [0.85 + (i % 10) * 0.155, 0.12 + Math.floor(i / 10) * 0.14, 1.02],
           [0.13, 0.1, 0.13],
           '#dff1fb',
           { rough: 0.6 },
@@ -1772,9 +1794,9 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
       stick([-1.75, 0.55, -0.4], [-0.55, 1.0, -0.55], 0.025, '#c47b35', {
         glow: 0.3,
       }),
-      stick([1.15, 0.55, -0.4], [-0.05, 1.0, -0.55], 0.025, '#c47b35', {
-        glow: 0.3,
-      }),
+      ...(EATEN_BY[bug].includes(data.hunter)
+        ? energyArrow([1.15, 0.55, -0.4], [-0.05, 1, -0.55], '#c47b35', true)
+        : []),
     );
     if (solved && level.id === 'last-green-roof-l8') {
       const seats = 6 - area;

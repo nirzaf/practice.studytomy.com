@@ -78,6 +78,7 @@ export function ResultPicture({
       <strong>{label}</strong>
       <svg
         className="ls-game-scene"
+        data-tomy-avoid=""
         viewBox={game.sceneViewBox ?? '0 0 480 260'}
         aria-hidden="true"
       >

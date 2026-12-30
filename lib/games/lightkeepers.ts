@@ -73,7 +73,7 @@ export const lightkeepers: GameDefinition = {
   },
   intro: [
     'Welcome to the museum. I’m Dr Rowan. A blackout has scrambled our light exhibits.',
-    'Some things make light, and some only send light on. Light always travels in straight lines unless something blocks or reflects it.',
+    'Some things make light. Others reflect it. Watch how each beam travels in a straight line through the air in our museum.',
     'Let’s test each exhibit and put the museum back together.',
   ],
   mission:
@@ -84,7 +84,7 @@ export const lightkeepers: GameDefinition = {
       id: 'light',
       label: 'Sources and rays',
       objective:
-        'Tell light sources from reflectors, show light travels in straight lines, explain how we see objects, and compare smooth and rough surfaces.',
+        'Tell light sources from reflectors, show how rays travel through air, explain how we see objects, and compare smooth and rough surfaces.',
       mechanic:
         'Sort objects, line up cards for a straight beam and route rays to the eye.',
       evidence:
@@ -391,7 +391,7 @@ export const lightkeepers: GameDefinition = {
     blocked:
       'The torch is on, but a card still blocks the ray. Light only gets through when every hole is on the straight line.',
     bends:
-      'Light does not bend around cardboard. It travels in straight lines unless something reflects it.',
+      'In this tunnel the beam travels straight through air. Trace one line from the torch through all three holes.',
     'eye-emits':
       'Follow the arrow from the lamp first. Eyes receive light; they do not send it out.',
     'unlit-visible':
@@ -428,6 +428,8 @@ export const lightkeepers: GameDefinition = {
       'The top mirror is not turning the light down the tube. Tilt it to 45°.',
     'bottom-mirror':
       'The bottom mirror is not turning the light out to the eye. Tilt it to 45°.',
+    'wall-bend':
+      'Trace the ray through the periscope. The top mirror reflects it down the tube. The bottom mirror reflects it towards the eye.',
     'ripples-clear':
       'Ripples make the surface rough, so rays scatter and the reflection breaks up. Choose the calm water.',
     'image-way':
@@ -443,7 +445,7 @@ export const lightkeepers: GameDefinition = {
   collectible: 'lens',
   recap: [
     'A light source makes its own light. The Moon, mirrors and shiny objects only reflect it.',
-    'Light travels in straight lines. We see an object when light from it travels into our eyes.',
+    'Each ray travelled straight through the air between the mirrors. We see an object when light from it enters our eyes.',
     'An opaque object makes a shadow. The closer it is to the light, the bigger its shadow.',
     'A ray leaves a mirror at the same angle to the normal as it arrives. A periscope reflects light twice.',
   ],
@@ -620,7 +622,7 @@ export const lightkeepers: GameDefinition = {
     if (mode === 'rescue') {
       if (Number(setup.top) !== 45) return no('top-mirror');
       if (Number(setup.bottom) !== 45) return no('bottom-mirror');
-      if (setup.why !== 'twice') return no('bends');
+      if (setup.why !== 'twice') return no('wall-bend');
       return yes;
     }
     if (setup.water !== 'calm') return no('ripples-clear');

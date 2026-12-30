@@ -5,7 +5,7 @@ import { games } from '../../lib/games';
 import { levelById } from '../../lib/games/engine';
 import { successLine } from '../../lib/games/ending';
 import type { GameId } from '../../lib/games/ids';
-import type { GameDefinition, Level, Setup } from '../../lib/games/types';
+import { arrange } from '../arrange-game';
 
 const lessons: readonly (readonly [GameId, string, number])[] = [
   ['plank-bridge', 'year-4/maths/fractions/y4-compare-fractions', 320],
@@ -268,42 +268,48 @@ async function open(page: Page, path: string): Promise<Locator> {
   return viewer;
 }
 
-async function arrange(
-  viewer: Locator,
-  game: GameDefinition,
-  level: Level,
-  setup: Setup,
-  initial: Setup = level.start,
-  locked: readonly string[] = [],
-) {
-  // Some labels follow earlier choices, so read each control as it now stands.
-  let current: Setup = initial;
-  for (const { key } of game.controls(level, level.start)) {
-    if (locked.includes(key)) continue;
-    const control = game
-      .controls(level, current)
-      .find((item) => item.key === key);
-    if (!control) throw new Error(`No control ${key}`);
-    const value = setup[control.key];
-    current = { ...current, [key]: value };
-    if (control.kind === 'range') {
-      const slider = viewer.getByRole('slider', {
-        name: control.label,
-        exact: true,
-      });
-      await slider.fill(String(value));
-      await expect(slider).toHaveValue(String(value));
-    } else {
-      const option = control.options.find((item) => item.value === value);
-      if (!option) throw new Error(`No option for ${control.label}: ${value}`);
-      const button = viewer
-        .getByRole('group', { name: control.label, exact: true })
-        .getByRole('button', { name: option.label, exact: true });
-      await button.click();
-      await expect(button).toHaveAttribute('aria-pressed', 'true');
-    }
-  }
-}
+test('Tomy stays reachable beside a phone full of answers without covering feedback', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const game = games['lighthouse-letter'];
+  const viewer = await open(page, lessons.find(([id]) => id === game.id)![1]);
+  await expect(viewer.locator('.ls-game figcaption')).toHaveAttribute(
+    'data-tomy-avoid',
+    '',
+  );
+  await expect(
+    viewer.locator('.ls-game-control > strong[data-tomy-avoid]'),
+  ).toHaveCount(6);
+  const level = game.levels[0];
+  await arrange(viewer, game, level, level.solution);
+  await viewer.getByRole('button', { name: game.testLabel }).click();
+  const feedback = viewer.locator('.ls-game [role=status].ls-viewer-stack');
+  await feedback.evaluate((node) => {
+    window.scrollBy({
+      top: node.getBoundingClientRect().bottom - innerHeight + 12,
+      behavior: 'instant',
+    });
+  });
+  await expect(feedback).toBeInViewport({ ratio: 1 });
+  const avatar = page.locator('.tg-avatar');
+  await expect(page.locator('.tg-dock')).toHaveAttribute(
+    'data-compact',
+    'true',
+  );
+  const box = (await avatar.boundingBox())!;
+  const answer = (await feedback.boundingBox())!;
+  expect(box.width).toBeGreaterThanOrEqual(24);
+  expect(box.x).toBeGreaterThanOrEqual(answer.x + answer.width);
+  await avatar.click();
+  await expect(page.locator('.tg-bubble')).toBeInViewport();
+  await page.keyboard.press('Escape');
+  await viewer.getByRole('button', { name: 'Next level' }).click();
+  await expect(
+    viewer.getByRole('heading', { name: game.levels[1].name }),
+  ).toBeVisible();
+});
 
 for (const [id, path, width] of lessons) {
   const game = games[id];
@@ -327,11 +333,37 @@ for (const [id, path, width] of lessons) {
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(width);
     };
+    const boatRays: number[] = [];
     for (const [index, level] of game.levels.entries()) {
       const heading = viewer.getByRole('heading', { name: level.name });
       await expect(heading).toBeVisible();
       if (index > 0) await expect(heading).toBeFocused();
       await arrange(viewer, game, level, level.solution);
+      if (id === 'beam-keeper') {
+        const ray = viewer.locator('[data-beam="ray"]');
+        if (level.mode === 'read') {
+          boatRays.push(
+            await ray.evaluate((el) => (el as SVGLineElement).getTotalLength()),
+          );
+        }
+        if (level.id === 'bk-draw-2') {
+          await expect(
+            viewer.getByRole('slider', { name: 'Turn the beam' }),
+          ).toHaveAttribute('aria-valuetext', '75°');
+          const degrees = await ray.evaluate((el) => {
+            const { x1, y1, x2, y2 } = el as SVGLineElement;
+            return (
+              (Math.atan2(
+                y1.baseVal.value - y2.baseVal.value,
+                x1.baseVal.value - x2.baseVal.value,
+              ) *
+                180) /
+              Math.PI
+            );
+          });
+          expect(degrees).toBeCloseTo(75, 3);
+        }
+      }
       await viewer.getByRole('button', { name: game.testLabel }).click();
       await expect(
         viewer
@@ -342,6 +374,10 @@ for (const [id, path, width] of lessons) {
       await viewer
         .getByRole('button', { name: /^(Next level|Finish the mission)$/ })
         .click();
+    }
+    if (id === 'beam-keeper') {
+      expect(boatRays).toHaveLength(3);
+      expect(boatRays[2]).toBeCloseTo(2 * boatRays[0], 3);
     }
     await expect(
       viewer.getByRole('heading', { name: 'Mission complete!' }),
@@ -473,6 +509,36 @@ test('mistakes get specific feedback, extra support and one review level', async
   await expect(viewer.getByLabel('Progress map')).toContainText(
     levelById(game, 'pb-compare-review').name,
   );
+});
+
+test('Tomy leaves phone feedback clear and gives praise on request', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  const viewer = await open(page, lessons[2][1]);
+  await expect(page.locator('.tg-avatar')).toBeVisible();
+  await expect(page.locator('.tg-bubble')).toBeHidden();
+  await viewer.getByRole('slider', { name: 'Turn the beam' }).fill('40');
+  await viewer.getByRole('button', { name: 'Shine the light' }).click();
+  await expect(viewer.getByText('It works!', { exact: true })).toBeVisible();
+  const avatar = page.getByRole('button', {
+    name: 'Tomy, your helper: ask for help',
+  });
+  const bubble = page.locator('.tg-bubble');
+  await expect(page.locator('.tg-dock')).toHaveAttribute(
+    'data-expression',
+    'celebrating',
+  );
+  await expect(bubble).toBeHidden();
+  await avatar.click();
+  await expect(bubble).toHaveAttribute('data-kind', 'praise');
+  await expect(bubble).toBeVisible();
+  await avatar.click();
+  await viewer.getByRole('button', { name: 'Next level' }).click();
+  await expect(
+    viewer.getByRole('heading', { name: 'The first boat' }),
+  ).toBeFocused();
 });
 
 test('the lighthouse beam can be dragged', async ({ page }) => {

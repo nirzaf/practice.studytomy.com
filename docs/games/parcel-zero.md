@@ -373,7 +373,7 @@ Bonus mission (stage 8). Skill: Preserve alternatives. ID: `parcel-zero-bonus`.
 
 - `parcel-closed`: Which record excludes this closed route?
 - `parcel-open`: Which record contradicts this open route?
-- `parcel-locker`: Locate the locker named in the brief.
+- `parcel-locker`: Check the parcel brief and the recorded evidence against the locker you chose.
 - `parcel-modal`: Count the alternatives still possible.
 - `parcel-pin`: Pin the verified sentence that settles this claim.
 - `parcel-l1-leaf`: The leaf was somebody’s guess. Which other locker is on the roof?

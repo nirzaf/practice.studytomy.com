@@ -1,7 +1,8 @@
-import type { ReactNode } from 'react';
+import type { PointerEvent, ReactNode } from 'react';
 import {
   DIRECTION_NAMES,
   compareLabel,
+  intervalFor,
   parseCards,
   parseFrames,
 } from '@/lib/games/rainline-radio';
@@ -14,6 +15,8 @@ import {
   type ModelProps,
   type SceneProps,
 } from '../scene-kit';
+import { disc3, ball3 } from './grade7-kit';
+import { stick } from './grade7-props';
 
 /**
  * The Rainline Radio Club — cosy sunlit school radio desk editing field recordings.
@@ -215,6 +218,7 @@ export function Scene({
   outcome,
   misconception,
   supported,
+  onSet,
 }: SceneProps) {
   const solved = outcome === 'solved';
   const tested = wasTested(outcome);
@@ -224,6 +228,14 @@ export function Scene({
     const target = Number(goal.target);
     const band = Number(setup.band);
     const hPx = (mm: number) => mm * 6;
+    function slide(e: PointerEvent<SVGGElement>) {
+      const matrix = e.currentTarget.getScreenCTM();
+      if (!matrix) return;
+      const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(
+        matrix.inverse(),
+      );
+      onSet('band', Math.max(0, Math.min(20, Math.round((120 - p.y) / 6))));
+    }
     const unitLabel =
       setup.unit === 'mm' ? 'mm' : setup.unit === 'c' ? '°C' : 'min';
 
@@ -307,7 +319,17 @@ export function Scene({
           />
         )}
         {/* Editable paper band */}
-        <g transform="translate(322, 66)">
+        <g
+          transform="translate(322, 66)"
+          className="ls-game-drag"
+          onPointerDown={(e) => {
+            e.currentTarget.setPointerCapture(e.pointerId);
+            slide(e);
+          }}
+          onPointerMove={(e) => {
+            if (e.currentTarget.hasPointerCapture(e.pointerId)) slide(e);
+          }}
+        >
           <rect
             x="0"
             y="0"
@@ -337,10 +359,19 @@ export function Scene({
             height={hPx(band)}
             fill={solved ? '#2a9d8f' : '#e8772e'}
           />
+          <path
+            d={`M-6 ${120 - hPx(band)}h60`}
+            stroke="#743a20"
+            strokeWidth="3"
+          />
+          <rect x="-12" y="-7" width="72" height="134" fill="transparent" />
           <Label x={24} y={136} size={12} fill={solved ? '#1d6b3a' : ink}>
             {`${band} ${unitLabel}`}
           </Label>
         </g>
+        <Label x={240} y={242} size={14} fill="#fff7e8">
+          Drag the band or use the depth controls below
+        </Label>
       </StudioDesk>
     );
   }
@@ -394,18 +425,42 @@ export function Scene({
             {`${setup.rate} turns / minute`}
           </Label>
         </g>
-        {supported && mins > 1 && (
-          <Label x={240} y={240} size={12} fill="#fff7e8">
-            {`Share ${turns} turns across ${mins} equal minute trays!`}
-          </Label>
-        )}
+        {supported &&
+          list(mins).map((i) => (
+            <g
+              key={i}
+              transform={`translate(${240 + (i - (mins - 1) / 2) * 140} 237)`}
+            >
+              <rect
+                x="-65"
+                y="-16"
+                width="130"
+                height="32"
+                rx="5"
+                fill="#fff4d6"
+              />
+              {list(turns / mins).map((j) => (
+                <circle
+                  key={j}
+                  cx={(j - (turns / mins - 1) / 2) * 12}
+                  cy="-6"
+                  r="3"
+                  fill={ink}
+                />
+              ))}
+              <Label x={0} y={11} size={12}>
+                One minute
+              </Label>
+            </g>
+          ))}
       </StudioDesk>
     );
   }
 
   if (mode === 'cut') {
     const frames = parseFrames(level);
-    const startMm = Number(goal.startMm ?? 0);
+    const { first, last, depth } = intervalFor(level, String(setup.cut));
+    const startMm = first.mm;
     const band = Number(setup.band);
 
     return (
@@ -441,12 +496,12 @@ export function Scene({
                 stroke={ink}
                 strokeWidth="1.2"
               />
-              {startMm > 0 && (
+              {Math.min(startMm, frame.mm) > 0 && (
                 <rect
                   x="21"
-                  y={84 - Math.min(42, startMm * 1.3)}
+                  y={84 - Math.min(startMm, frame.mm) * 1.3}
                   width="18"
-                  height={Math.min(42, startMm * 1.3)}
+                  height={Math.min(startMm, frame.mm) * 1.3}
                   fill="url(#rr-old-water)"
                 />
               )}
@@ -505,9 +560,9 @@ export function Scene({
             {`New rain: ${band} mm`}
           </Label>
         </g>
-        {tested && solved && (
-          <Label x={240} y={240} size={12} fill="#fff7e8">
-            Caption sealed for Reedbank Station!
+        {(tested || supported) && (
+          <Label x={240} y={241} size={14} fill="#fff7e8">
+            {`${first.id} to ${last.id} · ${last.mm} − ${first.mm} = ${depth} mm during this interval`}
           </Label>
         )}
       </StudioDesk>
@@ -601,7 +656,12 @@ export function Scene({
       {cards.map((card, i) => {
         const picked = setup.card === card.id;
         return (
-          <g key={card.id} transform={`translate(30, ${98 + i * 33})`}>
+          <g
+            key={card.id}
+            className="ls-game-touch"
+            onClick={() => onSet('card', card.id)}
+            transform={`translate(30, ${98 + i * 33})`}
+          >
             <rect
               width="190"
               height="27"
@@ -619,8 +679,8 @@ export function Scene({
       {/* Dual Today vs Typical temperature bars */}
       <g transform="translate(274, 62)">
         {/* Subtle dashed °C reference lines */}
-        {[20, 25, 30].map((deg) => {
-          const y = 106 - barH(deg);
+        {[18, 20, 25, 30].map((deg) => {
+          const y = deg === 18 ? 106 : 106 - barH(deg);
           return (
             <g key={deg}>
               <line
@@ -674,10 +734,15 @@ export function Scene({
         <Label x={109} y={120} size={10}>
           Typical
         </Label>
-        <Label x={81} y={136} size={10} fill={solved ? '#1d6b3a' : ink}>
-          {`${compareLabel(today, typical)} · Gap: ${setup.gap} °C`}
+        <Label x={81} y={136} size={12} fill={solved ? '#1d6b3a' : ink}>
+          {`Your gap · ${setup.gap} °C`}
         </Label>
       </g>
+      <Label x={240} y={241} size={14} fill="#fff7e8">
+        {tested || supported
+          ? `Your bars · ${today} °C and ${typical} °C · ${compareLabel(today, typical)}`
+          : 'Compare the same month and time of day'}
+      </Label>
     </StudioDesk>
   );
 }
@@ -766,68 +831,176 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
     },
   ];
 
-  if (level.mode === 'gauge' || level.mode === 'cut') {
-    const band = Number(setup.band ?? 0);
-    const maxMm = level.mode === 'gauge' ? 20 : 40;
-    const sourceMm = Number(
-      level.mode === 'gauge'
-        ? (level.goal.target ?? 13)
-        : (parseFrames(level).at(-1)?.mm ?? 20),
-    );
-    const srcH = Math.max(0.06, (sourceMm / maxMm) * 0.92);
-    const editH = Math.max(0.06, (band / maxMm) * 0.92);
-    // Source glass rain gauge on brass plinth
+  const brass = '#c3924e';
+  const source = '#267aa8';
+  const edit = solved ? '#2a9d8f' : '#e8772e';
+  for (const x of [-1.44, -1]) {
+    for (let j = 0; j < 5; j++) {
+      const a = (2 * Math.PI * j) / 5;
+      solids.push(
+        disc3(
+          [x + 0.105 * Math.sin(a), 0.44 + 0.105 * Math.cos(a), -0.068],
+          0.049,
+          0.016,
+          brass,
+          { turn: [0, 90], metal: true },
+        ),
+      );
+    }
+  }
+  for (let j = 0; j < 5; j++)
     solids.push(
-      box([-0.24, 0.04, 0.18], [0.46, 0.08, 0.46], '#8a6c39', { metal: true }),
-    );
-    solids.push(
-      box([-0.24, 0.56, 0.18], [0.36, 0.96, 0.36], '#d8edf5', { clear: 0.65 }),
-    );
-    solids.push(
-      box([-0.24, 0.08 + srcH / 2, 0.18], [0.3, srcH, 0.3], '#267aa8'),
-    );
-    // Broadcast edit column on dark stand
-    solids.push(
-      box([0.52, 0.04, 0.18], [0.46, 0.08, 0.46], '#334155', { metal: true }),
-    );
-    solids.push(
-      box(
-        [0.52, 0.08 + editH / 2, 0.18],
-        [0.32, editH, 0.32],
-        solved ? '#2a9d8f' : '#e8772e',
-      ),
-    );
-  } else if (level.mode === 'compare') {
-    const tH = Math.max(0.12, ((Number(setup.today) - 18) / 14) * 0.9);
-    const aH = Math.max(0.12, ((Number(setup.typical) - 18) / 14) * 0.9);
-    solids.push(box([-0.15, tH / 2, 0.18], [0.38, tH, 0.38], '#e8772e'));
-    solids.push(box([0.45, aH / 2, 0.18], [0.38, aH, 0.38], '#2a9d8f'));
-  } else {
-    solids.push({
-      shape: 'cylinder',
-      at: [0.22, 0.08, 0.2],
-      size: [0.85, 0.08, 0.85],
-      color: '#f7f2e4',
-    });
-    const angle =
-      setup.dir === 'east'
-        ? -90
-        : setup.dir === 'south'
-          ? 180
-          : setup.dir === 'west'
-            ? 90
-            : 0;
-    solids.push(
-      box([0.22, 0.2, 0.2], [0.08, 0.1, 0.65], '#1d3557', {
-        turn: [angle, 0],
+      box([1.34, 0.54 + j * 0.037, 0.36], [0.14, 0.012, 0.037], '#afbecd', {
+        metal: true,
       }),
     );
+  if (level.mode === 'gauge' || level.mode === 'cut') {
+    const cut =
+      level.mode === 'cut' ? intervalFor(level, String(setup.cut)) : null;
+    const scale = 1.04 / (cut ? 40 : 20);
+    // Give both columns a shared zero line. Starting water is a separate layer.
+    function gauge(x: number, amount: number, old: number, colour: string) {
+      solids.push(
+        disc3([x, 0.04, 0.25], 0.52, 0.08, brass, { metal: true }),
+        disc3([x, 0.63, 0.25], 0.4, 1.1, '#d8edf5', {
+          clear: 0.84,
+          rough: 0.15,
+        }),
+        {
+          shape: 'torus',
+          at: [x, 1.18, 0.25],
+          size: [0.42, 0.022, 0.42],
+          color: brass,
+          metal: true,
+        },
+      );
+      if (old > 0)
+        solids.push(
+          disc3(
+            [x, 0.08 + (old * scale) / 2, 0.25],
+            0.35,
+            old * scale,
+            '#16485f',
+          ),
+        );
+      if (amount > 0)
+        solids.push(
+          disc3(
+            [x, 0.08 + (old + amount / 2) * scale, 0.25],
+            0.35,
+            amount * scale,
+            colour,
+          ),
+        );
+      for (const tick of list((cut ? 40 : 20) + 1)) {
+        solids.push(
+          box(
+            [x - 0.135, 0.08 + tick * scale, 0.435],
+            [tick % 5 === 0 ? 0.108 : 0.054, 0.009, 0.017],
+            '#23395a',
+          ),
+        );
+      }
+    }
+    if (cut) {
+      gauge(-0.52, 0, cut.first.mm, source);
+      gauge(0.05, cut.depth, cut.first.mm, source);
+    } else gauge(-0.24, Number(level.goal.target), 0, source);
+    gauge(0.69, Number(setup.band), 0, edit);
+  } else if (level.mode === 'compare') {
+    const lower = Math.min(Number(setup.today), Number(setup.typical)) - 18;
+    // The entire proposed gap stays on the desk even for an overestimate.
+    const scale = 1.008 / Math.max(14, lower + Number(setup.gap));
+    for (const i of list(15))
+      solids.push(
+        box(
+          [0.16, 0.04 + i * scale, -0.07],
+          [1.32, 0.009, 0.022],
+          i % 5 ? '#7d9287' : '#ede7d8',
+        ),
+      );
+    for (const [index, t] of [setup.today, setup.typical].entries()) {
+      const h = (Number(t) - 18) * scale,
+        x = index ? 0.42 : -0.16;
+      solids.push(
+        box(
+          [x, 0.04 + h / 2, 0.18],
+          [0.36, h, 0.31],
+          index ? '#2a9d8f' : '#e8772e',
+        ),
+        box([x, 0.04 + h, 0.18], [0.38, 0.018, 0.32], '#faf4e3'),
+      );
+    }
+    // A separate vertical ruler records the learner's proposed difference.
+    const start = 0.04 + lower * scale;
+    for (const i of list(Number(setup.gap)))
+      solids.push(
+        box(
+          [0.76, start + (i + 0.5) * scale, 0.18],
+          [0.064, scale * 0.85, 0.07],
+          brass,
+        ),
+      );
+  } else {
+    // The recorded compass and the studio compass both face the viewer.
+    for (const [i, direction] of [level.goal.arrow, setup.dir].entries()) {
+      const x = i ? 0.61 : -0.23;
+      const a = (DIR_ANGLES[String(direction)] * Math.PI) / 180;
+      const at = (r: number): Solid['at'] => [
+        x + r * Math.cos(a),
+        0.79 - r * Math.sin(a),
+        0.235,
+      ];
+      solids.push(
+        box([x, 0.29, 0.14], [0.1, 0.58, 0.1], brass, { metal: true }),
+        disc3([x, 0.79, 0.14], 0.805, 0.08, brass, {
+          turn: [0, 90],
+          metal: true,
+        }),
+        disc3([x, 0.79, 0.19], 0.73, 0.022, '#fff5dd', { turn: [0, 90] }),
+      );
+      for (const tick of list(16)) {
+        const theta = (tick * Math.PI) / 8;
+        solids.push(
+          ball3(
+            [x + 0.32 * Math.sin(theta), 0.79 + 0.32 * Math.cos(theta), 0.21],
+            tick % 4 ? 0.018 : 0.042,
+            tick ? '#243a49' : '#c23d31',
+          ),
+        );
+      }
+      solids.push(
+        stick(at(0), at(0.19), 0.038, '#18375a'),
+        stick(at(0.19), at(0.29), 0.144, '#18375a', { taper: 0 }),
+        ball3(at(0), 0.082, brass, { metal: true }),
+      );
+      if (!i)
+        for (const j of [1, 2, 3])
+          solids.push(
+            stick(at(-0.075 * j), at(-0.075 * j - 0.043), 0.032, '#e8772e'),
+          );
+    }
+    // One notch per predicted turn in a single minute.
+    solids.push(box([0.18, 0.075, 0.545], [1.55, 0.15, 0.145], '#253a40'));
+    for (const i of list(20))
+      solids.push(
+        box(
+          [-0.53 + i * 0.074, 0.086, 0.62],
+          [0.036, 0.086, 0.021],
+          i < Number(setup.rate) ? '#ffd676' : '#486363',
+          { glow: i < Number(setup.rate) ? 0.3 : 0 },
+        ),
+      );
   }
-
   return {
     solids,
-    focus: [0, 0.42, 0],
-    distance: 4.1,
-    sky: '#efe8d5',
+    lighting: 'studio',
+    focus: [0, 0.57, 0],
+    distance: 4.25,
+    sky: '#9fc7c2',
+    horizon: '#fae6bf',
+    lamps: [
+      { at: [1.1, 1.22, -0.49], color: '#ffb57e', power: 0.6, reach: 1.95 },
+    ],
   };
 }

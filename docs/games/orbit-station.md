@@ -24,7 +24,7 @@ Generated from `lib/games/orbit-station.ts` by `bun run games:specs`. Edit the g
 | Skill                          | Learning objective                                                                      | Mechanic                                                        | Evidence                                                              |
 | ------------------------------ | --------------------------------------------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------- |
 | Explain day, night and shadows | Explain how Earth’s 24-hour rotation causes day, night and changing shadows.            | Turn the Earth, or move through the day, and watch the light.   | Links the Earth’s turn to the time of day and the length of a shadow. |
-| Explain the Moon’s phases      | Explain the Moon’s phases during its orbit of about 28 days.                            | Move the Moon around the Earth and look at it from the ground.  | Puts the Moon in the right place for the phase that is needed.        |
+| Explain the Moon’s phases      | Explain how the Moon’s movement changes how much of its sunlit side we see.             | Move the Moon around the Earth and look at it from the ground.  | Puts the Moon in the right place for the phase that is needed.        |
 | Model the Solar System         | Describe the shapes, relative scales and movements of the Sun, Earth, Moon and planets. | Choose model sizes, match movements to times and place planets. | Sizes, times and planet order are right.                              |
 
 ## Scene
@@ -63,15 +63,15 @@ Guided exploration (stage 3). Skill: Model the Solar System. ID: `os-guided`.
 
 **Nova says:** All three are shaped like balls, but their sizes are very different. Let’s build a scale model.
 
-**Player instruction:** Choose a ball for the Sun, the Earth and the Moon.
+**Player instruction:** Choose balls that show the relative widths of the Sun, Earth and Moon.
 
-- **The Sun:** Seed, 3 mm wide / Bead, 1 cm wide / Giant ball, 1 m wide
-- **The Earth:** Seed, 3 mm wide / Bead, 1 cm wide / Giant ball, 1 m wide
-- **The Moon:** Seed, 3 mm wide / Bead, 1 cm wide / Giant ball, 1 m wide
+- **The Sun:** Seed, 2.7 mm wide / Bead, 1 cm wide / Giant ball, 1.09 m wide
+- **The Earth:** Seed, 2.7 mm wide / Bead, 1 cm wide / Giant ball, 1.09 m wide
+- **The Moon:** Seed, 2.7 mm wide / Bead, 1 cm wide / Giant ball, 1.09 m wide
 
-**Starting setup:** The Sun: Bead, 1 cm wide; The Earth: Giant ball, 1 m wide; The Moon: Giant ball, 1 m wide
+**Starting setup:** The Sun: Bead, 1 cm wide; The Earth: Giant ball, 1.09 m wide; The Moon: Giant ball, 1.09 m wide
 
-**A correct setup:** The Sun: Giant ball, 1 m wide; The Earth: Bead, 1 cm wide; The Moon: Seed, 3 mm wide
+**A correct setup:** The Sun: Giant ball, 1.09 m wide; The Earth: Bead, 1 cm wide; The Moon: Seed, 2.7 mm wide
 
 **When it works:** A good model! A giant Sun, a bead for the Earth and a seed for the Moon.
 
@@ -87,15 +87,15 @@ Guided exploration (stage 3). Skill: Model the Solar System. ID: `os-guided`.
 
 Challenge (stage 4). Skill: Explain the Moon’s phases. ID: `os-moon-1`.
 
-**Nova says:** The explorers want a full Moon tonight. The Moon takes about 28 days to go round us.
+**Nova says:** The explorers want a full Moon tonight. We use a 28-day model to make the phases easy to count. Real full Moons are about 29.5 days apart.
 
 **Player instruction:** Move the Moon to the day when people on Earth see a full Moon.
 
-- **Day of the Moon’s journey:** 1 to 28 in steps of 1
+- **Day of the 28-day phase model:** 1 to 28 in steps of 1
 
-**Starting setup:** Day of the Moon’s journey: 2
+**Starting setup:** Day of the 28-day phase model: 2
 
-**A correct setup:** Day of the Moon’s journey: 14
+**A correct setup:** Day of the 28-day phase model: 14
 
 **When it works:** Beautiful! We can see the whole lit half from Earth.
 
@@ -135,17 +135,17 @@ Challenge (stage 4). Skill: Explain day, night and shadows. ID: `os-shadow-1`.
 
 Challenge (stage 4). Skill: Model the Solar System. ID: `os-gears`.
 
-**Nova says:** The model has three gears, and each one turns at its own speed. They’ve lost their labels.
+**Nova says:** The three gears have lost their labels. The Moon orbits Earth in about 27.3 days. Earth moves around the Sun too, so it takes a little longer for the same Moon phase to return.
 
 **Player instruction:** Match each movement to the time it takes.
 
-- **The Earth spins once:** 24 hours / About 28 days / About 365 days
-- **The Moon goes round the Earth:** 24 hours / About 28 days / About 365 days
-- **The Earth goes round the Sun:** 24 hours / About 28 days / About 365 days
+- **The Earth spins once:** 24 hours / About 27.3 days / About 365 days
+- **The Moon goes round the Earth:** 24 hours / About 27.3 days / About 365 days
+- **The Earth goes round the Sun:** 24 hours / About 27.3 days / About 365 days
 
-**Starting setup:** The Earth spins once: About 365 days; The Moon goes round the Earth: 24 hours; The Earth goes round the Sun: About 28 days
+**Starting setup:** The Earth spins once: About 365 days; The Moon goes round the Earth: 24 hours; The Earth goes round the Sun: About 27.3 days
 
-**A correct setup:** The Earth spins once: 24 hours; The Moon goes round the Earth: About 28 days; The Earth goes round the Sun: About 365 days
+**A correct setup:** The Earth spins once: 24 hours; The Moon goes round the Earth: About 27.3 days; The Earth goes round the Sun: About 365 days
 
 **When it works:** Click, click, click! A day, about a month and a year.
 
@@ -212,16 +212,16 @@ Advanced mission (stage 6). Skill: Model the Solar System. ID: `os-planets`.
 
 Final challenge (stage 7). Skill: Explain the Moon’s phases. ID: `os-final`.
 
-**Nova says:** Our last job is a moonlit picnic. It’s noon in the town now, and there’s no Moon to be seen.
+**Nova says:** Our last job is a moonlit picnic. It’s noon in the town now. Use our 28-day Moon model to plan the picnic.
 
 **Player instruction:** Turn the Earth until it is midnight in the town, and move the Moon so it is full.
 
 - **Turn the Earth by:** 0 to 21 hours in steps of 3
-- **Day of the Moon’s journey:** 1 to 28 in steps of 1
+- **Day of the 28-day phase model:** 1 to 28 in steps of 1
 
-**Starting setup:** Turn the Earth by: 3 hours; Day of the Moon’s journey: 1
+**Starting setup:** Turn the Earth by: 3 hours; Day of the 28-day phase model: 1
 
-**A correct setup:** Turn the Earth by: 12 hours; Day of the Moon’s journey: 14
+**A correct setup:** Turn the Earth by: 12 hours; Day of the 28-day phase model: 14
 
 **When it works:** A full Moon at midnight! The model works, and the explorers can see the way.
 
@@ -265,15 +265,15 @@ Challenge (stage 4). Skill: Explain day, night and shadows. ID: `os-spin-review`
 
 Challenge (stage 4). Skill: Explain the Moon’s phases. ID: `os-moon-review`.
 
-**Nova says:** Now let’s find a half-lit Moon that’s still growing towards full.
+**Nova says:** Let’s use our 28-day model to find a half-lit Moon that’s still growing towards full.
 
 **Player instruction:** Move the Moon to the day when half of the side we see is lit, on its way to a full Moon.
 
-- **Day of the Moon’s journey:** 1 to 28 in steps of 1
+- **Day of the 28-day phase model:** 1 to 28 in steps of 1
 
-**Starting setup:** Day of the Moon’s journey: 20
+**Starting setup:** Day of the 28-day phase model: 20
 
-**A correct setup:** Day of the Moon’s journey: 7
+**A correct setup:** Day of the 28-day phase model: 7
 
 **When it works:** Half lit and growing. That’s one quarter of the way round.
 
@@ -293,15 +293,15 @@ Challenge (stage 4). Skill: Model the Solar System. ID: `os-system-review`.
 
 **Player instruction:** Match each movement to the time it takes.
 
-- **The Earth spins once:** 24 hours / About 28 days / About 365 days
-- **The Moon goes round the Earth:** 24 hours / About 28 days / About 365 days
-- **The Earth goes round the Sun:** 24 hours / About 28 days / About 365 days
+- **The Earth spins once:** 24 hours / About 27.3 days / About 365 days
+- **The Moon goes round the Earth:** 24 hours / About 27.3 days / About 365 days
+- **The Earth goes round the Sun:** 24 hours / About 27.3 days / About 365 days
 
-**Starting setup:** The Earth spins once: About 28 days; The Moon goes round the Earth: About 365 days; The Earth goes round the Sun: 24 hours
+**Starting setup:** The Earth spins once: About 27.3 days; The Moon goes round the Earth: About 365 days; The Earth goes round the Sun: 24 hours
 
-**A correct setup:** The Earth spins once: 24 hours; The Moon goes round the Earth: About 28 days; The Earth goes round the Sun: About 365 days
+**A correct setup:** The Earth spins once: 24 hours; The Moon goes round the Earth: About 27.3 days; The Earth goes round the Sun: About 365 days
 
-**When it works:** All labelled: 24 hours, about 28 days and about 365 days.
+**When it works:** All labelled! A day is 24 hours. The Moon orbits Earth in about 27.3 days and Earth orbits the Sun in about 365 days.
 
 **Hints, one at a time:**
 
@@ -346,7 +346,7 @@ Bonus mission (stage 8). Skill: Model the Solar System. ID: `os-bonus`.
 ## Feedback for each misconception
 
 - `still-dark`: The town is on the dark side, so it is night there. Keep turning it towards the Sun.
-- `wrong-hour`: The town has light, but it is not the right time yet. Count the hours since the start.
+- `wrong-hour`: Check the time in town. Count the hours from the start to the time you need.
 - `too-light`: The town is still in sunlight, so it is daytime there. Which way should it face at that time?
 - `other-side`: You found the line between day and night, but this side is sunrise. The town is turning into the light here.
 - `shadow`: The shadow is not right for this task. A high Sun makes a short shadow, and a low Sun makes a long one.

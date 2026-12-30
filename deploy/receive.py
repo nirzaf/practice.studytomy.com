@@ -14,13 +14,14 @@ import time
 ROOT = Path("/opt/studytomy-practice")
 RELEASES = ROOT / "releases"
 HOST = "practice.studytomy.com"
+MAX_UPLOAD_BYTES = 96 * 1024**2  # Includes both cover sizes and recorded speech.
 
 
 def unpack(stream, destination, checksum):
     with tempfile.TemporaryFile() as archive:
         digest = hashlib.sha256()
         while chunk := stream.read(1024 * 1024):
-            if archive.tell() + len(chunk) > 64 * 1024**2:
+            if archive.tell() + len(chunk) > MAX_UPLOAD_BYTES:
                 raise ValueError("Upload too large")
             archive.write(chunk)
             digest.update(chunk)
@@ -56,7 +57,8 @@ def switch(release):
 def healthy(revision):
     for _ in range(15):
         for path, marker in [("/healthz", revision), ("/", "Studytomy"),
-                             ("/games", "Science and maths games")]:
+                             ("/learn", "Learning Library"),
+                             ("/games", "Science, maths and English games")]:
             result = subprocess.run(
                 ["curl", "-kfs", "--max-time", "5", "--resolve", f"{HOST}:443:127.0.0.1",
                  f"https://{HOST}{path}"], capture_output=True)

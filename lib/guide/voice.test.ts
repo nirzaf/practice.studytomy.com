@@ -53,6 +53,10 @@ test('recordings and local speech pronounce Tomy and maths prompts aloud', () =>
     spokenForm(greetLine('young')),
     "Hi! I'm Tommy. Tap me for help.",
   );
+  assert.equal(
+    spokenForm('Preserve C₇H₁₆.'),
+    'Preserve seven carbon atoms and sixteen hydrogen atoms.',
+  );
   assert.equal(spokenForm('3 × 4 = 12'), '3 times 4 equals 12');
   assert.equal(spokenForm('1 cm or 2 cm?'), '1 centimetre or 2 centimetres?');
   assert.equal(spokenForm('3/4 of 8'), '3 quarters of 8');

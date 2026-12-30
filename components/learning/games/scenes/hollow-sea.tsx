@@ -25,6 +25,70 @@ const miss = '#ffb020';
 const clamp = (v: number, lo: number, hi: number) =>
   Math.max(lo, Math.min(hi, v));
 
+function cannotFit(data: HollowData, setup: SceneProps['setup']) {
+  if (data.mode === 'basin')
+    return (
+      (data.maxSide !== undefined && Number(setup.side) > data.maxSide) ||
+      (data.fixedSide !== undefined && Number(setup.side) !== data.fixedSide)
+    );
+  if (data.mode === 'siphon')
+    return (
+      (data.diameter !== undefined &&
+        2 * Number(setup.radius) !== data.diameter) ||
+      (data.maxTips !== undefined && Number(setup.tips) > data.maxTips)
+    );
+  return false;
+}
+
+/** For q = water depth / diameter, the spherical cap occupies q²(3 − 2q)
+ * of the sphere. Its inverse is monotone, including near the poles. */
+export function sphereDepth(fraction: number) {
+  if (fraction <= 0 || fraction >= 1 || fraction === 0.5)
+    return clamp(fraction, 0, 1);
+  let low = 0,
+    high = 1;
+  for (let i = 0; i < 36; i++) {
+    const q = (low + high) / 2;
+    if (q * q * (3 - 2 * q) < fraction) low = q;
+    else high = q;
+  }
+  return (low + high) / 2;
+}
+const section = (q: number) => 2 * Math.sqrt(q * (1 - q));
+
+/** Flat liquid surface and a curved underside, using tapered horizontal slices. */
+function addWater(
+  solids: Solid[],
+  at: [number, number, number],
+  diameter: number,
+  fraction: number,
+  solved: boolean,
+) {
+  const glow = solved ? 0.55 : 0.25;
+  if (fraction >= 1) {
+    solids.push(ball3(at, diameter, water, { glow }));
+    return;
+  }
+  const depth = sphereDepth(fraction);
+  const steps = 16;
+  for (let i = 0; i < steps; i++) {
+    const a = (depth * i) / steps,
+      b = (depth * (i + 1)) / steps;
+    const lo = section(a),
+      hi = section(b);
+    const width = diameter * Math.max(lo, hi);
+    solids.push({
+      shape: 'cylinder',
+      at: [at[0], at[1] + (diameter * (a + b - 1)) / 2, at[2]],
+      size: [width, (b - a) * diameter, width],
+      turn: [0, hi > lo ? 180 : 0],
+      taper: Math.min(lo, hi) / Math.max(lo, hi),
+      color: water,
+      glow,
+    });
+  }
+}
+
 function Style() {
   return (
     <style>{`
@@ -259,7 +323,7 @@ function Nila({ solved }: { solved: boolean }) {
         strokeWidth="1.4"
         strokeLinecap="round"
       />
-      <Tab x={14} y={88} text="Nila" fill="#123c4f" size={10} padding={4} />
+      <Tab x={14} y={82} text="Nila" fill="#123c4f" size={10} padding={4} />
     </g>
   );
 }
@@ -293,7 +357,7 @@ function Reservoir({
         stroke={glass}
         strokeWidth="2"
       />
-      <g transform={`translate(0 ${drained ? 26 : 0})`}>
+      <g className="hs-fade" opacity={drained ? 0 : 1}>
         <rect
           x="35"
           y="34"
@@ -313,14 +377,14 @@ function Reservoir({
             opacity="0.85"
           />
         ))}
+        <path
+          d="M35 40 q14 -6 28 0 t28 0"
+          fill="none"
+          stroke="#ffffff"
+          strokeWidth="2"
+          opacity="0.7"
+        />
       </g>
-      <path
-        d="M35 40 q14 -6 28 0 t28 0"
-        fill="none"
-        stroke="#ffffff"
-        strokeWidth="2"
-        opacity="0.7"
-      />
       <Tab x={63} y={84} text={label} fill="#0d3a4d" size={10.5} padding={4} />
     </g>
   );
@@ -417,7 +481,7 @@ function SupportBars({
             x="0"
             y={15 - (bar.value / max) * 9}
             width="42"
-            height={(bar.value / max) * 9 + 2}
+            height={(bar.value / max) * 9}
             rx="2"
             fill={bar.colour}
             opacity="0.92"
@@ -465,16 +529,17 @@ function BasinScene({
   const depth = Number(setup.depth);
   const cx = 252;
   const mouthY = 74;
-  const halfW = side * 13;
-  const depthPx = depth * 5.4;
+  // One scale for both dimensions of this vertical section.
+  const scale = Math.min(24, 112 / depth);
+  const halfW = (side * scale) / 2;
+  const depthPx = depth * scale;
   const apexY = mouthY + depthPx;
   const capacity = basinTriple(setup) / 3;
-  const fill = frame.tested ? clamp(data.pulse / capacity, 0, 1) : 0;
+  const blocked = cannotFit(data, setup);
+  const fill =
+    frame.tested && !blocked ? clamp(data.pulse / capacity, 0, 1) : 0;
   const fillDepth = depthPx * Math.cbrt(fill);
   const fillHalf = halfW * Math.cbrt(fill);
-  const blocked =
-    (data.maxSide !== undefined && side > data.maxSide) ||
-    (data.fixedSide !== undefined && side !== data.fixedSide);
   const narrow = levelId.endsWith('-l6') && side === 2;
   return (
     <g>
@@ -487,14 +552,14 @@ function BasinScene({
       {data.maxSide !== undefined && (
         <g>
           <path
-            d={`M118 58 H${cx - 52} L${cx - 40} 74 H118z M${cx + 52} 58 H392 L${cx + 40} 74 H${cx + 52}z`}
+            d={`M118 58 H${cx - 2 * scale} L${cx - 2 * scale} 74 H118z M${cx + 2 * scale} 58 H392 L${cx + 2 * scale} 74 H${cx + 2 * scale}z`}
             fill={rock}
             stroke="#2c5d76"
             strokeWidth="1.5"
           />
           <Tab
             x={cx}
-            y={48}
+            y={30}
             text="shelf: side ≤ 4 dm"
             fill="#123c4f"
             size={10}
@@ -515,7 +580,10 @@ function BasinScene({
       {/* Fixed stone rim on L1. */}
       {data.fixedSide !== undefined &&
         [-1, 1].map((s) => (
-          <g key={s} transform={`translate(${cx + s * 58} ${mouthY})`}>
+          <g
+            key={s}
+            transform={`translate(${cx + s * (2 * scale + 8)} ${mouthY})`}
+          >
             <path
               d="M-10 0 L-6 -18 H8 L11 0z"
               fill="#5b7d8f"
@@ -541,8 +609,8 @@ function BasinScene({
             style={{ transition: 'all .5s' }}
           />
           <Tab
-            x={cx + halfW + 34}
-            y={mouthY + depthPx / 2}
+            x={cx + halfW + 20}
+            y={mouthY + Math.max(34, depthPx / 2)}
             text="box"
             fill="#8a4b1d"
             size={9.5}
@@ -575,6 +643,22 @@ function BasinScene({
         strokeWidth="1"
         opacity="0.35"
       />
+      {/* Keep the units visible when the cutaway scales to fit the depth. */}
+      <g transform="translate(134 115)">
+        <path
+          d={'M0 0h' + scale + 'M0 -4v8M' + scale + ' -4v8'}
+          stroke={brass}
+          strokeWidth="2"
+        />
+        <Tab
+          x={scale / 2}
+          y={16}
+          text="1 dm"
+          fill="#123c4f"
+          size={10}
+          padding={3}
+        />
+      </g>
       {/* Perpendicular depth line through the centre. */}
       <line
         x1={cx}
@@ -622,7 +706,7 @@ function BasinScene({
               opacity="0.9"
             />
           )}
-          <MissMark x={cx - halfW - 26} y={mouthY + 22} />
+          <MissMark x={cx - halfW - 25} y={mouthY + 22} />
         </g>
       )}
       {frame.solved && (
@@ -656,7 +740,7 @@ function BasinScene({
           ) : null}
           <Tab
             x={cx}
-            y={216}
+            y={213}
             text="section logged"
             fill="#0e7fb8"
             size={10.5}
@@ -667,14 +751,14 @@ function BasinScene({
       {!frame.solved && (
         <g>
           <Pad
-            x={cx - halfW - 34}
+            x={cx - halfW - 37}
             y={mouthY}
             sign="−"
             label="Narrower mouth"
             onTap={() => frame.onSet('side', clamp(side - 1, 2, 6))}
           />
           <Pad
-            x={cx + halfW + 34}
+            x={cx + halfW + 37}
             y={mouthY}
             sign="+"
             label="Wider mouth"
@@ -682,21 +766,21 @@ function BasinScene({
           />
           <Pad
             x={cx - 44}
-            y={186}
+            y={206}
             sign="−"
             label="Shallower basin"
             onTap={() => frame.onSet('depth', clamp(depth - 3, 3, 18))}
           />
           <Pad
             x={cx + 44}
-            y={186}
+            y={206}
             sign="+"
             label="Deeper basin"
             onTap={() => frame.onSet('depth', clamp(depth + 3, 3, 18))}
           />
           <text
             x={cx}
-            y={190}
+            y={210}
             textAnchor="middle"
             fontSize="10"
             fontWeight="700"
@@ -712,7 +796,7 @@ function BasinScene({
           bars={[
             { label: 'pulse', value: data.pulse, colour: water },
             { label: 'basin', value: capacity, colour: glow },
-            { label: 'box ×3', value: capacity * 3, colour: '#f4a261' },
+            { label: 'box', value: capacity * 3, colour: '#f4a261' },
           ]}
         />
       )}
@@ -733,16 +817,16 @@ function SiphonScene({
   const tips = Number(setup.tips);
   const cx = 222;
   const mouthY = 66;
-  const scale = 13; // pixels per dm for both the radius and collar diameter
+  const scale = 10; // pixels per dm for the radius, height and collar diameter
   const collarStroke = 3.5;
   const halfW = radius * scale;
-  const coneH = 34 + data.height * 7;
+  const coneH = data.height * scale;
   const apexY = mouthY + coneH;
   const delivered = siphonTriple(data, setup) / 3;
-  const fill = frame.tested ? clamp(delivered / data.target, 0, 1) : 0;
-  const blocked =
-    (data.diameter !== undefined && 2 * radius !== data.diameter) ||
-    (data.maxTips !== undefined && tips > data.maxTips);
+  const blocked = cannotFit(data, setup);
+  const fill =
+    frame.tested && !blocked ? clamp(delivered / data.target, 0, 1) : 0;
+  const tankY = (fraction: number) => 114 - 102 * fraction;
   return (
     <g>
       <Reservoir
@@ -794,7 +878,7 @@ function SiphonScene({
           rx={halfW}
           ry="7"
           fill={water}
-          opacity={frame.tested ? 0.25 : 0.75}
+          opacity={frame.tested && !blocked ? 0.25 : 0.75}
         />
         <line
           x1={cx}
@@ -824,6 +908,7 @@ function SiphonScene({
       />
       {/* Drips falling from the apex while a tide runs. */}
       {frame.tested &&
+        !blocked &&
         [0, 1, 2].map((i) => (
           <circle
             key={i}
@@ -851,9 +936,9 @@ function SiphonScene({
         <g clipPath={`url(#${frame.id}-tank)`}>
           <rect
             x="5"
-            y={113 - fill * 104}
+            y={tankY(fill)}
             width="66"
-            height="104"
+            height={102 * fill}
             fill={`url(#${frame.id}-water)`}
             opacity="0.92"
           />
@@ -879,16 +964,16 @@ function SiphonScene({
           <g>
             <line
               x1="-6"
-              y1={118 - (data.checkpoint.volume / data.target) * 104}
+              y1={tankY(data.checkpoint.volume / data.target)}
               x2="82"
-              y2={118 - (data.checkpoint.volume / data.target) * 104}
+              y2={tankY(data.checkpoint.volume / data.target)}
               stroke={coral}
               strokeWidth="2.5"
               strokeDasharray="4 4"
             />
             <text
               x="84"
-              y={122 - (data.checkpoint.volume / data.target) * 104}
+              y={4 + tankY(data.checkpoint.volume / data.target)}
               fontSize="9"
               fontWeight="700"
               fill={coral}
@@ -897,7 +982,7 @@ function SiphonScene({
             </text>
           </g>
         )}
-        {frame.tested && delivered > data.target && (
+        {frame.tested && !blocked && delivered > data.target && (
           <path
             d="M70 20 q26 30 8 66"
             fill="none"
@@ -910,7 +995,7 @@ function SiphonScene({
         )}
       </g>
       {/* The numbered drum dial, with the pin that limits it. */}
-      <g transform="translate(222 188)">
+      <g transform="translate(173 188)">
         <circle r="30" fill="#0d3a4d" stroke={brass} strokeWidth="2.5" />
         {Array.from({ length: 9 }, (_, i) => {
           const angle = ((i + 1) / 9) * Math.PI * 2 - Math.PI / 2;
@@ -957,7 +1042,7 @@ function SiphonScene({
           </g>
         )}
         <Tab
-          x={58}
+          x={87}
           y={0}
           text={`${tips} full ${tips === 1 ? 'tip' : 'tips'}`}
           fill="#0d3a4d"
@@ -1005,7 +1090,11 @@ function SiphonScene({
               value: siphonTriple(data, { radius, tips: 1 }) / 3,
               colour: water,
             },
-            { label: 'delivered', value: delivered, colour: glow },
+            {
+              label: 'delivered',
+              value: blocked ? 0 : delivered,
+              colour: glow,
+            },
             { label: 'target', value: data.target, colour: brass },
           ]}
         />
@@ -1031,7 +1120,8 @@ function BankScene({
   const capacity = bankCapacityTriple(setup);
   const fill = frame.tested ? clamp(incoming / capacity, 0, 1) : 0;
   const big = radius >= 6;
-  const sphereR = 13 + radius * 4.6;
+  const sphereR = radius * 4.6;
+  const depthFraction = sphereDepth(fill);
   const positions = Array.from({ length: 8 }, (_, i) => {
     if (big && receivers === 1) return [256, 128] as const;
     const col = i % 4;
@@ -1050,10 +1140,12 @@ function BankScene({
       {/* Source cones along the top, feeding the distributor. */}
       {Array.from({ length: Math.min(data.cones, 8) }, (_, i) => {
         const x = 150 + i * 34;
+        const r = data.coneRadius * 2;
+        const h = data.coneHeight * 2;
         return (
           <g key={i} transform={`translate(${x} 34)`}>
             <path
-              d="M-13 0 H13 L0 20z"
+              d={`M-${r} 0 H${r} L0 ${h}z`}
               fill={`url(#${frame.id}-glass)`}
               stroke={glass}
               strokeWidth="1.6"
@@ -1062,8 +1154,8 @@ function BankScene({
             <ellipse
               cx="0"
               cy="0"
-              rx="13"
-              ry="3.4"
+              rx={r}
+              ry={r / 4}
               fill={water}
               opacity={frame.tested ? 0.3 : 0.8}
             />
@@ -1102,7 +1194,8 @@ function BankScene({
       {/* The eight possible chambers; connected ones are glass, the rest ghosted. */}
       {positions.map(([x, y], i) => {
         const connected = i < receivers;
-        const r = big && receivers === 1 ? 52 : sphereR;
+        const r = sphereR;
+        const liquidR = r - 1;
         if (big && receivers === 1 && i > 0) return null;
         return (
           <g
@@ -1114,7 +1207,7 @@ function BankScene({
             role="button"
             aria-label={`Connect ${i + 1} receivers`}
           >
-            <circle cx={x} cy={y} r={r + 13} fill="transparent" />
+            <circle cx={x} cy={y} r={Math.min(30, r + 13)} fill="transparent" />
             {connected && frame.solved && (
               <circle
                 cx={x}
@@ -1137,25 +1230,25 @@ function BankScene({
             />
             {connected && fill > 0 && (
               <clipPath id={`${frame.id}-clip-${i}`}>
-                <circle cx={x} cy={y} r={r - 2} />
+                <circle cx={x} cy={y} r={liquidR} />
               </clipPath>
             )}
             {connected && fill > 0 && (
               <g clipPath={`url(#${frame.id}-clip-${i})`}>
                 <rect
                   x={x - r}
-                  y={y + r - fill * 2 * r}
+                  y={y + liquidR * (1 - 2 * depthFraction)}
                   width={r * 2}
-                  height={fill * 2 * r}
+                  height={depthFraction * 2 * liquidR}
                   fill={`url(#${frame.id}-water)`}
                   opacity="0.92"
                   className="hs-move"
                 />
                 <ellipse
                   cx={x}
-                  cy={y + r - fill * 2 * r}
-                  rx={r * 0.92}
-                  ry="4"
+                  cy={y + liquidR * (1 - 2 * depthFraction)}
+                  rx={liquidR * section(depthFraction)}
+                  ry="1.2"
                   fill={glow}
                   opacity="0.8"
                 />
@@ -1401,7 +1494,7 @@ export function Scene(props: SceneProps) {
 
 /* ---------- 3D ---------- */
 
-function cavern3(): Solid[] {
+function cavern3(drained: boolean): Solid[] {
   const solids: Solid[] = [
     box3([0, -0.62, 0], [7, 0.24, 4.4], '#12394c', { rough: 1 }),
     box3([-2.6, 0.5, -1.5], [1.6, 2.6, 0.8], rock, { rough: 1 }),
@@ -1442,7 +1535,14 @@ function cavern3(): Solid[] {
   solids.push(
     box3([-2.35, -0.25, 0.2], [0.9, 0.5, 0.9], rock, { rough: 1 }),
     disc3([-2.35, 0.28, 0.2], 0.78, 0.55, glass, { clear: 0.5, rough: 0.15 }),
-    disc3([-2.35, 0.24, 0.2], 0.68, 0.42, water, { glow: 0.35, rough: 0.2 }),
+    ...(drained
+      ? []
+      : [
+          disc3([-2.35, 0.24, 0.2], 0.68, 0.42, water, {
+            glow: 0.35,
+            rough: 0.2,
+          }),
+        ]),
   );
   return solids;
 }
@@ -1450,12 +1550,13 @@ function cavern3(): Solid[] {
 export function model({ level, setup, outcome }: ModelProps): Model3D {
   const data = hollowData(level);
   const solved = outcome === 'solved';
-  const solids: Solid[] = [...cavern3()];
+  const solids = cavern3(outcome !== 'none' && !cannotFit(data, setup));
   if (data.mode === 'basin') {
     const side = Number(setup.side);
     const depth = Number(setup.depth);
-    const w = side * 0.3;
-    const h = depth * 0.085;
+    const scale = Math.min(0.3, 2.1 / depth);
+    const w = side * scale;
+    const h = depth * scale;
     if (data.prism)
       solids.push(
         box3([0.3, h / 2 - 0.45, 0], [w, h, w], '#f4a261', {
@@ -1466,20 +1567,20 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
     solids.push({
       shape: 'cone',
       at: [0.3, h / 2 - 0.45, 0],
-      size: [w * 1.42, h, w * 1.42],
+      size: [w * Math.SQRT2, h, w * Math.SQRT2],
       color: glass,
       clear: 0.45,
       sides: 4,
       turn: [45, 180, 0],
       rough: 0.15,
     });
-    if (outcome !== 'none') {
+    if (outcome !== 'none' && !cannotFit(data, setup)) {
       const fill = clamp(data.pulse / (basinTriple(setup) / 3), 0, 1);
       const s = Math.cbrt(fill);
       solids.push({
         shape: 'cone',
         at: [0.3, -0.45 + (h * s) / 2, 0],
-        size: [w * 1.42 * s, h * s, w * 1.42 * s],
+        size: [w * Math.SQRT2 * s, h * s, w * Math.SQRT2 * s],
         color: water,
         glow: solved ? 0.55 : 0.25,
         sides: 4,
@@ -1489,8 +1590,12 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
     }
     if (data.maxSide !== undefined) {
       solids.push(
-        box3([-1.15, 0.95, 0], [1.7, 0.4, 1.7], rock, { rough: 1 }),
-        box3([1.75, 0.95, 0], [1.7, 0.4, 1.7], rock, { rough: 1 }),
+        box3([0.3 - (0.85 + 2 * scale), h - 0.25, 0], [1.7, 0.4, 1.7], rock, {
+          rough: 1,
+        }),
+        box3([0.3 + 0.85 + 2 * scale, h - 0.25, 0], [1.7, 0.4, 1.7], rock, {
+          rough: 1,
+        }),
       );
     }
   } else if (data.mode === 'siphon') {
@@ -1499,7 +1604,7 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
     const scale = 0.17; // model units per dm
     const d = 2 * radius * scale;
     const collarTube = 0.07;
-    const h = 0.4 + data.height * 0.09;
+    const h = data.height * scale;
     solids.push({
       shape: 'cone',
       at: [-0.5, 0.75, 0],
@@ -1524,18 +1629,22 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
     }
     // Receiving tank and its fill.
     const fill =
-      outcome === 'none'
+      outcome === 'none' || cannotFit(data, setup)
         ? 0
         : clamp(siphonTriple(data, setup) / (3 * data.target), 0, 1);
     solids.push(
       disc3([1.35, 0.1, 0], 0.95, 1.25, glass, { clear: 0.55, rough: 0.15 }),
-      disc3(
-        [1.35, -0.5 + (fill * 1.15) / 2, 0],
-        0.85,
-        Math.max(fill * 1.15, 0.02),
-        water,
-        { glow: solved ? 0.5 : 0.25 },
-      ),
+      ...(fill > 0
+        ? [
+            disc3(
+              [1.35, -0.5 + (fill * 1.15) / 2, 0],
+              0.85,
+              fill * 1.15,
+              water,
+              { glow: solved ? 0.5 : 0.25 },
+            ),
+          ]
+        : []),
       {
         shape: 'torus',
         at: [1.35, 0.68, 0],
@@ -1573,19 +1682,30 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
       solids.push({
         shape: 'cone',
         at: [-1.7 + i * 0.48, 1.25, -0.7],
-        size: [0.4, 0.42, 0.4],
+        size: [
+          data.coneRadius * 0.096,
+          data.coneHeight * 0.048,
+          data.coneRadius * 0.096,
+        ],
         color: glass,
         clear: 0.4,
         turn: [0, 180, 0],
       });
-    const d = 0.24 + radius * 0.17;
+    solids.push(
+      bar([-1.7, -0.7], [1.66, -0.7], 0.92, water, {
+        width: 0.035,
+        height: 0.035,
+        glow: 0.3,
+      }),
+    );
+    const d = radius * 0.155;
     for (let i = 0; i < 8; i += 1) {
       const connected = i < receivers;
       const x = -1.55 + (i % 4) * 1.02;
       const z = i < 4 ? -0.15 : 0.85;
       const big = radius >= 6 && receivers === 1;
       if (big && i > 0) continue;
-      const size = big ? 1.65 : d;
+      const size = d;
       const at: [number, number, number] = big
         ? [0.3, 0.35, 0.3]
         : [x, 0.05, z];
@@ -1596,24 +1716,21 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
         }),
       );
       if (connected && fill > 0)
-        solids.push(
-          ball3(
-            [at[0], at[1] - size * (1 - fill) * 0.32, at[2]],
-            size * (0.55 + fill * 0.4),
-            water,
-            {
-              glow: solved ? 0.55 : 0.3,
-              rough: 0.2,
-            },
-          ),
-        );
+        addWater(solids, at, size * 0.97, fill, solved);
       if (connected)
         solids.push(
-          bar([at[0], at[2]], [at[0], -0.7], at[1] + size / 2 + 0.25, water, {
+          bar([at[0], at[2]], [at[0], -0.7], 0.92, water, {
             width: 0.035,
-            height: 0.5,
+            height: 0.035,
             glow: 0.3,
           }),
+          disc3(
+            [at[0], (0.92 + at[1] + size / 2) / 2, at[2]],
+            0.04,
+            0.92 - at[1] - size / 2,
+            water,
+            { glow: 0.3 },
+          ),
         );
     }
     if (solved && receivers === 8)

@@ -64,7 +64,7 @@
                 "textBlockId": "read-deep",
                 "startMs": 6000,
                 "endMs": 12000,
-                "text": "Compare the object's average density with the liquid. Less dense floats, more dense sinks, and exactly equal density balances in the middle. The gallery's water is 1,000 kg/m³, so the 1,100 kg/m³ model sinks in it."
+                "text": "Compare the model’s average density with the liquid’s density. A less dense model floats and a denser one sinks. At equal density it stays suspended where released in still, uniform water. The gallery's water is 1,000 kg/m³, so the 1,100 kg/m³ model sinks in it."
               },
               {
                 "id": "sec-3",
@@ -97,7 +97,7 @@
               "kind": "text",
               "title": "Float, sink, or balance",
               "paragraphs": [
-                "Compare the object's average density with the liquid. Less dense floats, more dense sinks, and exactly equal density balances in the middle. The gallery's water is 1,000 kg/m³, so the 1,100 kg/m³ model sinks in it.",
+                "Compare the model’s average density with the liquid’s density. A less dense model floats and a denser one sinks. At equal density it stays suspended where released in still, uniform water. The gallery's water is 1,000 kg/m³, so the 1,100 kg/m³ model sinks in it.",
                 "For a fair comparison, cut equal volumes from both materials — the largest matching samples you can — and the heavier sample is the denser material."
               ]
             },
@@ -149,7 +149,7 @@
                 {
                   "id": "relative-density",
                   "term": "Relative density",
-                  "definition": "How an object's density compares with the liquid around it."
+                  "definition": "The ratio of an object’s density to the density of a reference substance, here the liquid in the tank."
                 }
               ]
             },
@@ -234,7 +234,7 @@
                 "textBlockId": "read-main",
                 "startMs": 0,
                 "endMs": 6000,
-                "text": "Sunlight always illuminates the half of the Moon facing the Sun. As the Moon orbits Earth, we see different portions of that lit half: new, crescent, quarter, gibbous, then full, and back again."
+                "text": "Outside a lunar eclipse, sunlight illuminates the half of the Moon facing the Sun. As the Moon orbits Earth, we see different portions of that lit half: new, crescent, quarter, gibbous, then full, and back again."
               },
               {
                 "id": "sec-2",
@@ -248,7 +248,7 @@
                 "textBlockId": "callout-key",
                 "startMs": 12000,
                 "endMs": 18000,
-                "text": "An eclipse needs the right phase and a central pass through the shadow. Trace the shadow in side view before deciding."
+                "text": "An eclipse needs the right phase and a shadow that reaches the other body. Even a partial overlap counts. Trace the shadow in side view."
               }
             ]
           },
@@ -265,8 +265,8 @@
               "kind": "text",
               "title": "Half lit, partly seen",
               "paragraphs": [
-                "Sunlight always illuminates the half of the Moon facing the Sun. As the Moon orbits Earth, we see different portions of that lit half: new, crescent, quarter, gibbous, then full, and back again.",
-                "A quarter Moon is a quarter of the way round its orbit, yet half of the disc we see is bright. The same bright fraction appears twice in a cycle — growing (waxing) before full Moon and shrinking (waning) after it."
+                "Outside a lunar eclipse, sunlight illuminates the half of the Moon facing the Sun. As the Moon orbits Earth, we see different portions of that lit half: new, crescent, quarter, gibbous, then full, and back again.",
+                "First quarter comes a quarter of the way through the phase cycle and third quarter comes three quarters of the way through. Half the visible disc is bright at both stages. The bright part grows before full Moon (waxing) and shrinks afterwards (waning)."
               ]
             },
             {
@@ -283,7 +283,7 @@
               "kind": "callout",
               "title": "Phase is not enough",
               "tone": "tip",
-              "text": "An eclipse needs the right phase and a central pass through the shadow. Trace the shadow in side view before deciding."
+              "text": "An eclipse needs the right phase and a shadow that reaches the other body. Even a partial overlap counts. Trace the shadow in side view."
             },
             {
               "id": "worked-example",

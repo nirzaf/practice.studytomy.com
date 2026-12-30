@@ -355,7 +355,7 @@ export const toyParade: GameDefinition = {
       name: 'Parade Square',
       story:
         'You’re the director. The keeper stands on the right of the ribbon wagon, holding its handle.',
-      task: 'Start the wagon, stop the rolling drum at the stage, and turn the flag dial from 12 to 6 through 3.',
+      task: 'Bring the wagon towards the keeper, stop the rolling drum at the stage, and turn the flag dial from 12 to 6 through 3.',
       hints: [
         'The wagon must come towards the keeper.',
         'Something must push against the drum to stop it.',
@@ -419,7 +419,7 @@ export const toyParade: GameDefinition = {
   recap: [
     'People and things can move in many ways.',
     'Pushes and pulls are forces. They can start or stop movement.',
-    'Two equal pushes the opposite way balance, so nothing moves.',
+    'Equal pushes in opposite directions balance. A stone that starts still stays still.',
     'We can follow a turning object clockwise or anticlockwise.',
   ],
   sceneNotes:
@@ -635,6 +635,6 @@ export const toyParade: GameDefinition = {
       return `Mia stands on the left of a trolley holding its handle. The trolley must go ${goal.dir}. A hamster wheel turns beside it.`;
     if (mode === 'spinner')
       return `A spinner with six spaces: red, yellow, blue, red, yellow, blue, clockwise from the top. The pointer starts on ${SPINNER[Number(goal.start)]}.`;
-    return 'A parade square with a ribbon wagon, a rolling drum and a flag dial pointing to 12.';
+    return `A ribbon wagon, a rolling drum and a flag dial. Your turn from 12 to 6 goes through ${setup.dial === 'clockwise' ? '3' : '9'}.`;
   },
 };

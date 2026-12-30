@@ -553,7 +553,7 @@ export const glassDetective: GameDefinition = {
     empty: 'An empty strip remains. Reduce the full height.',
   },
   successLine: (l, s) =>
-    l.stage === 7 && Number(s.x) > 18
+    l.stage === 7 && l.mode === 'sealed' && Number(s.x) > 18
       ? 'There is the crescent beside the wing.'
       : l.success,
   compareEndings: {

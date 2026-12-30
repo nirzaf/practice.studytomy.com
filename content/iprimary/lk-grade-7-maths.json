@@ -180,14 +180,10 @@
                 {
                   "kind": "multiple_choice",
                   "prompt": "How many axes of symmetry does a square have?",
-                  "hint": "Try the two midlines and the two diagonals.",
+                  "hint": "Try each fold that would make both halves match exactly. Remember the corners as well as the sides.",
                   "workedSolution": "A square has four axes: the upright and sideways midlines and both diagonals.",
                   "correctFeedback": "Yes, four.",
                   "options": [
-                    {
-                      "id": "four",
-                      "label": "4"
-                    },
                     {
                       "id": "two",
                       "label": "2",
@@ -197,6 +193,10 @@
                       "id": "one",
                       "label": "1",
                       "feedback": "Try folding it along a diagonal as well."
+                    },
+                    {
+                      "id": "four",
+                      "label": "4"
                     }
                   ],
                   "answerId": "four",
@@ -206,13 +206,9 @@
                   "kind": "multiple_choice",
                   "prompt": "A pin lies exactly on the crease. Where is its partner after the fold?",
                   "hint": "How far is it from the crease?",
-                  "workedSolution": "It is zero spaces from the crease, so its partner is zero spaces away on the other side: the same point.",
-                  "correctFeedback": "Correct.",
+                  "workedSolution": "The distance from the pin to the crease is zero. Reflecting it leaves it exactly where it started.",
+                  "correctFeedback": "A point on the crease stays in place when reflected.",
                   "options": [
-                    {
-                      "id": "same",
-                      "label": "On the same point"
-                    },
                     {
                       "id": "one",
                       "label": "One space past the crease",
@@ -222,6 +218,10 @@
                       "id": "edge",
                       "label": "At the edge of the frame",
                       "feedback": "Count the distance from the crease: it is zero."
+                    },
+                    {
+                      "id": "same",
+                      "label": "On the same point"
                     }
                   ],
                   "answerId": "same",
@@ -273,7 +273,7 @@
                 "textBlockId": "read-main",
                 "startMs": 0,
                 "endMs": 6000,
-                "text": "Equivalent ratios keep the same proportions. Multiplying or dividing every term by the same number gives an equivalent ratio."
+                "text": "Equivalent ratios keep the same proportions. Multiplying or dividing every term by the same positive number gives an equivalent ratio."
               },
               {
                 "id": "sec-2",
@@ -304,7 +304,7 @@
               "kind": "text",
               "title": "Equivalent ratios",
               "paragraphs": [
-                "Equivalent ratios keep the same proportions. Multiplying or dividing every term by the same number gives an equivalent ratio.",
+                "Equivalent ratios keep the same proportions. Multiplying or dividing every term by the same positive number gives an equivalent ratio.",
                 "A ratio is in its simplest form when its terms share no factor greater than one. The order of the terms matters: 2 ∶ 5 is not the same as 5 ∶ 2."
               ]
             },
@@ -382,10 +382,6 @@
                   "correctFeedback": "Yes, 21 cm.",
                   "options": [
                     {
-                      "id": "cm21",
-                      "label": "21 cm"
-                    },
-                    {
                       "id": "cm15",
                       "label": "15 cm",
                       "feedback": "That is the longer band alone. Add the short band too."
@@ -394,6 +390,10 @@
                       "id": "cm42",
                       "label": "42 cm",
                       "feedback": "Six covers two parts, so one part is 3 cm, not 6 cm."
+                    },
+                    {
+                      "id": "cm21",
+                      "label": "21 cm"
                     }
                   ],
                   "answerId": "cm21",
@@ -432,13 +432,13 @@
                   "correctFeedback": "Yes, 20 cm.",
                   "options": [
                     {
-                      "id": "cm20",
-                      "label": "20 cm"
-                    },
-                    {
                       "id": "cm8",
                       "label": "8 cm",
                       "feedback": "That is the smaller share."
+                    },
+                    {
+                      "id": "cm20",
+                      "label": "20 cm"
                     },
                     {
                       "id": "cm14",

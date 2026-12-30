@@ -27,7 +27,7 @@ Keep these rules:
 - **The flat picture comes first.** Every game must play fully without 3D. The 3D view is an extra that the learner turns on, and it loads only then, as its own chunk.
 - **Fall back, never block.** Offer 3D only when `canShow3D()` finds WebGL2. If the 3D view fails, show the flat picture again. Do not require WebGPU; WebGL2 is what children's school tablets and older phones have.
 - **Draw only on change.** Keep `frameloop="demand"`, so a still scene uses no battery.
-- **Size budget.** The 3D chunk is about 250 KB gzipped. Keep it under 300 KB gzipped, and do not add model, texture or HDRI downloads without measuring the cost on a slow phone first.
+- **Visual quality comes first.** There is no fixed build or 3D chunk size limit. Use detailed models, textures, lighting and animation where they improve the scene. Load optional assets on demand and check the result on phones and desktops for clarity, responsiveness and rendering performance.
 - **Colour.** Keep `NeutralToneMapping` and give colours as sRGB hex values in the model, so the 3D view matches the flat picture.
 - **Lighting and shapes.** A model can choose a lighting preset (`day`, `studio`, `stage` or `night`), add up to four lamps and a sky gradient, and use rings, pills, tapered and faceted solids (`lib/three-d/geometry.ts`). Studio reflections come from Three.js's built-in room, so nothing downloads. Each solid is one draw call: keep a scene under about 260 solids. Older games use the original day light and are unchanged.
 
@@ -47,7 +47,7 @@ Why Three.js and not Filament (measured on 29 December 2026, software rendering,
 | `vitrine-director`       | Planning the look of a new 3D scene, or reviewing one against the game's story, before writing code.                                     |
 | `vitrine-threejs-webgpu` | Changing lights, materials, shadows or cameras in `stage-3d.tsx`. Use its WebGL2 guidance; this site does not ship WebGPU-only features. |
 | `vitrine-visual-qa`      | Checking a 3D view in a real browser: screenshots at phone and desktop sizes, motion, colour and missing frames.                         |
-| `vitrine-blender`        | Only if a game truly needs a modelled asset that solids cannot describe. Check the size budget above first.                              |
+| `vitrine-blender`        | Use when a modelled asset would improve the silhouette, detail or character of a scene.                              |
 | `vitrine-soundscape`     | Adding or changing game sounds in `components/learning/games/sound.ts`.                                                                  |
 
 These skills are guidance written for photographic 3D sites. Where they conflict with the rules above, the rules above win, because the games are for children on ordinary devices.

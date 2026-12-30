@@ -767,8 +767,12 @@ test('live answer drafts stay synchronized with coordinate, angle, fraction and 
     await squares.nth(40).click();
     await expect(answer).toHaveValue(/41 percent/i);
     await answer.fill('23%');
+    await expect(answer).toHaveValue('23%');
     await expect(squares.nth(22)).toHaveAttribute('aria-checked', 'true');
     await expect(squares.nth(23)).toHaveAttribute('aria-checked', 'false');
+    await squares.nth(22).press('Space');
+    await expect(answer).toHaveValue('22 percent');
+    await expect(squares.nth(22)).toHaveAttribute('aria-checked', 'false');
   });
 
   await withPracticePage(browser, 'L17', 'L17-A', async (page) => {
@@ -793,46 +797,24 @@ test('place-value digits drag between columns and model changes support undo and
   const model = page.locator('[data-manipulative="place-value"]');
   const number = controls.getByLabel('Change the number');
   const originalValue = await number.inputValue();
-  const columns = await model
-    .locator('[data-place-exponent]')
-    .evaluateAll((elements) =>
-      elements.map((element) => ({
-        exponent: element.getAttribute('data-place-exponent'),
-        digit: element.querySelectorAll('text')[1]?.textContent?.trim(),
-      })),
-    );
-  const pair = columns.find((column, index) =>
-    columns.slice(index + 1).some((other) => other.digit !== column.digit),
+  const columns = model.locator('[data-place-exponent]');
+  const digits = await columns.evaluateAll((elements) =>
+    elements.map((element) =>
+      element.querySelectorAll('text')[1].textContent.trim(),
+    ),
   );
-  if (!pair) throw new Error('Place-value model has no distinct digits.');
-  const source = model.locator(`[data-place-exponent="${pair.exponent}"]`);
-  const sourceIndex = columns.findIndex(
-    (column) => column.exponent === pair.exponent,
+  // The model swaps as soon as the pointer enters a different column.
+  const index = digits.findIndex(
+    (digit, i) => i + 1 < digits.length && digit !== digits[i + 1],
   );
-  const destinationData = columns
-    .slice(sourceIndex + 1)
-    .find((other) => other.digit !== pair.digit);
-  if (!destinationData)
-    throw new Error('No place-value destination has a different digit.');
-  const destination = model.locator(
-    `[data-place-exponent="${destinationData.exponent}"]`,
-  );
-  const sourceBox = await source.boundingBox();
-  const destinationBox = await destination.boundingBox();
-  if (!sourceBox || !destinationBox)
-    throw new Error('Place-value columns are not visible.');
-
-  await page.mouse.move(
-    sourceBox.x + sourceBox.width / 2,
-    sourceBox.y + sourceBox.height / 2,
-  );
-  await page.mouse.down();
-  await page.mouse.move(
-    destinationBox.x + destinationBox.width / 2,
-    destinationBox.y + destinationBox.height / 2,
-    { steps: 6 },
-  );
-  await page.mouse.up();
+  if (index < 0) throw new Error('Place-value model has no distinct digits.');
+  const source = columns.nth(index);
+  const destination = columns.nth(index + 1);
+  // Let the page settle before Playwright measures either drag target.
+  await model.scrollIntoViewIfNeeded();
+  await source.dragTo(destination);
+  await expect(source.locator('text').nth(1)).toHaveText(digits[index + 1]);
+  await expect(destination.locator('text').nth(1)).toHaveText(digits[index]);
   await expect(number).not.toHaveValue(originalValue);
 
   await page.getByRole('button', { name: 'Undo model' }).click();
@@ -851,15 +833,17 @@ test('clock and ruler respond to direct dragging, keyboard input, and scale boun
       name: 'Move the minute hand',
       exact: true,
     });
+    // Wait for the whole dial to settle before measuring viewport coordinates.
+    await page.locator('[data-manipulative="clock"]').scrollIntoViewIfNeeded();
     const clockBefore = Number(await minuteHand.getAttribute('aria-valuenow'));
     const points = await minuteHand.evaluate((element) => {
       const line = element as SVGLineElement;
       const svg = line.ownerSVGElement!;
       const matrix = svg.getScreenCTM()!;
-      const outer = svg.querySelector('[data-manipulative="clock"] circle')!;
-      const cx = Number(outer.getAttribute('cx'));
-      const cy = Number(outer.getAttribute('cy'));
-      const radius = Number(outer.getAttribute('r')) * 0.78;
+      const cx = line.x1.baseVal.value;
+      const cy = line.y1.baseVal.value;
+      const dx = line.x2.baseVal.value - cx;
+      const dy = line.y2.baseVal.value - cy;
       const toScreen = (x: number, y: number) => {
         const point = svg.createSVGPoint();
         point.x = x;
@@ -868,21 +852,20 @@ test('clock and ruler respond to direct dragging, keyboard input, and scale boun
         return { x: screen.x, y: screen.y };
       };
       return {
-        start: toScreen(
-          Number(line.getAttribute('x2')),
-          Number(line.getAttribute('y2')),
-        ),
-        target: toScreen(cx + radius, cy),
+        // Grip inside the stroke, then turn clockwise 90° from any start time.
+        start: toScreen(cx + dx * 0.8, cy + dy * 0.8),
+        target: toScreen(cx - dy, cy + dx),
       };
     });
     await page.mouse.move(points.start.x, points.start.y);
     await page.mouse.down();
     await page.mouse.move(points.target.x, points.target.y, { steps: 8 });
     await page.mouse.up();
-    await expect
-      .poll(() => minuteHand.getAttribute('aria-valuenow'))
-      .not.toBe(String(clockBefore));
-    const afterDrag = Number(await minuteHand.getAttribute('aria-valuenow'));
+    const afterDrag = clockBefore + 15;
+    await expect(minuteHand).toHaveAttribute(
+      'aria-valuenow',
+      String(afterDrag),
+    );
     await minuteHand.focus();
     await minuteHand.press('ArrowRight');
     await expect(minuteHand).toHaveAttribute(
@@ -895,13 +878,20 @@ test('clock and ruler respond to direct dragging, keyboard input, and scale boun
     const rulerEnd = page.getByRole('slider', {
       name: 'Move the ruler endpoint',
     });
-    const rulerBox = await rulerEnd.boundingBox();
-    if (!rulerBox) throw new Error('Ruler endpoint is not visible.');
-    await page.mouse.move(rulerBox.x + rulerBox.width / 2, rulerBox.y + 5);
+    // The exercise scrolls to the model. Let Playwright hit-test the handle
+    // before pressing, then drag past the actual scale, even on a wide display.
+    const scale = page.locator('[data-manipulative="measurement"]');
+    await scale.scrollIntoViewIfNeeded();
+    await rulerEnd.hover();
+    const handle = await rulerEnd.boundingBox();
+    const ruler = await scale.boundingBox();
+    if (!handle || !ruler) throw new Error('Ruler endpoint is not visible.');
     await page.mouse.down();
-    await page.mouse.move(rulerBox.x + rulerBox.width + 350, rulerBox.y + 5, {
-      steps: 4,
-    });
+    await page.mouse.move(
+      ruler.x + ruler.width + 10,
+      handle.y + handle.height / 2,
+      { steps: 4 },
+    );
     await page.mouse.up();
     await expect(rulerEnd).toHaveAttribute('aria-valuenow', '50');
   });

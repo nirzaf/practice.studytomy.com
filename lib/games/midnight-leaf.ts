@@ -546,7 +546,7 @@ export const midnightLeaf: GameDefinition = {
     return `Outside ${outer}. ${cells.map((c, i) => (level.mode === 'design' ? `Window ${i + 1} with ` : 'Cell with ') + windowLight(c)).join('. ')}.`;
   },
   successLine: (level, s) =>
-    level.stage === 7
+    level.stage === 7 && level.mode === 'portrait'
       ? `${s.pressure ? 'Five chevrons light the wall.' : 'The cell rests at zero pressure.'} ${level.success}`
       : level.success,
   compareEndings: {

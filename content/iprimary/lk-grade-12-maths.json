@@ -131,9 +131,9 @@
                   "id": "lk12-sideways-city-check",
                   "kind": "multiple_choice",
                   "prompt": "Which movement cancels (−3, 4)?",
-                  "hint": "Make both sums zero.",
-                  "workedSolution": "A cancels both components.",
-                  "correctFeedback": "Correct. A cancels both components.",
+                  "hint": "Add the horizontal components together, then the vertical ones. Both sums must be zero.",
+                  "workedSolution": "The opposite of −3 is 3 and the opposite of 4 is −4. Adding (3, −4) gives (−3 + 3, 4 − 4) = (0, 0).",
+                  "correctFeedback": "Both components cancel, so the second move takes you back to the start.",
                   "answerId": "a",
                   "options": [
                     {
@@ -143,12 +143,12 @@
                     {
                       "id": "b",
                       "label": "(−3, −4)",
-                      "feedback": "B reverses only one."
+                      "feedback": "The vertical steps cancel, but two steps of −3 give a horizontal change of −6."
                     },
                     {
                       "id": "c",
                       "label": "(4, −3)",
-                      "feedback": "C changes their order."
+                      "feedback": "Swapping the components gives a total of (1, 1). Reverse the sign of each component in its original place."
                     }
                   ]
                 }

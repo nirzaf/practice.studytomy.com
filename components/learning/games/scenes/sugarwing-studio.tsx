@@ -1111,28 +1111,86 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
     torus3([-0.35, 0.96, 0], 1.55, 0.03, '#c89b46', { metal: true }),
   ];
 
-  // Glazed biscuit wedges + sugar piping beads
-  const r = Math.min(0.74, Math.max(0.32, geom.radius / 32));
-  const segs = Math.max(3, Math.round(geom.sweep / 30));
-  for (let i = 0; i < segs; i += 1) {
-    const a = ((i + 0.5) * geom.sweep * Math.PI) / (segs * 180) - Math.PI / 2;
-    solids.push(
-      disc3(
-        [-0.35 + Math.cos(a) * r * 0.5, 1.01, Math.sin(a) * r * 0.5],
-        r * 0.58,
-        0.12,
-        solved ? '#8ed6bd' : '#f7de7e',
-        { rough: 0.4 },
-      ),
-      ball3(
-        [-0.35 + Math.cos(a) * r * 0.85, 1.07, Math.sin(a) * r * 0.85],
-        0.06,
-        solved ? '#1d6b3a' : '#d65a31',
-        { rough: 0.25 },
-      ),
-    );
+  // Keep every radius in the same scale, clockwise from the top of the
+  // plate. Thin radial slices fill each sector without downloading a mesh.
+  const unit = 0.032;
+  function pastry(
+    x: number,
+    radius: number,
+    start: number,
+    sweep: number,
+    mirror: boolean,
+    fill: string,
+  ) {
+    const radius3 = radius * unit;
+    const count = Math.ceil(sweep / 5);
+    const d = ((sweep / count) * Math.PI) / 180;
+    const point = (i: number): [number, number] => {
+      const a = (start * Math.PI) / 180 + i * d;
+      return [
+        x + radius3 * Math.sin(a),
+        (mirror ? 1 : -1) * radius3 * Math.cos(a),
+      ];
+    };
+    for (let k = 0; k < count; k++) {
+      solids.push(
+        bar([x, 0], point(k + 0.5), 1.009 + k * 0.000023, fill, {
+          width: radius3 * d * 1.03,
+          height: 0.104,
+        }),
+        bar(point(k), point(k + 1), 1.073, solved ? '#167450' : '#984119', {
+          width: 0.032,
+          height: 0.03,
+        }),
+      );
+    }
+    for (const end of [0, count])
+      solids.push(
+        bar([x, 0], point(end), 1.073, '#713916', {
+          width: 0.026,
+          height: 0.026,
+        }),
+      );
   }
-
+  if (geom.mode === 'dock') {
+    const half = geom.sweep === 180;
+    const r2 = geom.secondRadius!;
+    const w1 = (half ? 2 : 1) * geom.radius,
+      w2 = (half ? 2 : 1) * r2;
+    const left = -0.35 - ((w1 + w2 - geom.seamCm) * unit) / 2;
+    const seam = left + (w1 - geom.seamCm) * unit;
+    pastry(
+      left + (half ? geom.radius * unit : 0),
+      geom.radius,
+      half ? -90 : 0,
+      geom.sweep,
+      false,
+      '#f4ab6a',
+    );
+    pastry(
+      seam + (half ? r2 * unit : 0),
+      r2,
+      half ? -90 : 0,
+      geom.secondSweep!,
+      true,
+      half ? '#f7de7e' : '#ea8696',
+    );
+    solids.push(
+      bar([seam, 0], [seam + geom.seamCm * unit, 0], 1.1, '#6b391f', {
+        width: 0.046,
+        height: 0.016,
+      }),
+    );
+    for (let cm = 0; cm < geom.seamCm; cm += 2)
+      solids.push(
+        box3(
+          [seam + (cm + 0.5) * unit, 1.111, 0],
+          [unit * 0.48, 0.014, 0.047],
+          '#ffe2bc',
+          { turn: [-24, 0] },
+        ),
+      );
+  } else pastry(-0.35, geom.radius, 0, geom.sweep, false, '#f7de7e');
   // Stacked curved sugar coils
   const curvedCount = Math.min(
     10,
@@ -1192,9 +1250,10 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
   }
 
   return {
-    solids,
-    focus: [0, 1.08, 0],
-    distance: 4.95,
+    // Face the initial camera squarely so distances are comparable on both sides.
+    solids: place(solids, [0, 0, 0], 25),
+    focus: [0, 1.01, 0],
+    distance: 5.37,
     lighting: 'studio',
     sky: '#fdf3e2',
     horizon: '#e8d0ad',

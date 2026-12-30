@@ -239,7 +239,7 @@
                 "textBlockId": "callout-key",
                 "startMs": 12000,
                 "endMs": 18000,
-                "text": "If the actions overlap, both start marks line up. If one hands over, the second start waits for the first finish."
+                "text": "Overlapping actions share some time, even if one starts later. In a handover, the second action waits for the first to finish."
               }
             ]
           },
@@ -274,7 +274,7 @@
               "kind": "callout",
               "title": "Check the start marks",
               "tone": "tip",
-              "text": "If the actions overlap, both start marks line up. If one hands over, the second start waits for the first finish."
+              "text": "Overlapping actions share some time, even if one starts later. In a handover, the second action waits for the first to finish."
             },
             {
               "id": "worked-example",
@@ -317,7 +317,7 @@
                 {
                   "id": "simultaneous",
                   "term": "Simultaneous",
-                  "definition": "Happening at the same time; start marks line up on the timeline."
+                  "definition": "Happening at the same time, as when both riders are moving at once."
                 }
               ]
             },

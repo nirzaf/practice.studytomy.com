@@ -70,6 +70,12 @@ export const isDay = (turnDeg: number) =>
 const facing = (turnDeg: number) => Math.cos((turnDeg * Math.PI) / 180);
 export const isFullDay = (turnDeg: number) => facing(turnDeg) > 0.5;
 export const isFullNight = (turnDeg: number) => facing(turnDeg) < -0.5;
+export const lightAtPin = (degrees: number) =>
+  isFullDay(degrees)
+    ? 'daytime'
+    : isFullNight(degrees)
+      ? 'night'
+      : 'the boundary between day and night';
 
 const roles = levelsFor('solar-system', 'roles');
 const gates = levelsFor('solar-system', 'gates');
@@ -246,7 +252,7 @@ export const skykeepers: GameDefinition = {
           'Turn Earth 180°. Night happens because Earth spins.',
         ],
         success:
-          'Day to night after half a turn! Earth spins on its axis, so different places face the Sun at different times.',
+          'The pin is on the night side. Earth spins on its axis, so different places face the Sun at different times.',
         support:
           'Shine a torch at a ball with a sticker on it. Turn the ball slowly. When is the sticker in the dark?',
       },
@@ -282,7 +288,7 @@ export const skykeepers: GameDefinition = {
         stage: 6,
         name: 'Build a Sundial',
         story:
-          'We have a paper-plate sundial with a stick in the middle, here in the Northern hemisphere. The Sun appears to rise in the east and is highest in the south at midday.',
+          'Our paper-plate sundial is north of the tropics. On this model day the morning Sun is low in the east. It reaches its highest point in the south at solar noon.',
         task: 'Mark where the stick’s shadow points in the morning and at midday, and say whether the sundial works at night.',
         hints: [
           'A shadow points away from the light.',
@@ -358,7 +364,7 @@ export const skykeepers: GameDefinition = {
           'Turn Earth another 180°, so the pin faces the Sun again. Day comes because Earth spins.',
         ],
         success:
-          'Morning again! Each full spin of Earth brings one day and one night.',
+          'The pin is back in daylight. In this model one spin brings a day and a night.',
         support: 'Count the half turns: night, then day, then night again.',
       },
       { want: 'day', start: 180 },
@@ -453,7 +459,7 @@ export const skykeepers: GameDefinition = {
     'midday-shadow':
       'At midday the Sun is high in the southern sky here, so the shadow is short and points north.',
     'sundial-night':
-      'Without sunlight, the stick cannot cast a shadow, so a sundial cannot tell the time at night.',
+      'Without sunlight the stick casts no solar shadow. The sundial cannot tell the time at night.',
     geocentric:
       'The older model put Earth at the centre. The modern model of the Solar System has the Sun at the centre.',
     'weak-evidence':
@@ -555,7 +561,7 @@ export const skykeepers: GameDefinition = {
           long: 'Very long, pointing west',
         }),
         night: choice('night', 'At midnight the sundial', {
-          none: 'Has no shadow, so it cannot tell the time',
+          none: 'Has no sunlight, so it cannot tell the time',
           works: 'Still tells the time',
         }),
       });
@@ -650,12 +656,12 @@ export const skykeepers: GameDefinition = {
       return `Earth with the Moon, Mars, and Jupiter with four big moons. Phobos is sent to ${HOSTS[String(setup.phobos)]} and Ganymede to ${HOSTS[String(setup.ganymede)]}.`;
     if (mode === 'daynight' || mode === 'broadcast') {
       const angle = Number(goal.start ?? 0) + Number(setup.turn);
-      return `Sunlight comes from the left. Earth has been turned ${setup.turn}°, so the home pin has ${isDay(angle) ? 'daytime' : 'night'}.`;
+      return `Sunlight comes from the left. Earth has been turned ${setup.turn}°, so the home pin shows ${lightAtPin(angle)}.`;
     }
     if (mode === 'shadow')
       return `A ${setup.height} cm post lit by a lamp ${setup.angle}° above the ground. Its shadow is ${shadowCm(Number(setup.height), Number(setup.angle))} cm long. The goal is about ${goal.target} cm from a 20 cm post.`;
     if (mode === 'sundial')
-      return `A paper-plate sundial in the Northern hemisphere. Your marks: morning shadow ${setup.morning}, midday shadow ${setup.midday}.`;
+      return `The Sun starts low in the east and is highest in the south. Your morning mark points ${setup.morning}. Your midday mark is ${setup.midday === 'long' ? 'long and points west' : 'short and points ' + setup.midday}.`;
     return `Two archive models: an Earth-centred model and a Sun-centred model, with Jupiter seen through a telescope.`;
   },
 };

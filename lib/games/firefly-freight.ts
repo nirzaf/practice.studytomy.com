@@ -390,7 +390,7 @@ export const fireflyFreight: GameDefinition = {
         stage: 7,
         name: 'The dark arch',
         story:
-          'Use one pole on the cart for the whole journey. Only a magnet may operate either gate.',
+          'The cart turns around before the second gate so the same pole faces each gate. Only a magnet may operate either gate.',
         task: 'Find the S face to push the cart away at launch. Find the N face to pull it into the station. Set plain iron aside. Choose the cart pole that meets both gates.',
         hints: [
           'Circle each push on the log.',
@@ -532,7 +532,7 @@ export const fireflyFreight: GameDefinition = {
       'A pull alone doesn’t prove it’s a magnet. Where is the push?',
     'inspect-push-heading':
       'Read the heading over the push. Which pole was being tested?',
-    'inspect-iron': 'Each part pushed a probe. Could plain iron do that here?',
+    'inspect-iron': 'This part pushed a probe. Could plain iron do that here?',
     'cal-material': 'The count chart was measured with iron.',
     'cal-hatch': 'Both ends managed six. Check which fits through this hatch.',
     'cal-spare': 'Count the solid studs still left in the tray.',
@@ -617,7 +617,9 @@ export const fireflyFreight: GameDefinition = {
       if (run1 === run2) return no('shuttle-same-pred');
       if (run1 !== actual1 || run2 !== actual2) return no('shuttle-pred');
       const dir = actual1 === 'push' ? 'right' : 'left';
-      if (dir !== String(level.goal.targetDir)) return no('shuttle-wrong-way');
+      const secondDir = actual2 === 'push' ? 'left' : 'right';
+      if (dir !== level.goal.targetDir || secondDir !== level.goal.targetDir)
+        return no('shuttle-wrong-way');
       return yes;
     }
     if (level.mode === 'inspect') {
@@ -640,7 +642,8 @@ export const fireflyFreight: GameDefinition = {
       const spare = Number(setup.spare);
       if (mat !== 'iron') return no('cal-material');
       if (station !== String(level.goal.hatch)) return no('cal-hatch');
-      if (spare !== Number(level.goal.needSpare)) return no('cal-spare');
+      if (spare !== Number(level.goal.totalStuds) - liftedStuds(level, setup))
+        return no('cal-spare');
       return yes;
     }
     if (level.mode === 'relay') {
@@ -695,6 +698,9 @@ export const fireflyFreight: GameDefinition = {
     if (level.mode === 'relay') {
       return `Starter ${level.goal.starter}, Cart A left ${setup.aLeft}, Cart B left ${setup.bLeft}, platform ${setup.platform}. Goal: ${level.goal.g1}, ${level.goal.g2}, ${level.goal.g3}.`;
     }
-    return `Probe log for Mango, Rain and Star. Launch: ${setup.launch}, stop: ${setup.stop}, spare: ${setup.spare}, cart pole: ${setup.cart}.`;
+    const records = inspectLog(level)
+      .map((e) => `${e.name}, N probe ${e.againstN}, S probe ${e.againstS}`)
+      .join('. ');
+    return `${records}. Launch: ${setup.launch}, stop: ${setup.stop}, spare: ${setup.spare}, cart pole: ${setup.cart}.`;
   },
 };

@@ -53,7 +53,7 @@
                 "textBlockId": "read-main",
                 "startMs": 0,
                 "endMs": 6000,
-                "text": "A prefix goes before the base word and a suffix follows it. In 'The player will replay the point', minus er names the person and re minus marks another performance."
+                "text": "A prefix goes before the base word and a suffix follows it. In “The player will replay the point”, the suffix in player names the person and the prefix in replay tells us the action happens again."
               },
               {
                 "id": "sec-2",
@@ -137,11 +137,14 @@
                   "correctFeedback": "Yes, “Rewrap it”.",
                   "answerId": "rewrap-it",
                   "options": [
-                    { "id": "rewrap-it", "label": "Rewrap it" },
                     {
                       "id": "wrap-it",
                       "label": "Wrap it",
                       "feedback": "The bare verb leaves repetition unstated."
+                    },
+                    {
+                      "id": "rewrap-it",
+                      "label": "Rewrap it"
                     },
                     {
                       "id": "unwrap-it",
@@ -276,12 +279,11 @@
                   "id": "lk10-tomorrow-has-two-doors-check",
                   "kind": "multiple_choice",
                   "prompt": "The speaker has no wings. Complete: “If I had wings, I …”.",
-                  "hint": "Use a modal followed by the base verb.",
+                  "hint": "The speaker is imagining something untrue now. Which modal expresses that imagined result? Follow it with the base verb.",
                   "workedSolution": "The imagined second conditional pattern pairs past (had) with would + base verb: “would glide”.",
                   "correctFeedback": "Yes, “would glide”.",
                   "answerId": "would-glide",
                   "options": [
-                    { "id": "would-glide", "label": "would glide" },
                     {
                       "id": "will-glide",
                       "label": "will glide",
@@ -291,6 +293,10 @@
                       "id": "would-glided",
                       "label": "would glided",
                       "feedback": "Glided is a past form; would takes the base verb."
+                    },
+                    {
+                      "id": "would-glide",
+                      "label": "would glide"
                     }
                   ]
                 }

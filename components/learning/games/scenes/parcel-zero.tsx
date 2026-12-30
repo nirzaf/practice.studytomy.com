@@ -207,7 +207,7 @@ function LogCard({
   compact?: boolean;
 }) {
   const recordLine = line.kind === 'record';
-  const lines = wrap(line.text, compact ? 34 : 29).slice(0, 3);
+  const lines = wrap(line.text, compact ? 30 : 27);
   const h = (compact ? 23 : 27) + lines.length * (compact ? 10 : 11.5);
   return (
     <g
@@ -255,7 +255,7 @@ function LogCard({
         className={pinned ? 'pz-pulse' : undefined}
       />
       {pinned && <circle cx={w / 2} cy="1" r="2" fill={paper} />}
-      {recordLine ? (
+      {pinned ? null : recordLine ? (
         <g transform={`translate(${w - 27} 7) rotate(-6)`}>
           <rect
             width="22"
@@ -296,7 +296,7 @@ function LogCard({
           key={i}
           x="9"
           y={(compact ? 27 : 31) + i * (compact ? 10 : 11.5)}
-          fontSize="10"
+          fontSize={compact ? 9.25 : 10}
           fontWeight="650"
           fontStyle={recordLine ? 'normal' : 'italic'}
           fill={ink}
@@ -306,8 +306,8 @@ function LogCard({
       ))}
       {pinned && (
         <Tab
-          x={w - 24}
-          y={h - 9}
+          x={w - 22}
+          y={11}
           text="PINNED"
           size={7.5}
           padding={3.5}
@@ -571,6 +571,8 @@ export function Scene(props: SceneProps) {
               x="79"
               y="23"
               textAnchor="middle"
+              textLength="144"
+              lengthAdjust="spacingAndGlyphs"
               fontSize="9"
               fontWeight="700"
               fill={ink}
@@ -588,8 +590,7 @@ export function Scene(props: SceneProps) {
                 (sum, l) =>
                   sum +
                   (logLines.length > 2 ? 28 : 34) +
-                  wrap(l.text, logLines.length > 2 ? 34 : 29).slice(0, 3)
-                    .length *
+                  wrap(l.text, logLines.length > 2 ? 30 : 27).length *
                     (logLines.length > 2 ? 10 : 11.5),
                 0,
               );
@@ -615,22 +616,21 @@ export function Scene(props: SceneProps) {
             />
           );
         })}
-        <g transform="translate(160 132) scale(0.8)">
-          <Ravi x={0} y={0} />
-        </g>
-        <Tab
-          x={82}
-          y={194}
-          text={
-            data.mode === 'claim'
-              ? 'Tap a line to pin it'
-              : 'Solid = record · pencil = guess'
-          }
-          size={8}
-          padding={4}
-          fill="rgba(16,22,31,0.85)"
-          color={paper}
-        />
+        {logLines.length < 3 && (
+          <Tab
+            x={96}
+            y={194}
+            text={
+              data.mode === 'claim'
+                ? 'Tap a line to pin it'
+                : 'Solid = record · pencil = guess'
+            }
+            size={8}
+            padding={4}
+            fill="rgba(16,22,31,0.85)"
+            color={paper}
+          />
+        )}
       </g>
 
       {/* The depot map */}
@@ -740,6 +740,9 @@ export function Scene(props: SceneProps) {
           color={paper}
         />
 
+        <g transform="translate(216 158) scale(0.58)">
+          <Ravi x={0} y={0} />
+        </g>
         {/* Lockers */}
         {LOCKERS.map((locker) => {
           const info = LOCKER_TABLE[locker];
@@ -813,7 +816,7 @@ export function Scene(props: SceneProps) {
                 strokeWidth="2.6"
               />
               <circle cx="28" cy="0" r="2" fill={amber} />
-              <text x="-24" y="8" fontSize="21" fontWeight="900" fill={paper}>
+              <text x="-35" y="8" fontSize="21" fontWeight="900" fill={paper}>
                 {locker}
               </text>
               {info.badge === 'Leaf' ? (
@@ -872,14 +875,14 @@ export function Scene(props: SceneProps) {
                     opacity="0.45"
                   />
                   <path
-                    d="M-30 -24 L28 24 M28 -24 L-30 24"
+                    d="M-14 -12 L28 12 M28 -12 L-14 12"
                     stroke={red}
                     strokeWidth="3"
                     strokeLinecap="round"
                     opacity="0.8"
                   />
                   <Tab
-                    x={-2}
+                    x={7}
                     y={0}
                     text="CLOSED"
                     size={8.5}
@@ -1008,20 +1011,20 @@ export function Scene(props: SceneProps) {
             />
             <text x="96" y="243" fontSize="13.5" fontWeight="750" fill={ink}>
               {open
-                ? `Routes left open: ${open.split('').join(' · ')} — tap a locker to fold or unfold.`
-                : 'Every route is closed — a parcel must reach somewhere.'}
+                ? `Open ${open.split('').join(' · ')} · Tap a locker to change it.`
+                : 'All routes closed. Where can the parcel go?'}
             </text>
           </>
         )}
       </g>
 
       {solved && (
-        <g transform="translate(332 102)" className="pz-stamp">
+        <g transform="translate(342 202) scale(.86 1)" className="pz-stamp">
           <rect
-            x="-118"
-            y="-17"
-            width="236"
-            height="34"
+            x="-140"
+            y="-12"
+            width="280"
+            height="24"
             rx="7"
             fill="rgba(16,22,31,0.9)"
             stroke={good}
@@ -1192,10 +1195,14 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
     ...data.lines.map((line, i) =>
       ball3(
         [-1.95, 1.5 - i * 0.62, -1.4],
-        0.07,
-        line.kind === 'record' ? teal : red,
+        setup.pin === String(i + 1) ? 0.14 : 0.07,
+        setup.pin === String(i + 1)
+          ? amber
+          : line.kind === 'record'
+            ? teal
+            : red,
         {
-          glow: 0.3,
+          glow: setup.pin === String(i + 1) ? 0.95 : 0.3,
         },
       ),
     ),
@@ -1275,6 +1282,32 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
         ),
       ];
     }),
+    // Show claim strength on the selected route. A single ring marks
+    // possibility, a second confirms certainty and a cross rules it out.
+    ...(selected
+      ? ((): Solid[] => {
+          const x = spots[selected][0] + 0.24;
+          const y = spots[selected][1];
+          if (setup.modal === 'cannot')
+            return [-1, 1].map((dir) =>
+              stick(
+                [x - 0.1, y - dir * 0.1, -0.65],
+                [x + 0.1, y + dir * 0.1, -0.65],
+                0.043,
+                red,
+                { glow: 0.65 },
+              ),
+            );
+          return (setup.modal === 'must' ? [0.25, 0.14] : [0.25]).map((d) => ({
+            shape: 'torus',
+            at: [x, y, -0.65],
+            turn: [0, 90],
+            size: [d, 0.031, d],
+            color: amber,
+            glow: 0.55,
+          }));
+        })()
+      : []),
     // Ghost test parcel on the selected route once tested.
     ...(selected && outcome !== 'none' && setup.modal !== 'cannot'
       ? parcel3(

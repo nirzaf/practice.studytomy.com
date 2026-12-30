@@ -60,6 +60,16 @@
     padding: 12px 14px 8px;
     font-size: 1rem;
   }
+
+  /* A screen full of controls leaves only the game's 33px page margin.
+     Keep Tomy tappable there without changing the measured layout box. */
+  .tg-dock[data-compact='true'] .tg-avatar {
+    transform-origin: right center;
+    scale: 0.32;
+    translate: 9px 0;
+    background: white;
+    box-shadow: 0 0 0 3px #b7cdda;
+  }
 }
 
 .tg-avatar,

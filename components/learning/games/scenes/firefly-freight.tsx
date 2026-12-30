@@ -15,6 +15,8 @@ import {
   type ModelProps,
   type SceneProps,
 } from '../scene-kit';
+import { ball3, disc3 } from './grade7-kit';
+import { stick, triangle } from './grade7-props';
 
 /**
  * Firefly Freight Yard — dusk botanical miniature railway freight yard.
@@ -253,7 +255,7 @@ function CraneBar({ guard }: { guard: string }) {
         strokeWidth="2.5"
       />
       {/* Bar magnet N | Middle | S */}
-      <PoleFace pole="N" x={-80} y={10} w={74} h={32} />
+      {guard !== 'N' && <PoleFace pole="N" x={-80} y={10} w={74} h={32} />}
       <rect
         x="-43"
         y="-6"
@@ -266,7 +268,7 @@ function CraneBar({ guard }: { guard: string }) {
       <Label x={0} y={14} size={11} fill="#0f172a">
         Middle
       </Label>
-      <PoleFace pole="S" x={80} y={10} w={74} h={32} />
+      {guard !== 'S' && <PoleFace pole="S" x={80} y={10} w={74} h={32} />}
       {/* Hazard maintenance guard */}
       {guard === 'N' && (
         <g>
@@ -283,7 +285,7 @@ function CraneBar({ guard }: { guard: string }) {
           />
           <rect x="-112" y="2" width="64" height="16" rx="4" fill="#0f172a" />
           <Label x={-80} y={14} size={10} fill="#ffd166">
-            GUARD
+            N · GUARD
           </Label>
         </g>
       )}
@@ -302,7 +304,7 @@ function CraneBar({ guard }: { guard: string }) {
           />
           <rect x="48" y="2" width="64" height="16" rx="4" fill="#0f172a" />
           <Label x={80} y={14} size={10} fill="#ffd166">
-            GUARD
+            S · GUARD
           </Label>
         </g>
       )}
@@ -419,7 +421,13 @@ export function Scene({ level, setup, outcome, supported }: SceneProps) {
             strokeWidth="2"
           />
           <PoleFace pole={left} x={-22} y={-2} w={38} h={24} />
-          <PoleFace pole={right} x={22} y={-2} w={38} h={24} />
+          <PoleFace
+            pole={tested ? oppositePole(left) : '?'}
+            x={22}
+            y={-2}
+            w={38}
+            h={24}
+          />
           <circle
             cx="-26"
             cy="20"
@@ -447,7 +455,7 @@ export function Scene({ level, setup, outcome, supported }: SceneProps) {
           dashed
         />
         <Label x={262} y={102} size={11} fill="#93c5fd">
-          {`Predicted: ${predDir}`}
+          {`Prediction · far face ${right}, move ${predDir}`}
         </Label>
         {/* Observed arrow after test */}
         {tested && (
@@ -481,26 +489,38 @@ export function Scene({ level, setup, outcome, supported }: SceneProps) {
       C: String(goal.matC),
     };
     const posX = pos === 'N' ? 160 : pos === 'S' ? 320 : 240;
+    const lifted =
+      tested &&
+      mats[craneId] === 'iron' &&
+      pos !== goal.guard &&
+      pos !== 'middle';
 
     return (
       <YardBackdrop flower={String(goal.flower)} solved={solved}>
         <CraneBar guard={String(goal.guard)} />
         {/* Crane load chip */}
         <g
-          transform={`translate(${posX}, ${solved ? 124 : 156})`}
+          transform={`translate(${posX}, ${lifted ? 131 : 163})`}
           className="ls-game-ease"
         >
           <rect
-            x="-42"
+            x="-62"
             y="-15"
-            width="84"
+            width="124"
             height="30"
             rx="6"
-            fill={MAT_COLORS[mats[craneId]]}
+            fill="#1e293b"
             stroke="#ffd166"
             strokeWidth="2"
           />
-          <Label x={0} y={4} size={11} fill="#fff">
+          <circle
+            cx="-52"
+            cy="0"
+            r="6"
+            fill={MAT_COLORS[mats[craneId]]}
+            stroke="white"
+          />
+          <Label x={6} y={4} size={11} fill="#fff">
             {`Crane: ${craneId} (${mats[craneId]})`}
           </Label>
         </g>
@@ -683,7 +703,7 @@ export function Scene({ level, setup, outcome, supported }: SceneProps) {
   }
 
   if (mode === 'calibrate') {
-    const carried = liftedStuds(level, setup);
+    const carried = tested ? liftedStuds(level, setup) : 0;
     const total = Number(goal.totalStuds ?? 8);
     const remaining = total - carried;
 
@@ -704,7 +724,7 @@ export function Scene({ level, setup, outcome, supported }: SceneProps) {
             Iron studs lifted
           </Label>
           <Label x={88} y={36} size={11} fill="#fff">
-            N: 6 · Middle: 2 · S: 6
+            {`N: ${goal.endLift} · Middle: ${goal.middleLift} · S: ${goal.endLift}`}
           </Label>
           <Label x={88} y={56} size={11} fill="#86efac">
             {`Hatch station: ${String(goal.hatch)} end`}
@@ -721,7 +741,9 @@ export function Scene({ level, setup, outcome, supported }: SceneProps) {
             strokeWidth="1.5"
           />
           <Label x={104} y={18} size={11} fill="#e2e8f0">
-            {`Tray (${remaining} left, ${carried} lifted)`}
+            {tested
+              ? `Tray (${remaining} left, ${carried} lifted)`
+              : `${total} studs before the lift`}
           </Label>
           {list(total).map((i) => {
             const leftInTray = i < remaining;
@@ -903,7 +925,7 @@ export function Scene({ level, setup, outcome, supported }: SceneProps) {
         </Label>
       </g>
       <Label x={240} y={232} size={12} fill="#ffd166">
-        {`Cart pole facing both gates: ${String(setup.cart)}`}
+        {`Cart turns around · ${String(setup.cart)} faces each gate in turn`}
       </Label>
     </YardBackdrop>
   );
@@ -965,6 +987,75 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
   }
 
   const poleColor = (p: string) => (p === 'N' ? '#c93a2b' : '#2563a6');
+  const tested = wasTested(outcome);
+  function face(x: number, y: number, z: number, pole: string, width = 0.32) {
+    solids.push(box([x, y, z], [width, 0.27, 0.32], poleColor(pole)));
+    if (pole === 'N')
+      solids.push(triangle([x, y - 0.054, z + 0.163], 0.16, 0.135, '#fff8d6'));
+    else
+      for (const dy of [-0.036, 0.036])
+        solids.push(
+          box([x, y + dy, z + 0.165], [0.155, 0.027, 0.014], '#fff8d6'),
+        );
+  }
+  function chassis(x: number, z: number) {
+    solids.push(
+      box([x, 0.21, z], [0.76, 0.09, 0.48], '#be782a', { metal: true }),
+    );
+    for (const dx of [-0.23, 0.23])
+      for (const dz of [-0.22, 0.22]) {
+        solids.push(
+          disc3([x + dx, 0.126, z + dz], 0.19, 0.08, '#101927', {
+            turn: [0, 90],
+          }),
+          disc3([x + dx, 0.126, z + dz * 1.23], 0.084, 0.024, '#f6bf5c', {
+            metal: true,
+            turn: [0, 90],
+          }),
+        );
+      }
+  }
+  function cart(x: number, left: Pole) {
+    chassis(x, 0);
+    face(x - 0.17, 0.397, 0, left);
+    if (level.mode === 'buffer' && !tested)
+      solids.push(box([x + 0.17, 0.397, 0], [0.32, 0.27, 0.32], '#52607c'));
+    else face(x + 0.17, 0.397, 0, oppositePole(left));
+  }
+  function direction(x: number, y: number, z: number, sign: number) {
+    solids.push(
+      stick([x - 0.16 * sign, y, z], [x + 0.08 * sign, y, z], 0.035, '#fee793'),
+      triangle([x + 0.08 * sign, y, z], 0.14, 0.12, '#fee793', -90 * sign, {
+        glow: 0.45,
+      }),
+    );
+  }
+  // The garden lantern opens as the delivery reaches the flower arch.
+  for (const side of [-1, 1]) {
+    const x = side * 1.65;
+    for (let i = 0; i < 5; i++)
+      solids.push(
+        ball3([x + (i - 2) * 0.107, 0.19, -0.7], 1, '#256355', {
+          size: [0.11, 0.35 + 0.1 * (i % 2), 0.076],
+          turn: [0, 0, (2 - i) * 23],
+        }),
+      );
+  }
+  for (let i = 0; i < 6; i++) {
+    const a = (i * Math.PI) / 3;
+    solids.push(
+      ball3(
+        [1.62 + 0.142 * Math.cos(a), 0.99 + 0.142 * Math.sin(a), -0.58],
+        1,
+        solved ? '#ffb638' : '#a95937',
+        {
+          size: [0.15, 0.097, 0.058],
+          turn: [0, 0, i * 60],
+          glow: solved ? 0.5 : 0.05,
+        },
+      ),
+    );
+  }
 
   if (
     level.mode === 'pickup' ||
@@ -1002,64 +1093,128 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
       solids.push(box([gx, 0.72, 0.185], [0.1, 0.26, 0.02], '#1e293b'));
       solids.push(box([gx + 0.18, 0.72, 0.185], [0.1, 0.26, 0.02], '#1e293b'));
     }
-    const mat = String(setup.material ?? setup.crane ?? 'iron');
+    const mat = String(setup.material ?? level.goal['mat' + setup.crane]);
     const pos = String(setup.pos ?? setup.station ?? 'middle');
     const x = pos === 'N' ? -0.7 : pos === 'S' ? 0.7 : 0;
-    solids.push(
-      box(
-        [x, solved ? 0.42 : 0.14, 0],
-        [0.46, 0.22, 0.36],
-        MAT_COLORS[mat] ?? '#64748b',
-      ),
-    );
-  } else if (level.mode === 'buffer') {
-    solids.push(
-      box(
-        [-1.15, 0.22, 0],
-        [0.3, 0.32, 0.36],
-        poleColor(String(level.goal.fixed)),
-      ),
-    );
-    const left = String(setup.left) as Pole;
-    solids.push(box([0.15, 0.22, 0], [0.36, 0.28, 0.36], poleColor(left)));
-    solids.push(
-      box([0.52, 0.22, 0], [0.36, 0.28, 0.36], poleColor(oppositePole(left))),
-    );
+    const lifted =
+      tested && mat === 'iron' && pos !== guard && pos !== 'middle';
+    if (level.mode === 'calibrate') {
+      const carried = tested ? liftedStuds(level, setup) : 0;
+      for (const i of list(Number(level.goal.totalStuds))) {
+        const up = i < carried;
+        const sx = up ? x + ((i % 3) - 1) * 0.16 : (i - 3.5) * 0.21;
+        const sy = up ? 0.53 : 0.095;
+        const sz = up ? Math.floor(i / 3) * 0.16 - 0.08 : 0.56;
+        solids.push(
+          disc3([sx, sy, sz], 0.079, 0.14, MAT_COLORS[mat], { metal: true }),
+          disc3([sx, sy + 0.032, sz], 0.128, 0.064, MAT_COLORS[mat], {
+            metal: true,
+            sides: 6,
+          }),
+        );
+      }
+    } else {
+      solids.push(
+        box([x, lifted ? 0.48 : 0.14, 0], [0.46, 0.22, 0.36], MAT_COLORS[mat]),
+      );
+      if (level.mode === 'sort') {
+        chassis(-0.73, 0.59);
+        if (setup.hand !== setup.crane)
+          solids.push(
+            box(
+              [-0.73, 0.34, 0.59],
+              [0.42, 0.16, 0.32],
+              MAT_COLORS[String(level.goal['mat' + setup.hand])],
+            ),
+          );
+      }
+    }
+  } else if (level.mode === 'buffer' || level.mode === 'shuttle') {
+    const left = setup.left as Pole;
+    const first = String(level.goal.fixed ?? level.goal.leftBuf);
+    const sign = left === first ? 1 : -1;
+    const x = tested ? sign * 0.54 : 0;
+    face(-1.37, 0.4, 0, first);
+    if (level.mode === 'shuttle')
+      face(1.37, 0.4, 0, String(level.goal.rightBuf));
+    cart(x, left);
+    if (tested) direction(x, 0.79, 0, sign);
   } else if (level.mode === 'relay') {
-    solids.push(
-      box(
-        [-1.25, 0.22, 0],
-        [0.28, 0.28, 0.32],
-        poleColor(String(level.goal.starter)),
-      ),
-    );
-    const aL = String(setup.aLeft) as Pole;
-    const bL = String(setup.bLeft) as Pole;
-    solids.push(box([-0.55, 0.22, 0], [0.3, 0.24, 0.32], poleColor(aL)));
-    solids.push(
-      box([-0.24, 0.22, 0], [0.3, 0.24, 0.32], poleColor(oppositePole(aL))),
-    );
-    solids.push(box([0.34, 0.22, 0], [0.3, 0.24, 0.32], poleColor(bL)));
-    solids.push(
-      box([0.65, 0.22, 0], [0.3, 0.24, 0.32], poleColor(oppositePole(bL))),
-    );
-    solids.push(
-      box(
-        [1.25, 0.22, 0],
-        [0.28, 0.28, 0.32],
-        poleColor(String(setup.platform)),
-      ),
-    );
+    face(-1.48, 0.4, 0, String(level.goal.starter));
+    cart(-0.55, setup.aLeft as Pole);
+    cart(0.55, setup.bLeft as Pole);
+    face(1.48, 0.4, 0, String(setup.platform));
+    if (tested) {
+      const a = setup.aLeft as Pole,
+        b = setup.bLeft as Pole;
+      const result = [
+        level.goal.starter === a,
+        oppositePole(a) === b,
+        oppositePole(b) === setup.platform,
+      ];
+      result.forEach((push, i) => {
+        for (const side of [-1, 1])
+          direction(
+            (i - 1) * 1.03 + side * 0.24,
+            0.83,
+            0,
+            side * (push ? 1 : -1),
+          );
+      });
+    }
+  } else if (level.mode === 'inspect') {
+    // Each evidence row pairs a mystery sample with the two known probes.
+    for (const [i, record] of inspectLog(level).entries()) {
+      const x = i ? 0.86 : -0.86;
+      const label = String(i ? setup.p2 : setup.p1);
+      solids.push(
+        box([x, 0.19, 0], [1.54, 0.28, 0.78], '#334960'),
+        box([x, 0.35, 0], [1.5, 0.05, 0.74], '#ce9439', { metal: true }),
+      );
+      face(x - 0.52, 0.52, 0, 'N');
+      face(x + 0.52, 0.52, 0, 'S');
+      if (label === 'iron')
+        solids.push(
+          ball3([x, 0.545, 0], 0.34, MAT_COLORS.iron, {
+            metal: true,
+            rough: 0.28,
+          }),
+        );
+      else face(x, 0.52, 0, label);
+      direction(x - 0.52, 0.9, 0, record.againstN === 'push' ? -1 : 1);
+      direction(x + 0.52, 0.9, 0, record.againstS === 'push' ? 1 : -1);
+    }
   } else {
-    solids.push(box([0, 0.14, 0], [2.2, 0.2, 0.9], '#334155'));
-    solids.push(box([-0.6, 0.36, 0], [0.42, 0.22, 0.34], '#f0b429'));
-    solids.push(box([0.6, 0.36, 0], [0.42, 0.22, 0.34], '#60a5fa'));
+    // Independent launch and arrival stations. The cart reverses to present
+    // the selected pole to each gate.
+    const records = inspectLog(level);
+    for (const side of [-1, 1]) {
+      const choice = side < 0 ? setup.launch : setup.stop;
+      const part = records.find((r) => r.name === choice)!;
+      const x = side * 0.57;
+      chassis(x, 0);
+      face(x + side * 0.17, 0.397, 0, String(setup.cart));
+      face(x - side * 0.17, 0.397, 0, oppositePole(setup.cart as Pole));
+      solids.push(box([1.43 * side, 0.26, 0], [0.39, 0.46, 0.36], '#475569'));
+      if (part.trueLabel === 'iron')
+        solids.push(
+          ball3([1.43 * side, 0.64, 0], 0.31, MAT_COLORS.iron, { metal: true }),
+        );
+      else face(1.43 * side, 0.63, 0, part.trueLabel);
+      if (tested)
+        direction(x, 0.83, 0, part.trueLabel === setup.cart ? -side : side);
+    }
   }
-
   return {
     solids,
-    focus: [0, 0.3, 0],
-    distance: 4.1,
+    focus: [0, 0.53, 0],
+    distance: 4,
     sky: '#182b48',
+    horizon: '#715379',
+    lighting: 'night',
+    lamps: [
+      { at: [1.44, 1, 0.28], color: '#ffd478', power: 1.3, reach: 2.44 },
+      { at: [-0.95, 1.51, 0.58], color: '#aaceff', power: 1.45, reach: 3.18 },
+    ],
   };
 }

@@ -568,7 +568,7 @@ export const noonGate: GameDefinition = {
     mini: 'Check where the tips meet.',
   },
   successLine: (l, s) =>
-    l.stage === 7 && s.L === 5
+    l.stage === 7 && l.mode === 'gate' && s.L === 5
       ? 'The long left leaf reached the fish.'
       : l.success,
   compareEndings: {

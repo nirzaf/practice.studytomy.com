@@ -11,6 +11,7 @@ import {
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import {
   BackSide,
+  BufferGeometry,
   Color,
   DoubleSide,
   Float32BufferAttribute,
@@ -28,6 +29,7 @@ import {
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { solidFinish, solidShape } from '@/lib/three-d/geometry';
+import { planetTexture } from '@/lib/three-d/planet-texture';
 import {
   rotation,
   type Lamp,
@@ -50,6 +52,11 @@ const MAX_LAMPS = 4;
 
 function SolidMesh({ solid }: { solid: Solid }) {
   const finish = solidFinish(solid);
+  const map = useMemo(
+    () => (solid.surface ? planetTexture(solid.surface) : null),
+    [solid.surface],
+  );
+  useEffect(() => () => map?.dispose(), [map]);
   const [y = 0, x = 0, z = 0] = solid.turn ?? [];
   const quaternion = useMemo(() => {
     const turn = rotation(solid.turn ? [y, x, z] : undefined);
@@ -65,12 +72,14 @@ function SolidMesh({ solid }: { solid: Solid }) {
       position={[...solid.at]}
       quaternion={quaternion}
       scale={[...shape.scale]}
-      castShadow={finish.opacity > 0.5}
+      castShadow={solid.castShadow ?? finish.opacity > 0.5}
       receiveShadow
     >
       <meshStandardMaterial
-        color={solid.color}
-        emissive={finish.glow ? solid.color : '#000000'}
+        color={map ? '#ffffff' : solid.color}
+        map={map}
+        emissiveMap={map}
+        emissive={finish.glow ? (map ? '#ffffff' : solid.color) : '#000000'}
         emissiveIntensity={finish.glow * 1.4}
         metalness={finish.metalness}
         roughness={finish.roughness}
@@ -299,6 +308,38 @@ function Reflections({ strength }: { strength: number }) {
   return null;
 }
 
+// A single draw call, fixed in the sky while the learner turns the model.
+function StarField() {
+  const stars = useMemo(() => {
+    const coords = [];
+    const colours = [];
+    // A spherical spiral keeps these evenly spaced, with deterministic jitter.
+    for (let i = 0; i < 2800; i++) {
+      const a = i * 2.399963 + Math.sin(i * 1.31) * 0.026;
+      const y = (i + 0.5) / 1400 - 1;
+      const r = Math.sqrt(1 - y * y);
+      coords.push(45 * r * Math.cos(a), 45 * y, 45 * r * Math.sin(a));
+      const light = 0.27 + 0.71 * Math.cos(71 * i) ** 4;
+      colours.push(0.84 * light, 0.92 * light, light);
+    }
+    const geo = new BufferGeometry();
+    geo.setAttribute('position', new Float32BufferAttribute(coords, 3));
+    geo.setAttribute('color', new Float32BufferAttribute(colours, 3));
+    return geo;
+  }, []);
+  useEffect(() => () => stars.dispose(), [stars]);
+  return (
+    <points geometry={stars}>
+      <pointsMaterial
+        vertexColors
+        size={1.4}
+        sizeAttenuation={false}
+        toneMapped={false}
+      />
+    </points>
+  );
+}
+
 /** A large sky that fades from the horizon colour to the sky colour overhead. */
 function SkyDome({ top, horizon }: { top: string; horizon: string }) {
   const geometry = useMemo(() => {
@@ -389,7 +430,7 @@ export function Stage3D({
             shadows={{ type: PCFShadowMap }}
             camera={{ fov: 40, near: 0.05, far: 140 }}
             gl={{
-              antialias: false,
+              antialias: true,
               powerPreference: 'low-power',
               toneMapping: NeutralToneMapping,
             }}
@@ -399,6 +440,7 @@ export function Stage3D({
             {model.horizon && (
               <SkyDome top={model.sky ?? '#e6f0f2'} horizon={model.horizon} />
             )}
+            {model.stars && <StarField />}
             <Lights model={model} />
             {model.solids.map((solid, i) => (
               <SolidMesh key={i} solid={solid} />

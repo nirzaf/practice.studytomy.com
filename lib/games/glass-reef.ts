@@ -781,7 +781,7 @@ export const glassReef: GameDefinition = {
   collectible: 'luminous playbill tile',
   recap: [
     'Measure from the normal: the angle of reflection equals the angle of incidence on the other side, and a ray along the normal comes straight back.',
-    'Trace back to find an image: it sits as far behind a plane mirror as the object is in front, on the same perpendicular line, and no real light reaches it.',
+    'Trace the reflected rays backwards. They appear to come from a point as far behind the plane mirror as the object is in front, on the same perpendicular line.',
     'Follow every reflection to find where light really goes: each mirror obeys the same rule, so different routes can reach the same exit.',
   ],
   sceneNotes:

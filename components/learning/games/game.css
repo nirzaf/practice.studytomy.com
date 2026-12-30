@@ -78,6 +78,10 @@
 }
 .ls-game-scene {
   inline-size: 100%;
+  /* Match the 480 × 260 viewBox at the height cap so pointer coordinates
+     are measured against the visible picture, including in landscape. */
+  max-inline-size: calc(60vh * 480 / 260);
+  justify-self: center;
   block-size: auto;
   max-block-size: 60vh;
   border: 1px solid var(--ls-border);
@@ -438,8 +442,7 @@ ol.ls-game-list {
   display: contents;
 }
 .ls-game-prologue .ls-game-scene {
-  max-inline-size: 46rem;
-  justify-self: center;
+  max-inline-size: min(46rem, calc(60vh * 480 / 260));
 }
 .ls-game[hidden] *,
 .ls-viewer[hidden] .ls-game * {
@@ -454,12 +457,6 @@ ol.ls-game-list {
   align-content: start;
   min-inline-size: 0;
   gap: var(--ls-space-4);
-}
-.ls-game-lab .ls-game-scene,
-.ls-ending-still .ls-game-scene,
-.ls-ending-work .ls-game-scene {
-  max-inline-size: 110.76vh;
-  justify-self: center;
 }
 .ls-game-lab .ls-game-control {
   border-block-end: 1px solid var(--ls-border);
