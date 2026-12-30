@@ -92,7 +92,8 @@ test('scrolling defers obstacle reads and help keeps the cleared spot', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1120, height: 720 });
-  await page.goto('/');
+  // This page leaves both edges free, so only the test’s obstacle moves Tomy.
+  await page.goto('/progress');
   const avatar = page.locator('.tg-avatar'),
     dock = page.locator('.tg-dock');
   await expect(avatar).toBeVisible();
@@ -262,7 +263,8 @@ test('a full-height obstruction keeps Tomy and help on screen through rotation',
   page,
 }) => {
   await page.setViewportSize({ width: 1120, height: 720 });
-  await page.goto('/');
+  // This page leaves both edges free, so only the test’s obstacle moves Tomy.
+  await page.goto('/progress');
   const dock = page.locator('.tg-dock');
   await expect(dock).toBeVisible();
   await page.evaluate(() => {

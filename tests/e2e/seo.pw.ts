@@ -165,7 +165,7 @@ test('interactive navigation has descriptive links and clean single H1 in browse
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(
     page.getByRole('heading', {
-      name: /What would you like to practise today/i,
+      name: 'Maths, science and English you can play.',
     }),
   ).toBeVisible();
 

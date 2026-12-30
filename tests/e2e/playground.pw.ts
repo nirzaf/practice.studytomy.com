@@ -114,8 +114,7 @@ test('the home page leads to the newest games and every year group', async ({
   page,
 }) => {
   await page.goto('/');
-  const newest = page.locator('#games .activity').first();
-  await expect(newest.getByRole('link', { name: 'Play now' })).toHaveAttribute(
+  await expect(page.locator('#games li a').first()).toHaveAttribute(
     'href',
     '/games/' + GAME_IDS[GAME_IDS.length - 1] + '#play',
   );
@@ -147,6 +146,87 @@ test('the home page leads to the newest games and every year group', async ({
   await expect(
     page.getByRole('heading', { name: /activit(y|ies) found/ }),
   ).toBeVisible();
+});
+for (const width of [1280, 390]) {
+  test(`the home page shows games for the year a learner picks at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/');
+    const years = page.getByRole('group', { name: 'Pick your year' });
+    const stage = page.getByRole('group', { name: 'Featured game' });
+    const play = stage.getByRole('link', { name: /^Play now/ });
+    await expect(
+      years.getByRole('button', { name: 'All years' }),
+    ).toBeEnabled();
+    await expect(years.getByRole('button')).toHaveCount(
+      GRADE_LEVELS.length + 1,
+    );
+
+    const five = years.getByRole('button', { name: 'Year 5', exact: true });
+    await five.click();
+    await expect(five).toHaveAttribute('aria-pressed', 'true');
+    await expect(stage.getByText(/· Year 5$/)).toBeVisible();
+    const more = stage.getByRole('group', { name: 'More games' });
+    const second = more.getByRole('button').nth(1);
+    const title = await second.getAttribute('aria-label');
+    await second.click();
+    await expect(second).toHaveAttribute('aria-pressed', 'true');
+    await expect(
+      stage.getByRole('heading', { name: title!, exact: true }),
+    ).toBeVisible();
+    await expect(play).toHaveAccessibleName('Play now: ' + title);
+    await expect(play).toHaveAttribute('href', /^\/games\/[a-z-]+#play$/);
+    await expect(
+      page.getByRole('heading', { name: 'Practise for Year 5' }),
+    ).toBeVisible();
+
+    // The choice is remembered, and search results take the place of the games.
+    await page.reload();
+    await expect(five).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('combobox', { name: /Search topics/ }).fill('forces');
+    await expect(stage).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Search', exact: true }).click();
+    await expect(
+      page.getByRole('heading', { name: /activit(y|ies) found/ }),
+    ).toBeFocused();
+    await page
+      .getByRole('button', { name: 'Clear search and filters' })
+      .click();
+    await years.getByRole('button', { name: 'All years' }).click();
+    await expect(stage).toBeVisible();
+    expect(
+      await page.evaluate(() => localStorage.getItem('studytomy.year.v1')),
+    ).toBeNull();
+  });
+}
+test('Tomy leaves every year free to tap on a small phone', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto('/');
+  const years = page
+    .getByRole('group', { name: 'Pick your year' })
+    .getByRole('button');
+  await expect(page.locator('.tg-avatar')).toBeVisible();
+  await expect(years.last()).toBeEnabled();
+  await expect
+    .poll(() =>
+      years.evaluateAll((buttons) =>
+        buttons
+          .filter((button) => {
+            const { x, y, width, height } = button.getBoundingClientRect();
+            const top = document.elementFromPoint(
+              x + width / 2,
+              y + height / 2,
+            );
+            return !button.contains(top);
+          })
+          .map((button) => button.textContent),
+      ),
+    )
+    .toEqual([]);
 });
 for (const width of [1280, 390]) {
   test(`every top navigation link leads somewhere at ${width}px`, async ({
