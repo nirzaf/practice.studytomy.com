@@ -479,6 +479,66 @@
       ]
     },
     {
+      "lesson": "lk8-lantern-arcade",
+      "id": "lk8-lantern-arcade-check",
+      "answer": "forty-five",
+      "options": [
+        "eighty-one",
+        "forty-five",
+        "ninety"
+      ]
+    },
+    {
+      "lesson": "lk8-windseed-park",
+      "id": "lk8-windseed-park-check",
+      "answer": "record-first",
+      "options": [
+        "design-first",
+        "swapped",
+        "record-first"
+      ]
+    },
+    {
+      "lesson": "lk8-courtyard-press",
+      "id": "lk8-courtyard-press-check",
+      "answer": "tuesday",
+      "options": [
+        "tuesday",
+        "monday",
+        "wednesday"
+      ]
+    },
+    {
+      "lesson": "lk8-robot-games",
+      "id": "lk8-robot-games-check",
+      "answer": "future",
+      "options": [
+        "past",
+        "future",
+        "send"
+      ]
+    },
+    {
+      "lesson": "lk8-floating-gallery",
+      "id": "lk8-floating-gallery-check",
+      "answer": "floats",
+      "options": [
+        "no-divide",
+        "sinks",
+        "floats"
+      ]
+    },
+    {
+      "lesson": "lk8-moon-dial",
+      "id": "lk8-moon-dial-check",
+      "answer": "full",
+      "options": [
+        "full",
+        "lunar",
+        "solar"
+      ]
+    },
+    {
       "lesson": "lk10-sugarwing-studio",
       "id": "lk10-sugarwing-studio-check",
       "answer": "88-cm",

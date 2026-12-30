@@ -121,6 +121,24 @@ const lessons: readonly (readonly [GameId, string, number])[] = [
     1024,
   ],
   [
+    'lantern-arcade',
+    'lk-grade-8/maths/number-patterns/lk8-lantern-arcade',
+    320,
+  ],
+  ['windseed-park', 'lk-grade-8/maths/probability/lk8-windseed-park', 390],
+  [
+    'courtyard-press',
+    'lk-grade-8/english/plans-and-invitations/lk8-courtyard-press',
+    768,
+  ],
+  ['robot-games', 'lk-grade-8/english/passive-voice/lk8-robot-games', 1024],
+  [
+    'floating-gallery',
+    'lk-grade-8/science/properties-of-matter/lk8-floating-gallery',
+    1280,
+  ],
+  ['moon-dial', 'lk-grade-8/science/moon-phases/lk8-moon-dial', 1440],
+  [
     'sugarwing-studio',
     'lk-grade-10/maths/perimeter/lk10-sugarwing-studio',
     320,

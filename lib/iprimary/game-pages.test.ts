@@ -28,6 +28,9 @@ test('every game has one page, grouped by year then subject, Grade 1 first', asy
     'Sri Lanka · Grade 7 English',
     'Sri Lanka · Grade 7 Maths',
     'Sri Lanka · Grade 7 Science',
+    'Sri Lanka · Grade 8 English',
+    'Sri Lanka · Grade 8 Maths',
+    'Sri Lanka · Grade 8 Science',
     'Sri Lanka · Grade 10 English',
     'Sri Lanka · Grade 10 Maths',
     'Sri Lanka · Grade 10 Science',
@@ -58,7 +61,7 @@ test('games can be filtered by Edexcel, Cambridge, and Sri Lankan National Sylla
 
   expect(edexcel).toHaveLength(25);
   expect(cambridge).toHaveLength(24);
-  expect(sriLanka).toHaveLength(38);
+  expect(sriLanka).toHaveLength(44);
   expect(cambridge.some((page) => page.gameId === 'life-nursery')).toBe(false);
   expect(sriLanka.some((page) => page.gameId === 'key-keepers')).toBe(false);
   expect(sriLanka.some((page) => page.gameId === 'life-nursery')).toBe(true);
@@ -69,7 +72,7 @@ test('games can be filtered by Edexcel, Cambridge, and Sri Lankan National Sylla
     'cambridge-primary',
     'sri-lanka-national',
   ]);
-  expect(combined).toHaveLength(42);
+  expect(combined).toHaveLength(48);
 });
 
 test('the Grade 7 games sit under their own board, apart from other grades', async () => {
@@ -101,6 +104,49 @@ test('the Grade 7 games sit under their own board, apart from other grades', asy
     )?.gameId,
   ).toBe('ribbon-loom');
   for (const page of grade7) {
+    const lesson = catalogue
+      .allLessons()
+      .find((entry) => page.path.endsWith('/' + entry.lesson.id))?.lesson;
+    expect(lesson?.mapping).toBe('needs_review');
+    expect(lesson?.requiredChecks).toContain(`${lesson?.id}-check`);
+    const block = lesson?.blocks.find((b) => b.kind === 'game');
+    expect(block?.title).toBe(page.title);
+  }
+});
+
+test('the Grade 8 games sit under their own board, apart from other grades', async () => {
+  const catalogue = await fileLearningRepository(
+    'content/iprimary',
+    'public',
+  ).load();
+  const grade8 = gamePages(catalogue).filter((page) => page.gradeLevel === 8);
+  expect(grade8.map((page) => [page.gameId, page.path])).toEqual([
+    [
+      'courtyard-press',
+      'lk-grade-8/english/plans-and-invitations/lk8-courtyard-press',
+    ],
+    ['robot-games', 'lk-grade-8/english/passive-voice/lk8-robot-games'],
+    ['lantern-arcade', 'lk-grade-8/maths/number-patterns/lk8-lantern-arcade'],
+    ['windseed-park', 'lk-grade-8/maths/probability/lk8-windseed-park'],
+    [
+      'floating-gallery',
+      'lk-grade-8/science/properties-of-matter/lk8-floating-gallery',
+    ],
+    ['moon-dial', 'lk-grade-8/science/moon-phases/lk8-moon-dial'],
+  ]);
+  expect(new Set(grade8.map((page) => page.board))).toEqual(
+    new Set(['sri-lanka-national']),
+  );
+  expect(groupAnchor('Sri Lanka · Grade 8 Maths')).toBe(
+    'sri-lanka-grade-8-maths',
+  );
+  expect(
+    gamePageForPath(
+      catalogue,
+      'sri-lanka-national/grade-8/maths/number-patterns/lk8-lantern-arcade',
+    )?.gameId,
+  ).toBe('lantern-arcade');
+  for (const page of grade8) {
     const lesson = catalogue
       .allLessons()
       .find((entry) => page.path.endsWith('/' + entry.lesson.id))?.lesson;

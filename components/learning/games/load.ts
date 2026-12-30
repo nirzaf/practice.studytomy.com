@@ -210,6 +210,36 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('@/lib/games/glowstep-crew').then((m) => m.glowstepCrew),
       import('./scenes/glowstep-crew'),
     ),
+  'lantern-arcade': () =>
+    with3D(
+      import('@/lib/games/lantern-arcade').then((m) => m.lanternArcade),
+      import('./scenes/lantern-arcade'),
+    ),
+  'windseed-park': () =>
+    with3D(
+      import('@/lib/games/windseed-park').then((m) => m.windseedPark),
+      import('./scenes/windseed-park'),
+    ),
+  'courtyard-press': () =>
+    with3D(
+      import('@/lib/games/courtyard-press').then((m) => m.courtyardPress),
+      import('./scenes/courtyard-press'),
+    ),
+  'robot-games': () =>
+    with3D(
+      import('@/lib/games/robot-games').then((m) => m.robotGames),
+      import('./scenes/robot-games'),
+    ),
+  'floating-gallery': () =>
+    with3D(
+      import('@/lib/games/floating-gallery').then((m) => m.floatingGallery),
+      import('./scenes/floating-gallery'),
+    ),
+  'moon-dial': () =>
+    with3D(
+      import('@/lib/games/moon-dial').then((m) => m.moonDial),
+      import('./scenes/moon-dial'),
+    ),
   'sugarwing-studio': () =>
     with3D(
       import('@/lib/games/sugarwing-studio').then((m) => m.sugarwingStudio),

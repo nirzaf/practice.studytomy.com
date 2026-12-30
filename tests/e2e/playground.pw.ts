@@ -122,6 +122,7 @@ test('the home page leads to the newest games and every year group', async ({
     'Year 5',
     'Year 6',
     'Year 7',
+    'Year 8',
     'Year 10',
   ])
     await expect(
