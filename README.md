@@ -141,7 +141,8 @@ The main-only GitHub environment `hostinger` stores `VPS_DEPLOY_KEY` and
 `VPS_KNOWN_HOSTS`. The corresponding authorized key uses
 `restrict,command="/usr/bin/python3 -I /opt/studytomy-practice/receive.py"`.
 The receiver accepts a checksummed archive of `dist` and `hostinger.mjs`
-and recreates only the Practice container. Failed origin checks automatically
+up to 96 MiB compressed and 256 MiB extracted, with at most 10,000 entries.
+It recreates only the Practice container. Failed origin checks automatically
 restore the previous release. For a manual rollback, revert the change on
 main and let CI publish the revert.
 
