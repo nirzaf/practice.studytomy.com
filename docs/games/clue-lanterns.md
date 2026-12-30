@@ -43,7 +43,7 @@ Tutorial (stage 2). Skill: Infer feelings and motives. ID: `clue-lanterns-l1`.
 
 - **Feeling lantern — what is not said:** She is holding a bag / She feels worried about a lost thing / She feels calm and relaxed / She feels angry with her friend
 - **Evidence lantern — the clue that proves it:** The bench is made of wood / Her friend is standing nearby / She shakes her bag and looks under the bench / It is the morning
-- **Next-step lantern — what may happen next:** She will stop looking and go to sleep / She will keep looking for her lost thing / She will buy a new bag tomorrow / She will hold her bag upside down again
+- **Next-step lantern — what may happen next:** She will stop looking and go to sleep / She will keep looking for her lost thing / She will buy a new bag tomorrow / She will sing a song to her friend
 
 **Starting setup:** Feeling lantern — what is not said: She is holding a bag; Evidence lantern — the clue that proves it: The bench is made of wood; Next-step lantern — what may happen next: She will stop looking and go to sleep
 
@@ -69,7 +69,7 @@ Guided exploration (stage 3). Skill: Choose the proving clue. ID: `clue-lanterns
 
 - **Feeling lantern — what is not said:** He feels full and finished / He is holding a spoon / He is still hungry and wants more cake / He feels bored by the party
 - **Evidence lantern — the clue that proves it:** The cake is in a tin / He reaches for a second slice and asks if any is left / Someone baked the cake earlier / There is a plate on the table
-- **Next-step lantern — what may happen next:** He will leave the table at once / He will bake a cake for next week / He will ask for another slice of cake / He will lick the spoon again
+- **Next-step lantern — what may happen next:** He will leave the table at once / He will bake a cake for next week / He will ask for another slice of cake / He will paint a picture of the spoon
 
 **Starting setup:** Feeling lantern — what is not said: He feels full and finished; Evidence lantern — the clue that proves it: The cake is in a tin; Next-step lantern — what may happen next: He will leave the table at once
 
@@ -95,7 +95,7 @@ Challenge (stage 4). Skill: Infer feelings and motives. ID: `clue-lanterns-l3`.
 
 - **Feeling lantern — what is not said:** He feels happy and moved by the news / He is reading a letter / He feels sad and disappointed / He feels cross with the postman
 - **Evidence lantern — the clue that proves it:** He smiles and keeps the letter close to his heart / The letter is written on paper / His daughter lives far away / His shirt has a top pocket
-- **Next-step lantern — what may happen next:** He will throw the letter away / He will get ready for his daughter’s visit / He will write a book about letters / He will read the letter a third time
+- **Next-step lantern — what may happen next:** He will throw the letter away / He will get ready for his daughter’s visit / He will write a book about letters / He will post the letter to a stranger
 
 **Starting setup:** Feeling lantern — what is not said: He is reading a letter; Evidence lantern — the clue that proves it: The letter is written on paper; Next-step lantern — what may happen next: He will throw the letter away
 
@@ -147,7 +147,7 @@ Problem-solving mission (stage 5). Skill: Predict from clues. ID: `clue-lanterns
 
 - **Feeling lantern — what is not said:** Dad thinks it will stay sunny / Dad thinks rain is coming / Dad is packing a box / Dad feels tired of picnics
 - **Evidence lantern — the clue that proves it:** Dark clouds gather and big drops splash on the plates / The picnic blanket is on the grass / The sandwiches are in a box / The children are at the picnic
-- **Next-step lantern — what may happen next:** The family will stay out in the rain to eat / The family will go swimming in the sea / The family will take the picnic under cover / The wind will pull the blanket again
+- **Next-step lantern — what may happen next:** The family will stay out in the rain to eat / The family will go swimming in the sea / The family will take the picnic under cover / The family will paint the picnic table
 
 **Starting setup:** Feeling lantern — what is not said: Dad thinks it will stay sunny; Evidence lantern — the clue that proves it: The picnic blanket is on the grass; Next-step lantern — what may happen next: The family will stay out in the rain to eat
 
@@ -173,7 +173,7 @@ Problem-solving mission (stage 5). Skill: Infer feelings and motives. ID: `clue-
 
 - **Feeling lantern — what is not said:** She feels shy and unsure about joining in / She is holding a skipping rope / She feels confident and in charge / She dislikes everyone at school
 - **Evidence lantern — the clue that proves it:** The bell rings at the end of playtime / She watches from the edge and does not join in / The other children are jumping / The playground is outside
-- **Next-step lantern — what may happen next:** She will never play with anyone again / She will move to a new school / If someone invites her, she may join in / She will hold her rope tightly again
+- **Next-step lantern — what may happen next:** She will never play with anyone again / She will move to a new school / If someone invites her, she may join in / She will throw her skipping rope away
 
 **Starting setup:** Feeling lantern — what is not said: She is holding a skipping rope; Evidence lantern — the clue that proves it: The bell rings at the end of playtime; Next-step lantern — what may happen next: She will never play with anyone again
 
@@ -255,7 +255,7 @@ Challenge (stage 4). Skill: Infer feelings and motives. ID: `clue-lanterns-r1`.
 
 - **Feeling lantern — what is not said:** He feels nervous about performing / He is standing on a stage / He feels completely relaxed / He feels angry with the audience
 - **Evidence lantern — the clue that proves it:** Music is about to start / His hands shake and he takes a deep breath / People are watching the stage / The stage has a wooden floor
-- **Next-step lantern — what may happen next:** He will begin when the music starts / He will run off and never return / He will become a famous singer tomorrow / He will take another breath
+- **Next-step lantern — what may happen next:** He will begin when the music starts / He will run off and never return / He will become a famous singer tomorrow / He will sit down and eat his lunch
 
 **Starting setup:** Feeling lantern — what is not said: He is standing on a stage; Evidence lantern — the clue that proves it: Music is about to start; Next-step lantern — what may happen next: He will run off and never return
 
@@ -281,7 +281,7 @@ Challenge (stage 4). Skill: Choose the proving clue. ID: `clue-lanterns-r2`.
 
 - **Feeling lantern — what is not said:** She does not care about the plant / She is watering a plant / She cares for the plant and wants it to grow / She wants to sell the plant at a market
 - **Evidence lantern — the clue that proves it:** The plant is in a pot / The sun shines in the morning / She waters it daily, turns it to the sun and checks its leaves / The plant has green leaves
-- **Next-step lantern — what may happen next:** The plant may grow taller and stronger / She will forget the plant completely / The plant will become a huge tree overnight / She will whisper to the plant again
+- **Next-step lantern — what may happen next:** The plant may grow taller and stronger / She will forget the plant completely / The plant will become a huge tree overnight / She will paint the pot bright blue
 
 **Starting setup:** Feeling lantern — what is not said: She does not care about the plant; Evidence lantern — the clue that proves it: The plant is in a pot; Next-step lantern — what may happen next: She will forget the plant completely
 
@@ -307,7 +307,7 @@ Challenge (stage 4). Skill: Predict from clues. ID: `clue-lanterns-r3`.
 
 - **Feeling lantern — what is not said:** He is honest and wants to own up / He is holding a book / He wants to hide the torn page / He wants to become an author
 - **Evidence lantern — the clue that proves it:** He writes a sorry note and carries the book to the desk / The book has at least twelve pages / The library has a desk / A librarian works at the desk
-- **Next-step lantern — what may happen next:** He will tell the librarian about the torn page / He will hide the book back on a shelf / He will open a book-mending shop / He will walk with a book again
+- **Next-step lantern — what may happen next:** He will tell the librarian about the torn page / He will hide the book back on a shelf / He will open a book-mending shop / He will run a race on sports day
 
 **Starting setup:** Feeling lantern — what is not said: He is holding a book; Evidence lantern — the clue that proves it: The book has at least twelve pages; Next-step lantern — what may happen next: He will hide the book back on a shelf
 
@@ -337,7 +337,7 @@ Bonus mission (stage 8). Skill: Predict from clues. ID: `clue-lanterns-bonus`.
 
 - **Feeling lantern — what is not said:** She really is too full to eat / She is being kind and wants her brother to have more / She wants all the biscuits for herself / She dislikes biscuits completely
 - **Evidence lantern — the clue that proves it:** She gives the bigger half away, though she has eaten only one / It is the last biscuit / Her brother is little / The biscuit breaks into two halves
-- **Next-step lantern — what may happen next:** If there is a treat to share, she will share it again / She will take her brother’s half back / She will open a biscuit bakery / She will break a biscuit again
+- **Next-step lantern — what may happen next:** If there is a treat to share, she will share it again / She will take her brother’s half back / She will open a biscuit bakery / She will stop eating biscuits for ever
 
 **Starting setup:** Feeling lantern — what is not said: She really is too full to eat; Evidence lantern — the clue that proves it: It is the last biscuit; Next-step lantern — what may happen next: She will take her brother’s half back
 
@@ -373,11 +373,11 @@ Unscored design challenge. Skill: Infer feelings and motives. ID: `clue-lanterns
 
 - **Mystery action:** Someone hides a wrapped present under a bed / Someone practises a song behind a closed door / Someone mends a torn kite at the table / Someone drops coins into a jar every day
 - **Clue left behind:** Shiny wrapping paper and ribbon on the floor / The same tune hummed again and again / Glue, string and patches on the table / A jar that grows heavier week by week
-- **Feeling behind it:** Excited to give a surprise / Nervous, but keen to do well / Careful and patient / Hopeful and saving for something special
+- **Feeling behind it:** Excited to give someone a gift / Nervous, but keen to do well / Patient, and keen to fix something / Hopeful and saving for something special
 
-**Starting setup:** Mystery action: Someone hides a wrapped present under a bed; Clue left behind: The same tune hummed again and again; Feeling behind it: Careful and patient
+**Starting setup:** Mystery action: Someone hides a wrapped present under a bed; Clue left behind: The same tune hummed again and again; Feeling behind it: Patient, and keen to fix something
 
-**A correct setup:** Mystery action: Someone hides a wrapped present under a bed; Clue left behind: Shiny wrapping paper and ribbon on the floor; Feeling behind it: Excited to give a surprise
+**A correct setup:** Mystery action: Someone hides a wrapped present under a bed; Clue left behind: Shiny wrapping paper and ribbon on the floor; Feeling behind it: Excited to give someone a gift
 
 **When it works:** “A mystery with matching clues,” says Flicker. “Another detective could solve it.”
 

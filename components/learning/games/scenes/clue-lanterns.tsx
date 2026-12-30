@@ -7,12 +7,12 @@ import {
 } from '@/lib/games/clue-lanterns';
 import {
   Label,
-  Lines,
   ink,
   list,
   type ModelProps,
   type SceneProps,
 } from '../scene-kit';
+import { Night } from './backdrops';
 
 const GLOWS = ['#f2b01e', '#e86a92', '#5ec8d8', '#9b7ede'];
 const LANTERN_X = [92, 212, 332];
@@ -129,57 +129,66 @@ function Flicker({
   );
 }
 
+function wrap(text: string, max: number): string[] {
+  const lines: string[] = [''];
+  for (const word of text.split(' ')) {
+    const last = lines[lines.length - 1];
+    if (last && last.length + word.length + 1 > max) lines.push(word);
+    else lines[lines.length - 1] = last ? `${last} ${word}` : word;
+  }
+  return lines;
+}
+
 function Lantern({
   x,
   y,
   colour,
   short,
+  lit = true,
 }: {
   x: number;
   y: number;
   colour: string;
   short: string;
+  lit?: boolean;
 }) {
+  const id = useId();
   return (
     <g transform={`translate(${x} ${y})`}>
-      <line
-        x1="0"
-        y1="-52"
-        x2="0"
-        y2="-26"
-        stroke="#d9c9a3"
-        strokeWidth="2.5"
+      <defs>
+        <radialGradient id={`${id}g`}>
+          <stop stopColor={colour} stopOpacity=".75" />
+          <stop offset="1" stopColor={colour} stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={`${id}b`} cx=".42" cy=".38">
+          <stop stopColor="#fffbe6" />
+          <stop offset="1" stopColor={lit ? colour : '#b9b3a6'} />
+        </radialGradient>
+      </defs>
+      <path d="M0-54v24" stroke="#d9c9a3" strokeWidth="2.5" />
+      {lit && <circle r="58" fill={`url(#${id}g)`} />}
+      <ellipse
+        rx="34"
+        ry="30"
+        fill={`url(#${id}b)`}
+        stroke={ink}
+        strokeWidth="2"
       />
-      <circle r="34" fill={colour} opacity="0.28" />
-      <ellipse rx="26" ry="30" fill={colour} stroke={ink} strokeWidth="2.5" />
       <path
-        d="M-26 0h52M-20 -20q20 8 40 0M-20 20q20 -8 40 0"
+        d="M-17-26q-13 26 0 52M17-26q13 26 0 52"
         stroke={ink}
-        strokeWidth="1.6"
+        strokeWidth="1.3"
         fill="none"
-        opacity="0.55"
+        opacity=".35"
       />
-      <rect
-        x="-11"
-        y="-36"
-        width="22"
-        height="8"
-        rx="2"
+      <path
+        d="M-13-36h26l3 9h-32zM-16 27h32l-3 9h-26z"
         fill="#7b5233"
         stroke={ink}
         strokeWidth="1.5"
+        strokeLinejoin="round"
       />
-      <rect
-        x="-11"
-        y="28"
-        width="22"
-        height="8"
-        rx="2"
-        fill="#7b5233"
-        stroke={ink}
-        strokeWidth="1.5"
-      />
-      <Label x={0} y={6} size={13}>
+      <Label x={0} y={5} size={13}>
         {short}
       </Label>
     </g>
@@ -220,37 +229,74 @@ function NightGarden({ id, height }: { id: string; height: number }) {
   );
 }
 
-export function Scene({ level, setup, onSet, readOnly }: SceneProps) {
-  const id = useId();
+/** A paper card with its words centred, whatever their length. */
+function Card({ x, text }: { x: number; text: string }) {
+  const lines = wrap(text, 16);
+  return (
+    <g>
+      <path d={`M${x} 122v12`} stroke="#d9c9a3" strokeWidth="2.5" />
+      <rect
+        x={x - 58}
+        y="132"
+        width="116"
+        height="84"
+        rx="9"
+        fill="#fff8ec"
+        stroke="#7b5233"
+        strokeWidth="2"
+      />
+      <text
+        x={x}
+        textAnchor="middle"
+        fontSize="12.5"
+        fontWeight="700"
+        fill={ink}
+      >
+        {lines.map((line, index) => (
+          <tspan
+            key={index}
+            x={x}
+            y={178.5 + (index - (lines.length - 1) / 2) * 15.5}
+          >
+            {line}
+          </tspan>
+        ))}
+      </text>
+    </g>
+  );
+}
+
+export function Scene({ level, setup, onSet, readOnly, outcome }: SceneProps) {
   const controls = lanternControls(level);
   return (
     <>
-      <NightGarden id={id} height={260} />
+      <Night horizon={228} moon={[446, 34]}>
+        <path
+          d="M-6 34q150-22 300-6t92 2"
+          stroke="#4a3220"
+          strokeWidth="9"
+          fill="none"
+          strokeLinecap="round"
+        />
+        <path
+          d="M40 28q14-18 30-16q-4 16-30 16zM270 24q14-16 30-12q-6 14-30 12zM150 22q-4-16 8-22q8 12-8 22z"
+          fill="#2f5a45"
+        />
+      </Night>
       {controls.map((control, index) => {
         const x = LANTERN_X[index] ?? 92 + index * 120;
-        const colour =
-          GLOWS[
-            lanternIndex(level, control.key, setup[control.key]) % GLOWS.length
-          ];
         return (
           <g key={control.key}>
-            <Lantern x={x} y={88} colour={colour} short={control.short} />
-            <rect
-              x={x - 56}
-              y="128"
-              width="112"
-              height="86"
-              rx="8"
-              fill="#fff8ec"
-              stroke="#7b5233"
-              strokeWidth="2"
-            />
-            <Lines
+            <Lantern
               x={x}
-              y={146}
+              y={86}
+              colour={GLOWS[index % GLOWS.length]}
+              short={control.short}
+              lit={outcome === 'solved'}
+            />
+            <Card
+              x={x}
               text={lanternLabel(level, control.key, setup[control.key])}
-              size={12.5}
-              width={17}
             />
             {!readOnly && (
               <rect
@@ -277,7 +323,9 @@ export function Scene({ level, setup, onSet, readOnly }: SceneProps) {
       })}
       <Flicker x={432} y={158} scale={0.92} />
       <Label x={212} y={248} size={15} fill="#fff3d6">
-        Infer · Evidence · Predict
+        {outcome === 'solved'
+          ? 'Every lantern is lit!'
+          : 'Infer · Prove · Predict'}
       </Label>
     </>
   );

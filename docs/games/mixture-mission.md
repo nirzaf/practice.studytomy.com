@@ -381,7 +381,7 @@ Bonus mission (stage 8). Skill: Filter and evaporate. ID: `mm-bonus`.
 - `one-run`: One run can be unlucky. Repeating the trials makes us more confident in the result.
 - `line-for-categories`: Types of sugar are separate categories, so a bar chart suits them. A line graph is for numbers like temperature.
 - `slowest-fastest`: The fastest sugar took the fewest seconds. Which bar is the shortest?
-- `together`: Two materials ended up in the same box. What property could you use to separate them first?
+- `together`: Two materials ended up in the same box. What property could you use to separate them?
 - `still-wet`: The salt is still dissolved in the water. How could you take the water away and leave the salt?
 - `no-effect`: One of your steps did nothing to this mixture. Swap it for a step that matches what is in the jar.
 - `no-cotton`: With nothing at the outlet, the finest bits run straight out. Put cotton wool at the bottom.

@@ -46,10 +46,19 @@ export function separate(level: Level, setup: Setup): Separated {
   const piles: string[][] = [];
   const takeOut = (step: string, wanted: (solid: string) => boolean) => {
     const pile = jar.filter(wanted);
-    if (pile.length === 0) idle ??= step;
-    else {
+    if (pile.length > 0) {
       jar = jar.filter((solid) => !wanted(solid));
       piles.push(pile);
+      return;
+    }
+    // A mixed pile, such as the solids caught on filter paper, can be split too.
+    const mixed = piles.findIndex(
+      (solids) => solids.some(wanted) && !solids.every(wanted),
+    );
+    if (mixed < 0) idle ??= step;
+    else {
+      piles.push(piles[mixed].filter(wanted));
+      piles[mixed] = piles[mixed].filter((solid) => !wanted(solid));
     }
   };
   for (const step of stepsOf(setup)) {
@@ -416,7 +425,7 @@ export const salvageLab: GameDefinition = {
     'filter-dissolved':
       'The salt went straight through. Filter paper traps solid grains, not salt that has dissolved.',
     together:
-      'Two materials ended up in the same pile. What is different about them that you could use first?',
+      'Two materials ended up in the same pile. What is different about them that a tool could use?',
     'still-wet':
       'The jar still has water in it, so the salt is still dissolved. How could you take the water away?',
     'no-effect':

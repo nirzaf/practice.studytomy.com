@@ -4,7 +4,7 @@ Generated from `lib/games/simile-studio.ts` by `bun run games:specs`. Edit the g
 
 ## Concept
 
-- **Genre:** Writer's language painting puzzle
+- **Genre:** Writer’s language painting puzzle
 - **Setting:** A sunny artist studio with a big easel, pots of paint and word cards pinned around the walls.
 - **Player role:** Word painter
 - **Guide:** Cleo, a chameleon artist with a paint-splashed apron, a curly tail and a favourite paintbrush
@@ -165,7 +165,7 @@ Problem-solving mission (stage 5). Skill: Create a mood with words. ID: `simile-
 
 **Another way to picture it:** Check every word against the mood. One cheerful word can break a scary picture.
 
-### The pirate captain's dash
+### The pirate captain’s dash
 
 Problem-solving mission (stage 5). Skill: Use powerful verbs and adjectives. ID: `simile-studio-l6`.
 
@@ -276,7 +276,7 @@ Challenge (stage 4). Skill: Choose similes that fit. ID: `simile-studio-r1`.
 
 **Another way to picture it:** Picture each thing first, then choose the comparison that looks like it.
 
-### The dragon's mighty roar
+### The dragon’s mighty roar
 
 Challenge (stage 4). Skill: Use powerful verbs and adjectives. ID: `simile-studio-r2`.
 
@@ -313,11 +313,11 @@ Challenge (stage 4). Skill: Create a mood with words. ID: `simile-studio-r3`.
 
 - **The … lanterns:** golden / gloomy / scary / dull
 - **The lanterns … above the street:** danced / sulked / hid / grumbled
-- **Everyone's feet …:** tap with joy / drag sadly / freeze with fear / fall asleep
+- **Everyone’s feet …:** tap with joy / drag sadly / freeze with fear / fall asleep
 
-**Starting setup:** The … lanterns: gloomy; The lanterns … above the street: sulked; Everyone's feet …: drag sadly
+**Starting setup:** The … lanterns: gloomy; The lanterns … above the street: sulked; Everyone’s feet …: drag sadly
 
-**A correct setup:** The … lanterns: golden; The lanterns … above the street: danced; Everyone's feet …: tap with joy
+**A correct setup:** The … lanterns: golden; The lanterns … above the street: danced; Everyone’s feet …: tap with joy
 
 **When it works:** “Golden, dancing, tapping with joy,” beams Cleo. “A party on the page.”
 

@@ -370,7 +370,7 @@ export const storyBridge: GameDefinition = {
         stage: 5,
         name: 'Rain over the market',
         story:
-          '“Some signposts show two things at the same time,” says Bram. “Listen: ___ Rosa set out for the market. ___ , dark clouds gathered over the hills. ___ , the rain arrived and everyone ran for cover.”',
+          '“Some signposts show two things at the same time,” says Bram. “Listen: ___ Rosa set out for the market. ___ dark clouds gathered over the hills. ___ the rain arrived and everyone ran for cover.”',
         task: 'Choose signposts that show the order, and which event happens at the same time.',
         hints: [
           'Rosa sets out first. The clouds gather while she walks.',
@@ -600,8 +600,8 @@ export const storyBridge: GameDefinition = {
         task: 'Choose the opening plank, the problem plank and the ending plank.',
         hints: [
           'The opening introduces the hedgehog and the apple.',
-          'The problem is the steep hill. The ending gets the apple home.',
-          'Hettie finds an apple, the hill is too steep, so she rolls it down and follows.',
+          'The problem is that the apple is too heavy to carry. The ending gets it home.',
+          'Hettie finds an apple, it is too heavy to carry down the hill, so she rolls it down and follows.',
         ],
         success:
           '“Down the hill and home for tea,” says Bram. “Neatly ordered.”',
@@ -620,7 +620,10 @@ export const storyBridge: GameDefinition = {
           o('pushed', 'She pushed with all her might.', 'wrong-story-part'),
         ]),
         plank('problem', 'Problem plank', 'Problem', [
-          o('steep', 'But the hill home was far too steep to climb with it.'),
+          o(
+            'heavy',
+            'But it was far too heavy to carry down the steep hill to her home.',
+          ),
           o('loved', 'Hettie loved apples.', 'wrong-story-part'),
           o('shared', 'Her babies munched happily.', 'wrong-story-part'),
           o('sunny', 'The sun shone on the hedge.', 'wrong-story-part'),
@@ -636,7 +639,7 @@ export const storyBridge: GameDefinition = {
         ]),
       ],
       { opening: 'rolled', problem: 'loved', ending: 'woke' },
-      { opening: 'found', problem: 'steep', ending: 'roll-home' },
+      { opening: 'found', problem: 'heavy', ending: 'roll-home' },
     ),
     make(
       'signposts',

@@ -6,6 +6,7 @@ import {
   renderPostText,
 } from '@/lib/games/punctuation-post';
 import { Label, ink, type ModelProps, type SceneProps } from '../scene-kit';
+import { Room } from './backdrops';
 
 const STAMP_COLOURS = ['#c0392b', '#2e7d6b', '#7b5ea7', '#d98a1f'];
 
@@ -146,86 +147,114 @@ function Postbox({ x, y }: { x: number; y: number }) {
 }
 
 export function Scene({ level, setup, outcome }: SceneProps) {
-  const rawId = useId();
-  const id = `post-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const lines = wrap(renderPostText(level, setup), 31);
-  const marks = postMarks(level, setup);
+  // The meaning choice is written on the letter, so only gaps get a stamp.
+  const gaps = level.mode === 'finale-owners' ? 3 : undefined;
+  const marks = postMarks(level, setup).slice(0, gaps);
   const solved = outcome === 'solved';
   return (
     <>
-      <defs>
-        <linearGradient id={id} x2="0" y2="1">
-          <stop stopColor="#f7ead2" />
-          <stop offset="1" stopColor="#ecd9b8" />
-        </linearGradient>
-      </defs>
-      <rect width="480" height="260" fill={`url(#${id})`} />
-      <rect y="226" width="480" height="34" fill="#a67c44" />
+      <Room look="post" floor={222} />
       {/* Parcels on a shelf */}
-      <rect x="14" y="18" width="70" height="6" fill="#7b5233" />
-      <rect
-        x="18"
-        y="-2"
-        width="26"
-        height="20"
-        fill="#d9b380"
-        stroke={ink}
-        strokeWidth="1.5"
-        transform="translate(0 2)"
+      <g stroke={ink} strokeWidth="1.5">
+        <rect x="16" y="34" width="30" height="26" rx="2" fill="#dcb583" />
+        <rect x="50" y="42" width="30" height="18" rx="2" fill="#c9a06b" />
+        <rect x="22" y="18" width="20" height="16" rx="2" fill="#e8c99a" />
+      </g>
+      <path
+        d="M31 34v26M16 46h30M65 42v18M32 18v16"
+        stroke="#a33d05"
+        strokeWidth="2"
       />
-      <rect
-        x="48"
-        y="0"
-        width="30"
-        height="18"
-        fill="#c9a06b"
-        stroke={ink}
-        strokeWidth="1.5"
-      />
-      <path d="M31 0v20M63 0v18" stroke="#7b5233" strokeWidth="2" />
+      <rect x="10" y="60" width="78" height="7" rx="2" fill="#7b5233" />
+      <path d="M20 67v9l9-9M78 67v9l-9-9" fill="#5d3d24" />
       {/* The letter on the counter */}
       <rect
-        x="96"
-        y="26"
+        x="102"
+        y="24"
         width="272"
-        height="150"
-        rx="10"
+        height="142"
+        rx="8"
+        fill="#5d3d24"
+        opacity=".16"
+      />
+      <rect
+        x="96"
+        y="18"
+        width="272"
+        height="142"
+        rx="8"
         fill="#fffdf6"
         stroke="#7b5233"
-        strokeWidth="3"
+        strokeWidth="2.5"
       />
-      <rect x="96" y="26" width="272" height="30" rx="10" fill="#f3e2c2" />
-      <Label x={232} y={47} size={16}>
+      <path d="M97 26q0-7 8-7h254q8 0 8 7v22H97z" fill="#f3e2c2" />
+      <Label x={226} y={39} size={16}>
         {solved ? 'Ready to post!' : 'Stamp the gaps'}
       </Label>
+      <g fill="#c0392b" transform="translate(344 34)" aria-hidden="true">
+        <path d="M-11-10h22v20h-22z" />
+        <path d="M-8-7h16v14h-16z" fill="#fff8ec" />
+        <path d="M0-5l1.6 3.4 3.7.4-2.8 2.5.8 3.7L0 3.1-3.3 5l.8-3.7-2.8-2.5 3.7-.4z" />
+      </g>
+      {[0, 1, 2, 3, 4].map((row) => (
+        <path
+          key={row}
+          d={`M112 ${82 + row * 19}h240`}
+          stroke="#8fb3cc"
+          strokeWidth="1"
+          opacity=".35"
+        />
+      ))}
       {lines.map((line, index) => (
-        <Label key={`${index}-${line}`} x={232} y={84 + index * 22} size={16}>
+        <Label key={`${index}-${line}`} x={232} y={76 + index * 19} size={16}>
           {line}
         </Label>
       ))}
-      {/* Stamp tray: one stamp face per gap, changing with the setup */}
+      {/* Stamp tray: one stamp per gap, changing with the setup */}
+      <rect
+        x="92"
+        y="212"
+        width={marks.length * 70 + 12}
+        height="14"
+        rx="5"
+        fill="#5d3d24"
+      />
       {marks.map((mark, index) => (
-        <g key={index} transform={`translate(${128 + index * 72} 208)`}>
+        <g key={index} transform={`translate(${132 + index * 70} 200)`}>
+          <circle
+            cy="-24"
+            r="8"
+            fill="#a86f3d"
+            stroke={ink}
+            strokeWidth="1.5"
+          />
+          <path
+            d="M-6-19h12l3 6h-18z"
+            fill="#8a5a33"
+            stroke={ink}
+            strokeWidth="1.5"
+          />
           <rect
             x="-30"
-            y="-20"
+            y="-14"
             width="60"
-            height="40"
-            rx="9"
+            height="32"
+            rx="6"
             fill={STAMP_COLOURS[index % STAMP_COLOURS.length]}
             stroke={ink}
             strokeWidth="2"
           />
-          <Label x={0} y={6} size={mark.length > 4 ? 12 : 19} fill="#ffffff">
+          <Label x={0} y={7} size={mark.length > 3 ? 13 : 19} fill="#ffffff">
             {mark}
           </Label>
         </g>
       ))}
-      <Pippa x={416} y={104} />
-      <Label x={416} y={196} size={15}>
+      <Pippa x={420} y={108} />
+      <Label x={420} y={200} size={15}>
         Pippa
       </Label>
-      <Postbox x={44} y={196} />
+      <Postbox x={46} y={194} />
     </>
   );
 }

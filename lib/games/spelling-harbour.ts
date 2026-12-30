@@ -194,7 +194,7 @@ export const spellingHarbour: GameDefinition = {
         task: 'Choose the correct spelling for not happy, write again, and disappear (vanish).',
         hints: [
           'Keep the root word whole: un + happy, re + write.',
-          'Disappear is dis + appear. Only one p belongs to appear, but there are two in appear itself: a-p-p-e-a-r.',
+          'Disappear is dis + appear, so it has one s. Appear itself has two ps: a-p-p-e-a-r.',
           'Unhappy, rewrite and disappear.',
         ],
         success:
@@ -260,17 +260,17 @@ export const spellingHarbour: GameDefinition = {
         slot('a', 'The sailors painted ___ boat blue', 'homophone-meaning', {
           their: 'their',
           there: 'there',
-          theyre: "they're",
+          theyre: 'they’re',
           theirs: 'theirs',
         }),
         slot('b', 'Look — ___ is a lighthouse', 'homophone-meaning', {
           there: 'there',
           their: 'their',
-          theyre: "they're",
+          theyre: 'they’re',
           theirs: 'theirs',
         }),
         slot('c', 'I think ___ going to sail', 'homophone-meaning', {
-          theyre: "they're",
+          theyre: 'they’re',
           their: 'their',
           there: 'there',
           theirs: 'theirs',
@@ -368,7 +368,7 @@ export const spellingHarbour: GameDefinition = {
           days: 'days',
           dayes: 'dayes',
           daies: 'daies',
-          dayapostrophe: "day's",
+          dayapostrophe: 'day’s',
         }),
       ],
       { a: 'boxs', b: 'babys', c: 'dayes' },
@@ -384,14 +384,14 @@ export const spellingHarbour: GameDefinition = {
           'Sam shivers. “To, too and two all sound alike. Two is the number 2. Too means also, or more than enough. To goes towards a place. And hear is for ears; here is a place.”',
         task: 'Read the sentences and choose the homophone whose meaning fits each gap.',
         hints: [
-          'Sailed towards the island: to. More than enough cold: too.',
+          'Sailed towards the island: to. Colder than we want: too.',
           'The number of seals is two. Ears hear the foghorn.',
           'To the island, too cold, two seals, and hear the foghorn.',
         ],
         success:
           '“To, too, two and hear,” laughs Sam. “Four tricky words, all in place.”',
         support:
-          'Two is a number, too means also or very, to shows direction. Hear contains ear; here is a place.',
+          'Two is a number, too means also or more than enough, to shows direction. Hear contains ear; here is a place.',
       },
       {
         sentence:
@@ -550,7 +550,7 @@ export const spellingHarbour: GameDefinition = {
           {
             their: 'their',
             there: 'there',
-            theyre: "they're",
+            theyre: 'they’re',
             theirs: 'theirs',
           },
           {

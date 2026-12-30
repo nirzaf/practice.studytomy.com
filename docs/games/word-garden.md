@@ -24,7 +24,7 @@ Generated from `lib/games/word-garden.ts` by `bun run games:specs`. Edit the gam
 | Skill                                  | Learning objective                                                                                                          | Mechanic                                                                                        | Evidence                                                                                             |
 | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | Work out word meanings from clues      | Work out the meaning of an unfamiliar word from the words around it in a sentence.                                          | Read the sentence on the seed label, choose the meaning, and pick the clue words that prove it. | Chooses a meaning that fits the sentence and identifies the clue words.                              |
-| Use synonyms, antonyms and shades      | Choose synonyms and antonyms and order words by shade of meaning, such as big, large, huge and enormous.                    | Plant word family members in a bed: same meaning, opposite meaning, weaker and stronger shades. | Distinguishes synonyms from antonyms and picks the right shade for the sentence.                     |
+| Use synonyms, antonyms and shades      | Choose synonyms and antonyms and order words by shade of meaning, such as small, large, huge and enormous.                  | Plant word family members in a bed: same meaning, opposite meaning, weaker and stronger shades. | Distinguishes synonyms from antonyms and picks the right shade for the sentence.                     |
 | Build words with prefixes and suffixes | Build words with prefixes un-, dis-, re- and pre- and suffixes -ful, -less, -ness and -ly, and say how the meaning changes. | Join a prefix or suffix seed to a root word to build a word with the target meaning.            | Chooses the affix that gives the target meaning and rejects affixes that reverse it or make no word. |
 
 ## Scene
@@ -65,15 +65,15 @@ Guided exploration (stage 3). Skill: Use synonyms, antonyms and shades. ID: `wor
 
 **Hazel says:** “Words for size grow in a row, from small to huge,” says Hazel. “The enormous elephant cannot fit through my little gate.”
 
-**Player instruction:** Plant a synonym for enormous, its antonym (opposite), and a word that is bigger than big but not as big as enormous.
+**Player instruction:** Plant a synonym for enormous, its antonym (opposite), and a word that means big, but is weaker than enormous.
 
 - **Synonym for enormous:** big / huge / grey / sleepy
 - **Antonym of enormous:** gigantic / massive / tiny / wide
-- **Bigger than big, smaller than enormous:** small / enormous / large / vast
+- **Means big, but weaker than enormous:** small / enormous / large / vast
 
-**Starting setup:** Synonym for enormous: big; Antonym of enormous: gigantic; Bigger than big, smaller than enormous: enormous
+**Starting setup:** Synonym for enormous: big; Antonym of enormous: gigantic; Means big, but weaker than enormous: enormous
 
-**A correct setup:** Synonym for enormous: huge; Antonym of enormous: tiny; Bigger than big, smaller than enormous: large
+**A correct setup:** Synonym for enormous: huge; Antonym of enormous: tiny; Means big, but weaker than enormous: large
 
 **When it works:** “Huge, tiny and large,” says Hazel. “Same family, different sizes.”
 
@@ -81,9 +81,9 @@ Guided exploration (stage 3). Skill: Use synonyms, antonyms and shades. ID: `wor
 
 1. A synonym means nearly the same. An antonym means the opposite.
 2. Enormous is much stronger than big. Its opposite is very, very small.
-3. Huge is the synonym, tiny is the antonym, and large sits between big and enormous.
+3. Huge is the synonym, tiny is the antonym, and large means big but is weaker than enormous.
 
-**Another way to picture it:** Shades of meaning are like steps: small, big, large, huge, enormous. Each step is stronger.
+**Another way to picture it:** Shades of meaning are like steps: small, large, huge, enormous. Big and large sit on the same step.
 
 ### Prefixes at the front gate
 
@@ -184,7 +184,7 @@ Problem-solving mission (stage 5). Skill: Build words with prefixes and suffixes
 **Hints, one at a time:**
 
 1. Unlike means different, not the same as not like.
-2. Review means look again. Preview means see before other people.
+2. Review means look again. Preview means see something early, before the main event.
 3. Dislike, preview and kindness are the three built words.
 
 **Another way to picture it:** Kindly tells how someone acts. Kindness names the quality itself, because -ness makes a naming word.
@@ -255,7 +255,7 @@ Challenge (stage 4). Skill: Work out word meanings from clues. ID: `word-garden-
 **Player instruction:** Choose what ancient means, the clue words, and an antonym of ancient.
 
 - **What ancient means:** brand new / very old / very tall / green
-- **Clue words in the sentence:** the tree / in the park / planted two hundred years ago / birds sang
+- **Clue words in the sentence:** the tree / in its branches / planted two hundred years ago / birds sang
 - **Antonym of ancient:** old / antique / ancestor / modern
 
 **Starting setup:** What ancient means: brand new; Clue words in the sentence: the tree; Antonym of ancient: old
@@ -414,5 +414,5 @@ Unscored design challenge. Skill: Build words with prefixes and suffixes. ID: `w
 - One golden seed packet is collected for each level.
 
 - Clue words around a new word tell you its meaning. Check that your meaning fits the whole sentence.
-- Synonyms mean nearly the same and antonyms mean the opposite. Shades go from weak to strong, like big, large, huge, enormous.
+- Synonyms mean nearly the same and antonyms mean the opposite. Shades go from weak to strong, like large, huge, enormous.
 - Prefixes grow at the front (un- not, dis- not, re- again, pre- before) and suffixes at the end (-ful full of, -less without, -ness a quality, -ly how).

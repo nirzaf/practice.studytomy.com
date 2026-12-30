@@ -116,6 +116,8 @@ function Mabel({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
       <ellipse cx="0" cy="7" rx="10" ry="8" fill="#d9a0a8" />
       <circle cx="-7" cy="-8" r="2.4" fill="#ffffff" />
       <circle cx="7" cy="-8" r="2.4" fill="#ffffff" />
+      <circle cx="-6.6" cy="-7.6" r="1.2" fill={ink} />
+      <circle cx="7.4" cy="-7.6" r="1.2" fill={ink} />
       <path
         d="M-20 -16q20 -10 40 0"
         stroke="#b8860b"
@@ -204,6 +206,7 @@ export function Scene(props: SceneProps) {
   const choices = sentenceForgeChoices(level, setup);
   const editable = !readOnly && outcome !== 'solved';
   const controls = sentenceForge.controls(level, setup);
+  const solved = outcome === 'solved';
   const rowGap = choices.length > 3 ? 33 : 38;
   return (
     <>
@@ -212,6 +215,14 @@ export function Scene(props: SceneProps) {
           <stop stopColor="#3a2e3f" />
           <stop offset="1" stopColor="#6b4a2f" />
         </linearGradient>
+        <linearGradient id={`${id}-block`} x2="0" y2="1">
+          <stop stopColor={solved ? '#c2540c' : '#5d6f82'} />
+          <stop offset="1" stopColor={solved ? '#8f3a06' : '#3d4b5a'} />
+        </linearGradient>
+        <radialGradient id={`${id}-glow`}>
+          <stop stopColor="#ff9a3c" stopOpacity={solved ? 0.75 : 0.4} />
+          <stop offset="1" stopColor="#ff9a3c" stopOpacity="0" />
+        </radialGradient>
         <radialGradient id={`${id}-coals`}>
           <stop stopColor="#ffd94d" />
           <stop offset="0.6" stopColor="#e67e22" />
@@ -219,18 +230,35 @@ export function Scene(props: SceneProps) {
         </radialGradient>
       </defs>
       <rect width="480" height="260" fill={`url(#${id}-forge)`} />
+      {/* Stone wall, furnace and hanging tools */}
+      <g stroke="#fff" strokeWidth="1.2" opacity=".07" fill="none">
+        {list(9).map((i) => (
+          <path
+            key={i}
+            d={`M0 ${i * 26}h480M${20 + (i % 2) * 34} ${i * 26}v26M${132 + (i % 2) * 30} ${i * 26}v26M${250 + (i % 2) * 34} ${i * 26}v26M${372 + (i % 2) * 30} ${i * 26}v26`}
+          />
+        ))}
+      </g>
+      <circle cx="424" cy="206" r="92" fill={`url(#${id}-glow)`} />
+      <path
+        d="M372 230v-34a52 52 0 0 1 104 0v34z"
+        fill="#1f1826"
+        stroke="#8c7466"
+        strokeWidth="6"
+      />
+      <ellipse cx="424" cy="224" rx="44" ry="15" fill={`url(#${id}-coals)`} />
+      <path
+        d="M392 222q4-20 14-24q-2 12 8 14q0-20 14-30q-2 16 8 22q4-6 4-12q12 14 8 30z"
+        fill="#ffb23e"
+        opacity=".85"
+      />
       <rect y="228" width="480" height="32" fill="#2e2433" />
-      <ellipse cx="428" cy="222" rx="46" ry="20" fill={`url(#${id}-coals)`} />
-      {list(6).map((i) => (
-        <circle
-          key={i}
-          cx={398 + i * 12}
-          cy={214 + (i % 3) * 7}
-          r="4"
-          fill="#ffd94d"
-          opacity="0.85"
-        />
-      ))}
+      <path d="M0 229h480" stroke="#fff" opacity=".14" />
+      <path d="M368 14h104" stroke="#8a5a33" strokeWidth="5" />
+      <g stroke="#aab4bf" strokeWidth="4" strokeLinecap="round" fill="none">
+        <path d="M384 16v26m-5 8l5-8 5 8" />
+        <path d="M456 16v22a7 7 0 1 0 .1 0" />
+      </g>
       <rect
         x="16"
         y="12"
@@ -243,16 +271,19 @@ export function Scene(props: SceneProps) {
       />
       <Wrapped
         x={184}
-        y={58}
-        text={sentenceForgePrompt(level)}
-        size={15}
-        max={40}
+        y={60}
+        text={
+          level.mode === 'classes'
+            ? sentenceForgePrompt(level)
+            : sentenceForgeBuilt(level, setup).replace('Forged: ', '')
+        }
+        size={14.5}
+        max={41}
       />
-      <Mabel x={414} y={112} />
+      <Mabel x={414} y={96} />
       {choices.map((choice, index) => {
-        const y = 118 + index * rowGap;
+        const y = 122 + index * rowGap;
         const control = controls.find((c) => c.key === choice.key);
-        const colour = BLOCKS[hash(choice.value) % BLOCKS.length];
         return (
           <g key={choice.key}>
             <rect
@@ -261,8 +292,8 @@ export function Scene(props: SceneProps) {
               width="344"
               height="30"
               rx="7"
-              fill={colour}
-              stroke={ink}
+              fill={`url(#${id}-block)`}
+              stroke={solved ? '#ffc07a' : ink}
               strokeWidth="2"
             />
             <circle
@@ -303,7 +334,7 @@ export function Scene(props: SceneProps) {
           </g>
         );
       })}
-      <Anvil x={414} y={196} />
+      <Anvil x={414} y={194} />
       <Label x={414} y={248} size={13} fill="#fff8ec">
         {outcome === 'solved' ? 'Forged!' : 'Word blocks'}
       </Label>

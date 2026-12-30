@@ -63,17 +63,17 @@ Tutorial (stage 2). Skill: Name word classes in a sentence. ID: `sentence-forge-
 
 Guided exploration (stage 3). Skill: Keep tense and agreement together. ID: `sentence-forge-l2`.
 
-**Mabel says:** “Verbs change with time, and they must agree with who is doing the action,” says Mabel. “Yesterday is past. Every day is present.”
+**Mabel says:** “Verbs change with time, and they must agree with who is doing the action,” says Mabel. “Yesterday is past. What she does every day now is present.”
 
 **Player instruction:** Forge three sentences. Choose the verb or pronoun that fits each time clue and subject.
 
 - **Yesterday, Mabel ___ a tunnel:** digs / dug / dig / will dig
-- **Every day, she \___:** hammer / hammered / hammers / hammering
+- **Present tense: every day, she \___:** hammer / hammered / hammers / hammering
 - **\___ digs every day:** They / We / She / I
 
-**Starting setup:** Yesterday, Mabel ___ a tunnel: digs; Every day, she ___: hammer; ___ digs every day: They
+**Starting setup:** Yesterday, Mabel ___ a tunnel: digs; Present tense: every day, she ___: hammer; ___ digs every day: They
 
-**A correct setup:** Yesterday, Mabel ___ a tunnel: dug; Every day, she ___: hammers; ___ digs every day: She
+**A correct setup:** Yesterday, Mabel ___ a tunnel: dug; Present tense: every day, she ___: hammers; ___ digs every day: She
 
 **When it works:** “Dug yesterday, hammers every day,” says Mabel. “The verbs agree.”
 
@@ -145,13 +145,13 @@ Problem-solving mission (stage 5). Skill: Keep tense and agreement together. ID:
 
 **Player instruction:** Forge three sentences. Choose the verb or time phrase that agrees with the subject and tense.
 
-- **The moles ___ tunnels every spring:** digs / dig / dug / will digs
+- **Present tense: the moles ___ tunnels every spring:** digs / dig / dug / will digs
 - **Yesterday, they ___ a new forge:** build / builds / built / will build
-- **\___, Mabel dug a tunnel:** Every day / Tomorrow / Next week / Yesterday
+- **\___, Mabel dug a tunnel:** Right now / Tomorrow / Next week / Yesterday
 
-**Starting setup:** The moles ___ tunnels every spring: digs; Yesterday, they ___ a new forge: build; ___, Mabel dug a tunnel: Every day
+**Starting setup:** Present tense: the moles ___ tunnels every spring: digs; Yesterday, they ___ a new forge: build; ___, Mabel dug a tunnel: Right now
 
-**A correct setup:** The moles ___ tunnels every spring: dig; Yesterday, they ___ a new forge: built; ___, Mabel dug a tunnel: Yesterday
+**A correct setup:** Present tense: the moles ___ tunnels every spring: dig; Yesterday, they ___ a new forge: built; ___, Mabel dug a tunnel: Yesterday
 
 **When it works:** “Moles dig, they built, yesterday,” says Mabel. “All agreed.”
 
@@ -198,7 +198,7 @@ Advanced mission (stage 6). Skill: Name word classes in a sentence. ID: `sentenc
 **Player instruction:** Choose the adverb, the adjective describing the tunnel, and the verb.
 
 - **Adverb: how they carried it:** tiny / carefully / gate / moles
-- **Adjective describing the tunnel:** through / the / narrow / and
+- **Adjective describing the tunnel:** through / the / narrow / tunnel
 - **Verb (doing word):** heavy / tunnel / iron / carried
 
 **Starting setup:** Adverb: how they carried it: tiny; Adjective describing the tunnel: through; Verb (doing word): heavy
@@ -223,7 +223,7 @@ Final challenge (stage 7). Skill: Keep tense and agreement together. ID: `senten
 
 **Player instruction:** Forge the event in one tense only: time opener, verb and reason ending must all be past, or all be present.
 
-- **Time opener:** Yesterday / Today / Tomorrow / Soon
+- **Time opener:** Yesterday / Now / Tomorrow / Soon
 - **Mabel ___ a tunnel:** dug / digs / dig / will dig
 - **Reason ending:** because she needed a home / because she needs a home / but she needed a home / so she needs a home
 
@@ -236,7 +236,7 @@ Final challenge (stage 7). Skill: Keep tense and agreement together. ID: `senten
 **Hints, one at a time:**
 
 1. Choose past or present first, then make every block match it.
-2. Yesterday needs dug and needed. Today needs digs and needs.
+2. Yesterday needs dug and needed. Now needs digs and needs.
 3. Yesterday, dug, because she needed a home works — and the present version works too.
 
 **Another way to picture it:** Mixing Yesterday with digs breaks the tense. The opener, verb and ending must all tell the same time.
@@ -254,8 +254,8 @@ Challenge (stage 4). Skill: Name word classes in a sentence. ID: `sentence-forge
 **Player instruction:** Choose a noun, a verb, and the adverb telling how she lifted the stone.
 
 - **Noun (names a thing):** strong / stone / round / the
-- **Verb (doing word):** mole / heavy / lifted / gate
-- **Adverb: how she lifted it:** rolled / under / beside / slowly
+- **Verb (doing word):** mole / round / lifted / forge
+- **Adverb: how she lifted it:** rolled / strong / beside / slowly
 
 **Starting setup:** Noun (names a thing): strong; Verb (doing word): mole; Adverb: how she lifted it: rolled
 
@@ -279,13 +279,13 @@ Challenge (stage 4). Skill: Keep tense and agreement together. ID: `sentence-for
 
 **Player instruction:** Forge three sentences. Choose the verb or pronoun that agrees with the subject and time.
 
-- **They ___ every day:** hammers / hammer / hammered / will hammers
+- **Present tense: they ___ every day:** hammers / hammer / hammered / will hammers
 - **Last night, Mabel ___ the gate:** polish / polishes / will polish / polished
 - **\___ are working:** She / He / It / They
 
-**Starting setup:** They ___ every day: hammers; Last night, Mabel ___ the gate: polish; ___ are working: She
+**Starting setup:** Present tense: they ___ every day: hammers; Last night, Mabel ___ the gate: polish; ___ are working: She
 
-**A correct setup:** They ___ every day: hammer; Last night, Mabel ___ the gate: polished; ___ are working: They
+**A correct setup:** Present tense: they ___ every day: hammer; Last night, Mabel ___ the gate: polished; ___ are working: They
 
 **When it works:** “They hammer, she polished, they are,” says Mabel. “Agreed.”
 
@@ -351,7 +351,7 @@ Bonus mission (stage 8). Skill: Join sentences and open with adverbials. ID: `se
 2. Mabel dug, not Mabel dig. The reason needs because and a past verb.
 3. Yesterday, dug, because she needed a home.
 
-**Another way to picture it:** Today and Every morning are present time. Tomorrow is future. Only Yesterday matches dug and needed.
+**Another way to picture it:** The order is about yesterday, so the opener must say Yesterday. Dug and needed keep the whole sentence in the past.
 
 ## Compare endings
 
@@ -373,12 +373,12 @@ Unscored design challenge. Skill: Join sentences and open with adverbials. ID: `
 
 - **Subject:** the mole / the moles / she / they
 - **Verb:** digs / dig / dug / will dig
-- **Fronted adverbial:** Every morning, / Yesterday, / Tomorrow, / In the garden,
+- **Fronted adverbial:** Right now, / Yesterday, / Tomorrow, / In the garden,
 - **Ending:** because the soil was soft / because the soil is soft / so the tunnel will grow / but the soil was hard
 
 **Starting setup:** Subject: the moles; Verb: digs; Fronted adverbial: Yesterday,; Ending: because the soil is soft
 
-**A correct setup:** Subject: the mole; Verb: digs; Fronted adverbial: Every morning,; Ending: because the soil is soft
+**A correct setup:** Subject: the mole; Verb: digs; Fronted adverbial: Right now,; Ending: because the soil is soft
 
 **When it works:** “Your own sentence, and every block agrees,” says Mabel. “Stamp it with pride.”
 
@@ -386,20 +386,20 @@ Unscored design challenge. Skill: Join sentences and open with adverbials. ID: `
 
 1. Choose a tense first: present, past or future. Then match every block to it.
 2. The mole digs and she digs are present. The moles dig and they dig are present too.
-3. Every morning, the mole digs a tunnel because the soil is soft — or try a past sentence with dug and was.
+3. Right now, the mole digs a tunnel because the soil is soft — or try a past sentence with dug and was.
 
-**Another way to picture it:** In the garden tells where, so it fits any tense. Time openers must match: Every morning present, Yesterday past, Tomorrow future.
+**Another way to picture it:** In the garden tells where, so it fits any tense. Time openers must match: Right now present, Yesterday past, Tomorrow future.
 
 ## Feedback for each misconception
 
 - `word-class`: “That word does a different job,” says Mabel. “Nouns name, verbs do, adjectives describe nouns and adverbs tell how.”
 - `adjective-adverb`: “That describes a noun, not the verb,” says Mabel. “Adjectives sit with nouns. Adverbs tell how the action is done, often ending in -ly.”
-- `tense-mismatch`: “The time does not match,” says Mabel. “Yesterday needs a past verb, every day needs a present verb, and tomorrow needs will.”
+- `tense-mismatch`: “The time does not match,” says Mabel. “Yesterday needs a past verb, right now needs a present verb, and tomorrow needs will.”
 - `subject-agreement`: “The subject and verb do not agree,” says Mabel. “She digs and he digs, but they dig and the moles dig.”
 - `conjunction-meaning`: “That joining word does the wrong job,” says Mabel. “Because gives a reason, but shows a contrast, so shows a result and when tells the time.”
 - `adverbial-meaning`: “That opener tells the wrong thing,” says Mabel. “Check whether the task asks for when, where or how.”
 - `design-agreement`: “The subject and verb do not agree,” says Mabel. “The mole digs and she digs, but the moles dig and they dig.”
-- `design-time`: “Your opener and verb tell different times,” says Mabel. “Every morning is present, Yesterday is past and Tomorrow is future. In the garden fits any tense.”
+- `design-time`: “Your opener and verb tell different times,” says Mabel. “Right now is present, Yesterday is past and Tomorrow is future. In the garden fits any tense.”
 - `design-ending`: “Your ending is in a different tense from your verb,” says Mabel. “Was is past, is is present, and will grow is future.”
 
 ## Rewards and recap

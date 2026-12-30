@@ -2,10 +2,16 @@ import { useId } from 'react';
 import type { Model3D, Solid } from '@/lib/three-d/model';
 import {
   noticeboardStudio,
-  noticePins,
   renderNoticeText,
 } from '@/lib/games/noticeboard-studio';
-import { Label, ink, type ModelProps, type SceneProps } from '../scene-kit';
+import {
+  Label,
+  ink,
+  list,
+  type ModelProps,
+  type SceneProps,
+} from '../scene-kit';
+import { Room } from './backdrops';
 
 const PIN_COLOURS = ['#c0392b', '#2e7d6b', '#7b5ea7', '#d98a1f'];
 
@@ -22,7 +28,7 @@ function wrap(text: string, width: number): string[] {
     }
     if (line) lines.push(line);
   }
-  return lines.slice(0, 8);
+  return lines;
 }
 
 /** Polly the parrot announcer on her perch, crest up and bow tie on. */
@@ -30,6 +36,7 @@ function Polly({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
       <path
+        transform="translate(0 19)"
         d="M-6 -34q-16 -18 -24 -14q10 16 18 24zM2 -38q-4 -22 -14 -26q2 18 8 28zM10 -34q6 -20 16 -22q-2 18 -10 28z"
         fill="#d98a1f"
         stroke={ink}
@@ -151,77 +158,119 @@ function MiniPoster({
   );
 }
 
+/** Bullet points and numbered steps each start a line of their own. */
+const listed = (text: string) => text.replace(/ (?=• |[23]\. )/g, '\n');
+
+/** The chosen line for each part of the notice, in reading order. */
+function sections(level: SceneProps['level'], setup: SceneProps['setup']) {
+  return noticeboardStudio.controls(level, setup).flatMap((control) => {
+    if (control.kind !== 'choice') return [];
+    const line = control.options.find(
+      (option) => option.value === setup[control.key],
+    );
+    return [{ key: control.key, line: listed(line?.label ?? '…') }];
+  });
+}
+
 export function Scene({ level, setup, outcome }: SceneProps) {
-  const rawId = useId();
-  const id = `board-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
-  const lines = wrap(renderNoticeText(level, setup), 38);
-  const pins = noticePins(level, setup);
+  const parts = sections(level, setup);
+  const roomy = parts.reduce((sum, part) => sum + part.line.length, 0) < 150;
+  const size = roomy ? 15 : 13;
+  const step = roomy ? 18 : 15;
+  const gap = parts.length > 3 ? 7 : 10;
+  const wrapped = parts.map((part) => wrap(part.line, roomy ? 38 : 44));
+  const rows = wrapped.reduce((sum, lines) => sum + lines.length, 0);
+  const height = rows * step + (parts.length - 1) * gap;
+  const tops = wrapped.map(
+    (_, index) =>
+      130 -
+      height / 2 +
+      wrapped.slice(0, index).reduce((sum, w) => sum + w.length, 0) * step +
+      index * gap,
+  );
   const solved = outcome === 'solved';
   return (
     <>
-      <defs>
-        <linearGradient id={id} x2="0" y2="1">
-          <stop stopColor="#e8f3ec" />
-          <stop offset="1" stopColor="#cfe6d8" />
-        </linearGradient>
-      </defs>
-      <rect width="480" height="260" fill={`url(#${id})`} />
-      <rect y="232" width="480" height="28" fill="#7b5233" />
-      {/* Cork noticeboard with the notice pinned line by line */}
+      <Room look="studio" floor={236} />
+      {/* Cork noticeboard with the notice pinned part by part */}
       <rect
-        x="78"
-        y="18"
-        width="296"
-        height="196"
+        x="10"
+        y="8"
+        width="362"
+        height="222"
         rx="10"
         fill="#c99a63"
         stroke="#7b5233"
-        strokeWidth="4"
+        strokeWidth="5"
+      />
+      {list(26).map((i) => (
+        <circle
+          key={i}
+          cx={20 + ((i * 131) % 342)}
+          cy={18 + ((i * 47) % 200)}
+          r={1.5 + (i % 3) * 0.6}
+          fill="#8f6235"
+          opacity=".35"
+        />
+      ))}
+      <rect x="29" y="43" width="330" height="182" rx="4" opacity=".2" />
+      <rect
+        x="25"
+        y="38"
+        width="332"
+        height="184"
+        rx="4"
+        fill="#fffdf6"
+        stroke="#d8c8a8"
+        strokeWidth="1.5"
       />
       <rect
-        x="94"
-        y="34"
-        width="264"
-        height="164"
+        x="96"
+        y="13"
+        width="190"
+        height="24"
         rx="6"
-        fill="#fffdf6"
-        stroke={ink}
-        strokeWidth="2"
+        fill={solved ? '#2e7d6b' : '#01304c'}
       />
-      <rect x="94" y="34" width="264" height="28" rx="6" fill="#2e7d6b" />
-      <Label x={226} y={53} size={16} fill="#ffffff">
+      <Label x={191} y={30} size={15} fill="#ffffff">
         {solved ? 'Pinned and ready!' : 'Design the notice'}
       </Label>
-      {lines.map((line, index) => (
-        <Label
-          key={`${index}-${line}`}
-          x={226}
-          y={84 + index * 19}
-          size={lines.length > 6 ? 13 : 14}
-        >
-          {line}
-        </Label>
-      ))}
-      {pins.map((pin, index) => (
-        <g key={index}>
-          <circle
-            cx={112 + index * 76}
-            cy={26}
-            r="9"
-            fill={PIN_COLOURS[index % PIN_COLOURS.length]}
-            stroke={ink}
-            strokeWidth="2"
-          />
-          <title>{pin}</title>
-        </g>
-      ))}
-      <MiniPoster x={40} y={76} colour="#7b5ea7" text="READ" />
-      <MiniPoster x={40} y={168} colour="#d98a1f" text="PLAY" />
-      <Polly x={424} y={96} />
-      <Label x={424} y={204} size={15}>
+      {parts.map((part, index) => {
+        const lines = wrapped[index];
+        const colour = PIN_COLOURS[index % PIN_COLOURS.length];
+        return (
+          <g key={part.key}>
+            <rect
+              x="36"
+              y={tops[index]}
+              width="5"
+              height={lines.length * step - 2}
+              rx="2.5"
+              fill={colour}
+            />
+            <circle
+              cx="38.5"
+              cy={tops[index] + 3}
+              r="6"
+              fill={colour}
+              stroke={ink}
+              strokeWidth="1.5"
+            />
+            <text fontSize={size} fontWeight="700" fill={ink}>
+              {lines.map((line, row) => (
+                <tspan key={row} x="52" y={tops[index] + (row + 0.76) * step}>
+                  {line}
+                </tspan>
+              ))}
+            </text>
+          </g>
+        );
+      })}
+      <Polly x={426} y={106} />
+      <Label x={426} y={214} size={15}>
         Polly
       </Label>
-      <Label x={226} y={248} size={15}>
+      <Label x={191} y={253} size={14}>
         Purpose + audience = the right words
       </Label>
     </>

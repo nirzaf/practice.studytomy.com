@@ -13,6 +13,7 @@ import {
   type ModelProps,
   type SceneProps,
 } from '../scene-kit';
+import { Outdoor } from './backdrops';
 
 const FLOWERS = [
   '#d94f70',
@@ -74,20 +75,20 @@ function Wrapped({
 function Hazel({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
-      {list(9).map((i) => {
-        const angle = -80 + i * 20;
-        const rad = (angle * Math.PI) / 180;
-        return (
-          <path
-            key={i}
-            d={`M${Math.sin(rad) * 20} ${-Math.cos(rad) * 20 - 6} l${Math.sin(rad) * 12} ${-Math.cos(rad) * 12} l${Math.cos(rad) * 8} ${Math.sin(rad) * 8}z`}
-            fill="#6b4a2f"
-            stroke={ink}
-            strokeWidth="1.5"
-            strokeLinejoin="round"
-          />
-        );
-      })}
+      {/* One spiky coat behind the head and body */}
+      <path
+        d={`M${list(33)
+          .map((i) => {
+            const angle = ((i * 7.5 - 120) * Math.PI) / 180;
+            const reach = i % 2 ? 35 : 25;
+            return `${Math.round(Math.sin(angle) * reach)} ${Math.round(2 - Math.cos(angle) * reach)}`;
+          })
+          .join('L')}L16 44H-16z`}
+        fill="#6b4a2f"
+        stroke={ink}
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
       <ellipse
         cx="0"
         cy="26"
@@ -143,97 +144,88 @@ function Hazel({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
   );
 }
 
-function Plant({ x, y, value }: { x: number; y: number; value: string }) {
-  const h = hash(value);
-  const stem = 14 + (h % 4) * 5;
-  const colour = FLOWERS[h % FLOWERS.length];
+/** One bed per row: a bud while the words are being chosen, then a bloom. */
+function Plant({
+  x,
+  y,
+  colour,
+  open,
+}: {
+  x: number;
+  y: number;
+  colour: string;
+  open: boolean;
+}) {
   return (
-    <g transform={`translate(${x} ${y})`}>
+    <g transform={`translate(${x} ${y}) scale(.76)`}>
       <path
-        d="M-11 8h22l-4 14h-14z"
+        d="M-12 6h24l-4 15h-16z"
         fill="#b85c38"
         stroke={ink}
-        strokeWidth="1.5"
-      />
-      <line
-        x1="0"
-        y1="8"
-        x2="0"
-        y2={8 - stem}
-        stroke="#2e7d4f"
-        strokeWidth="3.5"
-        strokeLinecap="round"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
       />
       <path
-        d={`M0 ${2 - stem / 2}q-12 -4 -14 -14q12 0 14 14z`}
+        d="M-14 4h28v5h-28z"
+        fill="#d17a52"
+        stroke={ink}
+        strokeWidth="1.4"
+      />
+      <path d="M0 4V-8" stroke="#2e7d4f" strokeWidth="3.5" />
+      <path
+        d="M0 0q-10-1-12-9q10-1 12 9zM0 0q10-1 12-9q-10-1-12 9z"
         fill="#43b581"
         stroke={ink}
         strokeWidth="1"
       />
-      {list(5).map((i) => {
-        const rad = (i * 72 * Math.PI) / 180;
-        return (
-          <circle
-            key={i}
-            cx={Math.cos(rad) * 7}
-            cy={8 - stem + Math.sin(rad) * 7}
-            r="6"
-            fill={colour}
-            stroke={ink}
-            strokeWidth="1.2"
-          />
-        );
-      })}
-      <circle
-        cx="0"
-        cy={8 - stem}
-        r="4.5"
-        fill="#fff3b0"
-        stroke={ink}
-        strokeWidth="1.2"
-      />
+      {open ? (
+        <>
+          {list(6).map((i) => (
+            <circle
+              key={i}
+              cx={Math.round(Math.cos((i * Math.PI) / 3) * 70) / 10}
+              cy={-12 + Math.round(Math.sin((i * Math.PI) / 3) * 70) / 10}
+              r="5.4"
+              fill={colour}
+              stroke={ink}
+              strokeWidth="1"
+            />
+          ))}
+          <circle cy="-12" r="4.6" fill="#fff3b0" stroke={ink} />
+        </>
+      ) : (
+        <path
+          d="M0-22q8 7 5 13q-5 4-10 0q-3-6 5-13z"
+          fill={colour}
+          stroke={ink}
+          strokeWidth="1.4"
+        />
+      )}
     </g>
   );
 }
 
 export function Scene(props: SceneProps) {
   const { level, setup, onSet, readOnly, outcome } = props;
-  const id = useId();
   const choices = wordGardenChoices(level, setup);
   const editable = !readOnly && outcome !== 'solved';
   const controls = wordGarden.controls(level, setup);
   const rowGap = choices.length > 3 ? 33 : 38;
   return (
     <>
-      <defs>
-        <linearGradient id={`${id}-sky`} x2="0" y2="1">
-          <stop stopColor="#bfe8f5" />
-          <stop offset="1" stopColor="#eaf7dc" />
-        </linearGradient>
-      </defs>
-      <rect width="480" height="260" fill={`url(#${id}-sky)`} />
-      <circle
-        cx="448"
-        cy="30"
-        r="20"
-        fill="#ffd94d"
-        stroke={ink}
+      <Outdoor look="meadow" horizon={196} sun={[446, 34]} clouds={false} />
+      {/* A tilled bed behind the word rows */}
+      <path
+        d="M8 108h362l8 140q-190 12-378 0z"
+        fill="#8a5d38"
+        stroke="#6d4727"
         strokeWidth="2"
       />
-      <rect y="226" width="480" height="34" fill="#7a5230" />
-      <rect y="218" width="480" height="12" fill="#43b581" />
-      {list(12).map((i) => (
-        <path
-          key={i}
-          d={`M${i * 42 + 8} 232q3 -12 8 -14q0 10 -3 14z`}
-          fill="#2e9e6b"
-        />
-      ))}
       <rect
         x="16"
-        y="12"
+        y="10"
         width="336"
-        height="88"
+        height="84"
         rx="10"
         fill="#fff8ec"
         stroke="#7b5233"
@@ -241,14 +233,14 @@ export function Scene(props: SceneProps) {
       />
       <Wrapped
         x={184}
-        y={58}
+        y={57}
         text={wordGardenPrompt(level)}
         size={15}
         max={40}
       />
       <Hazel x={412} y={118} />
       {choices.map((choice, index) => {
-        const y = 118 + index * rowGap;
+        const y = (choices.length > 3 ? 130 : 134) + index * rowGap;
         const control = controls.find((c) => c.key === choice.key);
         return (
           <g key={choice.key}>
@@ -262,7 +254,12 @@ export function Scene(props: SceneProps) {
               stroke="#7b5233"
               strokeWidth="2"
             />
-            <Plant x={38} y={y - 8} value={choice.value} />
+            <Plant
+              x={40}
+              y={y}
+              colour={FLOWERS[index % FLOWERS.length]}
+              open={outcome === 'solved'}
+            />
             <Wrapped
               x={214}
               y={y + 5}
@@ -293,7 +290,7 @@ export function Scene(props: SceneProps) {
         );
       })}
       <Label x={412} y={248} size={13}>
-        {outcome === 'solved' ? 'In bloom!' : 'Word beds'}
+        {outcome === 'solved' ? 'In bloom!' : 'In bud'}
       </Label>
     </>
   );
@@ -443,10 +440,10 @@ export function Opening() {
       <Label x={240} y={70} size={15}>
         Clues · synonyms · prefixes
       </Label>
-      <Plant x={70} y={112} value="unhappy" />
-      <Plant x={140} y={116} value="careful" />
-      <Plant x={210} y={112} value="enormous" />
-      <Plant x={280} y={116} value="hopeless" />
+      <Plant x={70} y={112} colour={FLOWERS[0]} open />
+      <Plant x={140} y={116} colour={FLOWERS[1]} open />
+      <Plant x={210} y={112} colour={FLOWERS[2]} open />
+      <Plant x={280} y={116} colour={FLOWERS[3]} open />
       <Hazel x={398} y={82} scale={0.92} />
     </>
   );

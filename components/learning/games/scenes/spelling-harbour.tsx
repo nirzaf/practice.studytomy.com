@@ -8,6 +8,7 @@ import {
   type ModelProps,
   type SceneProps,
 } from '../scene-kit';
+import { Sea } from './backdrops';
 
 const CRATE_COLOURS = ['#d9a05b', '#c98a4b', '#e3b06e', '#b87a3f'];
 
@@ -118,47 +119,62 @@ function Lighthouse({ x, y }: { x: number; y: number }) {
 function Crate({
   x,
   y,
-  label,
   word,
   colour,
+  width,
 }: {
   x: number;
   y: number;
-  label: string;
   word: string;
   colour: string;
+  width: number;
 }) {
+  const half = width / 2;
   return (
     <g transform={`translate(${x} ${y})`}>
-      <Label x={0} y={-34} size={13}>
-        {label}
-      </Label>
       <rect
-        x="-44"
+        x={-half}
         y="-26"
-        width="88"
+        width={width}
         height="52"
-        rx="5"
+        rx="4"
         fill={colour}
-        stroke="#7b5233"
-        strokeWidth="3"
+        stroke="#6d4727"
+        strokeWidth="2.5"
       />
       <path
-        d="M-44 -26l88 52M44 -26l-88 52"
-        stroke="#7b5233"
-        strokeWidth="1.6"
-        opacity="0.55"
+        d={`M${-half} -15h${width}M${-half} 15h${width}`}
+        stroke="#6d4727"
+        strokeWidth="1.5"
+        opacity=".6"
       />
-      <rect x="-40" y="-13" width="80" height="26" rx="4" fill="#fff8ec" />
-      <Label x={0} y={6} size={word.length > 9 ? 13 : 16}>
+      <path
+        d={`M${8 - half} -26v52M${half - 8} -26v52`}
+        stroke="#fff"
+        strokeWidth="3"
+        opacity=".18"
+      />
+      <rect
+        x={3 - half}
+        y="-14"
+        width={width - 6}
+        height="28"
+        rx="3"
+        fill="#fff8ec"
+        stroke="#a87b50"
+      />
+      <Label
+        x={0}
+        y={5.5}
+        size={word.length > 9 ? 13 : word.length > 7 ? 14.5 : 16}
+      >
         {word}
       </Label>
     </g>
   );
 }
 
-export function Scene({ level, setup }: SceneProps) {
-  const id = useId();
+export function Scene({ level, setup, outcome }: SceneProps) {
   const crates = cratesFor(level, setup);
   const card =
     level.mode === 'finale-cargo'
@@ -170,79 +186,76 @@ export function Scene({ level, setup }: SceneProps) {
       : level.mode === 'design-cargo'
         ? 'Your pattern load'
         : String(level.goal.sceneLabel ?? 'Word-crates');
-  const spacing = crates.length > 3 ? 90 : 100;
+  const spacing = crates.length > 3 ? 85 : 104;
   const startX = 210 - ((crates.length - 1) * spacing) / 2;
+  const width = crates.length > 3 ? 80 : 92;
   return (
     <>
-      <defs>
-        <linearGradient id={id} x2="0" y2="1">
-          <stop stopColor="#bfe8f5" />
-          <stop offset="1" stopColor="#e8f6fb" />
-        </linearGradient>
-      </defs>
-      <rect width="480" height="260" fill={`url(#${id})`} />
-      <circle
-        cx="442"
-        cy="34"
-        r="20"
-        fill="#f2b01e"
-        stroke={ink}
-        strokeWidth="2"
-      />
-      <Lighthouse x={42} y={118} />
-      <rect y="188" width="480" height="72" fill="#2e8fb8" />
-      {list(5).map((i) => (
-        <path
-          key={i}
-          d={`M0 ${200 + i * 13}q30 -8 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0`}
-          fill="none"
-          stroke="#a8dcf0"
-          strokeWidth="2.5"
-        />
-      ))}
-      <Label x={214} y={34} size={17}>
-        {card}
-      </Label>
-      {/* Boat carrying the word-crates */}
+      <Sea surface={184} sun={[442, 34]}>
+        <path d="M-6 190q34-26 76 0z" fill="#8d8f86" />
+        <g transform="translate(30 104) scale(.94)">
+          <Lighthouse x={0} y={0} />
+        </g>
+      </Sea>
+      {/* Boat carrying the word-crates, each named on the hull below it */}
+      <path d="M206 48v124" stroke="#7b5233" strokeWidth="7" />
       <path
-        d="M78 176h272l-30 34H112z"
-        fill="#8a5a33"
-        stroke={ink}
-        strokeWidth="3"
-        strokeLinejoin="round"
-      />
-      <rect x="196" y="58" width="7" height="104" fill="#7b5233" />
-      <path
-        d="M203 62l52 44h-52z"
-        fill="#ffffff"
+        d="M213 52q58 26 62 58h-62zM199 60q-40 20-46 50h46z"
+        fill="#fffdf6"
         stroke={ink}
         strokeWidth="2"
         strokeLinejoin="round"
       />
+      <path d="M206 48l22-7v12z" fill="#c0392b" />
       {crates.map((crate, i) => (
         <Crate
           key={i}
           x={startX + i * spacing}
-          y={140}
-          label={crate.label}
+          y={143}
           word={crate.word}
+          width={width}
           colour={CRATE_COLOURS[i % CRATE_COLOURS.length]}
         />
       ))}
-      <rect x="356" y="196" width="124" height="14" fill="#7b5233" />
-      {list(3).map((i) => (
-        <rect
+      <path
+        d="M34 170h352q-10 34-36 48H78Q48 204 34 170z"
+        fill="#7a4a28"
+        stroke={ink}
+        strokeWidth="2.5"
+        strokeLinejoin="round"
+      />
+      <path d="M38 177h344" stroke="#ff9a3c" strokeWidth="4" />
+      {crates.map((crate, i) => (
+        <Label
           key={i}
-          x={366 + i * 48}
-          y="210"
-          width="10"
-          height="34"
-          fill="#5d3d24"
-        />
+          x={startX + i * spacing}
+          y={196}
+          size={12.5}
+          fill="#ffffff"
+        >
+          {crate.label}
+        </Label>
       ))}
-      <Sam x={424} y={118} />
-      <Label x={196} y={246} size={15} fill="#ffffff">
-        Load the correctly spelled crates
+      <path
+        d="M0 214q20-9 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V260H0z"
+        fill="#2478a0"
+      />
+      <path
+        d="M0 214q20-9 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"
+        fill="none"
+        stroke="#d3eef8"
+        strokeWidth="2.5"
+      />
+      <Label x={214} y={30} size={17}>
+        {card}
+      </Label>
+      <rect x="392" y="198" width="92" height="12" rx="2" fill="#8a5a33" />
+      <path d="M404 210v40M452 210v40" stroke="#5d3d24" strokeWidth="9" />
+      <Sam x={434} y={120} />
+      <Label x={196} y={245} size={15} fill="#ffffff">
+        {outcome === 'solved'
+          ? 'Loaded and ready to sail!'
+          : 'Load the correctly spelled crates'}
       </Label>
     </>
   );
@@ -316,15 +329,9 @@ export function Opening() {
         strokeWidth="2"
         strokeLinejoin="round"
       />
-      <Crate
-        x={140}
-        y={92}
-        label="hop + -ing"
-        word="hopping"
-        colour="#d9a05b"
-      />
-      <Crate x={238} y={92} label="their boat" word="their" colour="#c98a4b" />
-      <Crate x={330} y={92} label="box → many" word="boxes" colour="#e3b06e" />
+      <Crate x={140} y={92} width={88} word="hopping" colour="#d9a05b" />
+      <Crate x={238} y={92} width={88} word="their" colour="#c98a4b" />
+      <Crate x={330} y={92} width={88} word="boxes" colour="#e3b06e" />
       <Sam x={428} y={62} scale={0.88} />
       <Label x={196} y={172} size={16} fill="#ffffff">
         Load the word-crates

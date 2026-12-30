@@ -68,7 +68,7 @@ export function paintingText(level: Level, setup: Setup): string {
 export const simileStudio: GameDefinition = {
   id: 'simile-studio',
   title: 'The Simile Studio',
-  genre: "Writer's language painting puzzle",
+  genre: 'Writer’s language painting puzzle',
   setting:
     'A sunny artist studio with a big easel, pots of paint and word cards pinned around the walls.',
   role: 'Word painter',
@@ -286,7 +286,7 @@ export const simileStudio: GameDefinition = {
       },
       {
         sentence:
-          "Mina's heart beat like {heart}. She was as {brave} as {animal}, so she tiptoed past rocks that looked like {rock}.",
+          'Mina’s heart beat like {heart}. She was as {brave} as {animal}, so she tiptoed past rocks that looked like {rock}.',
         sceneLabel: 'Mina in the cave',
         palette: 'cave',
         motif: 'heart',
@@ -380,7 +380,7 @@ export const simileStudio: GameDefinition = {
       {
         id: 'simile-studio-l6',
         stage: 5,
-        name: "The pirate captain's dash",
+        name: 'The pirate captain’s dash',
         story:
           '“A huge wave is coming!” cries Cleo. “Captain Rosa must run fast and shout loudly. Went and said are too weak. Choose precise verbs that show exactly what she does.”',
         task: 'Choose powerful verbs for running and shouting, and a precise adjective for the wet rope.',
@@ -632,7 +632,7 @@ export const simileStudio: GameDefinition = {
       {
         id: 'simile-studio-r2',
         stage: 4,
-        name: "The dragon's mighty roar",
+        name: 'The dragon’s mighty roar',
         story:
           '“Daring dragon dived — hear the d alliteration?” asks Cleo. “Choose d-words, a loud verb for the roar, and a precise adjective for the castle windows.”',
         task: 'Choose alliterative d-words, a powerful roaring verb and a precise window adjective.',
@@ -702,7 +702,7 @@ export const simileStudio: GameDefinition = {
       },
       {
         sentence:
-          "The {lanterns} lanterns {verb} above the street, and the music made everyone's feet {feet}.",
+          'The {lanterns} lanterns {verb} above the street, and the music made everyone’s feet {feet}.',
         sceneLabel: 'A joyful street party',
         palette: 'festival',
         motif: 'star',
@@ -720,7 +720,7 @@ export const simileStudio: GameDefinition = {
           hid: 'hid',
           grumbled: 'grumbled',
         }),
-        slot('feet', "Everyone's feet …", 'mood-fit', {
+        slot('feet', 'Everyone’s feet …', 'mood-fit', {
           tap: 'tap with joy',
           drag: 'drag sadly',
           freeze: 'freeze with fear',

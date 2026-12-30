@@ -167,9 +167,9 @@ const SPECS: Readonly<Record<string, LetterSpec>> = {
         label: 'Gap 1 — whose nest?',
         error: 'possession-apostrophe',
         options: [
-          ['one', "pigeon's — one pigeon owns the nest", "pigeon's"],
+          ['one', 'pigeon’s — one pigeon owns the nest', 'pigeon’s'],
           ['plain', 'pigeons — more than one pigeon, no owner', 'pigeons'],
-          ['many', "pigeons' — many pigeons own the nest", "pigeons'"],
+          ['many', 'pigeons’ — many pigeons own the nest', 'pigeons’'],
         ],
       },
       {
@@ -178,7 +178,7 @@ const SPECS: Readonly<Record<string, LetterSpec>> = {
         error: 'contraction-apostrophe',
         options: [
           ['its-belonging', 'its — belonging to it', 'its'],
-          ['its-short', "it's — short for “it has”", "it's"],
+          ['its-short', 'it’s — short for “it has”', 'it’s'],
           ['it-s', 'it s — with a space', 'it s'],
         ],
       },
@@ -275,8 +275,8 @@ const SPECS: Readonly<Record<string, LetterSpec>> = {
         label: 'Gap 1 — who owns them?',
         error: 'possession-apostrophe',
         options: [
-          ['one-cat', "cat's — apostrophe before the s", "cat's"],
-          ['many-cats', "cats' — apostrophe after the s", "cats'"],
+          ['one-cat', 'cat’s — apostrophe before the s', 'cat’s'],
+          ['many-cats', 'cats’ — apostrophe after the s', 'cats’'],
           ['plain-cats', 'cats — no apostrophe', 'cats'],
         ],
       },
@@ -286,8 +286,8 @@ const SPECS: Readonly<Record<string, LetterSpec>> = {
         error: 'possession-apostrophe',
         options: [
           ['bowls', 'bowls — plain plural, no apostrophe', 'bowls'],
-          ['bowl-owns', "bowl's — one bowl owns something", "bowl's"],
-          ['bowls-own', "bowls' — the bowls own something", "bowls'"],
+          ['bowl-owns', 'bowl’s — one bowl owns something', 'bowl’s'],
+          ['bowls-own', 'bowls’ — the bowls own something', 'bowls’'],
         ],
       },
       {
@@ -360,8 +360,8 @@ const SPECS: Readonly<Record<string, LetterSpec>> = {
         error: 'contraction-apostrophe',
         options: [
           ['were', 'were — past tense, no apostrophe', 'were'],
-          ['we-are', "we're — short for “we are”", "we're"],
-          ['wer-e', "wer'e — apostrophe in the wrong place", "wer'e"],
+          ['we-are', 'we’re — short for “we are”', 'we’re'],
+          ['wer-e', 'wer’e — apostrophe in the wrong place', 'wer’e'],
         ],
       },
       {
@@ -435,9 +435,9 @@ const SPECS: Readonly<Record<string, LetterSpec>> = {
         label: 'Gap 3 — whose parcel?',
         error: 'possession-apostrophe',
         options: [
-          ['sam-owns', "Sam's — Sam owns the parcel", "Sam's"],
+          ['sam-owns', 'Sam’s — Sam owns the parcel', 'Sam’s'],
           ['sams', 'Sams — no apostrophe', 'Sams'],
-          ['sams-own', "Sams' — many Sams own the parcel", "Sams'"],
+          ['sams-own', 'Sams’ — many Sams own the parcel', 'Sams’'],
         ],
       },
       {
@@ -551,7 +551,11 @@ export function postMarks(level: Level, setup: Setup): string[] {
       ([value]) => value === setup[control.key],
     );
     const mark = chosen ? chosen[2] : '…';
-    return mark === '' ? '—' : mark.length > 9 ? mark.slice(0, 8) + '…' : mark;
+    return mark === ''
+      ? 'none'
+      : mark.length > 9
+        ? mark.slice(0, 8) + '…'
+        : mark;
   });
 }
 
@@ -695,7 +699,7 @@ export const punctuationPost: GameDefinition = {
         success:
           '“A question, an answer and a gasp,” laughs Pippa, lifting the parcel with two wings.',
         support:
-          'Sentences starting with “How” or “What a” often show strong feeling and take an exclamation mark.',
+          'Look at the word order. “How heavy is it?” asks a question, but “How heavy it is!” shows strong feeling.',
       },
       { form: 'message' },
       { gap1: 'full', gap2: 'question', gap3: 'full' },

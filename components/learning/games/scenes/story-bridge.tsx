@@ -7,12 +7,12 @@ import {
 } from '@/lib/games/story-bridge';
 import {
   Label,
-  Lines,
   ink,
   list,
   type ModelProps,
   type SceneProps,
 } from '../scene-kit';
+import { Outdoor } from './backdrops';
 
 const PLANK_COLOURS = ['#c96f2e', '#2e7d6b', '#5b7fb8', '#9b5ea7'];
 const PLANK_X = [82, 202, 322];
@@ -161,51 +161,98 @@ function BridgeDeck({
   setup,
   onSet,
   readOnly,
+  outcome,
   deckY,
 }: SceneProps & { deckY: number }) {
   const controls = plankControls(level);
+  const solved = outcome === 'solved';
   return (
     <>
-      {[70, 190, 310, 400].map((x) => (
+      {/* The finished ends of the bridge, on each bank */}
+      {[
+        [-4, 26],
+        [384, 100],
+      ].map(([x, width]) => (
         <rect
           key={x}
           x={x}
-          y={deckY + 18}
-          width="12"
-          height="58"
-          fill="#7b5233"
+          y={deckY + 4}
+          width={width}
+          height="26"
+          fill="#9a6b42"
           stroke={ink}
-          strokeWidth="1.6"
+          strokeWidth="2"
         />
+      ))}
+      <path
+        d={`M18 ${deckY - 44}q184 74 368 0`}
+        stroke="#7b5233"
+        strokeWidth="5"
+        fill="none"
+      />
+      {PLANK_X.flatMap((x) => [x - 40, x + 40]).map((x) => {
+        const t = (x - 18) / 368;
+        return (
+          <path
+            key={x}
+            d={`M${x} ${deckY - 44 + 148 * t * (1 - t)}V${deckY + 4}`}
+            stroke="#a87b50"
+            strokeWidth="3"
+          />
+        );
+      })}
+      {[18, 386].map((x) => (
+        <g key={x}>
+          <rect
+            x={x - 7}
+            y={deckY - 52}
+            width="14"
+            height="92"
+            rx="3"
+            fill="#7b5233"
+            stroke={ink}
+            strokeWidth="1.6"
+          />
+          <circle cx={x} cy={deckY - 55} r="7" fill="#f2b01e" />
+        </g>
       ))}
       {controls.map((control, index) => {
         const x = PLANK_X[index] ?? 82 + index * 120;
-        const colour =
-          PLANK_COLOURS[
-            plankIndex(level, control.key, setup[control.key]) %
-              PLANK_COLOURS.length
-          ];
+        const tilt = solved ? 0 : [-2.4, 1.8, -1.6][index % 3];
         return (
           <g key={control.key}>
-            <rect
-              x={x - 58}
-              y={deckY}
-              width="116"
-              height="34"
-              rx="5"
-              fill={colour}
-              stroke={ink}
-              strokeWidth="2.5"
-            />
-            <path
-              d={`M${x - 50} ${deckY + 11}h100M${x - 50} ${deckY + 23}h100`}
-              stroke={ink}
-              strokeWidth="1.2"
-              opacity="0.35"
-            />
-            <Label x={x} y={deckY + 22} size={14} fill="#ffffff">
-              {control.short}
-            </Label>
+            <g transform={`rotate(${tilt} ${x} ${deckY + 17})`}>
+              <rect
+                x={x - 58}
+                y={deckY}
+                width="116"
+                height="34"
+                rx="5"
+                fill={PLANK_COLOURS[index % PLANK_COLOURS.length]}
+                stroke={ink}
+                strokeWidth="2.5"
+              />
+              <path
+                d={`M${x - 50} ${deckY + 7}h72M${x - 34} ${deckY + 28}h84`}
+                stroke="#fff"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                opacity=".35"
+              />
+              {[-49, 49].map((dx) => (
+                <circle
+                  key={dx}
+                  cx={x + dx}
+                  cy={deckY + 17}
+                  r="2.6"
+                  fill="#fff3d6"
+                  stroke={ink}
+                />
+              ))}
+              <Label x={x} y={deckY + 22} size={14} fill="#ffffff">
+                {control.short}
+              </Label>
+            </g>
             {!readOnly && onSet && (
               <rect
                 className="ls-game-touch"
@@ -229,60 +276,95 @@ function BridgeDeck({
           </g>
         );
       })}
-      <path
-        d={`M24 ${deckY - 16}h432`}
-        stroke="#7b5233"
-        strokeWidth="6"
-        strokeLinecap="round"
-      />
-      {[40, 150, 262, 374, 442].map((x) => (
-        <line
-          key={x}
-          x1={x}
-          y1={deckY - 16}
-          x2={x}
-          y2={deckY}
-          stroke="#7b5233"
-          strokeWidth="5"
-        />
-      ))}
     </>
   );
 }
 
+/** The river and its banks below the bridge. */
+function River() {
+  const id = useId();
+  return (
+    <Outdoor look="river" horizon={178} sun={[428, 30]}>
+      <defs>
+        <linearGradient id={id} x2="0" y2="1">
+          <stop stopColor="#7cc6df" />
+          <stop offset="1" stopColor="#3487b0" />
+        </linearGradient>
+      </defs>
+      <path d="M36 178H372q14 40 44 82H-8q34-42 44-82z" fill={`url(#${id})`} />
+      <path
+        d="M30 200q12-6 24 0t24 0M150 250q12-6 24 0t24 0M352 226q12-6 24 0t24 0M262 190q12-6 24 0t24 0"
+        stroke="#e3f6fc"
+        strokeWidth="3"
+        fill="none"
+        strokeLinecap="round"
+        opacity=".8"
+      />
+    </Outdoor>
+  );
+}
+
+function wrap(text: string, max: number): string[] {
+  const lines: string[] = [''];
+  for (const word of text.split(' ')) {
+    const last = lines[lines.length - 1];
+    if (last && last.length + word.length + 1 > max) lines.push(word);
+    else lines[lines.length - 1] = last ? `${last} ${word}` : word;
+  }
+  return lines;
+}
+
 export function Scene(props: SceneProps) {
   const { level, setup } = props;
-  const id = useId();
   const controls = plankControls(level);
   return (
     <>
-      <Riverbank id={id} height={260} />
-      <BridgeDeck {...props} deckY={104} />
+      <River />
+      <BridgeDeck {...props} deckY={88} />
       {controls.map((control, index) => {
         const x = PLANK_X[index] ?? 82 + index * 120;
+        const lines = wrap(
+          plankLabel(level, control.key, setup[control.key]),
+          16,
+        );
         return (
           <g key={control.key}>
+            <path
+              d={`M${x - 36} 122v16M${x + 36} 122v16`}
+              stroke="#a87b50"
+              strokeWidth="3"
+            />
             <rect
-              x={x - 56}
-              y="152"
-              width="112"
-              height="92"
-              rx="8"
+              x={x - 58}
+              y="136"
+              width="116"
+              height="112"
+              rx="9"
               fill="#fff8ec"
               stroke="#7b5233"
               strokeWidth="2"
             />
-            <Lines
+            <text
               x={x}
-              y={170}
-              text={plankLabel(level, control.key, setup[control.key])}
-              size={12.5}
-              width={17}
-            />
+              textAnchor="middle"
+              fontSize="12.5"
+              fontWeight="700"
+              fill={ink}
+            >
+              {lines.map((line, row) => (
+                <tspan
+                  key={row}
+                  x={x}
+                  y={196 + (row - (lines.length - 1) / 2) * 15.5}
+                >
+                  {line}
+                </tspan>
+              ))}
+            </text>
           </g>
         );
       })}
-      <Bram x={438} y={66} scale={0.82} />
+      <Bram x={432} y={54} scale={0.86} />
     </>
   );
 }

@@ -114,7 +114,7 @@ const DEFS: readonly LevelDef[] = [
     name: 'How big is enormous?',
     story:
       '“Words for size grow in a row, from small to huge,” says Hazel. “The enormous elephant cannot fit through my little gate.”',
-    task: 'Plant a synonym for enormous, its antonym (opposite), and a word that is bigger than big but not as big as enormous.',
+    task: 'Plant a synonym for enormous, its antonym (opposite), and a word that means big, but is weaker than enormous.',
     prompt: 'The enormous elephant cannot fit through the little gate.',
     built: bed('Size bed'),
     controls: [
@@ -142,7 +142,7 @@ const DEFS: readonly LevelDef[] = [
       },
       {
         key: 'shade',
-        label: 'Bigger than big, smaller than enormous',
+        label: 'Means big, but weaker than enormous',
         start: 'enormous',
         options: [
           ['small', 'small', 'opposite-meaning'],
@@ -155,12 +155,12 @@ const DEFS: readonly LevelDef[] = [
     hints: [
       'A synonym means nearly the same. An antonym means the opposite.',
       'Enormous is much stronger than big. Its opposite is very, very small.',
-      'Huge is the synonym, tiny is the antonym, and large sits between big and enormous.',
+      'Huge is the synonym, tiny is the antonym, and large means big but is weaker than enormous.',
     ],
     success:
       '“Huge, tiny and large,” says Hazel. “Same family, different sizes.”',
     support:
-      'Shades of meaning are like steps: small, big, large, huge, enormous. Each step is stronger.',
+      'Shades of meaning are like steps: small, large, huge, enormous. Big and large sit on the same step.',
   },
   {
     id: 'word-garden-l3',
@@ -378,7 +378,7 @@ const DEFS: readonly LevelDef[] = [
     ],
     hints: [
       'Unlike means different, not the same as not like.',
-      'Review means look again. Preview means see before other people.',
+      'Review means look again. Preview means see something early, before the main event.',
       'Dislike, preview and kindness are the three built words.',
     ],
     success:
@@ -528,7 +528,8 @@ const REVIEWS: readonly LevelDef[] = [
     story:
       '“One more label,” says Hazel. “The ancient tree was planted two hundred years ago, and birds sang in its branches.”',
     task: 'Choose what ancient means, the clue words, and an antonym of ancient.',
-    prompt: 'The ancient tree was planted two hundred years ago.',
+    prompt:
+      'The ancient tree was planted two hundred years ago, and birds sang in its branches.',
     built: bed('Ancient bed'),
     controls: [
       {
@@ -548,7 +549,7 @@ const REVIEWS: readonly LevelDef[] = [
         start: 'the-tree',
         options: [
           ['the-tree', 'the tree', 'clue-missed'],
-          ['in-the-park', 'in the park', 'clue-missed'],
+          ['in-its-branches', 'in its branches', 'clue-missed'],
           ['two-hundred-years', 'planted two hundred years ago'],
           ['birds-sang', 'birds sang', 'clue-missed'],
         ],
@@ -988,7 +989,7 @@ export const wordGarden: GameDefinition = {
       id: 'word-families',
       label: 'Use synonyms, antonyms and shades',
       objective:
-        'Choose synonyms and antonyms and order words by shade of meaning, such as big, large, huge and enormous.',
+        'Choose synonyms and antonyms and order words by shade of meaning, such as small, large, huge and enormous.',
       mechanic:
         'Plant word family members in a bed: same meaning, opposite meaning, weaker and stronger shades.',
       evidence:
@@ -1017,7 +1018,7 @@ export const wordGarden: GameDefinition = {
   collectible: 'golden seed packet',
   recap: [
     'Clue words around a new word tell you its meaning. Check that your meaning fits the whole sentence.',
-    'Synonyms mean nearly the same and antonyms mean the opposite. Shades go from weak to strong, like big, large, huge, enormous.',
+    'Synonyms mean nearly the same and antonyms mean the opposite. Shades go from weak to strong, like large, huge, enormous.',
     'Prefixes grow at the front (un- not, dis- not, re- again, pre- before) and suffixes at the end (-ful full of, -less without, -ness a quality, -ly how).',
   ],
   sceneNotes:

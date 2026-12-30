@@ -1,13 +1,8 @@
 import { useId } from 'react';
 import type { Model3D, Solid } from '@/lib/three-d/model';
 import { paintingText } from '@/lib/games/simile-studio';
-import {
-  Label,
-  ink,
-  list,
-  type ModelProps,
-  type SceneProps,
-} from '../scene-kit';
+import { Label, ink, type ModelProps, type SceneProps } from '../scene-kit';
+import { Room } from './backdrops';
 
 const PALETTES: Readonly<Record<string, [string, string, string]>> = {
   sunny: ['#bfe8f5', '#7ec850', '#f2b01e'],
@@ -32,7 +27,7 @@ function wrap(text: string, width = 30): string[] {
     if (last && last.length + word.length + 1 > width) lines.push(word);
     else lines[lines.length - 1] = last ? `${last} ${word}` : word;
   }
-  return lines.slice(0, 6);
+  return lines;
 }
 
 /** Cleo the chameleon artist, paintbrush in hand and tail curled. */
@@ -122,165 +117,429 @@ function Cleo({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
   );
 }
 
-function Motif({ motif, colour }: { motif: string; colour: string }) {
-  if (motif === 'moon')
-    return (
-      <path
-        d="M52 34a22 22 0 1 0 14 38a17 17 0 1 1 -14 -38z"
-        fill={colour}
-        stroke={ink}
-        strokeWidth="2"
-      />
-    );
-  if (motif === 'wave')
-    return (
-      <g fill="none" stroke={colour} strokeWidth="5" strokeLinecap="round">
-        <path d="M24 52q14 -14 28 0t28 0" />
-        <path d="M24 70q14 -14 28 0t28 0" />
-      </g>
-    );
-  if (motif === 'tree')
-    return (
-      <g>
-        <rect x="48" y="52" width="8" height="26" fill="#7b5233" />
-        <circle
-          cx="52"
-          cy="38"
-          r="22"
-          fill={colour}
-          stroke={ink}
-          strokeWidth="2"
-        />
-      </g>
-    );
-  if (motif === 'heart')
-    return (
-      <path
-        d="M52 74C30 56 26 42 36 33c7 -6 14 -2 16 4 2 -6 9 -10 16 -4 10 9 6 23 -16 41z"
-        fill="#e74c3c"
-        stroke={ink}
-        strokeWidth="2"
-      />
-    );
-  if (motif === 'star')
-    return (
-      <path
-        d="M52 24l7 17 18 2 -13 12 4 18 -16 -9 -16 9 4 -18 -13 -12 18 -2z"
-        fill={colour}
-        stroke={ink}
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-    );
-  return (
+/** What each level's picture shows, inside a 252 by 78 canvas. */
+function Subject({ level, setup }: Pick<SceneProps, 'level' | 'setup'>) {
+  const line = {
+    stroke: ink,
+    strokeWidth: 1.6,
+    strokeLinejoin: 'round',
+    strokeLinecap: 'round',
+  } as const;
+  const sun = (x: number, y: number) => (
     <g>
-      <circle
-        cx="52"
-        cy="50"
-        r="19"
-        fill={colour}
-        stroke={ink}
-        strokeWidth="2"
-      />
-      {list(8).map((i) => {
-        const angle = (i * Math.PI) / 4;
-        return (
-          <line
-            key={i}
-            x1={52 + Math.cos(angle) * 24}
-            y1={50 + Math.sin(angle) * 24}
-            x2={52 + Math.cos(angle) * 31}
-            y2={50 + Math.sin(angle) * 31}
-            stroke={colour}
-            strokeWidth="4"
-            strokeLinecap="round"
-          />
-        );
-      })}
+      <circle cx={x} cy={y} r="24" fill="#ffd94d" opacity=".35" />
+      <circle cx={x} cy={y} r="13" fill="#f7b928" />
     </g>
   );
+  const moon = (
+    <path d="M206 12a14 14 0 1 0 12 22a11 11 0 1 1-12-22z" fill="#fff3c4" />
+  );
+  switch (level.id.replace('simile-studio-', '')) {
+    case 'l1':
+      return (
+        <>
+          {sun(44, 22)}
+          <path d="M0 54q60-16 130-4t122-6v36H0z" fill="#8fd062" />
+          <ellipse cx="164" cy="64" rx="52" ry="9" fill="#cdeefa" {...line} />
+          <path d="M136 62h26M166 67h24" stroke="#fff" strokeWidth="2.5" />
+          {[24, 48, 78, 232].map((x, k) => (
+            <g key={x} transform={`translate(${x} ${66 - (k % 2) * 6})`}>
+              <path d="M0 0v10" stroke="#3c8a3a" strokeWidth="2.5" />
+              <circle r="5" fill={k % 2 ? '#e86a92' : '#fff'} />
+              <circle r="2" fill="#f2b01e" />
+            </g>
+          ))}
+        </>
+      );
+    case 'l2':
+      return (
+        <>
+          {moon}
+          <path d="M0 48h252v30H0z" fill="#31508a" />
+          <path
+            d="M184 54h50M194 61h32M200 68h20"
+            stroke="#fff3c4"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            opacity=".8"
+          />
+          <path
+            d="M14 60q10-6 20 0t20 0M84 68q10-6 20 0t20 0M120 56q10-6 20 0t20 0"
+            fill="none"
+            stroke="#a9c4ec"
+            strokeWidth="2"
+          />
+          {[22, 60, 96, 140, 168].map((x, k) => (
+            <circle key={x} cx={x} cy={12 + (k % 3) * 9} r="1.8" fill="#fff" />
+          ))}
+        </>
+      );
+    case 'l3':
+      return (
+        <>
+          <path d="M0 56q70-14 140-2t112-6v30H0z" fill="#8fd062" />
+          <path
+            d="M20 46v30M56 46v30M92 46v30M128 46v30M12 54h126M12 66h126"
+            stroke="#a87b50"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+          <g transform="translate(150 30) rotate(-8)">
+            <path d="M-46-4q-24 0-30 14q18 6 34-4z" fill="#f08a3c" {...line} />
+            <path d="M-76 10q8-8 14-6l-2 8z" fill="#fff" />
+            <path
+              d="M-44 0q22-12 44-6l14-12 4 8 12 8-10 6q-14 10-34 8t-30-12z"
+              fill="#f08a3c"
+              {...line}
+            />
+            <path
+              d="M-34 6l-14 14M-26 8l-8 14M4 4l18 12M-4 6l12 16"
+              stroke={ink}
+              strokeWidth="3.4"
+              strokeLinecap="round"
+            />
+            <circle cx="17" cy="-4" r="1.7" fill={ink} />
+          </g>
+          <path
+            d="M170 60h70M182 68h58"
+            stroke="#fff"
+            strokeWidth="7"
+            strokeLinecap="round"
+            opacity=".6"
+          />
+        </>
+      );
+    case 'l4':
+      return (
+        <>
+          <path
+            d="M0 0h252v14l-14 16-10-14-16 24-14-22-18 12-16-16-20 20-16-18-22 26-14-24-20 14-18-18-16 22-18-20-20 18z"
+            fill="#352d44"
+          />
+          <path d="M0 66q120-14 252 0v12H0z" fill="#352d44" />
+          <circle cx="72" cy="52" r="30" fill="#ffd36b" opacity=".35" />
+          <g transform="translate(60 50)">
+            <path d="M-7 4h14l4 18h-22z" fill="#e86a92" {...line} />
+            <circle cy="-3" r="8" fill="#c98a5e" {...line} />
+            <path d="M-8-5q0-9 8-8t8 8q-8-5-16 0z" fill="#3a2418" />
+            <path d="M7 8l8-3v4" fill="none" {...line} />
+            <path d="M13 5h6v8h-6z" fill="#ffe28a" {...line} />
+          </g>
+          <path
+            d="M128 72q2-34 24-34t26 34zM178 72q4-24 22-24t22 24z"
+            fill="#7b6f90"
+            {...line}
+          />
+          <path
+            d="M143 54q3 3 6 0M156 54q3 3 6 0M192 60q3 2 5 0M203 60q3 2 5 0M148 63q5 3 9 0"
+            fill="none"
+            {...line}
+          />
+        </>
+      );
+    case 'l5':
+      return (
+        <>
+          <path
+            d="M96 78q20-20 44-26t62-14l4 5q-40 10-52 18t-10 17z"
+            fill="#8a8465"
+          />
+          <path d="M198 40v-16l12-9 12 9v16z" fill="#2a3630" stroke="#1b2520" />
+          <path d="M206 28h7v7h-7z" fill="#ffd36b" />
+          {[24, 66, 150, 240].map((x, k) => (
+            <path
+              key={x}
+              transform={`translate(${x} 78) scale(${k % 2 ? -0.86 : 1} ${1 - (k % 2) * 0.12})`}
+              d="M-6 0q4-18-2-32q-12-4-16-16M-6-28q0-18 8-30q0 12 4 16q8-4 10-16q4 16-10 26q0 18 4 32z"
+              fill="#1f2c25"
+              stroke="#1f2c25"
+              strokeWidth="3"
+              strokeLinejoin="round"
+            />
+          ))}
+        </>
+      );
+    case 'l6':
+    case 'l8': {
+      const storm = level.id.endsWith('l6') || setup.mood === 'stormy';
+      const ship = level.id.endsWith('l6');
+      return (
+        <>
+          {storm && (
+            <path
+              d="M0 0h252v12q-14 12-30 4-10 12-28 4-14 10-30 0-14 12-32 2-14 10-30-2-14 10-30 0-12 10-30 0-14 8-42-2z"
+              fill="#55677a"
+            />
+          )}
+          {!storm && sun(206, 24)}
+          {ship && (
+            <g transform="translate(118 48) rotate(-9)">
+              <path d="M0 0v-40" stroke="#5d3d24" strokeWidth="4" />
+              <path
+                d="M3-38q30 8 26 28h-26zM-3-34q-22 8-20 24h20z"
+                fill="#fff8ec"
+                {...line}
+              />
+              <path
+                d="M-42-2h84q-6 24-20 24h-44q-14 0-20-24z"
+                fill="#8a4f2a"
+                {...line}
+              />
+            </g>
+          )}
+          {storm ? (
+            <path
+              d="M0 60q16-22 36-8q-10 2-6 10q26 2 44-12q14-10 28 0q-8 2-6 9q24 4 46-9q18-12 32 0q-8 2-6 9q30 2 84-9v28H0z"
+              fill="#1f6f97"
+              stroke="#e3f6fc"
+              strokeWidth="2.5"
+            />
+          ) : (
+            <>
+              <path d="M0 50h252v28H0z" fill="#5fb3d6" />
+              <path
+                d="M184 56h44M192 63h28M20 62h40M90 70h52"
+                stroke="#fff"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                opacity=".7"
+              />
+            </>
+          )}
+        </>
+      );
+    }
+    case 'l7':
+      return (
+        <>
+          <path
+            d="M0 10h16v8h12v-8h16v8h12v-8h16v8h12v-8h16v8h12v-8h16v8h12v-8h16v8h12v-8h16v8h12v-8h16v8h12v-8h20v68H0z"
+            fill="#857a98"
+            stroke="#5b5270"
+            strokeWidth="1.5"
+          />
+          <path d="M92 78V46a22 22 0 0 1 44 0v32z" fill="#2c2438" />
+          <path d="M28 34h12v18H28zM200 34h12v18h-12z" fill="#ffd36b" />
+          <g transform="translate(172 58)">
+            <path d="M-6 2h12l3 18H-9z" fill="#3a86c8" {...line} />
+            <circle cy="-5" r="7.5" fill="#e8b48c" {...line} />
+            <path d="M-8-6q0-8 8-8t8 8q-8-4-16 0z" fill="#7a4a28" />
+          </g>
+          <g transform="translate(66 20)">
+            <path d="M-9 8q0-16 9-16t9 16z" fill="#f2b01e" {...line} />
+            <circle cy="10" r="3" fill="#a87b1e" {...line} />
+          </g>
+        </>
+      );
+    case 'r1':
+      return (
+        <>
+          <path d="M0 60q80-14 160-2t92-4v24H0z" fill="#fff" />
+          <path d="M92 34h84v32H92z" fill="#b5613f" {...line} />
+          <path
+            d="M80 36l54-30 54 30q-10 6-18 0t-18 0-18 0-18 0-18 0-18 0z"
+            fill="#fff"
+            {...line}
+          />
+          <path
+            d="M98 39l3 14 3-14zM114 39l3 11 3-11zM146 39l3 15 3-15zM162 39l3 11 3-11z"
+            fill="#c5e8f8"
+            stroke="#6fa9c9"
+          />
+          <path d="M126 46h16v20h-16z" fill="#7a4a28" {...line} />
+          {[18, 44, 66, 200, 222, 240].map((x, k) => (
+            <circle key={x} cx={x} cy={14 + (k % 3) * 14} r="2.6" fill="#fff" />
+          ))}
+        </>
+      );
+    case 'r2':
+      return (
+        <>
+          <path
+            d="M20 78V40h8v6h8v-6h8v6h10V24h7v6h8v-6h8v22h10v-6h8v6h8v-6h8v38z"
+            fill="#6a4a6e"
+            {...line}
+          />
+          <path
+            d="M30 66v-8a5 5 0 0 1 10 0v8zM60 48v-7a5 5 0 0 1 10 0v7zM88 66v-8a5 5 0 0 1 10 0v8z"
+            fill="#7fe0d2"
+            {...line}
+          />
+          <g transform="translate(176 34) rotate(-6)">
+            <path
+              d="M2-2q14-30 44-26q-8 6-6 14-10-2-14 6-10-2-16 10zM-6-2q-4-28-28-28q4 8 0 14 8 2 8 10 8 0 14 8z"
+              fill="#c0392b"
+              {...line}
+            />
+            <path
+              d="M-46 12q-10-4-14 2 2 8 16 6 4 8 26 6 30 2 46-12q14-10 26-4-8-14-28-6-14 6-30 4-18-8-30-2z"
+              fill="#3f9e5a"
+              {...line}
+            />
+            <circle cx="-46" cy="13" r="1.8" fill={ink} />
+            <path d="M-62 18l-22 4 14-8-14-4 20 2z" fill="#ff9a3c" />
+          </g>
+        </>
+      );
+    case 'r3':
+      return (
+        <>
+          <path
+            d="M0 14q126 30 252 0"
+            stroke="#fff3c4"
+            strokeWidth="2"
+            fill="none"
+          />
+          {[30, 78, 126, 174, 222].map((x, k) => (
+            <g
+              key={x}
+              transform={`translate(${x} ${[20, 27, 29, 27, 20][k]}) rotate(${k % 2 ? 10 : -10})`}
+            >
+              <circle cy="10" r="17" fill="#ffd36b" opacity=".35" />
+              <ellipse cy="10" rx="10" ry="11" fill="#f7b928" {...line} />
+              <path d="M-5-1h10M-5 21h10" {...line} strokeWidth="3" />
+            </g>
+          ))}
+          <path
+            d="M0 78V60h34v-8h30v10h40v-8h34v10h36V52h36v8h42v18z"
+            fill="#3c2f66"
+          />
+        </>
+      );
+    case 'bonus':
+      return (
+        <>
+          <circle cx="126" cy="54" r="34" fill="#ffd94d" opacity=".5" />
+          <path
+            d="M0 78V62l22-12 22 12h22l20-14 20 14h40l22-14 22 14h20l22-12 20 10v18z"
+            fill="#6b3b4a"
+          />
+          <g transform="translate(126 34)">
+            <path
+              d="M0 4q-20-26-62-24 10 10 24 12-8 4-14 4 14 12 34 10-6 6-12 6 16 6 30-4zM0 4q20-26 62-24-10 10-24 12 8 4 14 4-14 12-34 10 6 6 12 6-16 6-30-4z"
+              fill="#ff7a2e"
+              stroke="#a33d05"
+              strokeWidth="1.6"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M0 6q-10 14-4 32 2-8 4-12 2 6 4 12 6-18-4-32z"
+              fill="#f7b928"
+              stroke="#a33d05"
+            />
+            <path
+              d="M-6 6q-2-20 6-24t6 24q-6 6-12 0z"
+              fill="#ffb23e"
+              stroke="#a33d05"
+              strokeWidth="1.6"
+            />
+            <path d="M5-14l9 2-8 3z" fill="#f2b01e" stroke="#a33d05" />
+            <circle cx="2" cy="-13" r="1.5" fill={ink} />
+          </g>
+        </>
+      );
+    default:
+      return (
+        <>
+          {sun(206, 24)}
+          <path d="M0 58q64-26 130-6t122-10v36H0z" fill="#8fd062" />
+          <path d="M34 58q8-26 26-26t26 26z" fill="#5fae5a" />
+        </>
+      );
+  }
 }
 
-export function Scene({ level, setup }: SceneProps) {
+export function Scene({ level, setup, outcome }: SceneProps) {
   const id = useId();
-  const [sky, ground, accent] = paletteFor(level);
-  const lines = wrap(paintingText(level, setup));
-  const dark = ['night', 'cave', 'forest', 'festival'].includes(
-    String(level.goal.palette),
-  );
+  const [sky, ground] = paletteFor(level);
+  const lines = wrap(paintingText(level, setup), 34);
+  const solved = outcome === 'solved';
   return (
     <>
       <defs>
         <linearGradient id={id} x2="0" y2="1">
           <stop stopColor={sky} />
-          <stop offset="1" stopColor={ground} />
+          <stop offset="1" stopColor={ground} stopOpacity=".75" />
         </linearGradient>
+        <clipPath id={`${id}c`}>
+          <rect width="252" height="78" rx="4" />
+        </clipPath>
       </defs>
-      <rect width="480" height="260" fill={`url(#${id})`} />
+      <Room look="studio" floor={214} />
+      {/* Easel, with the painting above the words that made it */}
       <path
-        d="M0 214q90 -34 190 -12t290 -6v64H0z"
-        fill={ground}
-        opacity="0.85"
-      />
-      <Motif motif={String(level.goal.motif ?? 'sun')} colour={accent} />
-      {/* Easel and canvas */}
-      <path
-        d="M120 238l52 -196 52 196M104 196h136"
-        fill="none"
+        d="M150 206l-28 40M302 206l28 40M226 210v26"
         stroke="#7b5233"
         strokeWidth="8"
         strokeLinecap="round"
       />
       <rect
-        x="104"
-        y="34"
-        width="252"
-        height="168"
+        x="88"
+        y="8"
+        width="276"
+        height="198"
         rx="8"
         fill="#fff8ec"
         stroke="#7b5233"
         strokeWidth="4"
       />
-      <Label x={230} y={60} size={16}>
-        {String(level.goal.sceneLabel ?? 'A painting in words')}
-      </Label>
-      {lines.map((line, i) => (
-        <Label key={i} x={230} y={92 + i * 21} size={15}>
-          {line}
-        </Label>
-      ))}
-      {/* Palette of word paints */}
-      <g transform="translate(386 208)">
-        <ellipse
-          cx="0"
-          cy="0"
-          rx="46"
-          ry="30"
-          fill="#d9a05b"
-          stroke={ink}
-          strokeWidth="2"
-        />
-        {['#e74c3c', '#f2b01e', '#3cb371', '#2e8fb8', '#8a6fc9'].map(
-          (colour, i) => (
-            <circle
-              key={colour}
-              cx={-30 + i * 15}
-              cy={i % 2 ? 8 : -8}
-              r="7"
-              fill={colour}
-              stroke={ink}
-              strokeWidth="1"
-            />
-          ),
-        )}
+      <g
+        transform="translate(100 18)"
+        clipPath={`url(#${id}c)`}
+        style={solved ? undefined : { filter: 'grayscale(1)', opacity: 0.5 }}
+      >
+        <rect width="252" height="78" fill={`url(#${id})`} />
+        <Subject level={level} setup={setup} />
       </g>
-      <Cleo x={428} y={104} />
-      <Label x={180} y={248} size={15} fill={dark ? '#ffffff' : ink}>
+      <text
+        x="226"
+        textAnchor="middle"
+        fontSize="14.5"
+        fontWeight="700"
+        fill={ink}
+      >
+        {lines.map((line, i) => (
+          <tspan key={i} x="226" y={156 + (i - (lines.length - 1) / 2) * 18}>
+            {line}
+          </tspan>
+        ))}
+      </text>
+      <rect x="80" y="200" width="292" height="9" rx="4" fill="#8a5a33" />
+      {/* Paint pots on the shelf */}
+      {['#e74c3c', '#f2b01e', '#3cb371', '#2e8fb8'].map((colour, i) => (
+        <g
+          key={colour}
+          transform={`translate(${24 + (i % 2) * 34} ${130 + (i > 1 ? 58 : 0)})`}
+        >
+          <path
+            d="M-11 0h22l-2 22h-18z"
+            fill="#eef2f4"
+            stroke={ink}
+            strokeWidth="1.6"
+          />
+          <ellipse
+            rx="11"
+            ry="4"
+            fill={colour}
+            stroke={ink}
+            strokeWidth="1.6"
+          />
+          <path d="M-7 3q1 10 4 10t3-9z" fill={colour} />
+        </g>
+      ))}
+      <path
+        d="M6 153h70M6 211h70"
+        stroke="#8a7fb3"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
+      <Cleo x={424} y={112} />
+      <Label x={226} y={253} size={14}>
         {level.mode === 'finale-painting'
           ? `Mood: ${String(setup.mood)}`
-          : level.mode === 'design-painting'
-            ? 'Your own place, painted in words'
-            : 'Paint the description with words'}
+          : solved
+            ? 'Your words brought it to life!'
+            : 'Paint the sketch with words'}
       </Label>
     </>
   );

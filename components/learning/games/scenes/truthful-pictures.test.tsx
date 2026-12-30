@@ -4,6 +4,7 @@ import type { GameId } from '@/lib/games/ids';
 import type { Setup } from '@/lib/games/types';
 import type { Session } from '@/lib/games/engine';
 import { allLevels } from '@/lib/games/engine';
+import { everySetup } from '@/tests/game-settings';
 import { loadGame } from '../load';
 
 /** Draws one level of a game with some of its settings changed. */
@@ -112,5 +113,33 @@ describe('pictures agree with the model they stand for', () => {
         .length;
     };
     expect(peaks(high)).toBeGreaterThan(peaks(low));
+  });
+
+  test('every notice, right or wrong, stays inside the paper on Polly’s board', async () => {
+    const { game } = await loadGame('noticeboard-studio');
+    for (const level of allLevels(game))
+      for (const setup of everySetup(game, level)) {
+        const picture = await draw('noticeboard-studio', level.id, setup);
+        const lines = [
+          ...picture.matchAll(/<tspan x="52" y="([\d.]+)">([^<]*)</g),
+        ];
+        expect(lines.length).toBeGreaterThan(2);
+        for (const [, y, text] of lines) {
+          expect(Number(y)).toBeGreaterThan(48);
+          expect(Number(y)).toBeLessThan(219);
+          expect(text.length).toBeLessThan(75);
+        }
+      }
+  });
+
+  test('the forge and the lanterns light up only for a tested, correct answer', async () => {
+    const id = 'clue-lanterns-l1';
+    expect(await draw('clue-lanterns', id)).not.toContain('Every lantern');
+    expect(await draw('clue-lanterns', id, {}, 'solved')).toContain(
+      'Every lantern',
+    );
+    expect(await draw('sentence-forge', 'sentence-forge-l1')).not.toContain(
+      'Forged!',
+    );
   });
 });

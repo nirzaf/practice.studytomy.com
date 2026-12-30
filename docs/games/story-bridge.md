@@ -141,7 +141,7 @@ Challenge (stage 4). Skill: Order the parts of a story. ID: `story-bridge-l4`.
 
 Problem-solving mission (stage 5). Skill: Use time signposts. ID: `story-bridge-l5`.
 
-**Bram says:** “Some signposts show two things at the same time,” says Bram. “Listen: ___ Rosa set out for the market. ___ , dark clouds gathered over the hills. ___ , the rain arrived and everyone ran for cover.”
+**Bram says:** “Some signposts show two things at the same time,” says Bram. “Listen: ___ Rosa set out for the market. ___ dark clouds gathered over the hills. ___ the rain arrived and everyone ran for cover.”
 
 **Player instruction:** Choose signposts that show the order, and which event happens at the same time.
 
@@ -254,20 +254,20 @@ Challenge (stage 4). Skill: Order the parts of a story. ID: `story-bridge-r1`.
 **Player instruction:** Choose the opening plank, the problem plank and the ending plank.
 
 - **Opening plank:** The apple rolled faster and faster! / Hettie the hedgehog found a shiny apple by the hedge. / At home, Hettie shared the apple. / She pushed with all her might.
-- **Problem plank:** But the hill home was far too steep to climb with it. / Hettie loved apples. / Her babies munched happily. / The sun shone on the hedge.
+- **Problem plank:** But it was far too heavy to carry down the steep hill to her home. / Hettie loved apples. / Her babies munched happily. / The sun shone on the hedge.
 - **Ending plank:** Hettie woke up hungry. / The hill rose high above her. / So she rolled the apple down, and trotted after it home. / The apple stuck fast in the mud.
 
 **Starting setup:** Opening plank: The apple rolled faster and faster!; Problem plank: Hettie loved apples.; Ending plank: Hettie woke up hungry.
 
-**A correct setup:** Opening plank: Hettie the hedgehog found a shiny apple by the hedge.; Problem plank: But the hill home was far too steep to climb with it.; Ending plank: So she rolled the apple down, and trotted after it home.
+**A correct setup:** Opening plank: Hettie the hedgehog found a shiny apple by the hedge.; Problem plank: But it was far too heavy to carry down the steep hill to her home.; Ending plank: So she rolled the apple down, and trotted after it home.
 
 **When it works:** “Down the hill and home for tea,” says Bram. “Neatly ordered.”
 
 **Hints, one at a time:**
 
 1. The opening introduces the hedgehog and the apple.
-2. The problem is the steep hill. The ending gets the apple home.
-3. Hettie finds an apple, the hill is too steep, so she rolls it down and follows.
+2. The problem is that the apple is too heavy to carry. The ending gets it home.
+3. Hettie finds an apple, it is too heavy to carry down the hill, so she rolls it down and follows.
 
 **Another way to picture it:** If a plank solves the trouble, it belongs at the end, not the start.
 

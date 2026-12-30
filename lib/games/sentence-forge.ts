@@ -113,7 +113,7 @@ const DEFS: readonly LevelDef[] = [
     mode: 'tense',
     name: 'Yesterday, every day, she',
     story:
-      '“Verbs change with time, and they must agree with who is doing the action,” says Mabel. “Yesterday is past. Every day is present.”',
+      '“Verbs change with time, and they must agree with who is doing the action,” says Mabel. “Yesterday is past. What she does every day now is present.”',
     task: 'Forge three sentences. Choose the verb or pronoun that fits each time clue and subject.',
     prompt: 'Yesterday, Mabel ___ a tunnel. Every day, she ___ . ___ digs.',
     built: (labels) =>
@@ -132,7 +132,7 @@ const DEFS: readonly LevelDef[] = [
       },
       {
         key: 'present-verb',
-        label: 'Every day, she ___',
+        label: 'Present tense: every day, she ___',
         start: 'hammer',
         options: [
           ['hammer', 'hammer', 'subject-agreement'],
@@ -303,7 +303,7 @@ const DEFS: readonly LevelDef[] = [
     controls: [
       {
         key: 'plural-verb',
-        label: 'The moles ___ tunnels every spring',
+        label: 'Present tense: the moles ___ tunnels every spring',
         start: 'digs',
         options: [
           ['digs', 'digs', 'subject-agreement'],
@@ -326,9 +326,9 @@ const DEFS: readonly LevelDef[] = [
       {
         key: 'time-phrase',
         label: '___, Mabel dug a tunnel',
-        start: 'every-day',
+        start: 'right-now',
         options: [
-          ['every-day', 'Every day', 'tense-mismatch'],
+          ['right-now', 'Right now', 'tense-mismatch'],
           ['tomorrow', 'Tomorrow', 'tense-mismatch'],
           ['next-week', 'Next week', 'tense-mismatch'],
           ['yesterday', 'Yesterday'],
@@ -436,7 +436,7 @@ const DEFS: readonly LevelDef[] = [
           ['through', 'through', 'word-class'],
           ['the', 'the', 'word-class'],
           ['narrow', 'narrow'],
-          ['and', 'and', 'word-class'],
+          ['tunnel', 'tunnel', 'word-class'],
         ],
       },
       {
@@ -479,7 +479,7 @@ const DEFS: readonly LevelDef[] = [
         start: 'yesterday',
         options: [
           ['yesterday', 'Yesterday'],
-          ['today', 'Today'],
+          ['now', 'Now'],
           ['tomorrow', 'Tomorrow'],
           ['soon', 'Soon'],
         ],
@@ -510,7 +510,7 @@ const DEFS: readonly LevelDef[] = [
     solution: { opener: 'yesterday', verb: 'dug', ending: 'because-needed' },
     hints: [
       'Choose past or present first, then make every block match it.',
-      'Yesterday needs dug and needed. Today needs digs and needs.',
+      'Yesterday needs dug and needed. Now needs digs and needs.',
       'Yesterday, dug, because she needed a home works — and the present version works too.',
     ],
     success:
@@ -551,9 +551,9 @@ const REVIEWS: readonly LevelDef[] = [
         start: 'mole',
         options: [
           ['mole', 'mole', 'word-class'],
-          ['heavy', 'heavy', 'word-class'],
+          ['round', 'round', 'word-class'],
           ['lifted', 'lifted'],
-          ['gate', 'gate', 'word-class'],
+          ['forge', 'forge', 'word-class'],
         ],
       },
       {
@@ -562,7 +562,7 @@ const REVIEWS: readonly LevelDef[] = [
         start: 'rolled',
         options: [
           ['rolled', 'rolled', 'word-class'],
-          ['under', 'under', 'word-class'],
+          ['strong', 'strong', 'word-class'],
           ['beside', 'beside', 'word-class'],
           ['slowly', 'slowly'],
         ],
@@ -592,7 +592,7 @@ const REVIEWS: readonly LevelDef[] = [
     controls: [
       {
         key: 'plural-verb',
-        label: 'They ___ every day',
+        label: 'Present tense: they ___ every day',
         start: 'hammers',
         options: [
           ['hammers', 'hammers', 'subject-agreement'],
@@ -750,7 +750,7 @@ const BONUS: LevelDef = {
   success:
     '“Yesterday, dug, because she needed a home,” cheers Mabel. “Bonus forged.”',
   support:
-    'Today and Every morning are present time. Tomorrow is future. Only Yesterday matches dug and needed.',
+    'The order is about yesterday, so the opener must say Yesterday. Dug and needed keep the whole sentence in the past.',
 };
 
 const DESIGN: LevelDef = {
@@ -793,7 +793,7 @@ const DESIGN: LevelDef = {
       label: 'Fronted adverbial',
       start: 'yesterday',
       options: [
-        ['every-morning', 'Every morning,'],
+        ['right-now', 'Right now,'],
         ['yesterday', 'Yesterday,'],
         ['tomorrow', 'Tomorrow,'],
         ['in-the-garden', 'In the garden,'],
@@ -814,18 +814,18 @@ const DESIGN: LevelDef = {
   solution: {
     subject: 'the-mole',
     verb: 'digs',
-    adverbial: 'every-morning',
+    adverbial: 'right-now',
     ending: 'because-soft-present',
   },
   hints: [
     'Choose a tense first: present, past or future. Then match every block to it.',
     'The mole digs and she digs are present. The moles dig and they dig are present too.',
-    'Every morning, the mole digs a tunnel because the soil is soft — or try a past sentence with dug and was.',
+    'Right now, the mole digs a tunnel because the soil is soft — or try a past sentence with dug and was.',
   ],
   success:
     '“Your own sentence, and every block agrees,” says Mabel. “Stamp it with pride.”',
   support:
-    'In the garden tells where, so it fits any tense. Time openers must match: Every morning present, Yesterday past, Tomorrow future.',
+    'In the garden tells where, so it fits any tense. Time openers must match: Right now present, Yesterday past, Tomorrow future.',
 };
 
 const ALL: readonly LevelDef[] = [...DEFS, ...REVIEWS, BONUS, DESIGN];
@@ -894,7 +894,7 @@ export function sentenceForgeBuilt(level: Level, setup: Setup): string {
 
 const FINALE_ACCEPTED: readonly Setup[] = [
   { opener: 'yesterday', verb: 'dug', ending: 'because-needed' },
-  { opener: 'today', verb: 'digs', ending: 'because-needs' },
+  { opener: 'now', verb: 'digs', ending: 'because-needs' },
 ];
 
 const SINGULAR = new Set(['the-mole', 'she']);
@@ -905,7 +905,7 @@ const VERB_TENSE: Readonly<Record<string, string>> = {
   'will-dig': 'future',
 };
 const ADVERBIAL_TENSE: Readonly<Record<string, string>> = {
-  'every-morning': 'present',
+  'right-now': 'present',
   yesterday: 'past',
   tomorrow: 'future',
   'in-the-garden': 'any',
@@ -1054,7 +1054,7 @@ export const sentenceForge: GameDefinition = {
     'adjective-adverb':
       '“That describes a noun, not the verb,” says Mabel. “Adjectives sit with nouns. Adverbs tell how the action is done, often ending in -ly.”',
     'tense-mismatch':
-      '“The time does not match,” says Mabel. “Yesterday needs a past verb, every day needs a present verb, and tomorrow needs will.”',
+      '“The time does not match,” says Mabel. “Yesterday needs a past verb, right now needs a present verb, and tomorrow needs will.”',
     'subject-agreement':
       '“The subject and verb do not agree,” says Mabel. “She digs and he digs, but they dig and the moles dig.”',
     'conjunction-meaning':
@@ -1063,8 +1063,8 @@ export const sentenceForge: GameDefinition = {
       '“That opener tells the wrong thing,” says Mabel. “Check whether the task asks for when, where or how.”',
   },
   successLine: (level, setup) =>
-    level.mode === 'finale-tense' && setup.opener === 'today'
-      ? 'A present-tense forging: Today, Mabel digs a tunnel because she needs a home.'
+    level.mode === 'finale-tense' && setup.opener === 'now'
+      ? 'A present-tense forging: Now, Mabel digs a tunnel because she needs a home.'
       : level.success,
   compareEndings: {
     buttonLabel: 'Forge it in the other tense',
@@ -1075,15 +1075,15 @@ export const sentenceForge: GameDefinition = {
     isDifferent: (first, second) => first.opener !== second.opener,
     initialSetup: (first) => ({ ...first }),
     describeEnding: (_level, setup) =>
-      setup.opener === 'today'
-        ? 'Present tense · Today, Mabel digs'
+      setup.opener === 'now'
+        ? 'Present tense · Now, Mabel digs'
         : 'Past tense · Yesterday, Mabel dug',
   },
   designMisconceptions: {
     'design-agreement':
       '“The subject and verb do not agree,” says Mabel. “The mole digs and she digs, but the moles dig and they dig.”',
     'design-time':
-      '“Your opener and verb tell different times,” says Mabel. “Every morning is present, Yesterday is past and Tomorrow is future. In the garden fits any tense.”',
+      '“Your opener and verb tell different times,” says Mabel. “Right now is present, Yesterday is past and Tomorrow is future. In the garden fits any tense.”',
     'design-ending':
       '“Your ending is in a different tense from your verb,” says Mabel. “Was is past, is is present, and will grow is future.”',
   },

@@ -116,10 +116,19 @@ export function separate(level: Level, setup: Setup): Separated {
   const piles: string[][] = [];
   const takeOut = (step: string, wanted: (solid: string) => boolean) => {
     const pile = jar.filter(wanted);
-    if (pile.length === 0) idle ??= step;
-    else {
+    if (pile.length > 0) {
       jar = jar.filter((solid) => !wanted(solid));
       piles.push(pile);
+      return;
+    }
+    // A mixed pile, such as the solids caught on filter paper, can be split too.
+    const mixed = piles.findIndex(
+      (solids) => solids.some(wanted) && !solids.every(wanted),
+    );
+    if (mixed < 0) idle ??= step;
+    else {
+      piles.push(piles[mixed].filter(wanted));
+      piles[mixed] = piles[mixed].filter((solid) => !wanted(solid));
     }
   };
   for (const step of stepsOf(setup)) {
@@ -560,7 +569,7 @@ export const mixtureMission: GameDefinition = {
     'slowest-fastest':
       'The fastest sugar took the fewest seconds. Which bar is the shortest?',
     together:
-      'Two materials ended up in the same box. What property could you use to separate them first?',
+      'Two materials ended up in the same box. What property could you use to separate them?',
     'still-wet':
       'The salt is still dissolved in the water. How could you take the water away and leave the salt?',
     'no-effect':

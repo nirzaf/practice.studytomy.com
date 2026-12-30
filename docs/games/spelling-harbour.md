@@ -80,7 +80,7 @@ Guided exploration (stage 3). Skill: Build words with prefixes and plurals. ID: 
 **Hints, one at a time:**
 
 1. Keep the root word whole: un + happy, re + write.
-2. Disappear is dis + appear. Only one p belongs to appear, but there are two in appear itself: a-p-p-e-a-r.
+2. Disappear is dis + appear, so it has one s. Appear itself has two ps: a-p-p-e-a-r.
 3. Unhappy, rewrite and disappear.
 
 **Another way to picture it:** A prefix joins the front of a word without changing the root word’s spelling.
@@ -93,13 +93,13 @@ Challenge (stage 4). Skill: Choose homophones by meaning. ID: `spelling-harbour-
 
 **Player instruction:** Read the harbour sentences and choose the homophone whose meaning fits each gap.
 
-- **The sailors painted ___ boat blue:** their / there / they're / theirs
-- **Look — ___ is a lighthouse:** there / their / they're / theirs
-- **I think ___ going to sail:** they're / their / there / theirs
+- **The sailors painted ___ boat blue:** their / there / they’re / theirs
+- **Look — ___ is a lighthouse:** there / their / they’re / theirs
+- **I think ___ going to sail:** they’re / their / there / theirs
 
 **Starting setup:** The sailors painted ___ boat blue: there; Look — ___ is a lighthouse: their; I think ___ going to sail: their
 
-**A correct setup:** The sailors painted ___ boat blue: their; Look — ___ is a lighthouse: there; I think ___ going to sail: they're
+**A correct setup:** The sailors painted ___ boat blue: their; Look — ___ is a lighthouse: there; I think ___ going to sail: they’re
 
 **When it works:** “Their boat, over there, and they’re sailing!” cheers Sam. “Meaning wins.”
 
@@ -147,7 +147,7 @@ Problem-solving mission (stage 5). Skill: Build words with prefixes and plurals.
 
 - **Crate 1: plural of box:** boxes / boxs / boxies / boxses
 - **Crate 2: plural of baby:** babies / babys / babeis / babyes
-- **Crate 3: plural of day:** days / dayes / daies / day's
+- **Crate 3: plural of day:** days / dayes / daies / day’s
 
 **Starting setup:** Crate 1: plural of box: boxs; Crate 2: plural of baby: babys; Crate 3: plural of day: dayes
 
@@ -184,11 +184,11 @@ Problem-solving mission (stage 5). Skill: Choose homophones by meaning. ID: `spe
 
 **Hints, one at a time:**
 
-1. Sailed towards the island: to. More than enough cold: too.
+1. Sailed towards the island: to. Colder than we want: too.
 2. The number of seals is two. Ears hear the foghorn.
 3. To the island, too cold, two seals, and hear the foghorn.
 
-**Another way to picture it:** Two is a number, too means also or very, to shows direction. Hear contains ear; here is a place.
+**Another way to picture it:** Two is a number, too means also or more than enough, to shows direction. Hear contains ear; here is a place.
 
 ### Four crates before the tide
 
@@ -227,10 +227,10 @@ Final challenge (stage 7). Skill: Build words with prefixes and plurals. ID: `sp
 
 - **Choose your order card:** Sunrise load / Moonlight load / Banana load / Invisible load
 - **Crate 1: verb + -ing:** swimming / smiling / swiming / smileing
-- **Crate 2: homophone:** their / there / they're / theirs
+- **Crate 2: homophone:** their / there / they’re / theirs
 - **Crate 3: plural:** boxes / babies / boxs / babys
 
-**Starting setup:** Choose your order card: Banana load; Crate 1: verb + -ing: swiming; Crate 2: homophone: they're; Crate 3: plural: boxs
+**Starting setup:** Choose your order card: Banana load; Crate 1: verb + -ing: swiming; Crate 2: homophone: they’re; Crate 3: plural: boxs
 
 **A correct setup:** Choose your order card: Sunrise load; Crate 1: verb + -ing: swimming; Crate 2: homophone: their; Crate 3: plural: boxes
 

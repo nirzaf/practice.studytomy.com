@@ -135,7 +135,7 @@ Challenge (stage 4). Skill: Choose full stops, question marks and exclamation ma
 2. “How heavy it is” shows a strong feeling, not a question.
 3. Question mark, full stop, then exclamation mark.
 
-**Another way to picture it:** Sentences starting with “How” or “What a” often show strong feeling and take an exclamation mark.
+**Another way to picture it:** Look at the word order. “How heavy is it?” asks a question, but “How heavy it is!” shows strong feeling.
 
 ### One pigeon, empty nest
 
@@ -145,13 +145,13 @@ Problem-solving mission (stage 5). Skill: Use commas in lists and apostrophes co
 
 **Player instruction:** Choose the word that shows one pigeon owns the nest, the short form of “it has”, and the end mark.
 
-- **Gap 1 — whose nest?:** pigeon's — one pigeon owns the nest / pigeons — more than one pigeon, no owner / pigeons' — many pigeons own the nest
-- **Gap 2 — short for “it has”:** its — belonging to it / it's — short for “it has” / it s — with a space
+- **Gap 1 — whose nest?:** pigeon’s — one pigeon owns the nest / pigeons — more than one pigeon, no owner / pigeons’ — many pigeons own the nest
+- **Gap 2 — short for “it has”:** its — belonging to it / it’s — short for “it has” / it s — with a space
 - **Gap 3 — after “away”:** . — full stop after “away” / ? — question mark after “away” / ! — exclamation mark after “away”
 
 **Starting setup:** Gap 1 — whose nest?: pigeons — more than one pigeon, no owner; Gap 2 — short for “it has”: its — belonging to it; Gap 3 — after “away”: ? — question mark after “away”
 
-**A correct setup:** Gap 1 — whose nest?: pigeon's — one pigeon owns the nest; Gap 2 — short for “it has”: it's — short for “it has”; Gap 3 — after “away”: . — full stop after “away”
+**A correct setup:** Gap 1 — whose nest?: pigeon’s — one pigeon owns the nest; Gap 2 — short for “it has”: it’s — short for “it has”; Gap 3 — after “away”: . — full stop after “away”
 
 **When it works:** “The pigeon’s nest, and it’s flown away,” says Pippa. “Both apostrophes earning their keep.”
 
@@ -224,14 +224,14 @@ Final challenge (stage 7). Skill: Use commas in lists and apostrophes correctly.
 
 **Player instruction:** Punctuate the sentence so it is correct, then choose the meaning your punctuation makes. The bowls need no apostrophe.
 
-- **Gap 1 — who owns them?:** cat's — apostrophe before the s / cats' — apostrophe after the s / cats — no apostrophe
-- **Gap 2 — the bowls:** bowls — plain plural, no apostrophe / bowl's — one bowl owns something / bowls' — the bowls own something
+- **Gap 1 — who owns them?:** cat’s — apostrophe before the s / cats’ — apostrophe after the s / cats — no apostrophe
+- **Gap 2 — the bowls:** bowls — plain plural, no apostrophe / bowl’s — one bowl owns something / bowls’ — the bowls own something
 - **Gap 3 — after “door”:** . — full stop after “door” / ? — question mark after “door” / ! — exclamation mark after “door”
 - **Meaning — what does your sentence say?:** One cat owns the bowls / More than one cat owns the bowls / The bowls own a cat
 
-**Starting setup:** Gap 1 — who owns them?: cats — no apostrophe; Gap 2 — the bowls: bowl's — one bowl owns something; Gap 3 — after “door”: ? — question mark after “door”; Meaning — what does your sentence say?: One cat owns the bowls
+**Starting setup:** Gap 1 — who owns them?: cats — no apostrophe; Gap 2 — the bowls: bowl’s — one bowl owns something; Gap 3 — after “door”: ? — question mark after “door”; Meaning — what does your sentence say?: One cat owns the bowls
 
-**A correct setup:** Gap 1 — who owns them?: cat's — apostrophe before the s; Gap 2 — the bowls: bowls — plain plural, no apostrophe; Gap 3 — after “door”: . — full stop after “door”; Meaning — what does your sentence say?: One cat owns the bowls
+**A correct setup:** Gap 1 — who owns them?: cat’s — apostrophe before the s; Gap 2 — the bowls: bowls — plain plural, no apostrophe; Gap 3 — after “door”: . — full stop after “door”; Meaning — what does your sentence say?: One cat owns the bowls
 
 **When it works:** One cat, two bowls, and an apostrophe that says so.
 
@@ -282,12 +282,12 @@ Challenge (stage 4). Skill: Use commas in lists and apostrophes correctly. ID: `
 **Player instruction:** Stamp the list comma, choose the short form of “we are”, and end the sentence.
 
 - **Gap 1 — after “pens”:** , — comma after “pens” / no mark after “pens” / . — full stop after “pens”
-- **Gap 2 — short for “we are”:** were — past tense, no apostrophe / we're — short for “we are” / wer'e — apostrophe in the wrong place
+- **Gap 2 — short for “we are”:** were — past tense, no apostrophe / we’re — short for “we are” / wer’e — apostrophe in the wrong place
 - **Gap 3 — after “labels”:** . — full stop after “labels” / ? — question mark after “labels” / ! — exclamation mark after “labels”
 
 **Starting setup:** Gap 1 — after “pens”: no mark after “pens”; Gap 2 — short for “we are”: were — past tense, no apostrophe; Gap 3 — after “labels”: ? — question mark after “labels”
 
-**A correct setup:** Gap 1 — after “pens”: , — comma after “pens”; Gap 2 — short for “we are”: we're — short for “we are”; Gap 3 — after “labels”: . — full stop after “labels”
+**A correct setup:** Gap 1 — after “pens”: , — comma after “pens”; Gap 2 — short for “we are”: we’re — short for “we are”; Gap 3 — after “labels”: . — full stop after “labels”
 
 **When it works:** “Pens, paper and string, because we’re making labels,” reads Pippa.
 
@@ -339,12 +339,12 @@ Bonus mission (stage 8). Skill: Punctuate direct speech. ID: `punctuation-post-b
 
 - **Gap 1 — after “asked”:** . — full stop after “asked” / , — comma after “asked” / no mark after “asked”
 - **Gap 2 — start of the question:** “h — speech marks and a small h / “H — speech marks and a capital H / H — capital H, no speech marks
-- **Gap 3 — whose parcel?:** Sam's — Sam owns the parcel / Sams — no apostrophe / Sams' — many Sams own the parcel
+- **Gap 3 — whose parcel?:** Sam’s — Sam owns the parcel / Sams — no apostrophe / Sams’ — many Sams own the parcel
 - **Gap 4 — end of the question:** ” — closing speech marks only / .” — full stop inside the speech marks / ?” — question mark inside the speech marks
 
 **Starting setup:** Gap 1 — after “asked”: no mark after “asked”; Gap 2 — start of the question: “h — speech marks and a small h; Gap 3 — whose parcel?: Sams — no apostrophe; Gap 4 — end of the question: ” — closing speech marks only
 
-**A correct setup:** Gap 1 — after “asked”: , — comma after “asked”; Gap 2 — start of the question: “H — speech marks and a capital H; Gap 3 — whose parcel?: Sam's — Sam owns the parcel; Gap 4 — end of the question: ?” — question mark inside the speech marks
+**A correct setup:** Gap 1 — after “asked”: , — comma after “asked”; Gap 2 — start of the question: “H — speech marks and a capital H; Gap 3 — whose parcel?: Sam’s — Sam owns the parcel; Gap 4 — end of the question: ?” — question mark inside the speech marks
 
 **When it works:** Pippa asked, “Have you seen Sam’s parcel?” It was under the counter all along.
 
