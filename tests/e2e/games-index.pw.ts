@@ -91,7 +91,7 @@ test('learners can add Edexcel, Cambridge, or Sri Lankan National Syllabus to fi
   const main = page.getByRole('main');
   const syllabus = main.getByRole('group', { name: 'Syllabus options' });
 
-  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(29);
+  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(34);
   await expect(
     syllabus.getByRole('button', { name: /All syllabuses/ }),
   ).toHaveAttribute('aria-pressed', 'true');
@@ -101,7 +101,7 @@ test('learners can add Edexcel, Cambridge, or Sri Lankan National Syllabus to fi
   });
   await slButton.click();
   await expect(slButton).toHaveAttribute('aria-pressed', 'true');
-  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(25);
+  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(30);
   await expect(
     main.getByRole('link', { name: 'Play now: The Key Keepers' }),
   ).toHaveCount(0);
@@ -109,13 +109,13 @@ test('learners can add Edexcel, Cambridge, or Sri Lankan National Syllabus to fi
   // Saved syllabus persists across reloads and also filters the homepage.
   await page.reload();
   await expect(slButton).toHaveAttribute('aria-pressed', 'true');
-  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(25);
+  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(30);
 
   // Adding Cambridge alongside Sri Lankan National Syllabus widens the games shown.
   const cambridgeButton = syllabus.getByRole('button', { name: /Cambridge/ });
   await cambridgeButton.click();
   await expect(cambridgeButton).toHaveAttribute('aria-pressed', 'true');
-  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(29);
+  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(34);
 
   await page.goto('/');
   await expect(
