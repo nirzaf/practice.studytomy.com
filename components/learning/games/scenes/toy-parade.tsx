@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { items } from '@/lib/games/level';
 import {
   MOVE_NAMES,
@@ -10,6 +10,7 @@ import {
   spin,
   stoneEffort,
 } from '@/lib/games/toy-parade';
+import { place, stick, type V3 } from './grade7-props';
 import type { Model3D, Solid } from '@/lib/three-d/model';
 import {
   Arrow,
@@ -17,7 +18,6 @@ import {
   Lines,
   ink,
   list,
-  scatter,
   wasTested,
   type ModelProps,
   type SceneProps,
@@ -37,40 +37,104 @@ function Stage({ children }: { children?: ReactNode }) {
       <rect width="480" height="260" fill={stage} />
       <rect y="200" width="480" height="60" fill={floor} />
       <path d="M0 0h480v18q-60 14-120 0t-120 0t-120 0t-120 0z" fill="#b5374a" />
+      {list(12).map((i) => (
+        <g key={i}>
+          <circle cx={20 + i * 40} cy="10" r="4.2" fill="#ffe69d" />
+          <path
+            d={`M${20 + i * 40} 200l${i * 5 - 26} 60`}
+            stroke="#ab7043"
+            opacity=".44"
+          />
+        </g>
+      ))}
+      <style>{`@media(prefers-reduced-motion:no-preference) {
+      @keyframes toyRunner {from {transform:translateX(var(--travel))} to {transform:translateX(0)}}
+      @keyframes toyRight {from {transform:translateX(-8px)} to {transform:translateX(6px)}}
+      @keyframes toyDown {from {transform:translateY(-9px)} to {transform:translateY(11px)}}
+      @keyframes toyRound {from {transform:rotate(-360deg)} to {transform:rotate(0deg)}}
+      @keyframes toySwing {0%,100%{transform:rotate(0)}25%{transform:rotate(-21deg)}75%{transform:rotate(21deg)}}
+      @keyframes toyCurve {0%{transform:translate(-14px,-10px)}50%{transform:translate(0,-18px)}100%{transform:translate(10px,13px)}}
+      .toy-move {animation-duration:1.25s; animation-iteration-count:1;animation-timing-function:ease-in-out}
+      .toy-slide {animation:toyRunner 1.23s linear}
+      }`}</style>
       {children}
     </>
   );
 }
 
-/** A simple person: a head and a body, with hands drawn where they touch. */
+/** The two performers wear matching jackets and contrasting caps. */
 function Person({
   x,
   y,
   color,
   label,
+  running = false,
   scale = 1,
 }: {
   x: number;
   y: number;
   color: string;
   label?: string;
+  running?: boolean;
   scale?: number;
 }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
-      <circle cy="-62" r="13" fill="#c98b5e" stroke={ink} strokeWidth="2" />
+      <ellipse cy="9" rx="19" ry="3" fill="#8d6e42" opacity=".3" />
+      {[-1, 1].map((k) => (
+        <g key={k}>
+          <path
+            d={`M${6 * k}-14L${k * (running ? 15 : 8)} 6`}
+            stroke={ink}
+            strokeWidth="7"
+          />
+          <rect
+            x={k * (running ? 15 : 8) - 5}
+            y="4"
+            rx="3"
+            width="13"
+            height="6"
+            fill={color}
+            stroke={ink}
+            strokeWidth="1.5"
+          />
+          <path d={`M${9 * k}-40L${k * 17}-34`} stroke={ink} strokeWidth="9" />
+          <circle
+            cx={k * 18}
+            cy="-34"
+            r="5.5"
+            fill="#d4986d"
+            stroke={ink}
+            strokeWidth="1.5"
+          />
+        </g>
+      ))}
       <rect
-        x="-12"
-        y="-48"
-        width="24"
-        height="40"
+        x="-13"
+        y="-47"
+        width="26"
+        height="38"
         rx="8"
         fill={color}
         stroke={ink}
         strokeWidth="2"
       />
-      <line x1="-6" y1="-8" x2="-8" y2="10" stroke={ink} strokeWidth="5" />
-      <line x1="6" y1="-8" x2="8" y2="10" stroke={ink} strokeWidth="5" />
+      <path d="M-12-20H12M0-44V-11" stroke="#f7dbab" strokeWidth="2" />
+      <circle cy="-59" r="15" fill="#d6996c" stroke={ink} strokeWidth="2" />
+      <path
+        d="M-15-55Q-20-78 0-74Q17-73 16-63Q3-60-4-65Q-8-56-15-55"
+        fill="#412833"
+      />
+      <path
+        d="M-16-67Q-8-81 8-73L19-66Z"
+        fill={color}
+        stroke={ink}
+        strokeWidth="1.4"
+      />
+      <path d="M-5-53q6 5 11 0" stroke={ink} strokeWidth="1.6" fill="none" />
+      {[-4, 7].map((x) => (
+        <circle key={x} cx={x} cy="-59" r="2" fill={ink} />
+      ))}
       {label && (
         <Label x={0} y={-82} size={14}>
           {label}
@@ -80,6 +144,44 @@ function Person({
   );
 }
 
+const animalColours = { walk: '#9295a8', fly: '#3a7bd5', jump: '#c98b5e' };
+type AnimalId = keyof typeof animalColours;
+function Animal({ id }: { id: AnimalId }) {
+  return (
+    <g
+      fill={animalColours[id]}
+      stroke={ink}
+      strokeWidth="1.65"
+      strokeLinejoin="round"
+    >
+      {id === 'walk' ? (
+        <>
+          <path d="M-9 2Q-24-3-17-11" fill="none" strokeWidth="3" />
+          <ellipse cy="3" rx="12" ry="7" />
+          <path d="M3-5V-14L10-10 16-14 17-5Q16 5 10 4Q2 4 3-5ZM-8 8v5M8 8v5" />
+          <circle cx="12" cy="-5" r="1" fill={ink} />
+        </>
+      ) : id === 'fly' ? (
+        <>
+          <path d="M-6 2L-15-10Q1-14 5 0M-10 1L-18-3-16 7Z" />
+          <ellipse cy="3" rx="12" ry="7" />
+          <circle cx="10" cy="-2" r="6" />
+          <path d="M-2 4L-13 14Q4 17 6 5M16-3L21 0 16 1Z" />
+          <circle cx="11" cy="-3" r="1" fill={ink} />
+        </>
+      ) : (
+        <>
+          <path d="M-3 4L-21 10L-6 8Q1 14 9 4L12-4Q23-3 18-8L12-10 9-18 7-11 3-17 4-7Z" />
+          <path
+            d="M-2 0Q-11 8-2 10L-7 15H5M8-1L16 3M-18 15h-5M-18-2h-5"
+            fill="none"
+          />
+          <circle cx="12" cy="-8" r="1" fill={ink} />
+        </>
+      )}
+    </g>
+  );
+}
 function Toy({ id, x, y }: { id: string; x: number; y: number }) {
   return (
     <g transform={`translate(${x} ${y})`}>
@@ -198,10 +300,22 @@ const arrowFor: Readonly<Record<string, [[number, number], [number, number]]>> =
   };
 
 function MoveArrow({ move, x, y }: { move: string; x: number; y: number }) {
+  if (move === 'curve')
+    return (
+      <g
+        transform={`translate(${x} ${y})`}
+        fill="none"
+        stroke="#d96124"
+        strokeWidth="4"
+        strokeLinecap="round"
+      >
+        <path d="M-19-8Q14-28 19 17M10 11L19 19L24 9" />
+      </g>
+    );
   if (move === 'round')
     return (
       <path
-        d={`M${x - 14} ${y}a14 10 0 1 1 14 10`}
+        d={`M${x - 14} ${y}a14 10 0 1 1 14 10l6 -5m-6 5l6 5`}
         stroke="#e8772e"
         strokeWidth="4"
         fill="none"
@@ -294,7 +408,14 @@ function Spinner({
   );
 }
 
-export function Scene({ level, setup, outcome }: SceneProps) {
+export function Scene({
+  level,
+  setup,
+  outcome,
+  inspection,
+  onInspect,
+  runs,
+}: SceneProps) {
   const tested = wasTested(outcome);
   const { mode, goal } = level;
 
@@ -303,6 +424,18 @@ export function Scene({ level, setup, outcome }: SceneProps) {
       <Stage>
         {list(2).map((row) => (
           <g key={row}>
+            {/* Keep the lane names outside both performers' paths. */}
+            <Label x={41} y={row ? 181 : 101}>
+              {row ? 'Runner' : 'Walker'}
+            </Label>
+            <rect
+              x="17"
+              y={row ? 189 : 109}
+              width="48"
+              height="5"
+              rx="2.5"
+              fill={row ? '#e8772e' : '#3a7bd5'}
+            />
             {list(6).map((i) => (
               <rect
                 key={i}
@@ -315,34 +448,38 @@ export function Scene({ level, setup, outcome }: SceneProps) {
               />
             ))}
             <line
-              x1="414"
+              x1="422"
               y1={row ? 150 : 70}
-              x2="414"
+              x2="422"
               y2={row ? 214 : 134}
               stroke={ink}
               strokeWidth="3"
             />
             <path
-              d={`M414 ${row ? 150 : 70}h24l-6 8l6 8h-24z`}
+              d={`M422 ${row ? 150 : 70}h24l-6 8l6 8h-24z`}
               fill="#e63946"
             />
           </g>
         ))}
         {/* After three beats the runner is at the flag and the walker is halfway. */}
-        <Person
-          x={tested ? 250 : 100}
-          y={124}
-          color="#3a7bd5"
-          label="Walker"
-          scale={1.1}
-        />
-        <Person
-          x={tested ? 400 : 100}
-          y={204}
-          color="#e8772e"
-          label="Runner"
-          scale={0.8}
-        />
+        <g
+          className={tested ? 'toy-slide' : undefined}
+          style={{ '--travel': '-150px' } as CSSProperties}
+        >
+          <Person x={tested ? 250 : 100} y={124} color="#3a7bd5" scale={0.8} />
+        </g>
+        <g
+          className={tested ? 'toy-slide' : undefined}
+          style={{ '--travel': '-300px' } as CSSProperties}
+        >
+          <Person
+            x={tested ? 400 : 100}
+            y={204}
+            color="#e8772e"
+            running
+            scale={0.8}
+          />
+        </g>
         {tested && (
           <Label x={240} y={248} size={14}>
             After 3 beats
@@ -419,43 +556,57 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   }
 
   if (mode === 'tally') {
-    const counts = [
-      ['walk', '#9aa5b1'],
-      ['fly', '#3a7bd5'],
-      ['jump', '#c98b5e'],
-    ] as const;
-    const animals = counts.flatMap(([key, color]) =>
-      list(Number(goal[key])).map(() => color),
+    const counts = Object.keys(animalColours) as AnimalId[];
+    const animals = counts.flatMap((key) =>
+      list(Number(goal[key])).map(() => key),
     );
-    const spots = scatter(animals.length, 20, 30, 270, 190);
     return (
       <Stage>
-        {animals.map((color, i) => (
-          <circle
-            key={i}
-            cx={spots[i][0]}
-            cy={spots[i][1]}
-            r="11"
-            fill={color}
-            stroke={ink}
-            strokeWidth="1.5"
-          />
-        ))}
+        {animals.map((id, i) => {
+          const slot = (i * 7) % 20,
+            mark = 'animal' + i;
+          return (
+            <g
+              key={i}
+              transform={`translate(${38 + (slot % 5) * 57} ${54 + Math.floor(slot / 5) * 52})`}
+              style={{ cursor: 'pointer' }}
+              onClick={() => onInspect?.(mark, inspection?.[mark] ? 0 : 1)}
+            >
+              <circle
+                r="23"
+                fill={inspection?.[mark] ? '#92d9ae' : '#ffffff'}
+                stroke={inspection?.[mark] ? '#236844' : '#eed8b5'}
+                strokeWidth="2"
+              />
+              <Animal id={id} />
+              {inspection?.[mark] === 1 && (
+                <path
+                  d="M9 13l6 6 10-14"
+                  stroke="#12492b"
+                  strokeWidth="4"
+                  fill="none"
+                />
+              )}
+            </g>
+          );
+        })}
         <rect
-          x="310"
+          x="303"
           y="30"
-          width="160"
+          width="171"
           height="190"
           rx="10"
           fill="#fff"
           stroke={ink}
           strokeWidth="2"
         />
-        {counts.map(([key, color], row) => {
+        {counts.map((key, row) => {
           const n = Number(setup[key] ?? 0);
           return (
             <g key={key} transform={`translate(322 ${62 + row * 50})`}>
-              <circle r="9" fill={color} stroke={ink} />
+              <g transform="scale(.73)">
+                <Animal id={key} />
+              </g>
               {list(n).map((i) =>
                 (i + 1) % 5 === 0 ? (
                   <line
@@ -509,7 +660,34 @@ export function Scene({ level, setup, outcome }: SceneProps) {
                 stroke={right ? '#2a9d8f' : '#d5c4a1'}
                 strokeWidth="3"
               />
-              <Toy id={id} x={x} y={100} />
+              <g transform={`translate(${x} 101)`}>
+                <g
+                  key={runs}
+                  className="toy-move"
+                  style={{
+                    animationName: (
+                      {
+                        car: 'toyRight',
+                        parachute: 'toyDown',
+                        top: 'toyRound',
+                        horse: 'toySwing',
+                        boat: 'toySwing',
+                        spring: 'toyCurve',
+                      } as Record<string, string>
+                    )[id],
+                  }}
+                >
+                  <Toy id={id} x={0} y={0} />
+                  <circle
+                    cx="6"
+                    cy="-4"
+                    r="4"
+                    fill="#ffd257"
+                    stroke={ink}
+                    strokeWidth="1.5"
+                  />
+                </g>
+              </g>
               {move && <MoveArrow move={move} x={x} y={150} />}
               <Lines
                 x={x}
@@ -654,7 +832,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           stroke={ink}
           strokeWidth="3"
         />
-        <line x1="120" y1="130" x2="96" y2="100" stroke={ink} strokeWidth="4" />
+        <line x1="120" y1="130" x2="94" y2="161" stroke={ink} strokeWidth="4" />
         <Person x={76} y={196} color="#e57399" label="Mia" />
         <g transform={tested ? `rotate(${turn} 150 190)` : undefined}>
           <circle cx="150" cy="190" r="14" fill={ink} />
@@ -673,7 +851,12 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         <g transform={tested ? `rotate(${hamster * 45} 380 130)` : undefined}>
           <circle cx="380" cy="74" r="6" fill="#ffd166" />
         </g>
-        <ellipse cx="380" cy="176" rx="14" ry="9" fill="#d4a373" />
+        <g stroke="#6c4728" strokeWidth="1.5" fill="#d6a061">
+          <ellipse cx="380" cy="174" rx="15" ry="10" />
+          <circle cx="392" cy="170" r="9" />
+          <circle cx="386" cy="163" r="4" />
+          <circle cx="395" cy="169" r="1.5" fill={ink} />
+        </g>
         <Label x={380} y={225} size={14}>
           Hamster wheel
         </Label>
@@ -718,6 +901,12 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         stroke={ink}
         strokeWidth="2"
       />
+      {[59, 112].map((x) => (
+        <g key={x}>
+          <circle cx={x} cy="195" r="9" fill={ink} />
+          <circle cx={x} cy="195" r="4" fill="#ffc361" />
+        </g>
+      ))}
       <line x1="130" y1="160" x2="170" y2="150" stroke={ink} strokeWidth="4" />
       <Person x={185} y={196} color="#3a7bd5" label="Keeper" scale={0.85} />
       <ellipse
@@ -729,6 +918,19 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         stroke={ink}
         strokeWidth="2"
       />
+      <path d="M275 176h30M290 161v30" stroke="#ffd066" strokeWidth="3" />
+      {outcome === 'solved' && (
+        <g>
+          <path d="M251 71v79" stroke={ink} strokeWidth="4" />
+          <path d="M252 70h62l-12 12 12 13h-62z" fill="#b93248" />
+          <path
+            d="M265 82l7 6 14-12"
+            stroke="white"
+            fill="none"
+            strokeWidth="3"
+          />
+        </g>
+      )}
       {setup.drum === 'pad' && (
         <rect x="320" y="150" width="14" height="50" rx="5" fill="#2a9d8f" />
       )}
@@ -750,12 +952,25 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           {n}
         </Label>
       ))}
+      {tested && (
+        <g fill="none" stroke="#a73327" strokeWidth="3.5" strokeLinecap="round">
+          <path
+            d={
+              dialTurn > 0
+                ? 'M410 46a54 54 0 0 1 0 108'
+                : 'M410 46a54 54 0 0 0 0 108'
+            }
+            strokeDasharray="5 5"
+          />
+          <path d={dialTurn > 0 ? 'M457 98l7 10 7-10' : 'M349 98l7 10 7-10'} />
+        </g>
+      )}
       <g transform={`rotate(${dialTurn} 410 100)`}>
         <line
           x1="410"
           y1="100"
           x2="410"
-          y2="68"
+          y2="77"
           stroke="#e63946"
           strokeWidth="5"
         />
@@ -795,37 +1010,183 @@ const wheel = (at: Solid['at'], r: number, color = ink): Solid => ({
   color,
   turn: [0, 90],
 });
-const figure = (x: number, z: number, color: string, height = 1): Solid[] => [
-  box([x, 0.25 * height, z], [0.18, 0.4 * height, 0.12], color),
-  ball([x, 0.55 * height, z], 0.1, '#c98b5e'),
-];
+const oval = (
+  at: V3,
+  size: V3,
+  color: string,
+  extra: Partial<Solid> = {},
+): Solid => box(at, size, color, { shape: 'sphere', ...extra });
+function figure(
+  x: number,
+  z: number,
+  color: string,
+  height = 1,
+  stride = 0,
+): Solid[] {
+  const skin = '#da9866';
+  const parts = [
+    oval([0, 0.378, 0], [0.278, 0.398, 0.234], color),
+    ball([0, 0.656, 0], 0.345, skin),
+    oval([0, 0.72, -0.031], [0.36, 0.253, 0.341], '#482736'),
+    oval([0, 0.814, -0.004], [0.39, 0.185, 0.394], color),
+    oval([0.02, 0.779, 0.135], [0.388, 0.042, 0.26], color),
+    ball([0, 0.909, 0], 0.073, '#ffbf41'),
+    ball([0, 0.614, 0.168], 0.036, skin),
+    oval([0, 0.569, 0.144], [0.061, 0.023, 0.031], ink),
+  ];
+  for (const k of [-1, 1]) {
+    const foot = k * (0.074 + stride);
+    parts.push(
+      stick([k * 0.062, 0.249, 0], [foot, 0.066, 0], 0.076, ink),
+      oval([foot, 0.041, 0.047], [0.143, 0.084, 0.18], color),
+      stick([k * 0.109, 0.46, 0], [k * 0.223, 0.369, 0.09], 0.086, color),
+      ball([k * 0.223, 0.369, 0.09], 0.107, skin),
+      ball([k * 0.067, 0.663, 0.158], 0.042, ink),
+      ball([k * 0.18, 0.657, 0], 0.065, skin),
+      ball([0, 0.389 + k * 0.055, 0.118], 0.038, '#ffebbd'),
+    );
+  }
+  return place(parts, [x, 0, z], -4, height);
+}
+
+function animal(id: AnimalId): Solid[] {
+  const c = animalColours[id],
+    flying = id === 'fly',
+    jumping = id === 'jump';
+  const y = jumping ? 0.126 : 0.07;
+  const s: Solid[] = [
+    oval([0, 0, 0], [0.227, 0.129, 0.133], c),
+    ball([0.091, y, 0], 0.131, c),
+    ball([0.122, y + 0.017, 0.057], 0.027, ink),
+  ];
+  if (flying)
+    s.push(
+      oval([-0.022, 0.094, 0], [0.218, 0.076, 0.059], c, { turn: [0, 0, -45] }),
+      oval([-0.022, -0.041, 0.08], [0.211, 0.066, 0.081], c, {
+        turn: [0, 0, 27],
+      }),
+      box([0.163, y - 0.016, 0], [0.093, 0.044, 0.041], '#e38421'),
+    );
+  else {
+    for (const k of [-1, 1])
+      s.push(
+        box(
+          [0.089 + k * 0.042, y + 0.083, 0.012],
+          [0.065, jumping ? 0.148 : 0.072, 0.062],
+          c,
+          { shape: 'cone' },
+        ),
+        stick([k * 0.044, -0.03, 0], [k * 0.061, -0.093, 0.03], 0.046, c),
+      );
+    s.push(
+      stick([-0.077, 0, 0], [-0.186, jumping ? -0.061 : 0.073, 0], 0.04, c),
+    );
+    if (jumping) s.push(stick([0.039, 0.014, 0], [0.09, 0.117, 0], 0.079, c));
+  }
+  return s;
+}
+
+function toy(id: string): Solid[] {
+  switch (id) {
+    case 'car':
+      return [
+        box([0, 0.172, 0], [0.442, 0.148, 0.233], '#357ddb'),
+        box([-0.022, 0.293, 0], [0.262, 0.122, 0.201], '#71b7d8'),
+        ...[-1, 1].map((k) => wheel([k * 0.133, 0.099, 0.114], 0.141)),
+      ];
+    case 'top':
+      return [
+        box([0, 0.188, 0], [0.367, 0.285, 0.367], '#dd3744', {
+          shape: 'cone',
+          turn: [0, 180],
+        }),
+        stick([0, 0.31, 0], [0, 0.442, 0], 0.078, ink),
+      ];
+    case 'parachute':
+      return [
+        oval([0, 0.439, 0], [0.436, 0.191, 0.332], '#2b988d'),
+        ...[-1, 1].map((k) =>
+          stick([k * 0.18, 0.418, 0], [0, 0.11, 0], 0.017, ink),
+        ),
+        ball([0, 0.105, 0], 0.087, '#e67625'),
+      ];
+    case 'horse':
+      return [
+        oval([0, 0.216, 0], [0.329, 0.14, 0.147], '#b57543'),
+        oval([0.13, 0.331, 0], [0.115, 0.258, 0.128], '#b57543'),
+        oval([0.176, 0.403, 0], [0.161, 0.124, 0.111], '#d8a06e'),
+        ball([0.155, 0.427, 0.048], 0.031, ink),
+        ...[-1, 1].flatMap((k) => [
+          stick([k * 0.112, 0.215, 0], [k * 0.12, 0.091, 0], 0.039, '#8e5638'),
+          stick([0, 0.062, 0], [k * 0.238, 0.129, 0], 0.052, '#8e5638'),
+        ]),
+      ];
+    case 'boat':
+      return [
+        box([0, 0.133, 0], [0.34, 0.151, 0.164], '#ed6e2c', {
+          shape: 'cylinder',
+          sides: 6,
+          taper: 1.29,
+        }),
+        stick([0, 0.115, 0], [0, 0.51, 0], 0.022, ink),
+        box([0.075, 0.379, 0], [0.134, 0.191, 0.026], '#f7d58c'),
+      ];
+    default:
+      return [
+        ...list(3).map((i) =>
+          box(
+            [-0.17 + 0.171 * i, 0.053 * (3 - i), 0],
+            [0.165, 0.106 * (3 - i), 0.224],
+            '#995532',
+          ),
+        ),
+        ...list(6).map((i) =>
+          box([-0.167, 0.335 + i * 0.042, 0], [0.164, 0.024, 0.164], steel, {
+            shape: 'torus',
+            metal: true,
+          }),
+        ),
+      ];
+  }
+}
+const steel = '#8da3bc';
 
 /** The parade as tabletop models, matching the flat picture’s state. */
 export function model({ level, setup, outcome }: ModelProps): Model3D {
   const tested = wasTested(outcome);
   const { mode, goal } = level;
-  const table = box([0, -0.05, 0], [3.4, 0.1, 2], floor);
-  const view = { focus: [0, 0.3, 0] as const, distance: 3.4, sky: stage };
+  const table = box([0, -0.05, 0], [3.4, 0.1, 1.66], floor);
+  const view = {
+    focus: [0, 0.411, 0] as const,
+    distance: 3.831,
+    sky: '#d0e9ec',
+    horizon: stage,
+    lighting: 'studio' as const,
+    sun: [2, 4, 3] as const,
+  };
   if (mode === 'race')
     return {
       solids: [
         table,
         ...list(6).flatMap((i) => [
           box(
-            [-1.2 + i * 0.4, 0.01, -0.3],
+            [-1 + i * 0.4, 0.01, -0.3],
             [0.38, 0.02, 0.3],
             i % 2 ? '#f3e2bf' : '#e3cb98',
           ),
           box(
-            [-1.2 + i * 0.4, 0.01, 0.3],
+            [-1 + i * 0.4, 0.01, 0.3],
             [0.38, 0.02, 0.3],
             i % 2 ? '#f3e2bf' : '#e3cb98',
           ),
         ]),
-        box([1.2, 0.3, 0], [0.04, 0.6, 0.04], ink),
-        box([1.3, 0.55, 0], [0.2, 0.12, 0.02], '#e63946'),
-        ...figure(tested ? 0 : -1.2, -0.3, '#3a7bd5', 1.1),
-        ...figure(tested ? 1.0 : -1.2, 0.3, '#e8772e', 0.8),
+        ...[-1, 1].map((k) =>
+          box([1.202, 0.027, 0.3 * k], [0.051, 0.031, 0.378], '#ad3234'),
+        ),
+        box([1.2, 0.54, -0.551], [0.04, 1.08, 0.04], ink),
+        box([1.367, 0.971, -0.551], [0.322, 0.21, 0.02], '#e63946'),
+        ...figure(tested ? 0 : -1.2, -0.3, '#3a7bd5', 1.1, 0.039),
+        ...figure(tested ? 1.2 : -1.2, 0.3, '#e8772e', 0.8, 0.152),
       ],
       ...view,
     };
@@ -836,67 +1197,95 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
       solids: [
         table,
         box([0, 0.01, 0], [3, 0.02, 0.4], '#f3e2bf'),
-        ball([-1.4 + at * 0.4, 0.1, 0], 0.1, '#3a7bd5'),
-        ...list(10).map((i) => ({
-          shape: 'cylinder' as const,
-          at: [1.0 + (i % 4) * 0.08, 0.1, -0.12 + (i % 3) * 0.1] as const,
-          size: [0.05, 0.2, 0.05] as const,
-          color: '#ffffff',
-          turn: [0, fallen && i % 3 !== 1 ? 80 : 0] as const,
-        })),
+        ball([-1.361 + at * 0.398, 0.125, 0], 0.221, '#317dd5'),
+        ...list(7).map((i) =>
+          box([-1.361 + i * 0.398, 0.025, 0.276], [0.028, 0.013, 0.122], ink),
+        ),
+        ...list(10).flatMap((i) => {
+          const row = Math.floor((Math.sqrt(8 * i + 1) - 1) / 2),
+            slot = i - (row * (row + 1)) / 2;
+          const x = 1.123 + row * 0.134,
+            z = (slot - 0.5 * row) * 0.146;
+          const down = fallen && i % 3 !== 1;
+          return [
+            oval(
+              [x, down ? 0.068 : 0.118, z],
+              [0.112, 0.187, 0.112],
+              '#fffaf0',
+              { turn: [0, 0, down ? -90 : 0] },
+            ),
+            stick(
+              [x, down ? 0.068 : 0.148, z],
+              [x + (down ? 0.147 : 0), down ? 0.068 : 0.254, z],
+              0.056,
+              '#bf3842',
+            ),
+            ball(
+              [x + (down ? 0.158 : 0), down ? 0.068 : 0.275, z],
+              0.091,
+              '#fffaf0',
+            ),
+          ];
+        }),
       ],
       ...view,
     };
   }
   if (mode === 'tally') {
-    const kinds = [
-      ['walk', '#9aa5b1'],
-      ['fly', '#3a7bd5'],
-      ['jump', '#c98b5e'],
-    ] as const;
-    return {
-      solids: [
-        table,
-        ...kinds.flatMap(([key, color], row) =>
-          list(Number(setup[key] ?? 0)).map((i) =>
-            box(
-              [-1.2 + i * 0.2, 0.1, -0.5 + row * 0.5],
-              [0.04, 0.2, 0.04],
-              color,
-            ),
-          ),
+    const kinds = Object.keys(animalColours) as AnimalId[];
+    const animals = kinds.flatMap((key) =>
+      list(Number(goal[key])).map(() => key),
+    );
+    const solids = [
+      box([-0.342, 0.744, -0.169], [2.716, 1.769, 0.076], '#fff2d4'),
+    ];
+    animals.forEach((key, i) => {
+      const slot = (i * 7) % 20;
+      solids.push(
+        ...place(
+          animal(key),
+          [-1.44 + (slot % 5) * 0.548, 1.332 - Math.floor(slot / 5) * 0.424, 0],
+          0,
+          1.12,
         ),
-      ],
+      );
+    });
+    kinds.forEach((key, i) => {
+      const y = 1.236 - i * 0.49;
+      solids.push(box([1.432, y - 0.066, 0], [0.828, 0.067, 0.375], ink));
+      for (const n of list(Number(setup[key])))
+        solids.push(
+          box(
+            [1.082 + 0.061 * n, y + 0.062, 0],
+            [0.034, 0.219, 0.051],
+            animalColours[key],
+          ),
+        );
+    });
+    return {
       ...view,
+      solids: place(solids, [0, 0, 0], 25),
+      focus: [0, 0.75, 0],
+      distance: 3.727,
     };
   }
-  if (mode === 'arrows')
-    return {
-      solids: [
-        table,
-        {
-          shape: 'cone',
-          at: [-1.2, 0.15, 0],
-          size: [0.15, 0.3, 0.15],
-          color: '#e63946',
-          turn: [0, 180],
-        },
-        box([-0.6, 0.1, 0], [0.3, 0.12, 0.16], '#3a7bd5'),
-        {
-          shape: 'sphere',
-          at: [0, 0.5, 0],
-          size: [0.2, 0.1, 0.2],
-          color: '#2a9d8f',
-        },
-        box([0.6, 0.15, 0], [0.3, 0.12, 0.12], '#c98b5e', {
-          turn: [0, 0, setup.horse === 'rock' && tested ? 12 : 0],
-        }),
-        box([1.2, 0.2, 0], [0.3, 0.08, 0.14], '#e8772e', {
-          turn: [0, 0, setup.boat === 'rock' && tested ? -15 : 0],
-        }),
-      ],
-      ...view,
-    };
+  if (mode === 'arrows') {
+    const solids: Solid[] = [box([0, -0.08, 0], [3.896, 0.146, 0.756], floor)];
+    for (const [i, id] of ['top', ...items(goal.toys)].entries()) {
+      const x = -1.5625 + i * 0.625;
+      const right = id === 'top' || (tested && TOY_MOVES[id] === setup[id]);
+      solids.push(
+        box(
+          [x, 0.035, 0],
+          [0.574, 0.081, 0.59],
+          right ? '#328778' : '#ba8263',
+          { shape: 'cylinder' },
+        ),
+        ...place(toy(id), [x, 0.07, 0], -8, 1.093),
+      );
+    }
+    return { ...view, solids: place(solids, [0, 0, 0], 25), distance: 3.384 };
+  }
   if (mode === 'yard') {
     const left = goal.dir === 'left';
     const shift = tested && setup.dir === goal.dir ? (left ? -0.3 : 0.3) : 0;
@@ -904,6 +1293,14 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
       solids: [
         table,
         box([shift, 0.25, 0], [0.6, 0.4, 0.4], '#c98b5e'),
+        ...[-1, 1].map((k) =>
+          stick(
+            [shift - 0.231, 0.25 + 0.132 * k, 0.21],
+            [shift + 0.231, 0.25 - 0.132 * k, 0.21],
+            0.04,
+            '#8d5233',
+          ),
+        ),
         wheel([shift - 0.2, 0.05, 0.22], 0.08),
         wheel([shift + 0.2, 0.05, 0.22], 0.08),
         ...figure(left ? -1.1 + shift : shift - 0.45, 0, '#3a7bd5'),
@@ -945,27 +1342,52 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
   }
   if (mode === 'trolley') {
     const clockwise = setup.wheel === 'clockwise';
+    const angle = tested
+      ? setup.hamster === 'faster'
+        ? Math.PI / 2
+        : setup.hamster === 'slower'
+          ? Math.PI / 8
+          : 0
+      : 0;
     return {
       solids: [
         table,
         box([-0.3, 0.3, 0], [0.9, 0.35, 0.5], '#9aa5b1', { metal: true }),
-        wheel([-0.6, 0.08, 0.27], 0.1),
-        wheel([0, 0.08, 0.27], 0.1),
+        ...list(5).map((i) =>
+          box([-0.641 + i * 0.17, 0.3, 0.251], [0.021, 0.31, 0.017], steel),
+        ),
+        wheel([-0.6, 0.09, 0.27], 0.18),
+        wheel([0, 0.09, 0.27], 0.18),
         ball(
-          [-0.6, tested ? 0.08 : 0.16, tested ? 0.31 : 0.31],
+          [
+            -0.6 + (tested ? (clockwise ? 0.065 : -0.065) : 0),
+            tested ? 0.09 : 0.155,
+            0.31,
+          ],
           0.03,
           '#ffd166',
           { glow: 0.5 },
         ),
         ...figure(-1.1, 0, '#e57399'),
         {
-          shape: 'cylinder',
+          shape: 'torus',
           at: [1.0, 0.45, 0],
-          size: [0.8, 0.12, 0.8],
+          size: [0.84, 0.068, 0.84],
           color: '#8a5a2b',
-          turn: [0, 90, tested ? (clockwise ? -30 : 30) : 0],
+          turn: [0, 90],
         },
-        ball([1.0, 0.12, 0], 0.08, '#d4a373'),
+        ball(
+          [1 + 0.388 * Math.sin(angle), 0.45 + 0.388 * Math.cos(angle), 0.034],
+          0.074,
+          '#ffd166',
+        ),
+        oval([0.992, 0.151, 0.02], [0.244, 0.146, 0.135], '#c68849'),
+        ball([1.11, 0.196, 0.035], 0.128, '#ecaf69'),
+        ball([1.085, 0.261, 0.053], 0.064, '#ecaf69'),
+        ball([1.143, 0.21, 0.084], 0.029, ink),
+        box([1, 0.036, 0], [0.55, 0.077, 0.304], '#6b3a2a'),
+        stick([-0.737, 0.466, 0], [-0.892, 0.534, 0], 0.046, steel),
+        stick([-0.892, 0.534, 0], [-0.893, 0.364, 0.095], 0.046, steel),
       ],
       ...view,
     };
@@ -975,6 +1397,12 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
     const end = tested
       ? spin(start, Number(setup.steps ?? 0), setup.way === 'clockwise')
       : start;
+    const radians = (end * Math.PI) / 3;
+    const pointer = (r: number, offset = 0): Solid['at'] => [
+      r * Math.sin(radians) + offset * Math.cos(radians),
+      0.11,
+      -r * Math.cos(radians) + offset * Math.sin(radians),
+    ];
     return {
       solids: [
         table,
@@ -989,7 +1417,9 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
             },
           );
         }),
-        box([0, 0.1, 0], [0.06, 0.04, 1.0], ink, { turn: [-end * 60, 0] }),
+        stick(pointer(0), pointer(0.59), 0.039, ink),
+        stick(pointer(0.431, -0.089), pointer(0.59), 0.049, ink),
+        stick(pointer(0.431, 0.089), pointer(0.59), 0.049, ink),
         ball([0, 0.12, 0], 0.08, '#ffffff'),
       ],
       focus: [0, 0, 0],
@@ -998,10 +1428,28 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
     };
   }
   const turned = tested ? (setup.dial === 'clockwise' ? 180 : -180) : 0;
+  // Both turns finish at six. Preserve the path through three or nine.
+  const dots = Array.from({ length: tested ? 13 : 0 }, (_, i) => {
+    const a = (turned * i * Math.PI) / (12 * 180);
+    return ball(
+      [1.2 + 0.236 * Math.sin(a), 0.5 + 0.236 * Math.cos(a), -0.256],
+      i === 6 ? 0.06 : 0.025,
+      '#a73327',
+    );
+  });
   return {
     solids: [
       table,
-      box([-1.1, 0.15, 0], [0.5, 0.25, 0.35], '#e57399'),
+      box([-1.1, 0.192, 0], [0.5, 0.25, 0.35], '#e57399'),
+      wheel([-1.27, 0.061, 0.157], 0.123),
+      wheel([-0.938, 0.061, 0.157], 0.123),
+      stick([-0.851, 0.188, 0], [-0.667, 0.309, 0.064], 0.028, ink),
+      ...(outcome === 'solved'
+        ? [
+            stick([-0.09, 0, 0], [-0.09, 0.969, 0], 0.033, ink),
+            box([0.151, 0.86, 0], [0.47, 0.197, 0.041], '#cd3246'),
+          ]
+        : []),
       ...figure(-0.5, 0, '#3a7bd5', 0.85),
       {
         shape: 'cylinder',
@@ -1020,6 +1468,12 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
         color: '#ffffff',
         turn: [0, 90],
       },
+      box([1.2, 0.5, -0.312], [0.661, 0.055, 0.661], ink, {
+        shape: 'torus',
+        turn: [0, 90],
+      }),
+      stick([1.2, 0, -0.31], [1.2, 0.211, -0.31], 0.061, ink),
+      ...dots,
       box(
         [
           1.2 + 0.13 * Math.sin((turned * Math.PI) / 180),

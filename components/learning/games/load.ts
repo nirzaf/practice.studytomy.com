@@ -104,7 +104,7 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
   'beam-keeper': () =>
     from(
       import('@/lib/games/beam-keeper').then((m) => m.beamKeeper),
-      firstScenes('beam-keeper'),
+      import('./scenes/beam-keeper').then((m) => m.Scene),
     ),
   'greenhouse-rescue': () =>
     from(

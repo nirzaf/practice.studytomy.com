@@ -793,28 +793,22 @@ function Dial({
             );
           })}
           {/* The forward journey between the pins. */}
-          {earlier !== later &&
-            (() => {
-              const steps = forwardInterval(earlier, later);
-              const mid = earlier + steps / 2;
-              const [x, y] = stopPoint(mid, cx, cy, orbit - 24);
-              return (
-                <Tab
-                  x={x}
-                  y={y}
-                  text={`${steps} forward`}
-                  fill="#0d1230"
-                  color={cream}
-                  size={10}
-                  padding={3.5}
-                />
-              );
-            })()}
+          {earlier !== later && (
+            <Tab
+              x={233}
+              y={28}
+              text={`${forwardInterval(earlier, later)} forward`}
+              fill="#0d1230"
+              color={cream}
+              size={10}
+              padding={3.5}
+            />
+          )}
         </g>
       )}
       {/* The loose shadow mask, still on the floor for L6. */}
       {levelId.endsWith('-l6') && (
-        <g transform="translate(46 228) rotate(-24)" opacity="0.95">
+        <g transform="translate(34 211) rotate(-24)" opacity="0.95">
           <circle r="12" fill="#39406e" stroke={brass} strokeDasharray="3 3" />
           <circle cx="5" cy="-3" r="10" fill="#141a3d" />
           <text y="24" textAnchor="middle" fontSize="9.5" fill="#aab4e8">
@@ -1010,10 +1004,13 @@ function SightPanel({
           </text>
         </g>
       )}
-      <text x="326" y="150" textAnchor="middle" fontSize="11" fill="#c6cdf5">
-        {tested
-          ? `${phaseAt(stop).name} · ${BRIGHT_LABEL[phaseAt(stop).bright]}`
-          : 'shutter closed'}
+      <text x="326" y="146" textAnchor="middle" fontSize="10.5" fill="#c6cdf5">
+        {tested ? phaseAt(stop).name : 'shutter closed'}
+        {tested && (
+          <tspan x="326" dy="10" fontWeight="700">
+            {BRIGHT_LABEL[phaseAt(stop).bright]}
+          </tspan>
+        )}
       </text>
       <Tab
         x={416}
@@ -1168,7 +1165,7 @@ function SequencePanel({
             `${id}-clue-${key}`,
             `url(#${id}-moonlit)`,
           )}
-          <text x={x} y="138" textAnchor="middle" fontSize="11" fill={cream}>
+          <text x={x} y="138" textAnchor="middle" fontSize="10" fill={cream}>
             {BRIGHT_LABEL[phaseAt(clue).bright]}
             {phaseAt(clue).bright === 'dark' || phaseAt(clue).bright === 'full'
               ? ''

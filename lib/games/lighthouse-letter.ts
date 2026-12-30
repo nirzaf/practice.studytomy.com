@@ -49,6 +49,11 @@ export function mirrorSends(tilt: string): 'north' | 'south' | 'back' {
 
 /** Places on the globe: the museum faces the Sun when the globe is at 0°. */
 export const faceSun = (turnDeg: number) => Math.cos((turnDeg * Math.PI) / 180);
+/** The quarter turns put both pins on the day/night boundary. */
+export function harbourLight(turnDeg: number) {
+  const face = faceSun(turnDeg);
+  return face > 0.5 ? 'day' : face < -0.5 ? 'night' : 'edge';
+}
 
 const sources = levelsFor('light', 'sources');
 const jobs = levelsFor('light', 'jobs');
@@ -418,6 +423,8 @@ export const lighthouseLetter: GameDefinition = {
     'sun-gives': 'The Sun gives us light and warmth.',
     'sun-safety': 'Never look straight at the Sun. It can hurt your eyes.',
     'still-day': 'The museum still faces the Sun. Keep turning the globe.',
+    'day-edge':
+      'Both places are on the edge between day and night. Turn the museum a little farther into the dark half.',
     'sun-off':
       'The Sun does not switch off. Earth turns, so places face away from it.',
     'moon-glows': 'The Moon does not make light. It reflects sunlight.',
@@ -603,7 +610,9 @@ export const lighthouseLetter: GameDefinition = {
       return yes;
     }
     if (mode === 'harbours') {
-      if (faceSun(Number(setup.turn)) > -0.5) return no('still-day');
+      const light = harbourLight(Number(setup.turn));
+      if (light === 'edge') return no('day-edge');
+      if (light === 'day') return no('still-day');
       if (setup.why !== 'turns') return no('sun-off');
       if (setup.moon !== 'reflects') return no('moon-glows');
       return yes;
@@ -634,8 +643,10 @@ export const lighthouseLetter: GameDefinition = {
     if (mode === 'studio')
       return `A model Earth with the model Sun on the ${goal.sun}. Never look straight at the Sun.`;
     if (mode === 'harbours') {
-      const face = faceSun(Number(setup.turn));
-      return `A globe turned ${setup.turn}°. The museum is in ${face > 0 ? 'daylight' : 'darkness'} and the other harbour is in ${face > 0 ? 'darkness' : 'daylight'}.`;
+      const light = harbourLight(Number(setup.turn));
+      if (light === 'edge')
+        return `A globe turned ${setup.turn}°. Both harbours are on the boundary between day and night.`;
+      return `A globe turned ${setup.turn}°. The museum is in ${light === 'day' ? 'daylight' : 'darkness'} and the other harbour is in ${light === 'day' ? 'darkness' : 'daylight'}.`;
     }
     return 'The museum window shows stars, and the letter shows a sunny sky.';
   },

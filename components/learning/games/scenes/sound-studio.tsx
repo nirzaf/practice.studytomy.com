@@ -250,40 +250,65 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     );
   }
   if (level.mode === 'race') {
-    const lanes = [
-      ['fast', 'Arrives first'],
-      ...('slow' in setup ? [['slow', 'Arrives last']] : []),
-      ['silent', 'Never arrives'],
-    ] as const;
+    const lanes = ['air', 'water', 'steel', 'empty'];
     return (
       <>
         <rect width="480" height="260" fill="#e9e6f3" />
-        {lanes.map(([key, title], i) => {
-          const id = String(setup[key]);
-          const y = (260 / lanes.length) * i + (lanes.length === 3 ? 28 : 42);
+        <Label x={240} y={21} size={15}>
+          {tested
+            ? 'Sound travel in the same time'
+            : 'Which path will carry the sound furthest?'}
+        </Label>
+        {lanes.map((id, i) => {
+          const y = 51 + i * 56;
           const { speed } = PATHS[id];
+          const picks = [
+            setup.fast === id ? 'first' : '',
+            setup.slow === id ? 'last' : '',
+            setup.silent === id ? 'silent' : '',
+          ]
+            .filter(Boolean)
+            .join(' / ');
+          const end = 34 + (412 * speed) / PATHS.steel.speed;
           return (
-            <g key={key}>
-              <Label
-                x={24}
-                y={y - 7}
-                size={15}
-                anchor="start"
-              >{`${title}: ${PATHS[id].name.split(' with')[0].toLowerCase()}`}</Label>
-              <Material
-                id={id}
-                x={24}
-                y={y}
-                width={432}
-                height={lanes.length === 3 ? 40 : 52}
-              />
-              {tested && (
-                <path
-                  d={`M34 ${y + 24}H${34 + (speed / 3) * 396}`}
-                  stroke="#c8501e"
-                  strokeWidth="8"
-                  strokeLinecap="round"
-                />
+            <g key={id}>
+              <Label x={24} y={y - 6} size={15} anchor="start">
+                {PATHS[id].name.split(' with')[0]}
+              </Label>
+              {picks && (
+                <Label x={456} y={y - 6} size={14} anchor="end" fill="#50337a">
+                  {'You chose ' + picks}
+                </Label>
+              )}
+              <Material id={id} x={24} y={y} width={432} height={28} />
+              {tested && speed > 0 && (
+                <g>
+                  <path
+                    d={`M34 ${y + 14}H${end}`}
+                    stroke="#ffffff"
+                    strokeWidth="12"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d={`M34 ${y + 14}H${end}`}
+                    stroke="#c8501e"
+                    strokeWidth="8"
+                    strokeLinecap="round"
+                  />
+                  <circle
+                    cx={end}
+                    cy={y + 14}
+                    r="6"
+                    fill="#fff2ab"
+                    stroke="#9c320d"
+                    strokeWidth="2"
+                  />
+                </g>
+              )}
+              {tested && speed === 0 && (
+                <Label x={240} y={y + 19} size={14} fill="#fff">
+                  No sound
+                </Label>
               )}
             </g>
           );

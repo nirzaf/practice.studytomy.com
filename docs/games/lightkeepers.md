@@ -15,17 +15,17 @@ Generated from `lib/games/lightkeepers.ts` by `bun run games:specs`. Edit the ga
 
 > Welcome to the museum. I’m Dr Rowan. A blackout has scrambled our light exhibits.
 >
-> Some things make light, and some only send light on. Light always travels in straight lines unless something blocks or reflects it.
+> Some things make light. Others reflect it. Watch how each beam travels in a straight line through the air in our museum.
 >
 > Let’s test each exhibit and put the museum back together.
 
 ## Educational mapping
 
-| Skill                  | Learning objective                                                                                                                           | Mechanic                                                                      | Evidence                                                                                        |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Sources and rays       | Tell light sources from reflectors, show light travels in straight lines, explain how we see objects, and compare smooth and rough surfaces. | Sort objects, line up cards for a straight beam and route rays to the eye.    | Says where light starts and draws arrows from the source to the eye.                            |
-| Shadows and visibility | Explain how opaque objects make shadows, and choose materials that help people be seen.                                                      | Move a puppet to change its shadow and test clothes by day and night.         | Predicts how distance changes a shadow and why reflective strips help at night.                 |
-| Mirrors and reflection | Use the rule that a ray leaves a mirror at the same angle to the normal as it arrives, and explain periscopes.                               | Set reflected rays at the right angle and aim the two mirrors of a periscope. | Draws the reflected ray at the right angle and on the right side, with its arrow pointing away. |
+| Skill                  | Learning objective                                                                                                                       | Mechanic                                                                      | Evidence                                                                                        |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Sources and rays       | Tell light sources from reflectors, show how rays travel through air, explain how we see objects, and compare smooth and rough surfaces. | Sort objects, line up cards for a straight beam and route rays to the eye.    | Says where light starts and draws arrows from the source to the eye.                            |
+| Shadows and visibility | Explain how opaque objects make shadows, and choose materials that help people be seen.                                                  | Move a puppet to change its shadow and test clothes by day and night.         | Predicts how distance changes a shadow and why reflective strips help at night.                 |
+| Mirrors and reflection | Use the rule that a ray leaves a mirror at the same angle to the normal as it arrives, and explain periscopes.                           | Set reflected rays at the right angle and aim the two mirrors of a periscope. | Draws the reflected ray at the right angle and on the right side, with its arrow pointing away. |
 
 ## Scene
 
@@ -360,7 +360,7 @@ Bonus mission (stage 8). Skill: Mirrors and reflection. ID: `lk-bonus`.
 - `shiny-source`: Shininess does not mean there is a light inside. That object reflects light from a source.
 - `source-reflects`: That object makes its own light: it is switched on or burning. Put it in the source tray.
 - `blocked`: The torch is on, but a card still blocks the ray. Light only gets through when every hole is on the straight line.
-- `bends`: Light does not bend around cardboard. It travels in straight lines unless something reflects it.
+- `bends`: In this tunnel the beam travels straight through air. Trace one line from the torch through all three holes.
 - `eye-emits`: Follow the arrow from the lamp first. Eyes receive light; they do not send it out.
 - `unlit-visible`: The book needs light shining on it before light can travel from it to your eye.
 - `shadow-too-small`: The shadow is too small. Move the puppet closer to the lamp to make it bigger.
@@ -379,6 +379,7 @@ Bonus mission (stage 8). Skill: Mirrors and reflection. ID: `lk-bonus`.
 - `strip-source`: A reflective strip does not make its own light. It sends the car’s headlight back towards the driver.
 - `top-mirror`: The top mirror is not turning the light down the tube. Tilt it to 45°.
 - `bottom-mirror`: The bottom mirror is not turning the light out to the eye. Tilt it to 45°.
+- `wall-bend`: Trace the ray through the periscope. The top mirror reflects it down the tube. The bottom mirror reflects it towards the eye.
 - `ripples-clear`: Ripples make the surface rough, so rays scatter and the reflection breaks up. Choose the calm water.
 - `image-way`: Look again at a reflection in still water: the treetops appear at the bottom, so it is upside down.
 - `water-glows`: The water does not make light. Its smooth surface reflects light from the sky and trees in an orderly way.
@@ -391,6 +392,6 @@ Bonus mission (stage 8). Skill: Mirrors and reflection. ID: `lk-bonus`.
 - One lens is collected for each level.
 
 - A light source makes its own light. The Moon, mirrors and shiny objects only reflect it.
-- Light travels in straight lines. We see an object when light from it travels into our eyes.
+- Each ray travelled straight through the air between the mirrors. We see an object when light from it enters our eyes.
 - An opaque object makes a shadow. The closer it is to the light, the bigger its shadow.
 - A ray leaves a mirror at the same angle to the normal as it arrives. A periscope reflects light twice.

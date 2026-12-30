@@ -43,7 +43,7 @@ export function HundredGrid({
   const toggleCell = (idx: number) => {
     if (disabled) return;
     const next = seen.has(idx)
-      ? spec.shaded.filter((v) => v !== idx)
+      ? shaded.filter((v) => v !== idx)
       : [...shaded, idx].sort((a, b) => a - b);
     if (spec.mode === 'explore') {
       onSpecChange({ ...spec, shaded: next });

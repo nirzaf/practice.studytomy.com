@@ -336,7 +336,7 @@ Bonus mission (stage 8). Skill: Turning. ID: `tp-bonus`.
 
 **Pip says:** You’re the director. The keeper stands on the right of the ribbon wagon, holding its handle.
 
-**Player instruction:** Start the wagon, stop the rolling drum at the stage, and turn the flag dial from 12 to 6 through 3.
+**Player instruction:** Bring the wagon towards the keeper, stop the rolling drum at the stage, and turn the flag dial from 12 to 6 through 3.
 
 - **Start the wagon:** Pull the handle / Push the wagon
 - **Stop the drum:** Padded barrier facing it / Another push forwards / Let it roll
@@ -394,5 +394,5 @@ Bonus mission (stage 8). Skill: Turning. ID: `tp-bonus`.
 
 - People and things can move in many ways.
 - Pushes and pulls are forces. They can start or stop movement.
-- Two equal pushes the opposite way balance, so nothing moves.
+- Equal pushes in opposite directions balance. A stone that starts still stays still.
 - We can follow a turning object clockwise or anticlockwise.

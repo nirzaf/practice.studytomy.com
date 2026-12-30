@@ -76,7 +76,12 @@ export function ResultPicture({
   return (
     <figure className="ls-ending-still">
       <strong>{label}</strong>
-      <svg className="ls-game-scene" viewBox="0 0 480 260" aria-hidden="true">
+      <svg
+        className="ls-game-scene"
+        data-tomy-avoid=""
+        viewBox="0 0 480 260"
+        aria-hidden="true"
+      >
         <Scene {...props} />
       </svg>
       <figcaption>

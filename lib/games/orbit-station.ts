@@ -1,11 +1,19 @@
 import { controlsFor, firstDifference, levelsFor, pickOptions } from './level';
 import { choice, no, range, yes, type GameDefinition } from './types';
 
-const SIZES: Readonly<Record<string, string>> = {
-  grain: 'Seed, 3 mm wide',
-  bead: 'Bead, 1 cm wide',
-  giant: 'Giant ball, 1 m wide',
+export const MODEL_BALLS: Readonly<
+  Record<string, { diameterMm: number; name: string; width: string }>
+> = {
+  grain: { diameterMm: 2.7, name: 'Seed', width: '2.7 mm' },
+  bead: { diameterMm: 10, name: 'Bead', width: '1 cm' },
+  giant: { diameterMm: 1090, name: 'Giant ball', width: '1.09 m' },
 };
+const SIZES: Readonly<Record<string, string>> = Object.fromEntries(
+  Object.entries(MODEL_BALLS).map(([key, ball]) => [
+    key,
+    ball.name + ', ' + ball.width + ' wide',
+  ]),
+);
 export const PLANETS = [
   'mercury',
   'venus',
@@ -20,7 +28,7 @@ export const planetName = (id: string) =>
   id.charAt(0).toUpperCase() + id.slice(1);
 const TIMES: Readonly<Record<string, string>> = {
   day: '24 hours',
-  month: 'About 28 days',
+  month: 'About 27.3 days',
   year: 'About 365 days',
 };
 export const SLOT_ORDER: Readonly<Record<string, string>> = {
@@ -46,11 +54,9 @@ const clock = (hour: number) => {
 export const litPart = (day: number) =>
   (1 - Math.cos((day / 28) * 2 * Math.PI)) / 2;
 function moonPlace(day: number): string {
-  const share = day / 28;
-  if (share < 0.06 || share > 0.94) return 'between the Earth and the Sun';
-  if (share > 0.44 && share < 0.56)
-    return 'on the opposite side of the Earth from the Sun';
-  return share < 0.5
+  if (day === 28) return 'between the Earth and the Sun';
+  if (day === 14) return 'on the opposite side of the Earth from the Sun';
+  return day < 14
     ? 'on the first half of its journey'
     : 'on the second half of its journey';
 }
@@ -99,7 +105,8 @@ export const orbitStation: GameDefinition = {
     {
       id: 'moon',
       label: 'Explain the Moon’s phases',
-      objective: 'Explain the Moon’s phases during its orbit of about 28 days.',
+      objective:
+        'Explain how the Moon’s movement changes how much of its sunlit side we see.',
       mechanic:
         'Move the Moon around the Earth and look at it from the ground.',
       evidence:
@@ -145,7 +152,7 @@ export const orbitStation: GameDefinition = {
         name: 'Three balls in a box',
         story:
           'All three are shaped like balls, but their sizes are very different. Let’s build a scale model.',
-        task: 'Choose a ball for the Sun, the Earth and the Moon.',
+        task: 'Choose balls that show the relative widths of the Sun, Earth and Moon.',
         hints: [
           'The Sun is enormous. About 109 Earths would fit across it.',
           'The Moon is smaller than the Earth, about a quarter as wide.',
@@ -166,7 +173,7 @@ export const orbitStation: GameDefinition = {
         stage: 4,
         name: 'The big bright Moon',
         story:
-          'The explorers want a full Moon tonight. The Moon takes about 28 days to go round us.',
+          'The explorers want a full Moon tonight. We use a 28-day model to make the phases easy to count. Real full Moons are about 29.5 days apart.',
         task: 'Move the Moon to the day when people on Earth see a full Moon.',
         hints: [
           'The Sun always lights half of the Moon.',
@@ -208,7 +215,7 @@ export const orbitStation: GameDefinition = {
         stage: 4,
         name: 'Three great gears',
         story:
-          'The model has three gears, and each one turns at its own speed. They’ve lost their labels.',
+          'The three gears have lost their labels. The Moon orbits Earth in about 27.3 days. Earth moves around the Sun too, so it takes a little longer for the same Moon phase to return.',
         task: 'Match each movement to the time it takes.',
         hints: [
           'One day and night is one spin of the Earth.',
@@ -271,7 +278,7 @@ export const orbitStation: GameDefinition = {
         stage: 7,
         name: 'The midnight picnic',
         story:
-          'Our last job is a moonlit picnic. It’s noon in the town now, and there’s no Moon to be seen.',
+          'Our last job is a moonlit picnic. It’s noon in the town now. Use our 28-day Moon model to plan the picnic.',
         task: 'Turn the Earth until it is midnight in the town, and move the Moon so it is full.',
         hints: [
           'Work on one thing at a time.',
@@ -316,7 +323,7 @@ export const orbitStation: GameDefinition = {
         stage: 4,
         name: 'Half a Moon',
         story:
-          'Now let’s find a half-lit Moon that’s still growing towards full.',
+          'Let’s use our 28-day model to find a half-lit Moon that’s still growing towards full.',
         task: 'Move the Moon to the day when half of the side we see is lit, on its way to a full Moon.',
         hints: [
           'It is between a new Moon and a full Moon.',
@@ -343,7 +350,8 @@ export const orbitStation: GameDefinition = {
           'The Moon travels round the Earth.',
           'The longest journey takes the longest time.',
         ],
-        success: 'All labelled: 24 hours, about 28 days and about 365 days.',
+        success:
+          'All labelled! A day is 24 hours. The Moon orbits Earth in about 27.3 days and Earth orbits the Sun in about 365 days.',
         support:
           'Put the three times in order, from shortest to longest. Then do the same with the journeys.',
       },
@@ -377,7 +385,7 @@ export const orbitStation: GameDefinition = {
     'still-dark':
       'The town is on the dark side, so it is night there. Keep turning it towards the Sun.',
     'wrong-hour':
-      'The town has light, but it is not the right time yet. Count the hours since the start.',
+      'Check the time in town. Count the hours from the start to the time you need.',
     'too-light':
       'The town is still in sunlight, so it is daytime there. Which way should it face at that time?',
     'other-side':
@@ -425,7 +433,7 @@ export const orbitStation: GameDefinition = {
     );
     return controlsFor(level, {
       turn: range('turn', 'Turn the Earth by', 0, 21, 3, ' hours'),
-      day: range('day', 'Day of the Moon’s journey', 1, 28),
+      day: range('day', 'Day of the 28-day phase model', 1, 28),
       time: range('time', 'Hour of the day', 6, 18),
       sun: choice('sun', 'The Sun', SIZES),
       earth: choice('earth', 'The Earth', SIZES),
@@ -447,15 +455,16 @@ export const orbitStation: GameDefinition = {
       const hour = (Number(goal.from ?? 0) + Number(setup.turn)) % 24;
       const want = Number(goal.hour) % 24;
       if (hour === want) return yes;
-      if (want === 0) return no('too-light');
+      if (want === 0)
+        return no(hour > 6 && hour < 18 ? 'too-light' : 'wrong-hour');
       if (want === 18 && hour === 6) return no('other-side');
       return no(hour < 6 || hour > 18 ? 'still-dark' : 'wrong-hour');
     };
     const moonCheck = () => {
       const day = Number(setup.day);
       const want = Number(goal.day);
-      if (Math.abs(day - want) <= 1) return yes;
-      if (want !== 14 && Math.abs(28 - day - want) <= 1) return no('shrinking');
+      if (day === want) return yes;
+      if (want !== 14 && day === 28 - want) return no('shrinking');
       return no(
         litPart(day) < litPart(want) ? 'too-little-lit' : 'too-much-lit',
       );
@@ -497,9 +506,9 @@ export const orbitStation: GameDefinition = {
       case 'spin':
         return `The Sun is on the right. The Earth has turned for ${setup.turn} hours since midnight. The town is ${townPlace(hour)}.`;
       case 'moon':
-        return `The Sun is on the right. It is day ${day} of 28, and the Moon is ${moonPlace(day)}.`;
+        return `The Sun is on the right. In this model it is day ${day} of 28, and the Moon is ${moonPlace(day)}.`;
       case 'night':
-        return `The Earth has turned for ${setup.turn} hours since noon. The town is ${townPlace(hour)}. The Moon is ${moonPlace(day)}, on day ${day} of 28.`;
+        return `The Earth has turned for ${setup.turn} hours since noon. The town is ${townPlace(hour)}. On model day ${day} of 28 the Moon is ${moonPlace(day)}.`;
       case 'shadow': {
         const time = Number(setup.time);
         const gap = Math.abs(time - 12);

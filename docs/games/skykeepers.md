@@ -152,7 +152,7 @@ Challenge (stage 4). Skill: Spin and orbit. ID: `sk-daynight`.
 
 **A correct setup:** Turn Earth: 180°; What causes night?: Earth spins on its axis
 
-**When it works:** Day to night after half a turn! Earth spins on its axis, so different places face the Sun at different times.
+**When it works:** The pin is on the night side. Earth spins on its axis, so different places face the Sun at different times.
 
 **Hints, one at a time:**
 
@@ -191,17 +191,17 @@ Problem-solving mission (stage 5). Skill: Shadows and sundials. ID: `sk-shadow`.
 
 Advanced mission (stage 6). Skill: Shadows and sundials. ID: `sk-sundial`.
 
-**Mira says:** We have a paper-plate sundial with a stick in the middle, here in the Northern hemisphere. The Sun appears to rise in the east and is highest in the south at midday.
+**Mira says:** Our paper-plate sundial is north of the tropics. On this model day the morning Sun is low in the east. It reaches its highest point in the south at solar noon.
 
 **Player instruction:** Mark where the stick’s shadow points in the morning and at midday, and say whether the sundial works at night.
 
 - **Morning shadow points:** West / East / North
 - **Midday shadow:** Short, pointing north / Short, pointing south / Very long, pointing west
-- **At midnight the sundial:** Has no shadow, so it cannot tell the time / Still tells the time
+- **At midnight the sundial:** Has no sunlight, so it cannot tell the time / Still tells the time
 
 **Starting setup:** Morning shadow points: East; Midday shadow: Short, pointing south; At midnight the sundial: Still tells the time
 
-**A correct setup:** Morning shadow points: West; Midday shadow: Short, pointing north; At midnight the sundial: Has no shadow, so it cannot tell the time
+**A correct setup:** Morning shadow points: West; Midday shadow: Short, pointing north; At midnight the sundial: Has no sunlight, so it cannot tell the time
 
 **When it works:** You used a shadow pattern to track the time. A real sundial must be lined up and checked carefully.
 
@@ -284,7 +284,7 @@ Challenge (stage 4). Skill: Spin and orbit. ID: `sk-motion-review`.
 
 **A correct setup:** Turn Earth: 180°; What causes night?: Earth spins on its axis
 
-**When it works:** Morning again! Each full spin of Earth brings one day and one night.
+**When it works:** The pin is back in daylight. In this model one spin brings a day and a night.
 
 **Hints, one at a time:**
 
@@ -372,7 +372,7 @@ Bonus mission (stage 8). Skill: Sun, planets and moons. ID: `sk-bonus`.
 - `unfair-test`: That changes two things. Keep the post at 20 cm for a fair comparison.
 - `shadow-towards-sun`: A shadow forms on the side away from the light. In the morning the Sun is in the east.
 - `midday-shadow`: At midday the Sun is high in the southern sky here, so the shadow is short and points north.
-- `sundial-night`: Without sunlight, the stick cannot cast a shadow, so a sundial cannot tell the time at night.
+- `sundial-night`: Without sunlight the stick casts no solar shadow. The sundial cannot tell the time at night.
 - `geocentric`: The older model put Earth at the centre. The modern model of the Solar System has the Sun at the centre.
 - `weak-evidence`: That is true, but it does not show what orbits what. Which observation showed moons travelling around another planet?
 

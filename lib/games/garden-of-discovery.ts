@@ -145,7 +145,7 @@ export const gardenOfDiscovery: GameDefinition = {
           'Sam has a plant in pieces. Every part has a job. Let’s build it.',
         task: 'Put the roots in the right place, and choose the jobs of the leaves and the stem.',
         hints: [
-          'Roots grow down into the soil.',
+          'This plant’s roots grow down into the soil.',
           'Leaves catch the light. The stem holds the plant up.',
           'Roots under the soil. Leaves catch light to make food. The stem holds the plant up.',
         ],
@@ -313,15 +313,15 @@ export const gardenOfDiscovery: GameDefinition = {
         id: 'gd-parts-review',
         stage: 4,
         name: 'Rose Clinic',
-        story: 'Sam has a rose in pieces now. It has thorns on its stem.',
+        story: 'Sam has a rose in pieces now. It has prickles on its stem.',
         task: 'Put the roots in the right place, and choose the jobs of the leaves and the stem.',
         hints: [
-          'Roots always go down into the soil.',
+          'This rose has its roots in the soil.',
           'Leaves are where the plant catches light.',
           'Roots under the soil. Leaves catch light. The stem holds it up.',
         ],
         success:
-          'The rose stands tall. Its thorns help to stop animals eating it.',
+          'The rose stands tall. Its prickles help to stop animals eating it.',
         support: 'Start at the bottom: what goes in the soil?',
       },
       { plant: 'rose' },
@@ -354,14 +354,14 @@ export const gardenOfDiscovery: GameDefinition = {
         name: 'Healthy Greenhouse',
         story:
           'This plant is drooping. Its soil is dry. Another plant is leaning towards the window.',
-        task: 'Choose what the drooping plant needs, and which way a plant grows.',
+        task: 'Choose what the drooping plant needs and which way the other shoot grows.',
         hints: [
           'Feel the soil. Is it wet or dry?',
-          'Plants grow towards the light.',
-          'It needs water. Plants grow towards the window.',
+          'Look for the light that reaches the shoot.',
+          'It needs water. The shoot grows towards the window.',
         ],
         success:
-          'Watered! Plants need water, air and light, and they grow towards the light.',
+          'Watered! Plants need water, air and light. The shoot grows towards the light.',
         support: 'What do you do when a plant’s soil is dry?',
       },
       { plant: 'drooping' },
@@ -390,7 +390,7 @@ export const gardenOfDiscovery: GameDefinition = {
     { wheat: 'flour', olives: 'oil', carrot: 'root' },
   ),
   misconceptions: {
-    'roots-place': 'Roots grow down into the soil, not above it.',
+    'roots-place': 'This plant takes in water through its roots in the soil.',
     'leaf-job': 'Leaves catch light so the plant can make its food.',
     'stem-job': 'The stem holds the plant up, like a strong pole.',
     'first-clue': 'Look at the leaf again for the first question.',
@@ -417,7 +417,7 @@ export const gardenOfDiscovery: GameDefinition = {
     'not-fair': 'Use the same seeds and the same dishes, so the test is fair.',
     'look-for': 'Look for the seeds that start to grow, and count them.',
     'wrong-need': 'Look at the soil. It is dry, so the plant needs water.',
-    'light-way': 'Plants grow towards the light from the window.',
+    'light-way': 'The shoot grows towards the light from the window.',
     'food-source': 'Think again about which food comes from each crop.',
     'carrot-part':
       'The orange part of a carrot grows under the ground. It is a root.',
@@ -431,7 +431,7 @@ export const gardenOfDiscovery: GameDefinition = {
   recap: [
     'Roots hold a plant in the ground and take in water. The stem holds it up. Leaves catch light.',
     'A key helps us name a leaf by looking at clues like edges and colour.',
-    'Seeds need water and warmth to start growing. Plants need water, air and light.',
+    'These seeds need water, air and a suitable temperature to sprout. Green plants also need light to make food.',
   ],
   sceneNotes:
     'Pictures are original drawings of a garden. Plants, leaves and flowers are drawn with clear features to look at, and every task can be done with buttons.',
@@ -538,7 +538,7 @@ export const gardenOfDiscovery: GameDefinition = {
           light: 'More light',
           air: 'More air',
         }),
-        grows: choice('grows', 'Plants grow', {
+        grows: choice('grows', 'The shoot grows', {
           light: 'Towards the light',
           away: 'Away from the light',
           down: 'Straight down',
@@ -643,7 +643,7 @@ export const gardenOfDiscovery: GameDefinition = {
     if (mode === 'fair')
       return 'Two dishes of seeds on a windowsill, for a test of whether seeds need water.';
     if (mode === 'needs')
-      return 'A drooping plant in dry soil, and a plant leaning towards a window.';
+      return `One plant has dry soil. The window is on the right. You predict the second shoot will grow ${setup.grows === 'light' ? 'towards the window' : setup.grows === 'away' ? 'away from the window' : 'straight down'}.`;
     return 'A market stall with wheat, olives and carrots.';
   },
 };

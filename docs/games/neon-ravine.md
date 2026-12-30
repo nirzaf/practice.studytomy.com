@@ -29,7 +29,7 @@ Generated from `lib/games/neon-ravine.ts` by `bun run games:specs`. Edit the gam
 
 ## Scene
 
-A glowing cyan cord crosses a charcoal ravine above stepped market stalls. The metre scale is a brass ruler with square notches; the tick scale is a violet film strip with round sprocket holes, so the two axes differ in texture as well as title. Brass tags keep their horizontal positions while a marked crest travels. Gauges, bridges, loop cuts and prediction pegs can all be set by tapping the scene.
+A glowing cyan cord crosses a charcoal ravine above stepped market stalls. The metre scale is a brass ruler with square notches; the tick scale is a violet film strip with round sprocket holes, so the two axes differ in texture as well as title. The frozen profile stays still. During a launch each brass tag moves vertically while the crest pattern travels to the right. Gauges, bridges, loop cuts and prediction pegs can all be set by tapping the scene.
 
 ## Levels
 
@@ -375,6 +375,6 @@ Bonus mission (stage 8). Skill: Design a wave. ID: `neon-ravine-bonus`.
 - **Wave Designer:** make every skill secure.
 - One brass tag is collected for each level.
 
-- Measure one spacing along the cord, from a point to the next point in the same phase.
+- Measure one spacing horizontally, from a point to the next point in the same phase.
 - Measure one cycle at a single tag, and take frequency as one over the period in seconds.
 - Multiply spacing by cycles per second for speed: at a fixed speed, more drive means closer crests.

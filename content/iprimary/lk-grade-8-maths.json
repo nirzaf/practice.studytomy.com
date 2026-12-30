@@ -89,7 +89,7 @@
               "title": "Patterns that grow by a rule",
               "paragraphs": [
                 "A number pattern gives a value at each position: position 1, position 2, position 3, and so on. The value at a position is called a term. A column of three beads per step gives 3, 6, 9, 12, so the term at position n is 3n.",
-                "Different constructions give different rules. An elbow that shares its corner bead gives the odd numbers 1, 3, 5, 7, so its general term is 2n − 1. A square frame of side n uses n² beads."
+                "Different constructions give different rules. An elbow that shares its corner bead gives the odd numbers 1, 3, 5, 7, so its general term is 2n − 1. A filled square with n beads in each of n rows uses n² beads."
               ]
             },
             {
@@ -275,7 +275,7 @@
               "title": "Chances from a record",
               "paragraphs": [
                 "Experimental probability divides recorded successes by recorded trials. A sample of five spins might land on a petal only once, giving 1/5, even though the design chance is 2/8. Short samples need not match the design.",
-                "Pooling recordings means adding both the hits and the trials before dividing — never average the two fractions."
+                "To pool recordings, divide the total hits by the total trials. Simply averaging the two fractions can give the wrong result when the trial counts differ."
               ]
             },
             {

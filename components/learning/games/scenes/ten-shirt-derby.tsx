@@ -1,12 +1,13 @@
 import {
   ELEMENT_STRIP,
+  NUCLIDES,
   elementByZ,
   sidesFor,
 } from '@/lib/games/ten-shirt-derby';
 import type { Model3D, Solid } from '@/lib/three-d/model';
 import type { ModelProps, SceneProps } from '../scene-kit';
-import { Shadow, Tab, ball3, box3, disc3, useSvgId } from './grade7-kit';
-import { stick, table } from './grade7-props';
+import { Shadow, Tab, ball3, box3, useSvgId } from './grade7-kit';
+import { place, stick, table } from './grade7-props';
 
 const torus3 = (
   at: readonly [number, number, number],
@@ -59,11 +60,11 @@ function ShirtRow({
       >
         {count} e⁻
       </text>
-      {Array.from({ length: Math.min(13, count) }, (_, i) => {
-        const col = i % 3;
-        const row = Math.floor(i / 3);
-        const cx = 24 + col * 29;
-        const cy = 50 + row * 21;
+      {Array.from({ length: count }, (_, i) => {
+        const col = i % 4;
+        const row = Math.floor(i / 4);
+        const cx = 17 + col * 24;
+        const cy = 54 + row * 22;
         return (
           <g key={i} transform={`translate(${cx} ${cy})`}>
             {/* Shaped jersey icon */}
@@ -99,6 +100,8 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
   const count = Number(setup.count ?? 0);
   const dir = String(setup.dir ?? 'right');
   const t = dir === 'right' ? count : -count;
+  const choice = NUCLIDES[String(setup.sub)];
+  const leftA = choice?.z === sides.leftZ ? choice.a : sides.leftA;
   const leftE = isDraft ? Number(setup.p) : sides.leftZ - t;
   const rightE = isDraft ? 0 : sides.rightZ + t;
   const flag = Number(setup.flag ?? 0);
@@ -267,7 +270,7 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
             x={22}
             y={54}
             count={leftE}
-            label={`${sides.leftSym}-${sides.leftA} LEFT`}
+            label={`${sides.leftSym}-${leftA} LEFT`}
             highlight={leftE === 10}
           />
           <Tab
@@ -275,7 +278,9 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
             y={34}
             text={
               level.mode === 'switch'
-                ? `Sub: ${String(setup.sub)}`
+                ? choice?.z === sides.leftZ
+                  ? `From ${sides.leftSym}-${sides.leftA}`
+                  : `Check ${String(setup.sub)}`
                 : `p = ${sides.leftZ}`
             }
             fill="#0c4a6e"
@@ -421,72 +426,84 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
       ]),
     ),
   ];
-  const isDraft = level.mode === 'draft';
-  const pCount = isDraft
-    ? Math.min(13, Number(setup.p))
-    : sidesFor(level, setup).leftZ;
-  if (isDraft) {
-    const nCount = Math.min(10, Number(setup.n));
-    for (let i = 0; i < pCount; i += 1) {
+
+  // One token per particle, even when an experimental pass takes a club
+  // past thirteen shirts. The arrow describes the pass, it adds no tokens.
+  function team(x: number, p: number, n: number, e: number) {
+    for (let i = 0; i < p + n; i++) {
+      const px = x + ((i % 8) - 3.5) * 0.183;
+      const pz = -1.04 + Math.floor(i / 8) * 0.195;
+      const proton = i < p;
       solids.push(
-        ball3(
-          [-0.36 + (i % 4) * 0.24, 0.96, -0.32 + Math.floor(i / 4) * 0.24],
-          0.16,
-          '#ef4444',
-          {
-            rough: 0.32,
-          },
-        ),
+        ball3([px, 0.92, pz], 0.161, proton ? '#ef4444' : '#64748b', {
+          rough: 0.46,
+        }),
+      );
+      if (proton) {
+        solids.push(
+          box3([px, 1.0, pz], [0.09, 0.01, 0.018], '#fff8db'),
+          box3([px, 1.0, pz], [0.018, 0.01, 0.09], '#fff8db'),
+        );
+      }
+    }
+    for (let i = 0; i < e; i++) {
+      const xx = x + ((i % 4) - 1.5) * 0.31;
+      const zz = 0.23 + Math.floor(i / 4) * 0.287;
+      solids.push(
+        box3([xx, 0.894, zz], [0.181, 0.094, 0.213], '#bfedff'),
+        box3([xx, 0.895, zz - 0.057], [0.25, 0.09, 0.079], '#bfedff'),
+        box3([xx, 0.945, zz], [0.113, 0.012, 0.025], '#134366'),
       );
     }
-    for (let i = 0; i < nCount; i += 1) {
-      solids.push(
-        ball3(
-          [-0.24 + (i % 4) * 0.24, 1.09, -0.2 + Math.floor(i / 4) * 0.24],
-          0.15,
-          '#64748b',
-          {
-            rough: 0.55,
-          },
-        ),
-      );
-    }
+  }
+  if (level.mode === 'draft') {
+    team(0, Number(setup.p), Number(setup.n), Number(setup.p));
   } else {
-    for (let i = 0; i < pCount; i += 1) {
+    const sides = sidesFor(level, setup);
+    const card = NUCLIDES[String(setup.sub)];
+    const dir = setup.dir === 'right' ? 1 : -1;
+    const transfer = dir * Number(setup.count);
+    const leftA = card?.z === sides.leftZ ? card.a : sides.leftA;
+    team(-1.24, sides.leftZ, leftA - sides.leftZ, sides.leftZ - transfer);
+    team(
+      1.24,
+      sides.rightZ,
+      sides.rightA - sides.rightZ,
+      sides.rightZ + transfer,
+    );
+    solids.push(stick([-0.445, 1.03, 0], [0.445, 1.03, 0], 0.062, '#ffe27f'));
+    for (const z of [-0.151, 0.151])
       solids.push(
-        ball3(
-          [-1.45 + (i % 4) * 0.24, 0.96, -0.45 + Math.floor(i / 4) * 0.24],
-          0.17,
-          '#ef4444',
-          {
-            rough: 0.32,
-          },
-        ),
+        stick([dir * 0.274, 1.03, z], [dir * 0.445, 1.03, 0], 0.054, '#ffe27f'),
       );
+    const flag = Number(setup.flag);
+    solids.push(
+      stick([1.83, 0.85, -0.98], [1.83, 1.87, -0.98], 0.046, '#dae7e0', {
+        metal: true,
+      }),
+      box3(
+        [1.398, 1.702, -0.98],
+        [0.835, 0.367, 0.039],
+        solved ? '#177049' : '#763b14',
+      ),
+    );
+    if (!flag)
+      solids.push(
+        torus3([1.4, 1.7, -0.942], 0.163, 0.034, '#ffffff', { turn: [0, 90] }),
+      );
+    for (let i = 0; i < Math.abs(flag); i++) {
+      const x = 1.4 + (i - (Math.abs(flag) - 1) / 2) * 0.223;
+      solids.push(box3([x, 1.7, -0.945], [0.135, 0.033, 0.025], '#ffffff'));
+      if (flag > 0)
+        solids.push(box3([x, 1.7, -0.945], [0.033, 0.135, 0.025], '#ffffff'));
     }
   }
-  const passCount = Number(setup.count ?? 0);
-  for (let i = 0; i < passCount; i += 1) {
-    solids.push(
-      disc3([0, 1.06 + i * 0.14, (i - 1) * 0.26], 0.24, 0.08, '#38bdf8', {
-        glow: 0.35,
-      }),
-    );
-  }
-  solids.push(
-    stick([1.88, 0.85, -0.6], [1.88, 1.85, -0.6], 0.05, '#cbd5e1', {
-      metal: true,
-    }),
-    box3(
-      [2.08, 1.68, -0.6],
-      [0.38, 0.26, 0.04],
-      solved ? '#22c55e' : '#f59e0b',
-    ),
-  );
+
   return {
-    solids,
-    focus: [0, 1.1, 0],
-    distance: 4.95,
+    // Face the initial camera squarely so distances are comparable on both sides.
+    solids: place(solids, [0, 0, 0], 25),
+    focus: [0, 0.86, 0],
+    distance: 5.14,
     lighting: 'day',
     sky: '#cbe7d8',
     horizon: '#eef7f1',

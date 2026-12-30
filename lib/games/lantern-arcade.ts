@@ -205,12 +205,7 @@ export function lanternData(level: Level): LanternData {
 }
 
 /** Spoken form for counts up to the fullest reel of 144 beads. */
-export function beadWords(value: number): string {
-  if (value < 60) return spoken(value);
-  const rest = value % 100;
-  const head = `${spoken(Math.floor(value / 100))} hundred`;
-  return rest ? `${head} and ${spoken(rest)}` : head;
-}
+export const beadWords = spoken;
 
 /** Beads a wind level asks the reel for: the whole picture, or only a new rim. */
 export function windNeed(data: Extract<LanternData, { mode: 'wind' }>): number {

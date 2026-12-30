@@ -112,6 +112,7 @@ export function useGuideTask(task: GuideTask | null) {
 }
 
 const GuideDock = lazy(() => import('./guide-dock'));
+const PHONE = '(max-width: 639px)';
 const GREETED_KEY = 'studytomy:guide-greeted';
 
 function viewOf(task: GuideTask | null): TaskView | null {
@@ -207,6 +208,12 @@ export function GuideProvider({ children }: { children: ReactNode }) {
       const left = current.clues.length - current.cluesShown;
       if (prompt === 'praise') {
         setCheers((n) => n + 1);
+        // The full voice panel covers a phone's answer and explanation.
+        // Keep the celebration here. Tapping Tomy still opens spoken praise.
+        if (current.kind === 'game' && window.matchMedia(PHONE).matches) {
+          setMessage(null);
+          return;
+        }
         if (
           !prefsRef.current.quiet &&
           !prefsRef.current.hidden &&
@@ -245,11 +252,32 @@ export function GuideProvider({ children }: { children: ReactNode }) {
     if (result.prompt && task) speakFor(result.prompt, task);
   }, [task, speakFor]);
 
+  // A full voice panel can cover the game when a tablet rotates or a
+  // window narrows. Leave requested help and stuck-learner prompts open.
+  const inGame = task?.kind === 'game';
+  useEffect(() => {
+    if (
+      !inGame ||
+      message?.asked ||
+      (message?.kind !== 'greet' && message?.kind !== 'praise')
+    )
+      return;
+    const phone = window.matchMedia(PHONE);
+    const clear = () => {
+      if (phone.matches)
+        setMessage((shown) => (shown === message ? null : shown));
+    };
+    clear();
+    phone.addEventListener('change', clear);
+    return () => phone.removeEventListener('change', clear);
+  }, [inGame, message]);
+
   // The first activity of a visit gets a short hello.
   const taskKind = task ? task.audience : null;
   useEffect(() => {
     if (
       !taskKind ||
+      (inGame && window.matchMedia(PHONE).matches) ||
       prefs.quiet ||
       prefs.hidden ||
       !mounted ||
@@ -266,7 +294,7 @@ export function GuideProvider({ children }: { children: ReactNode }) {
       return;
     }
     say('greet', greetLine(taskKind));
-  }, [taskKind, prefs.quiet, prefs.hidden, mounted, restricted, say]);
+  }, [taskKind, inGame, prefs.quiet, prefs.hidden, mounted, restricted, say]);
 
   // Notices activity, so Tomy waits while the learner is working.
   const idleMs = useIdleTime((event) => {

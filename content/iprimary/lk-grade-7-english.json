@@ -65,7 +65,7 @@
                 "textBlockId": "callout-key",
                 "startMs": 12000,
                 "endMs": 18000,
-                "text": "Read the subject first. One person takes was. Two or more people take were. The short answer uses the same helper as the question."
+                "text": "Match the helper to the subject in each sentence. “Were you painting?” can have the answer “Yes, I was.”"
               }
             ]
           },
@@ -83,7 +83,7 @@
               "title": "Actions in progress",
               "paragraphs": [
                 "The past continuous describes an action that was in progress at a past time. It uses was or were and the -ing form of the verb: “Nadi was painting at noon.”",
-                "Use was with one person or thing, and with I, he, she and it. Use were with you, we, they and more than one person."
+                "Use was with I, he, she, it and singular nouns. Use were with you, we, they and plural nouns. Even when you address one person, say “you were”."
               ]
             },
             {
@@ -92,7 +92,7 @@
               "title": "Negatives and questions",
               "paragraphs": [
                 "To say an action was not happening, put not after was or were: “The twins were not lifting the screen.” Short forms are wasn’t and weren’t.",
-                "To ask a question, move was or were in front of the subject: “Nadi was painting at noon” becomes “Was Nadi painting at noon?” Answer with the same helper: “Yes, she was.” or “No, she wasn’t.”"
+                "To ask a question, move was or were in front of the subject: “Nadi was painting at noon” becomes “Was Nadi painting at noon?” Use the helper that matches the answer’s subject. “Yes, she was.” or “No, she wasn’t.”"
               ]
             },
             {
@@ -100,7 +100,7 @@
               "kind": "callout",
               "title": "Match the helper to the subject",
               "tone": "tip",
-              "text": "Read the subject first. One person takes was. Two or more people take were. The short answer uses the same helper as the question."
+              "text": "Match the helper to the subject in each sentence. “Were you painting?” can have the answer “Yes, I was.”"
             },
             {
               "id": "worked-example",
@@ -111,7 +111,7 @@
                 {
                   "id": "st1",
                   "title": "1. Find the helper",
-                  "explanation": "The artists is plural, so the helper is were."
+                  "explanation": "The subject “the artists” is plural, so use “were”."
                 },
                 {
                   "id": "st2",
@@ -155,23 +155,23 @@
                 {
                   "kind": "multiple_choice",
                   "prompt": "Ask whether several artists were painting the sign at noon.",
-                  "hint": "Check the plural subject, then the action in progress.",
-                  "workedSolution": "Use were for the plural subject the artists. Put it first, then use painting after the subject.",
-                  "correctFeedback": "Yes, that question is correct.",
+                  "hint": "Check the plural subject and the form of the verb for an action in progress.",
+                  "workedSolution": "Put “were” before the plural subject “the artists” and follow it with “painting”. The question is “Were the artists painting the sign at noon?”",
+                  "correctFeedback": "“Were” comes before “the artists” in the question, and “painting” shows the action in progress.",
                   "options": [
+                    {
+                      "id": "was-painting",
+                      "label": "Was the artists painting the sign at noon?",
+                      "feedback": "There are several artists, so start the question with “Were”."
+                    },
                     {
                       "id": "were-painting",
                       "label": "Were the artists painting the sign at noon?"
                     },
                     {
-                      "id": "was-painting",
-                      "label": "Was the artists painting the sign at noon?",
-                      "feedback": "The artists is plural, so the helper is were."
-                    },
-                    {
                       "id": "were-painted",
                       "label": "Were the artists painted the sign at noon?",
-                      "feedback": "After the helper, use the -ing form: painting."
+                      "feedback": "For the past continuous, use the -ing form “painting” after “the artists”."
                     }
                   ],
                   "answerId": "were-painting",
@@ -180,23 +180,23 @@
                 {
                   "kind": "multiple_choice",
                   "prompt": "Choose the correct sentence.",
-                  "hint": "One person takes was.",
-                  "workedSolution": "Mira is one person, so: Mira was opening the shutters at 9 o’clock.",
-                  "correctFeedback": "Correct.",
+                  "hint": "Which form of “be” goes with Mira? Look for the action in progress at nine.",
+                  "workedSolution": "Mira is one person. Use “was” with the -ing form to show an action in progress. “Mira was opening the shutters at 9 o’clock.”",
+                  "correctFeedback": "“Mira was opening” shows what she was doing at nine.",
                   "options": [
-                    {
-                      "id": "was-opening",
-                      "label": "Mira was opening the shutters at 9 o’clock."
-                    },
                     {
                       "id": "were-opening",
                       "label": "Mira were opening the shutters at 9 o’clock.",
-                      "feedback": "Mira is one person, so use was."
+                      "feedback": "Use “was” with a name like Mira. With two names, such as Mira and Nadi, use “were”."
                     },
                     {
                       "id": "was-opened",
                       "label": "Mira was opened the shutters at 9 o’clock.",
-                      "feedback": "Use the -ing form after was for an action in progress."
+                      "feedback": "For an action in progress, follow “was” with “opening”."
+                    },
+                    {
+                      "id": "was-opening",
+                      "label": "Mira was opening the shutters at 9 o’clock."
                     }
                   ],
                   "answerId": "was-opening",
@@ -205,23 +205,23 @@
                 {
                   "kind": "multiple_choice",
                   "prompt": "“Were the boys playing cricket?” They were reading. Choose the short answer.",
-                  "hint": "Match the helper and the pronoun, and check what happened.",
-                  "workedSolution": "They were not playing cricket, so: No, they weren’t.",
-                  "correctFeedback": "Yes.",
+                  "hint": "Which pronoun stands for the boys? Check what they were doing before you answer.",
+                  "workedSolution": "The boys were reading. They were not playing cricket, so the short answer is “No, they weren’t.”",
+                  "correctFeedback": "“They” stands for the boys, and “weren’t” gives a negative answer to the question with “were”.",
                   "options": [
+                    {
+                      "id": "yes-were",
+                      "label": "Yes, they were.",
+                      "feedback": "They were reading instead of playing cricket. Begin the short answer with “No”."
+                    },
                     {
                       "id": "no-werent",
                       "label": "No, they weren’t."
                     },
                     {
-                      "id": "yes-were",
-                      "label": "Yes, they were.",
-                      "feedback": "The boys were reading, not playing cricket."
-                    },
-                    {
                       "id": "no-wasnt",
                       "label": "No, they wasn’t.",
-                      "feedback": "They takes were, so the short form is weren’t."
+                      "feedback": "Use “were” with “they”. The short form of “were not” is “weren’t”."
                     }
                   ],
                   "answerId": "no-werent",

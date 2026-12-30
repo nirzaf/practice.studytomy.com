@@ -1123,7 +1123,7 @@ function FanScene({
         {centre ? (
           <Text
             x={FAN.cx + 16}
-            y={FAN.cy - FAN.r + 44}
+            y={FAN.cy - FAN.r + 27}
             size={11}
             fill="#7fe6ff"
             anchor="start"

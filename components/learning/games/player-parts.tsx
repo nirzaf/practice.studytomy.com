@@ -46,7 +46,9 @@ export function ControlInput({
   if (control.kind === 'choice')
     return (
       <div className="ls-game-control" role="group" aria-labelledby={label}>
-        <strong id={label}>{control.label}</strong>
+        <strong id={label} data-tomy-avoid="">
+          {control.label}
+        </strong>
         <div className="ls-viewer-controls">
           {control.options.map((option, index) => (
             <LearningButton
@@ -92,7 +94,7 @@ export function ControlInput({
     onSet(Math.min(control.max, Math.max(control.min, current + by)));
   return (
     <div className="ls-game-control">
-      <label htmlFor={label}>
+      <label htmlFor={label} data-tomy-avoid="">
         <strong>
           {control.label}: {display}
         </strong>
@@ -320,6 +322,7 @@ export function SceneFigure({
         key={level.id}
         viewBox="0 0 480 260"
         className="ls-game-scene"
+        data-tomy-avoid=""
         aria-hidden="true"
         style={view.on && shape ? { display: 'none' } : undefined}
       >
@@ -330,7 +333,7 @@ export function SceneFigure({
           <Tools {...props} />
         </div>
       )}
-      <figcaption>{description}</figcaption>
+      <figcaption data-tomy-avoid="">{description}</figcaption>
     </figure>
   );
 }

@@ -139,7 +139,6 @@
                   "correctFeedback": "Yes, +2. Twelve positives outnumber ten negatives by two.",
                   "answerId": "plus-2",
                   "options": [
-                    { "id": "plus-2", "label": "+2" },
                     {
                       "id": "minus-2",
                       "label": "−2",
@@ -149,6 +148,10 @@
                       "id": "zero",
                       "label": "0",
                       "feedback": "Neutrality needs equal numbers of protons and electrons."
+                    },
+                    {
+                      "id": "plus-2",
+                      "label": "+2"
                     }
                   ]
                 }
@@ -279,17 +282,20 @@
                 {
                   "id": "lk10-brass-menagerie-check",
                   "kind": "multiple_choice",
-                  "prompt": "A light bar holds 8 N at 0.75 m to the left. How far to the right must a 12 N load hang?",
+                  "prompt": "A horizontal bar of negligible weight carries an 8 N load 0.75 m left of its pivot. How far to the right of the pivot must a 12 N load hang to balance the bar?",
                   "hint": "Match the moments.",
                   "workedSolution": "Left moment = 8 × 0.75 = 6 N m. Divide by 12 N: 6 ÷ 12 = 0.5 m.",
                   "correctFeedback": "Yes, 0.5 m.",
                   "answerId": "0-5-m",
                   "options": [
-                    { "id": "0-5-m", "label": "0.5 m" },
                     {
                       "id": "0-75-m",
                       "label": "0.75 m",
                       "feedback": "12 × 0.75 gives 9 N m, which tips the right side down."
+                    },
+                    {
+                      "id": "0-5-m",
+                      "label": "0.5 m"
                     },
                     {
                       "id": "1-5-m",
@@ -425,13 +431,16 @@
                 {
                   "id": "lk10-echo-shells-check",
                   "kind": "multiple_choice",
-                  "prompt": "In this model Ss crosses with ss. What is the chance of a plain hatchling?",
+                  "prompt": "In this model only ss hatchlings have plain shells. A parent with genotype Ss crosses with one with genotype ss. What is the chance of a plain hatchling?",
                   "hint": "The plain parent always supplies s.",
                   "workedSolution": "The grid gives Ss, ss, Ss, ss: two of four (one half) are plain.",
                   "correctFeedback": "Yes, one half.",
                   "answerId": "one-half",
                   "options": [
-                    { "id": "one-half", "label": "One half" },
+                    {
+                      "id": "one-half",
+                      "label": "One half"
+                    },
                     {
                       "id": "zero",
                       "label": "Zero",

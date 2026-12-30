@@ -228,7 +228,7 @@ Final challenge (stage 7). Skill: Choose ways to separate. ID: `sv-final`.
 
 **A correct setup:** Step 1: Use a magnet; Step 2: Add water and stir; Step 3: Use filter paper; Step 4: Warm it so the water evaporates
 
-**When it works:** Every pile is pure! Magnet, water, filter, evaporate. The lab is saved!
+**When it works:** Every pile is pure! You took out the iron, trapped the sand and recovered the salt. The lab is saved!
 
 **Hints, one at a time:**
 
@@ -299,7 +299,7 @@ Challenge (stage 4). Skill: Choose ways to separate. ID: `sv-separating-review`.
 
 **Marlow says:** Someone dropped pebbles into my salt water. Can we get both back?
 
-**Player instruction:** Choose two steps to collect the pebbles, and then the dry salt.
+**Player instruction:** Collect the pebbles from the salt water first. Then get dry salt in one more step.
 
 - **Step 1:** Use a magnet / Use a sieve / Add water and stir / Use filter paper / Warm it so the water evaporates
 - **Step 2:** Use a magnet / Use a sieve / Add water and stir / Use filter paper / Warm it so the water evaporates
@@ -358,6 +358,7 @@ Bonus mission (stage 8). Skill: Choose ways to separate. ID: `sv-bonus`.
 - `gone-away`: The solid looks as if it has gone, but it is still in the jar in tiny pieces. You could get it back by evaporating the water.
 - `mass-lost`: You have only counted the water. The dissolved solid still has mass.
 - `mass-sum`: That is not quite balanced. The solution’s mass is the water and the dissolved solid added together.
+- `pebbles-first`: Heating first dries the pebbles and salt together. How could you lift out the pebbles while the salt is still dissolved?
 - `needs-water`: One step needs a liquid, but the jar was dry. Filtering and evaporating only work when there is water.
 - `filter-dissolved`: The salt went straight through. Filter paper traps solid grains, not salt that has dissolved.
 - `together`: Two materials ended up in the same pile. What is different about them that you could use first?

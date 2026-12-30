@@ -131,20 +131,20 @@
                   "id": "lk12-room-in-words-check",
                   "kind": "multiple_choice",
                   "prompt": "Sunlight makes a grey roof seem pink. Report only the impression.",
-                  "hint": "How much does the observer know?",
-                  "workedSolution": "C limits the claim to appearance.",
-                  "correctFeedback": "Correct. C limits the claim to appearance.",
+                  "hint": "Which verb tells the reader how the roof appears in this light?",
+                  "workedSolution": "The roof is grey. In “The roof looks pink”, the linking verb “looks” makes “pink” an impression in the sunlight.",
+                  "correctFeedback": "“Looks pink” describes the impression the sunlight creates.",
                   "answerId": "c",
                   "options": [
                     {
                       "id": "a",
                       "label": "The roof is pink",
-                      "feedback": "A asserts a fact."
+                      "feedback": "“Is pink” presents pink as the colour of the roof itself. Which verb shows only how the roof appears?"
                     },
                     {
                       "id": "b",
                       "label": "The roof remains pink",
-                      "feedback": "B adds continuity."
+                      "feedback": "“Remains pink” says the roof has stayed pink over time. We only know how it looks in this light."
                     },
                     {
                       "id": "c",

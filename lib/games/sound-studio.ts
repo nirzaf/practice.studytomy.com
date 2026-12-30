@@ -17,11 +17,14 @@ const TIGHT: Readonly<Record<string, string>> = {
   loose: 'Loose',
   tight: 'Tight',
 };
+// Representative m/s from OpenStax University Physics 1, table 17.1.
+// Air at 0 °C, fresh water at 20 °C and longitudinal waves in steel.
+// Zero marks the absence of a travelling pressure wave in a vacuum.
 export const PATHS: Readonly<Record<string, { name: string; speed: number }>> =
   {
-    air: { name: 'Air', speed: 1 },
-    water: { name: 'Water', speed: 2 },
-    steel: { name: 'Steel rail', speed: 3 },
+    air: { name: 'Air', speed: 331 },
+    water: { name: 'Water', speed: 1480 },
+    steel: { name: 'Steel rail', speed: 5960 },
     empty: { name: 'Empty space with no particles', speed: 0 },
   };
 const pathNames = Object.fromEntries(
@@ -196,17 +199,17 @@ export const soundStudio: GameDefinition = {
         stage: 5,
         name: 'The great sound race',
         story:
-          'I’ll tap two paths at the same moment. One should win. The other should never arrive!',
+          'I’ll send a tap down four paths of the same length at the same moment. One path will stay silent!',
         task: 'Choose the path where sound arrives first, and the path where it never arrives.',
         hints: [
           'Sound is passed on by particles. What if there are none?',
-          'Where are particles packed most closely together?',
-          'Solids are fastest. Empty space carries no sound at all.',
+          'Look for the longest orange trail after a tap.',
+          'Steel wins this race. Empty space carries no sound at all.',
         ],
         success:
-          'What a race! Closely packed particles in steel pass the sound on quickly.',
+          'The stiff steel rail passes vibrations along faster than water or air.',
         support:
-          'Passing a note is quick in a tight queue, slow in a loose one and impossible in an empty room.',
+          'Each orange trail shows how far the sound travelled in the same time. Find the longest trail and the lane with no trail.',
       },
       {},
       { fast: 'empty', silent: 'steel' },
@@ -218,7 +221,7 @@ export const soundStudio: GameDefinition = {
         stage: 6,
         name: 'The tightened string',
         story:
-          'Now you can tighten the string too. Loose, a 50 cm string plays note 1. Tight, it plays note 6. Every 10 cm you take off raises it by one note.',
+          'Now you can tighten the string too. On this model, a loose 50 cm string plays note 1. Tight, it plays note 6. Every 10 cm you take off raises it by one note.',
         task: 'Set the length, tightness and pluck to play note 8 at medium volume.',
         hints: [
           'A loose string cannot reach note 8. The highest it can play is note 5.',
@@ -239,17 +242,17 @@ export const soundStudio: GameDefinition = {
         stage: 7,
         name: 'The moonlight recording',
         story:
-          'It’s time to record! I need three microphones, each at the end of a different path.',
+          'It’s time to record! I’ll test four paths of equal length. Find the first sound, the last sound and the silence.',
         task: 'Choose the path where sound arrives first, the path where it arrives last, and the path where it never arrives.',
         hints: [
           'Start with the one that never arrives.',
           'Now compare a solid, a liquid and a gas.',
-          'Particles in air are far apart, so sound is slowest there.',
+          'Air is easy to squeeze. Sound travels more slowly through it than through water or steel.',
         ],
         success:
           'That’s a hit record! Fastest in steel, slowest in air and silent in empty space.',
         support:
-          'Line up steel, water and air by how closely packed their particles are.',
+          'Compare the length of the three orange trails. Which one has only just started?',
       },
       {},
       { fast: 'air', slow: 'steel', silent: 'water' },
@@ -337,9 +340,9 @@ export const soundStudio: GameDefinition = {
     steps:
       'The sound could not get through in that order. Start with the thing that makes the sound.',
     'race-fast':
-      'That was not the fastest path. Sound is passed on most quickly where particles are packed closely together.',
+      'Which material passed the vibration furthest in the same time? Look for the longest orange trail.',
     'race-slow':
-      'That was not the slowest path that works. Where are the particles furthest apart?',
+      'Find the shortest orange trail. The silent path has no trail at all.',
     'race-silent':
       'Sound can get through there. Which path has no particles at all?',
   },
@@ -355,7 +358,7 @@ export const soundStudio: GameDefinition = {
     'Shorter or tighter strings make a higher pitch. A harder pluck makes a louder sound.',
   ],
   sceneNotes:
-    'A string is drawn at its real length, with a wave that is closer together for a higher pitch and taller for a louder sound. Particles show why sound travels faster in a solid. String notes can also be heard when sound is on.',
+    'A scaled string and a schematic wave show pitch and volume. The race compares how far sound travels in equal time through steel, water and air. The empty lane stays silent. String notes can also be heard when sound is on.',
   tone: (level, setup) => {
     if (level.mode !== 'string') return null;
     return {
@@ -416,7 +419,7 @@ export const soundStudio: GameDefinition = {
       case 'travel':
         return `The bell is ${setup.source === 'struck' ? 'struck, so it vibrates' : 'still'}. Between the bell and the ${level.goal.listener === 'whale' ? 'whale' : 'bat’s ear'}: ${pathNames[setup.path].toLowerCase()}.`;
       case 'race':
-        return `Particles are packed closely in steel, less closely in water and far apart in air. Your first choice: ${pathNames[setup.fast].toLowerCase()}. Never arrives: ${pathNames[setup.silent].toLowerCase()}.`;
+        return `Four equal paths through air, water, a steel rail and empty space. You predict ${pathNames[setup.fast].toLowerCase()} first, ${setup.slow ? pathNames[setup.slow].toLowerCase() + ' last, ' : ''}and silence in ${pathNames[setup.silent].toLowerCase()}.`;
       case 'steps':
         return `A drum, the air and an ear. Your order: ${[setup.one, setup.two, setup.three].map((step) => STEPS[step].toLowerCase()).join('; ')}.`;
       default:

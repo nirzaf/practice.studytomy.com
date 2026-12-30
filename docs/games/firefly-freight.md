@@ -215,7 +215,7 @@ Advanced mission (stage 6). Skill: Predict motion. ID: `firefly-freight-l7`.
 
 Final challenge (stage 7). Skill: Infer a hidden pole. ID: `firefly-freight-l8`.
 
-**Lumi says:** Use one pole on the cart for the whole journey. Only a magnet may operate either gate.
+**Lumi says:** The cart turns around before the second gate so the same pole faces each gate. Only a magnet may operate either gate.
 
 **Player instruction:** Find the S face to push the cart away at launch. Find the N face to pull it into the station. Set plain iron aside. Choose the cart pole that meets both gates.
 
@@ -368,7 +368,7 @@ Bonus mission (stage 8). Skill: Predict motion. ID: `firefly-freight-bonus`.
 - `shuttle-pred`: Read the letters on the two facing ends to decide push or pull.
 - `inspect-pull-only`: A pull alone doesn’t prove it’s a magnet. Where is the push?
 - `inspect-push-heading`: Read the heading over the push. Which pole was being tested?
-- `inspect-iron`: Each part pushed a probe. Could plain iron do that here?
+- `inspect-iron`: This part pushed a probe. Could plain iron do that here?
 - `cal-material`: The count chart was measured with iron.
 - `cal-hatch`: Both ends managed six. Check which fits through this hatch.
 - `cal-spare`: Count the solid studs still left in the tray.

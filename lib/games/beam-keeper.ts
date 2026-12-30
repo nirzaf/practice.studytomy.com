@@ -10,8 +10,7 @@ import {
 
 /** Degrees turned anticlockwise from a ray that points right. */
 export function beamFromRight(level: Level, setup: Setup): number {
-  if (level.mode === 'draw') return Number(setup.beam);
-  const angle = Number(level.goal.angle);
+  const angle = Number(level.mode === 'draw' ? setup.beam : level.goal.angle);
   return level.goal.ray === 'left' ? 180 - angle : angle;
 }
 
@@ -54,8 +53,8 @@ const draw = (
   skill: 'draw',
   mode: 'draw',
   goal: { ray, min, max, angle: min },
-  start: { beam: start },
-  solution: { beam: ray === 'left' ? 180 - min : min },
+  start: { beam: ray === 'left' ? 180 - start : start },
+  solution: { beam: min },
 });
 
 const zeroSides = { right: 'Zero on the right', left: 'Zero on the left' };
@@ -133,7 +132,7 @@ export const beamKeeper: GameDefinition = {
         stage: 3,
         name: 'The first boat',
         story:
-          'The Marigold is out there. Two numbers meet at her mast, but only one is right.',
+          'The Marigold is out there. Follow the beam past her mast to the two scales. Which one starts at the wall?',
         task: 'Choose the zero that meets the harbour wall, then set the angle to the boat.',
         hints: [
           'The wall points right. Which zero does it meet?',
@@ -433,8 +432,7 @@ export const beamKeeper: GameDefinition = {
       if (setup.zero !== goal.ray) return no('wrong-zero');
       return no(Math.abs(reading - angle) <= 5 ? 'near-miss' : 'wrong-reading');
     }
-    const beam = Number(setup.beam);
-    const made = goal.ray === 'left' ? 180 - beam : beam;
+    const made = Number(setup.beam);
     const min = Number(goal.min);
     const max = Number(goal.max);
     if (made >= min && made <= max) return yes;

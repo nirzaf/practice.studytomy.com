@@ -185,10 +185,10 @@
                 {
                   "id": "spot-habitat",
                   "kind": "multiple_choice",
-                  "prompt": "Which of these is a habitat?",
-                  "hint": "Look for a place where a living thing can live.",
-                  "workedSolution": "A pond is a place where a plant such as a waterlily can live. A stem and a leaf are parts of a plant.",
-                  "correctFeedback": "Yes. A pond is a habitat because it is a place where living things live.",
+                  "prompt": "Which of these is the habitat of the giant waterlily at the garden centre?",
+                  "hint": "Where does the whole waterlily grow?",
+                  "workedSolution": "The giant waterlily grows in the pond. Its floating leaves are parts of the plant.",
+                  "correctFeedback": "Yes. The pond is the waterlily’s habitat.",
                   "options": [
                     {
                       "id": "pond",
@@ -376,7 +376,7 @@
                 "textBlockId": "read-deep",
                 "startMs": 5000,
                 "endMs": 10000,
-                "text": "After pollination, a pollen tube grows down the style into the ovary where fertilisation forms seeds inside a fruit."
+                "text": "After pollination, a pollen tube grows down the style. A male cell travels through it and joins an egg cell inside an ovule. This is fertilisation. The ovule then develops into a seed."
               },
               {
                 "id": "sec-3",
@@ -409,7 +409,7 @@
               "kind": "text",
               "title": "Fertilisation, dispersal, and germination",
               "paragraphs": [
-                "After pollination, a pollen tube grows down the style into the ovary where fertilisation forms seeds inside a fruit.",
+                "After pollination, a pollen tube grows down the style. A male cell travels through it and joins an egg cell inside an ovule. This is fertilisation. The ovule then develops into a seed.",
                 "Seeds disperse by wind (dandelion parachutes), animals (hooks or juicy berries), water (coconut), or explosion (pea pods). Germination requires water, oxygen, and suitable warmth—most seeds do not need light to germinate."
               ]
             },
@@ -482,7 +482,7 @@
                   "hotspots": [
                     {
                       "id": "petal",
-                      "label": "Bright leaf attracting pollinators"
+                      "label": "Colourful part that attracts pollinators"
                     },
                     {
                       "id": "anther",
@@ -498,7 +498,7 @@
                     },
                     {
                       "id": "sepal",
-                      "label": "Green outer leaf protecting the bud"
+                      "label": "Green outer part protecting the bud"
                     }
                   ],
                   "terms": [
@@ -550,10 +550,10 @@
                   "id": "y5fl-q2",
                   "kind": "sequence_order",
                   "objectiveCode": "B5.2B",
-                  "prompt": "Order the stages in the life cycle of a flowering plant starting from pollination.",
+                  "prompt": "Order these four events in a flowering plant’s life cycle, starting with pollination.",
                   "hint": "Pollen arrives before fertilisation, then seeds form and disperse.",
                   "workedSolution": "Pollination -> fertilisation -> seed & fruit formation -> seed dispersal -> germination.",
-                  "correctFeedback": "Complete flowering plant life cycle!",
+                  "correctFeedback": "You followed the plant from pollination to a new seedling!",
                   "items": [
                     {
                       "id": "germ",
@@ -569,7 +569,7 @@
                     },
                     {
                       "id": "fert",
-                      "label": "Fertilisation joins pollen and ovule"
+                      "label": "A male cell joins an egg cell inside an ovule"
                     }
                   ],
                   "answerIds": ["poll", "fert", "disp", "germ"]
@@ -580,7 +580,7 @@
                   "objectiveCode": "B5.2C",
                   "prompt": "Match each seed feature to its dispersal method.",
                   "hint": "Think about how shape helps the seed travel.",
-                  "workedSolution": "Fluffy parachute -> wind; hooked burr -> animal fur; buoyant husk -> water.",
+                  "workedSolution": "Wind carries the dandelion. Animals carry hooked burrs on fur and spread blackberry seeds after eating the fruit. A coconut floats on water.",
                   "correctFeedback": "Great seed dispersal matching!",
                   "buckets": [
                     {
@@ -607,7 +607,7 @@
                     },
                     {
                       "id": "coconut",
-                      "label": "Hollow waterproof coconut"
+                      "label": "Coconut with a buoyant, fibrous husk"
                     },
                     {
                       "id": "blackberry",
@@ -660,7 +660,7 @@
                   "objectiveCode": "B5.2C",
                   "prompt": "True or false: Most seeds must have bright sunlight before they can start germinating underground.",
                   "hint": "Seeds sprout underground in dark soil.",
-                  "workedSolution": "False. Germination needs water, warmth, and oxygen; light is needed later once green shoots emerge.",
+                  "workedSolution": "False. Most seeds can germinate in the dark with water, oxygen and a suitable temperature. A green seedling needs light to make food.",
                   "correctFeedback": "Correct!",
                   "answer": false
                 },
@@ -668,9 +668,9 @@
                   "id": "y5fl-q6",
                   "kind": "fill_blank",
                   "objectiveCode": "B5.2B",
-                  "prompt": "The joining of male pollen with a female ovule inside the ovary is called ____.",
+                  "prompt": "A male cell from a pollen grain joins an egg cell inside an ovule. This is called ____.",
                   "hint": "Starts with f.",
-                  "workedSolution": "Fertilisation produces a seed.",
+                  "workedSolution": "The two cells join at fertilisation. The fertilised ovule develops into a seed.",
                   "correctFeedback": "Yes, fertilisation!",
                   "acceptedAnswers": ["fertilisation", "fertilization"],
                   "comparison": "case_insensitive_text"
@@ -938,11 +938,11 @@
                   "kind": "data_interpretation",
                   "objectiveCode": "B5.3B",
                   "prompt": "Look at the growth chart of a child from birth to age 14 and pick the accurate statement.",
-                  "hint": "Notice how fast height increases in year 0–2 and during ages 10–14.",
-                  "workedSolution": "Height rises rapidly in infancy (50 cm to 86 cm) and continues increasing into adolescence (162 cm).",
+                  "hint": "Compare the first two years with the six years between ages 8 and 14.",
+                  "workedSolution": "The child gains 36 cm in just two years, from 50 to 86 cm. Growth continues after age 8, from 128 cm to 162 cm by age 14.",
                   "correctFeedback": "Accurate growth data reading!",
                   "chartType": "line",
-                  "title": "Typical human height from birth to 14 years (cm)",
+                  "title": "Example of one child’s growth from birth to age 14",
                   "xLabel": "Age",
                   "yLabel": "Height",
                   "unit": "cm",
@@ -971,7 +971,7 @@
                   "options": [
                     {
                       "id": "rapid",
-                      "label": "Growth is very rapid in the first 2 years and continues through adolescence"
+                      "label": "This child grows very rapidly in the first two years and continues growing into adolescence"
                     },
                     {
                       "id": "stops",
@@ -1169,9 +1169,9 @@
                   "id": "y5ms-q1",
                   "kind": "manipulative_task",
                   "objectiveCode": "C5.1B",
-                  "prompt": "In the Mixture Separator Lab, build the 4-step sequence to separate iron filings, sand, and salt.",
-                  "hint": "Add magnet, add-water, filter-funnel, evaporating-dish in order.",
-                  "workedSolution": "magnet -> add-water -> filter-funnel -> evaporating-dish.",
+                  "prompt": "In the Mixture Separator Lab, separate iron filings, sand and salt in four steps. Collect the iron while the mixture is still dry.",
+                  "hint": "Which tool attracts dry iron? Next, dissolve only the salt. How can you catch the sand before recovering dry salt?",
+                  "workedSolution": "A magnet lifts out the dry iron. Add water to dissolve the salt, filter out the sand and evaporate the water to recover the salt.",
                   "correctFeedback": "All three substances recovered cleanly!",
                   "manipulativeId": "mixture-separator-lab",
                   "scenario": "iron-sand-salt",
@@ -1184,7 +1184,7 @@
                   "objectiveCode": "SE5.1",
                   "prompt": "Design a fair test to investigate how water temperature (°C) affects sugar dissolving time.",
                   "hint": "Change temperature; measure dissolving time (s); keep water volume and sugar mass the same.",
-                  "workedSolution": "Independent: water temperature (°C); Dependent: time to dissolve (s); Control: 100 ml water & 5 g sugar.",
+                  "workedSolution": "Change only the water temperature and measure the time to dissolve. Use 100 ml of water, 5 g of the same sugar and equal stirring every time.",
                   "correctFeedback": "Fair test variables identified!",
                   "scenario": "Does warmer water dissolve 5 g of sugar faster than cooler water?",
                   "variables": [
@@ -1232,7 +1232,7 @@
                   "objectiveCode": "C5.1B",
                   "prompt": "Match each mixture to the best separation method.",
                   "hint": "Consider particle size, magnetism, and solubility.",
-                  "workedSolution": "Sand + water -> filtration; pebbles + flour -> sieving; iron + sulfur -> magnet.",
+                  "workedSolution": "Filter sand from water, sieve pebbles from flour, and use a magnet to lift iron filings from sand.",
                   "correctFeedback": "Right tool for every mixture!",
                   "left": [
                     {
@@ -1454,7 +1454,7 @@
                   "objectiveCode": "C5.1B",
                   "prompt": "Which object will a magnet attract?",
                   "hint": "Not all metals are magnetic.",
-                  "workedSolution": "A steel paperclip is attracted; copper, aluminium and wood are not.",
+                  "workedSolution": "The magnet attracts the ordinary steel paperclip. It will not lift the copper wire or the wooden dowel.",
                   "correctFeedback": "Yes, steel contains iron.",
                   "options": [
                     {
@@ -1478,7 +1478,7 @@
                 {
                   "kind": "multiple_choice",
                   "objectiveCode": "C5.1B",
-                  "prompt": "A sieve has 2 mm holes. Which mixture can it separate?",
+                  "prompt": "A sieve has 2 mm holes. The seeds are 4 mm wide. Flour, fine sand and salt grains are each smaller than 2 mm. Which mixture can the sieve separate?",
                   "hint": "Look for one material bigger and one smaller than 2 mm.",
                   "workedSolution": "Seeds (about 4 mm) stay in the sieve and flour falls through.",
                   "correctFeedback": "Right, the sizes are different.",
@@ -1490,7 +1490,7 @@
                     {
                       "id": "sand-salt",
                       "label": "Fine sand and salt",
-                      "feedback": "Their grains are too similar in size."
+                      "feedback": "Both the fine sand and the salt pass through these holes."
                     },
                     {
                       "id": "salt-water",
@@ -1507,14 +1507,14 @@
                   "prompt": "True or false: filter paper can take dissolved salt out of salt water.",
                   "hint": "Think about the size of the dissolved salt pieces.",
                   "workedSolution": "False. Dissolved salt passes through the paper with the water; evaporation leaves the salt behind.",
-                  "correctFeedback": "Correct: you need evaporation for dissolved salt.",
+                  "correctFeedback": "Right. Evaporating the water is one way to recover the salt.",
                   "answer": false,
                   "id": "y5mm-q3"
                 },
                 {
                   "kind": "sequence_order",
                   "objectiveCode": "C5.1B",
-                  "prompt": "Put the steps for separating iron, sand and salt in order.",
+                  "prompt": "Put the steps for separating iron, sand and salt in order. Collect the iron while the mixture is still dry.",
                   "hint": "Start with the step that works while everything is dry.",
                   "workedSolution": "Magnet, then add water, then filter, then evaporate.",
                   "correctFeedback": "Perfect order!",
@@ -1542,7 +1542,7 @@
                 {
                   "kind": "matching",
                   "objectiveCode": "SE5.1",
-                  "prompt": "Match each part of the fair test to what it is.",
+                  "prompt": "Does warming water change how long sugar takes to dissolve? Match each part of this fair test to its job.",
                   "hint": "Which do you change, and which do you measure?",
                   "workedSolution": "Change the water temperature, measure the time to dissolve, keep the amount of water the same.",
                   "correctFeedback": "Well planned!",
@@ -1595,7 +1595,7 @@
                   "objectiveCode": "SE5.2",
                   "prompt": "Sort each set of results by the graph that suits it.",
                   "hint": "Is the factor a number on a scale, or a set of names?",
-                  "workedSolution": "Temperature and time are numbers on scales, so use a line graph. Sugar types and materials are categories, so use a bar chart.",
+                  "workedSolution": "Use a line graph for temperature or salt mass against time. Sugar types and sieve materials are categories, so use a bar chart.",
                   "correctFeedback": "Great choices!",
                   "buckets": [
                     {
@@ -1848,7 +1848,7 @@
                   "id": "y5rv-q2",
                   "kind": "manipulative_task",
                   "objectiveCode": "C5.1C",
-                  "prompt": "In the Particle Model Lab, show salt dissolved in liquid water (dissolved = true, state = liquid).",
+                  "prompt": "In the Particle Model Lab, show salt dissolved in liquid water.",
                   "hint": "Click Liquid and toggle \"Dissolve solute\".",
                   "workedSolution": "Dissolving spreads solute particles among liquid solvent particles.",
                   "correctFeedback": "Reversible solution modelled!",
@@ -2422,8 +2422,8 @@
                   "id": "y5fo-q1",
                   "kind": "manipulative_task",
                   "objectiveCode": "P5.1D",
-                  "prompt": "In the Force Arrow Canvas for the falling parachute, balance the forces by setting upward air-resistance to 10 N.",
-                  "hint": "Gravity down is 10 N; set air-resistance to 10 N.",
+                  "prompt": "The falling parachute weighs 10 N. Keep gravity pointing down and set the air resistance so the forces balance.",
+                  "hint": "Check the direction as well as the size of both arrows. Air resistance acts against the fall.",
                   "workedSolution": "10 N up and 10 N down gives 0 N net vertical force (balanced).",
                   "correctFeedback": "Balanced forces achieved (10 N up = 10 N down)!",
                   "manipulativeId": "force-arrow-canvas",
@@ -2435,12 +2435,12 @@
                   "id": "y5fo-q2",
                   "kind": "data_interpretation",
                   "objectiveCode": "SE5.4",
-                  "prompt": "Spot the anomalous reading in the boat streamlining test and pick the valid conclusion.",
+                  "prompt": "The boats travel the same distance. Spot the unusual reading among the flat hull trials and choose the conclusion supported by the results.",
                   "hint": "Look for a time (s) that breaks the pattern.",
-                  "workedSolution": "Pointed hull took ~1.4 s; Trial 3 (5.8 s) for rounded hull was anomalous (likely caught the tank edge).",
+                  "workedSolution": "The flat hull took 3.1 s and 3.0 s. Its 5.8 s trial is unusual and worth repeating. The pointed hull took just 1.4 s in its trial.",
                   "correctFeedback": "Anomalous result spotted and evidence evaluated!",
                   "chartType": "bar",
-                  "title": "Time to travel 1 m across water tank (s)",
+                  "title": "Time to travel 1 m across a water tank",
                   "xLabel": "Hull shape",
                   "yLabel": "Time",
                   "unit": "s",
@@ -2462,18 +2462,18 @@
                     },
                     {
                       "id": "r3",
-                      "label": "Flat T3 (snagged)",
+                      "label": "Flat T3",
                       "value": 5.8
                     }
                   ],
                   "options": [
                     {
                       "id": "stream",
-                      "label": "Pointed streamlined hull moved faster due to less water resistance"
+                      "label": "The pointed hull travelled 1 m faster in this test"
                     },
                     {
                       "id": "flat-fast",
-                      "label": "Flat hulls slice water faster than pointed hulls",
+                      "label": "The flat hull travelled 1 m faster in this test",
                       "feedback": "Flat hulls took ~3.0 s compared to 1.4 s for the pointed hull."
                     }
                   ],
@@ -2507,7 +2507,7 @@
                   "objectiveCode": "P5.1B",
                   "prompt": "Sort each force effect into Helpful Friction or Unwanted Friction.",
                   "hint": "Think of grip vs. wear and heat.",
-                  "workedSolution": "Bike brakes & shoe tread are helpful; creaking door & worn tyres are unwanted.",
+                  "workedSolution": "Friction helps brake pads slow a wheel and shoe soles grip the ground. It also wears out the dry hinge and wastes effort in the rusty chain.",
                   "correctFeedback": "Good everyday force sorting!",
                   "buckets": [
                     {
@@ -2560,9 +2560,9 @@
                   "id": "y5fo-q5",
                   "kind": "true_false",
                   "objectiveCode": "P5.1C",
-                  "prompt": "True or false: Increasing a parachute’s canopy area increases air resistance and slows its fall.",
+                  "prompt": "Two identical loads fall under the same type of open parachute. At the same speed, a larger canopy gives more air resistance, helping the load fall more slowly. True or false?",
                   "hint": "Larger area collides with more air particles.",
-                  "workedSolution": "True. Larger surface area increases upward air resistance.",
+                  "workedSolution": "True. At a given speed, a larger canopy experiences more drag. The load settles at a lower falling speed.",
                   "correctFeedback": "Correct!",
                   "answer": true
                 },
@@ -2571,10 +2571,17 @@
                   "kind": "fill_blank",
                   "objectiveCode": "P5.1C",
                   "prompt": "The upward force exerted by water that helps a ship float is called ____.",
-                  "hint": "Starts with u.",
+                  "hint": "Think of the force that pushes an object upwards in water.",
                   "workedSolution": "Upthrust supports floating objects in water.",
-                  "correctFeedback": "Yes, upthrust!",
-                  "acceptedAnswers": ["upthrust"],
+                  "correctFeedback": "Yes! This force is called upthrust or buoyancy.",
+                  "acceptedAnswers": [
+                    "upthrust",
+                    "upward buoyant force",
+                    "buoyant force",
+                    "buoyancy",
+                    "upthrust force",
+                    "up-thrust"
+                  ],
                   "comparison": "case_insensitive_text"
                 }
               ]
@@ -2624,7 +2631,7 @@
             },
             {
               "id": "rot-orb",
-              "text": "Explain 24-hour rotation (day/night/shadows), ~365.25-day Solar System orbit, and ~28-day Moon phases."
+              "text": "Explain day, night and shadows from Earth’s spin, its 365.25-day orbit around the Sun, and the Moon’s 29.5-day cycle of phases."
             }
           ],
           "narration": {
@@ -2642,14 +2649,14 @@
                 "textBlockId": "read-deep",
                 "startMs": 5000,
                 "endMs": 10000,
-                "text": "The Moon does not make its own light—it reflects sunlight. Half of the Moon is always lit by the Sun, and as the Moon orbits Earth every ~28 days we see changing fractions of that lit half."
+                "text": "The Moon reflects sunlight. As it orbits Earth, we see different amounts of its sunlit half. One orbit takes about 27.3 days. Earth moves around the Sun too, so it takes about 29.5 days to see the same phase again."
               },
               {
                 "id": "sec-3",
                 "textBlockId": "callout-key",
                 "startMs": 10000,
                 "endMs": 15000,
-                "text": "Lunar phases are NOT caused by Earth’s shadow—they happen because we view the Moon’s sunlit side from changing angles during its 28-day orbit."
+                "text": "The dark part of the Moon faces away from the Sun. Earth’s shadow crosses the Moon only during a lunar eclipse. Our phase model uses 28 days to make quarters easy to count."
               }
             ]
           },
@@ -2675,15 +2682,15 @@
               "kind": "text",
               "title": "Why the Moon appears to change shape",
               "paragraphs": [
-                "The Moon does not make its own light—it reflects sunlight. Half of the Moon is always lit by the Sun, and as the Moon orbits Earth every ~28 days we see changing fractions of that lit half."
+                "The Moon reflects sunlight. As it orbits Earth, we see different amounts of its sunlit half. One orbit takes about 27.3 days. Earth moves around the Sun too, so it takes about 29.5 days to see the same phase again."
               ]
             },
             {
               "id": "callout-key",
               "kind": "callout",
-              "title": "Shadows do not mean the Moon loses pieces",
+              "title": "Why does part of the Moon look dark?",
               "tone": "watch_out",
-              "text": "Lunar phases are NOT caused by Earth’s shadow—they happen because we view the Moon’s sunlit side from changing angles during its 28-day orbit."
+              "text": "The dark part of the Moon faces away from the Sun. Earth’s shadow crosses the Moon only during a lunar eclipse. Our phase model uses 28 days to make quarters easy to count."
             },
             {
               "id": "worked-enquiry",
@@ -2698,8 +2705,8 @@
                 },
                 {
                   "id": "st2",
-                  "title": "~28 days & 365.25 days",
-                  "explanation": "Moon completes one orbit of Earth (~28 d); Earth completes one orbit of the Sun (1 year)."
+                  "title": "About 27.3 days and 365.25 days",
+                  "explanation": "The Moon orbits Earth in about 27.3 days. Earth orbits the Sun in about 365.25 days, or one year."
                 }
               ]
             },
@@ -2721,7 +2728,7 @@
                 {
                   "id": "lunar-phase",
                   "term": "Lunar phase",
-                  "definition": "The changing lit shape of the Moon seen from Earth over ~28 days."
+                  "definition": "The shape of the bright part of the Moon as we see it from Earth. The phases repeat about every 29.5 days."
                 },
                 {
                   "id": "axis",
@@ -2739,10 +2746,10 @@
                   "id": "y5sp-q1",
                   "kind": "sequence_order",
                   "objectiveCode": "P5.2C",
-                  "prompt": "Order the planets outward from the Sun (closest to farthest).",
-                  "hint": "Mercury is closest; Mars is fourth; Neptune is eighth.",
-                  "workedSolution": "Mercury -> Venus -> Earth -> Mars -> Jupiter -> Saturn -> Uranus -> Neptune.",
-                  "correctFeedback": "All planets in order from the Sun!",
+                  "prompt": "Order these five planets from nearest to farthest from the Sun.",
+                  "hint": "Mercury is closest to the Sun. Earth is third and Mars is fourth.",
+                  "workedSolution": "From the Sun, these five planets are Mercury, Venus, Earth, Mars and Jupiter.",
+                  "correctFeedback": "All five planets in order from the Sun!",
                   "items": [
                     {
                       "id": "mars",
@@ -2771,10 +2778,10 @@
                   "id": "y5sp-q2",
                   "kind": "manipulative_task",
                   "objectiveCode": "P5.2D",
-                  "prompt": "In Earth Orbit & Layers, set Moon cycle day to 14 to display the Full Moon phase.",
-                  "hint": "Switch to Orbit & Seasons and set Moon cycle day to 14.",
-                  "workedSolution": "Halfway through the 28-day cycle (day 14) gives a Full Moon.",
-                  "correctFeedback": "Day 14 = Full Moon!",
+                  "prompt": "In Earth Orbit & Layers, find the day when the 28-day model shows a full Moon. Leave the orbit view open.",
+                  "hint": "In Orbit & Seasons, move the Moon until Earth lies between the Sun and Moon in this model.",
+                  "workedSolution": "Day 14 is halfway round this 28-day model. The Moon is on the far side of Earth from the Sun, so we see its whole sunlit half.",
+                  "correctFeedback": "Day 14 gives a full Moon in this model!",
                   "manipulativeId": "earth-orbit-and-layers",
                   "scenario": "orbit",
                   "expectedKey": "moonDay",
@@ -2784,7 +2791,7 @@
                   "id": "y5sp-q3",
                   "kind": "multiple_choice",
                   "objectiveCode": "P5.2D",
-                  "prompt": "Why do we see a crescent Moon instead of a full Moon on day 4 of the lunar cycle?",
+                  "prompt": "Why do we see a crescent Moon on day 4 of the 28-day model?",
                   "hint": "Think about how much of the Moon’s sunlit side faces Earth.",
                   "workedSolution": "Only a thin slice of the Moon’s sunlit half faces Earth at that point in its orbit.",
                   "correctFeedback": "Yes—our viewing angle of the sunlit half changes!",
@@ -2806,8 +2813,8 @@
                   "kind": "matching",
                   "objectiveCode": "P5.2B",
                   "prompt": "Match each motion in space to the time it takes.",
-                  "hint": "Match day, lunar month, and year.",
-                  "workedSolution": "Earth spin = 24 hours; Moon orbit = ~28 days; Earth orbit = ~365.25 days.",
+                  "hint": "Think about a day, one trip around Earth and one year.",
+                  "workedSolution": "A day lasts 24 hours. The Moon orbits Earth in about 27.3 days, and Earth orbits the Sun in about 365.25 days.",
                   "correctFeedback": "All space cycles matched!",
                   "left": [
                     {
@@ -2826,7 +2833,7 @@
                   "right": [
                     {
                       "id": "28d",
-                      "label": "About 28 days"
+                      "label": "About 27.3 days"
                     },
                     {
                       "id": "365d",
@@ -2867,7 +2874,7 @@
                   "kind": "fill_blank",
                   "objectiveCode": "P5.2C",
                   "prompt": "Earth takes about ____ days (1 year) to orbit the Sun once.",
-                  "hint": "365 or 365.25.",
+                  "hint": "Think about the length of a year.",
                   "workedSolution": "Earth orbits the Sun in 365.25 days.",
                   "correctFeedback": "Yes, ~365.25 days.",
                   "acceptedAnswers": ["365", "365.25"],
@@ -3043,7 +3050,7 @@
                     {
                       "id": "own",
                       "label": "It makes its own light",
-                      "feedback": "Only stars, like the Sun, make their own light."
+                      "feedback": "The Sun is a star and gives out light. The Moon shines by reflecting that light."
                     },
                     {
                       "id": "earth",
@@ -3150,7 +3157,7 @@
                 {
                   "kind": "multiple_choice",
                   "objectiveCode": "P5.2B",
-                  "prompt": "A lamp is moved lower, closer to the ground. What happens to the shadow of a post?",
+                  "prompt": "A lamp beside a post moves straight down but stays above the top of the post. What happens to the shadow on the ground?",
                   "hint": "Think of your shadow early in the morning.",
                   "workedSolution": "A lower light source makes a longer shadow.",
                   "correctFeedback": "Yes, it gets longer.",
@@ -3460,7 +3467,7 @@
                   "hint": "The angle out equals the angle in.",
                   "workedSolution": "It leaves at 40° on the other side of the normal.",
                   "correctFeedback": "Correct: 40°.",
-                  "acceptedAnswers": ["40"],
+                  "acceptedAnswers": ["40", "40°", "forty", "40 degrees"],
                   "comparison": "case_insensitive_text",
                   "id": "y5lk-q4"
                 },
@@ -3477,9 +3484,9 @@
                 {
                   "kind": "multiple_choice",
                   "objectiveCode": "Y5T6.2",
-                  "prompt": "Which clothing helps a driver see you at night?",
+                  "prompt": "Which clothing best helps a driver see you in headlights at night?",
                   "hint": "What happens when headlights shine on it?",
-                  "workedSolution": "A reflective strip sends headlight beams back to the driver.",
+                  "workedSolution": "A reflective strip sends light from the headlights back towards the driver.",
                   "correctFeedback": "Yes, the strip reflects the headlights back.",
                   "options": [
                     {

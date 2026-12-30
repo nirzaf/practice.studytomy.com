@@ -525,7 +525,7 @@ function MotionButtons({
   small?: boolean;
 }) {
   const motions: Motion[] = ['left', 'hold', 'right'];
-  const w = small ? 34 : 44;
+  const w = small ? 34 : 40;
   return (
     <g transform={`translate(${x} ${y})`}>
       {motions.map((motion, i) => {
@@ -1001,9 +1001,9 @@ function CarriagesScene({
         />
         {supported && (
           <Tab
-            x={240}
+            x={143}
             y={58}
-            text="started at gap 10 · shared motion changes nothing"
+            text="Start gap 10 · shared motion keeps it"
             fill={teal}
             size={9.5}
           />
@@ -1024,7 +1024,7 @@ function CarriagesScene({
       <Tab x={posX(0)} y={200} text="magnet" fill={darkWood} size={9.5} />
       <Tab x={posX(10)} y={200} text="coil" fill={darkWood} size={9.5} />
       {/* Forecast chips and the received mark */}
-      <g transform="translate(240 222)">
+      <g transform="translate(240 226)">
         {(['up', 'flat', 'down'] as Mark[]).map((mark, i) => (
           <g key={mark} transform={`translate(${(i - 1) * 46} 0)`}>
             <rect
@@ -1049,7 +1049,7 @@ function CarriagesScene({
             />
           </g>
         ))}
-        <Tab x={0} y={-28} text="your forecast" fill={darkWood} size={9.5} />
+        <Tab x={0} y={-26} text="your forecast" fill={darkWood} size={9.5} />
       </g>
       {tested && (
         <g transform="translate(240 84)">
@@ -1069,7 +1069,7 @@ function CarriagesScene({
           </text>
         </g>
       )}
-      <Juni x={428} y={112} lit={solved} />
+      <Juni x={451} y={154} lit={solved} />
     </g>
   );
 }
@@ -1107,14 +1107,14 @@ function AmplifierScene({
       />
       <Coil x={posX(9)} y={TRACK_Y} groups={winding} />
       <Tab
-        x={posX(9)}
-        y={TRACK_Y - 44}
-        text={`${winding} winding ${winding === 1 ? 'group' : 'groups'}`}
+        x={338}
+        y={61}
+        text={`${winding} ${winding === 1 ? 'group' : 'groups'}`}
         fill={darkWood}
         size={9.5}
       />
       {/* Winding cartridge selector */}
-      <g transform="translate(140 218)">
+      <g transform="translate(140 208)">
         <Tab x={0} y={-30} text="winding groups" fill={darkWood} size={9.5} />
         {[1, 2, 3].map((n) => (
           <g key={n} transform={`translate(${(n - 2) * 52} 0)`}>
@@ -1156,7 +1156,7 @@ function AmplifierScene({
         ))}
       </g>
       {/* Speed dial */}
-      <g transform="translate(300 218)">
+      <g transform="translate(300 208)">
         <Tab x={0} y={-30} text="drive speed" fill={darkWood} size={9.5} />
         {[1, 2, 3].map((n) => (
           <g key={n} transform={`translate(${(n - 2) * 46} 0)`}>
@@ -1270,11 +1270,11 @@ function AmplifierScene({
           );
         })}
         <path
-          d={`M${(peak / 9) * 138} -16 l6 -8 h-12 Z`}
+          d={`M${(peak / 9) * 138} -8 l5 -7 h-10 Z`}
           fill={brass}
           stroke="#6e5320"
         />
-        <Tab x={-196} y={0} text="predicted peak" fill={darkWood} size={9.5} />
+        <Tab x={-196} y={0} text="your peak" fill={darkWood} size={9.5} />
       </g>
       <Meter x={420} y={92} forecast={peak} actual={tested ? actual : null} />
       <Juni x={428} y={150} lit={solved} />
@@ -1542,7 +1542,7 @@ function StripScene({
           />
         </g>
       )}
-      <Juni x={428} y={112} lit={solved} />
+      <Juni x={451} y={154} lit={solved} />
     </g>
   );
 }
@@ -1685,8 +1685,78 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
       color: copper,
       metal: true,
       rough: 0.35,
-      turn: [90, 0],
+      turn: [90, 90],
     });
+  }
+  // A prediction pin and the three motion tiles are distinct from
+  // the paper impressions, which are only revealed after a test.
+  if (data.mode === 'strip') {
+    const stop = Number(setup.stop);
+    solids.push(
+      disc3(
+        [-1.05 + (10 - stop) * 0.16, deskY + 0.08, 0.33],
+        0.11,
+        0.14,
+        teal,
+        { glow: 0.3 },
+      ),
+    );
+    for (const [i, tile] of [setup.tile1, setup.tile2, setup.tile3].entries()) {
+      const dx = MOTION_VALUE[tile as Motion];
+      const x = (i - 1) * 0.52;
+      solids.push(box3([x, deskY + 0.07, 0.43], [0.4, 0.07, 0.16], paper));
+      if (dx === 0)
+        solids.push(disc3([x, deskY + 0.12, 0.43], 0.095, 0.05, teal));
+      else
+        solids.push({
+          shape: 'cone',
+          at: [x, deskY + 0.14, 0.43],
+          size: [0.13, 0.22, 0.13],
+          turn: [0, 0, -90 * dx],
+          color: teal,
+        });
+    }
+  }
+  if (data.mode === 'amplifier') {
+    // A signed dial compares the pointer set by the learner with the received peak.
+    const peak = pulse(data.pole, groups, data.stroke * Number(setup.speed), 0);
+    solids.push(
+      disc3([0, 0.94, -0.34], 0.91, 0.1, brass, { turn: [0, 90] }),
+      disc3([0, 0.94, -0.28], 0.83, 0.05, paper, { turn: [0, 90] }),
+    );
+    function needle(value: number, length: number, z: number) {
+      const angle = (Math.PI * value) / 18;
+      return [
+        Math.sin(angle) * length,
+        0.94 + Math.cos(angle) * length,
+        z,
+      ] as const;
+    }
+    for (let n = -9; n <= 9; n++) {
+      solids.push(
+        stick(
+          needle(n, n % 3 === 0 ? 0.31 : 0.35, -0.24),
+          needle(n, 0.39, -0.24),
+          0.015,
+          n === 0 ? coral : ink,
+        ),
+      );
+    }
+    solids.push(
+      stick(
+        [0, 0.94, -0.21],
+        needle(Number(setup.peak), 0.36, -0.21),
+        0.028,
+        brass,
+      ),
+    );
+    if (tested)
+      solids.push(
+        stick([0, 0.94, -0.18], needle(peak, 0.32, -0.18), 0.027, teal),
+      );
+    solids.push(ball3([0, 0.94, -0.15], 0.06, ink));
+    for (let n = 0; n < Number(setup.speed); n++)
+      solids.push(ball3([magnetX + (n - 1) * 0.12, 0.75, 0.1], 0.085, brass));
   }
   // Paper strip with embossed relief once sent
   solids.push(

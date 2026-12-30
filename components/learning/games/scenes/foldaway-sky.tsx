@@ -542,14 +542,16 @@ function DrawerScene({
             <circle cx="52" cy="24" r="9" fill={amber} className="fs-glow" />
           </g>
         )}
-        <Tab
-          x={48}
-          y={116}
-          text="folded sheet"
-          fill={dusk}
-          size={9.5}
-          padding={3}
-        />
+        {!frame.solved && (
+          <Tab
+            x={48}
+            y={116}
+            text="folded sheet"
+            fill={dusk}
+            size={9.5}
+            padding={3}
+          />
+        )}
       </g>
       {/* Prepared retaining clips, one per item. */}
       <g transform="translate(176 196)">
@@ -605,7 +607,7 @@ function DrawerScene({
         </g>
       )}
       {frame.tested && !frame.solved && (
-        <MissMark x={cellCx + 34} y={cellCy - 26} />
+        <MissMark x={boardX + 82 + data.board[0].length * cellW} y={cellCy} />
       )}
       {frame.solved && (
         <g>
@@ -635,14 +637,14 @@ function DrawerScene({
       {frame.supported && (
         <g>
           <path
-            d={`M${boardX + 20} ${cellCy} H${cellCx - 26}`}
+            d={`M${boardX + 16} ${cellCy + 12} H${cellCx - 26}`}
             stroke={amber}
             strokeWidth="5"
             strokeLinecap="round"
             opacity="0.75"
           />
           <path
-            d={`M${cellCx} ${boardY + 2} V${cellCy - 24}`}
+            d={`M${cellCx - 18} ${boardY + 17} V${cellCy - 24}`}
             stroke={skyBlue}
             strokeWidth="5"
             strokeLinecap="round"
@@ -678,22 +680,22 @@ function TrayScene({
   const shortage = result.some((r) => r.some((v) => v < 0));
   return (
     <g>
-      <Tab x={170} y={22} text="stock A" fill={dusk} size={11} padding={4} />
+      <Tab x={136} y={22} text="stock A" fill={dusk} size={11} padding={4} />
       <Board
-        x={86}
+        x={58}
         y={38}
         rowLabels={['North', 'South']}
         colLabels={['Ribs', 'Links']}
         board={data.stock}
         highlight={[1, data.north.column + 1]}
-        cellW={52}
+        cellW={49}
         cellH={40}
       />
-      {/* Transparent trays hovering over the stock, offset so both layers show. */}
+      {/* Keep earlier trays behind one legible copy of B. */}
       {Array.from({ length: trays }, (_, i) => (
         <g
           key={i}
-          transform={`translate(${238 + i * 9} ${44 - i * 11})`}
+          transform={`translate(${226 + i * 7} ${41 - i * 8})`}
           className="fs-move"
         >
           <rect
@@ -701,48 +703,52 @@ function TrayScene({
             height="96"
             rx="11"
             fill={remove ? '#f6c9c4' : '#bfe6dd'}
-            opacity="0.5"
+            opacity={i === trays - 1 ? 1 : 0.65}
             stroke={remove ? miss : link}
             strokeWidth="2.2"
             strokeDasharray="7 4"
           />
-          <text
-            x="74"
-            y="18"
-            textAnchor="middle"
-            fontSize="10.5"
-            fontWeight="900"
-            fill={remove ? '#8f2b28' : '#14554c'}
-          >
-            tray B {remove ? '−' : '+'} {i + 1}
-          </text>
-          {data.tray.map((row, r) =>
-            row.map((value, c) => (
-              <g
-                key={`${r}-${c}`}
-                transform={`translate(${26 + c * 62} ${30 + r * 36})`}
+          {i === trays - 1 && (
+            <>
+              <text
+                x="74"
+                y="18"
+                textAnchor="middle"
+                fontSize="10.5"
+                fontWeight="900"
+                fill={remove ? '#8f2b28' : '#14554c'}
               >
-                <rect
-                  width="52"
-                  height="30"
-                  rx="7"
-                  fill="#fffaf0"
-                  opacity="0.85"
-                  stroke={panelEdge}
-                />
-                <text
-                  x="26"
-                  y="21"
-                  textAnchor="middle"
-                  fontSize="16"
-                  fontWeight="900"
-                  fill={ink}
-                >
-                  {remove ? '−' : '+'}
-                  {value}
-                </text>
-              </g>
-            )),
+                tray B · {trays} {trays === 1 ? 'copy' : 'copies'}
+              </text>
+              {data.tray.map((row, r) =>
+                row.map((value, c) => (
+                  <g
+                    key={`${r}-${c}`}
+                    transform={`translate(${17 + c * 62} ${24 + r * 35})`}
+                  >
+                    <rect
+                      width="52"
+                      height="30"
+                      rx="7"
+                      fill="#fffaf0"
+                      opacity="0.85"
+                      stroke={panelEdge}
+                    />
+                    <text
+                      x="26"
+                      y="21"
+                      textAnchor="middle"
+                      fontSize="16"
+                      fontWeight="900"
+                      fill={ink}
+                    >
+                      {remove ? '−' : '+'}
+                      {value}
+                    </text>
+                  </g>
+                )),
+              )}
+            </>
           )}
         </g>
       ))}
@@ -763,26 +769,28 @@ function TrayScene({
         </text>
         <text x="14" y="44" fontSize="11" fontWeight="700" fill={faint}>
           {frame.tested
-            ? `North now ${result[0][data.north.column]} · South ${result[1][0]}, ${result[1][1]}`
-            : `${remove ? 'Remove' : 'Add'} ${trays} ${trays === 1 ? 'tray' : 'trays'} — predict South`}
+            ? shortage
+              ? 'Too little stock'
+              : `North ${result[0][data.north.column]} · South ${result[1][0]}, ${result[1][1]}`
+            : `${remove ? 'Remove' : 'Add'} ${trays} ${trays === 1 ? 'tray' : 'trays'} · South?`}
         </text>
         {[
           {
             key: 'southRibs',
             label: 'S ribs',
             value: Number(setup.southRibs),
-            x: 208,
+            x: 186,
           },
           {
             key: 'southLinks',
             label: 'S links',
             value: Number(setup.southLinks),
-            x: 302,
+            x: 297,
           },
         ].map((counter) => (
           <g key={counter.key} transform={`translate(${counter.x} 8)`}>
             <rect
-              width="58"
+              width="48"
               height="40"
               rx="9"
               fill="#fffaf0"
@@ -790,7 +798,7 @@ function TrayScene({
               strokeWidth="1.6"
             />
             <text
-              x="29"
+              x="24"
               y="15"
               textAnchor="middle"
               fontSize="9"
@@ -800,7 +808,7 @@ function TrayScene({
               {counter.label}
             </text>
             <text
-              x="29"
+              x="24"
               y="35"
               textAnchor="middle"
               fontSize="17"
@@ -821,7 +829,7 @@ function TrayScene({
                   }
                 />
                 <Pad
-                  x={73}
+                  x={63}
                   y={20}
                   sign="+"
                   label={`More predicted ${counter.label}`}
@@ -877,38 +885,13 @@ function TrayScene({
             label="More trays"
             onTap={() => frame.onSet('trays', clamp(trays + 1, 1, 3))}
           />
-          <text
-            x="377"
-            y="150"
-            textAnchor="middle"
-            fontSize="10"
-            fontWeight="800"
-            fill="#ffe9a8"
-          >
-            {trays} trays
-          </text>
         </g>
       )}
-      {frame.tested && shortage && (
-        <g>
-          <MissMark x={428} y={120} />
-          <Tab
-            x={392}
-            y={146}
-            text="not enough stock"
-            fill="#8f2b28"
-            size={10}
-            padding={4}
-          />
-        </g>
-      )}
-      {frame.tested && !frame.solved && !shortage && (
-        <MissMark x={428} y={196} />
-      )}
+      {frame.tested && !frame.solved && <MissMark x={207} y={165} />}
       {frame.solved && (
         <Tab
-          x={392}
-          y={146}
+          x={320}
+          y={164}
           text="board corrected"
           fill="#17685d"
           size={10.5}
@@ -1601,20 +1584,61 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
           );
       }),
     );
-    for (let t = 0; t < trays; t += 1)
+    // The two South predictions sit on separate counting rails.
+    for (const [index, value] of [
+      setup.southRibs,
+      setup.southLinks,
+    ].entries()) {
+      const x = -1.9 + index * 1.05;
+      solids.push(box3([x, -0.32, 1.03], [0.93, 0.12, 0.28], '#624332'));
+      for (let i = 0; i < Number(value); i++) {
+        solids.push(
+          box3(
+            [x - 0.29 + (i % 3) * 0.29, -0.18 + 0.16 * Math.floor(i / 3), 1.03],
+            [0.23, 0.13, 0.22],
+            index === 0 ? rib : link,
+            { glow: 0.25 },
+          ),
+        );
+      }
+    }
+    for (let t = 0; t < trays; t += 1) {
+      const y = -0.42 + t * 0.3;
       solids.push(
-        box3(
-          [0.75, -0.42 + t * 0.3, 0.1],
-          [1.7, 0.16, 1.7],
-          remove ? '#f6c9c4' : '#bfe6dd',
-          {
-            clear: 0.35,
-            rough: 0.4,
-          },
-        ),
+        box3([0.75, y, 0.1], [1.7, 0.12, 1.7], remove ? '#f6c9c4' : '#bfe6dd', {
+          clear: 0.35,
+          rough: 0.4,
+        }),
       );
+      for (const [row, entries] of data.tray.entries()) {
+        for (const [column, n] of entries.entries()) {
+          const x = 0.34 + column * 0.82;
+          const z = -0.31 + row * 0.82;
+          solids.push(
+            box3(
+              [x, y + 0.065, z],
+              [0.76, 0.02, 0.76],
+              remove ? '#ba6e68' : '#276b66',
+            ),
+          );
+          for (let i = 0; i < n; i++) {
+            solids.push(
+              box3(
+                [
+                  x + ((i % 3) - 1) * 0.22,
+                  y + 0.14,
+                  z - 0.2 + Math.floor(i / 3) * 0.22,
+                ],
+                [0.18, 0.12, 0.18],
+                column === 0 ? rib : link,
+              ),
+            );
+          }
+        }
+      }
+    }
     solids.push(
-      bar([0.1, 0.1], [-0.6, 0.1], 0.35, remove ? miss : link, {
+      bar([0.1, 0.1], [-0.6, 0.1], 0.55, remove ? miss : link, {
         width: 0.07,
         height: 0.07,
         glow: 0.4,
@@ -1738,7 +1762,7 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
   return {
     solids,
     focus: [0, 0.15, -0.3],
-    distance: 5.6,
+    distance: 6.2,
     sky: '#141b36',
     horizon: '#e8975a',
     lighting: 'stage',

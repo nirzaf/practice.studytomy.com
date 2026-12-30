@@ -83,6 +83,18 @@ export const secondaryEnergy = (producerEnergy: number) => producerEnergy / 100;
 export const routeEnergy = (plant: Plant, area: number) =>
   secondaryEnergy(patchEnergy(plant, area));
 
+/** A proposed planting can only feed the hunter through two observed links. */
+export function deliveredEnergy(
+  plant: Plant,
+  bug: Bug,
+  hunter: Hunter,
+  area: number,
+) {
+  return FEEDS_ON[plant].includes(bug) && EATEN_BY[bug].includes(hunter)
+    ? routeEnergy(plant, area)
+    : 0;
+}
+
 export type RoofData =
   | {
       readonly mode: 'thread';
@@ -707,7 +719,11 @@ export const lastGreenRoof: GameDefinition = {
     const plant = setup.plant as Plant;
     const bug = setup.bug as Bug;
     const area = Number(setup.area);
-    return `Two routes to ${HUNTER_NAMES[data.hunter]} at the ${data.place}. The existing route runs ${PLANT_NAMES[data.existing.plant]} to ${BUG_NAMES[data.existing.bug]} to ${HUNTER_NAMES[data.hunter]} from ${spoken(data.existing.area)} square metres, delivering ${kilojoules(routeEnergy(data.existing.plant, data.existing.area))} on its own. Your new route runs ${PLANT_NAMES[plant]} to ${BUG_NAMES[bug]} to ${HUNTER_NAMES[data.hunter]} from ${spoken(area)} square metres, delivering ${kilojoules(routeEnergy(plant, area))} on its own. Each route alone must keep ${kilojoules(data.target)} available when any one plant or bug species is closed.`;
+    const delivered = deliveredEnergy(plant, bug, data.hunter, area);
+    const result = delivered
+      ? 'delivering ' + kilojoules(delivered) + ' on its own'
+      : 'with a missing feeding link, so no energy reaches the hunter through this route';
+    return `Two routes to ${HUNTER_NAMES[data.hunter]} at the ${data.place}. The existing route runs ${PLANT_NAMES[data.existing.plant]} to ${BUG_NAMES[data.existing.bug]} to ${HUNTER_NAMES[data.hunter]} from ${spoken(data.existing.area)} square metres, delivering ${kilojoules(routeEnergy(data.existing.plant, data.existing.area))} on its own. Your new route runs ${PLANT_NAMES[plant]} to ${BUG_NAMES[bug]} to ${HUNTER_NAMES[data.hunter]} from ${spoken(area)} square metres, ${result}. Each route alone must keep ${kilojoules(data.target)} available when any one plant or bug species is closed.`;
   },
   ending: {
     label: 'Redesign the reading garden',

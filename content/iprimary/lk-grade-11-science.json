@@ -406,7 +406,7 @@
                 "textBlockId": "read-deep",
                 "startMs": 6000,
                 "endMs": 12000,
-                "text": "Arrows point from food to feeder. A web with two routes to the hunter still feeds it if one plant or insect disappears; a single chain breaks."
+                "text": "Arrows point from food to feeder. If two routes to the hunter use different plants and different insects, one route survives the loss of any one plant or insect."
               },
               {
                 "id": "sec-3",
@@ -439,7 +439,7 @@
               "kind": "text",
               "title": "A web that survives loss",
               "paragraphs": [
-                "Arrows point from food to feeder. A web with two routes to the hunter still feeds it if one plant or insect disappears; a single chain breaks.",
+                "Arrows point from food to feeder. If two routes to the hunter use different plants and different insects, one route survives the loss of any one plant or insect.",
                 "A smaller planted area can supply the same energy to the hunter if a wasteful dependency is removed, freeing roof space for reading seats."
               ]
             },
@@ -486,7 +486,7 @@
                 {
                   "id": "producer",
                   "term": "Producer",
-                  "definition": "A green plant that captures energy and starts every food chain."
+                  "definition": "An organism that makes its own food. The green plants on this roof are producers."
                 },
                 {
                   "id": "food-web",

@@ -21,19 +21,19 @@ export function describeEarthSpaceState(input: {
           : 'Winter';
   const moonDay = ((Math.round(input.moonDay) % 28) + 28) % 28;
   const moonPhase =
-    moonDay <= 2 || moonDay >= 26
+    moonDay === 0
       ? 'New Moon'
       : moonDay < 7
         ? 'Waxing Crescent'
-        : moonDay <= 9
+        : moonDay === 7
           ? 'First Quarter'
-          : moonDay < 13
+          : moonDay < 14
             ? 'Waxing Gibbous'
-            : moonDay <= 15
+            : moonDay === 14
               ? 'Full Moon'
               : moonDay < 21
                 ? 'Waning Gibbous'
-                : moonDay <= 22
+                : moonDay === 21
                   ? 'Last Quarter'
                   : 'Waning Crescent';
   return {
@@ -203,10 +203,15 @@ export function EarthOrbitAndLayers({
 
   const orbitAngle = ((orbitMonth - 1) / 12) * Math.PI * 2;
   const earthX = cx + Math.cos(orbitAngle) * 260;
-  const earthY = cy + Math.sin(orbitAngle) * 145;
-  const moonAngle = (info.moonDay / 28) * Math.PI * 2;
+  const earthY = cy - Math.sin(orbitAngle) * 145;
+  // Seen from above the North Pole, new Moon points towards the Sun.
+  // The reference direction changes as Earth travels around the Sun.
+  const towardsSun = Math.atan2(cy - earthY, cx - earthX);
+  const moonAngle = towardsSun - (info.moonDay / 28) * Math.PI * 2;
   const moonX = earthX + Math.cos(moonAngle) * 58;
   const moonY = earthY + Math.sin(moonAngle) * 58;
+  const townAngle = towardsSun - ((info.hour - 12) * Math.PI) / 12;
+  const degrees = 180 / Math.PI;
 
   return (
     <g id={`${idPrefix}-earth-orbit`}>
@@ -264,15 +269,31 @@ export function EarthOrbitAndLayers({
         cx={earthX}
         cy={earthY}
         r="26"
-        fill={info.isDaylight ? '#38bdf8' : '#1e3a8a'}
+        fill="#1e3a8a"
         stroke="#e0f2fe"
         strokeWidth="2"
       />
+      <path
+        d="M0 -26A26 26 0 0 1 0 26Z"
+        fill="#38bdf8"
+        transform={`translate(${earthX} ${earthY}) rotate(${towardsSun * degrees})`}
+      />
+      <circle
+        cx={earthX + Math.cos(townAngle) * 24}
+        cy={earthY + Math.sin(townAngle) * 24}
+        r="4.5"
+        fill="#ef4444"
+        stroke="#fff"
+        strokeWidth="1.5"
+      />
       <text
         x={earthX}
-        y={earthY + 42}
+        y={earthY + 5}
         textAnchor="middle"
         fontSize="13"
+        stroke="#172554"
+        strokeWidth="2.5"
+        paintOrder="stroke"
         fontWeight="700"
         fill="#f8fafc"
         fontFamily="system-ui, sans-serif"
@@ -283,10 +304,25 @@ export function EarthOrbitAndLayers({
         cx={moonX}
         cy={moonY}
         r="10"
-        fill="#cbd5e1"
-        stroke="#475569"
+        fill="#334155"
+        stroke="#94a3b8"
         strokeWidth="1.5"
       />
+      <path
+        d="M0 -10A10 10 0 0 1 0 10Z"
+        fill="#f1f5f9"
+        transform={`translate(${moonX} ${moonY}) rotate(${Math.atan2(cy - moonY, cx - moonX) * degrees})`}
+      />
+      <text
+        x={cx}
+        y={viewport.y + viewport.height - 16}
+        textAnchor="middle"
+        fontSize="17"
+        fill="#cbd5e1"
+      >
+        Red dot marks the town · 28-day phase model · Sizes and distances are
+        not to scale
+      </text>
     </g>
   );
 }

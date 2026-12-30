@@ -2393,10 +2393,10 @@ export function Scene({
       {wrong && flag !== null && (
         <Tab
           x={250}
-          y={203}
+          y={supported ? 186 : 203}
           text={observation(wrong, flag)}
           fill="#b2311f"
-          size={11}
+          size={supported ? 10 : 11}
         />
       )}
       {solved && (

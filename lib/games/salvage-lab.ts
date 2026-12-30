@@ -299,7 +299,7 @@ export const salvageLab: GameDefinition = {
           'After you add water, filter, and then evaporate.',
         ],
         success:
-          'Every pile is pure! Magnet, water, filter, evaporate. The lab is saved!',
+          'Every pile is pure! You took out the iron, trapped the sand and recovered the salt. The lab is saved!',
         support:
           'Take out one thing at a time. After each step, ask what is left in the jar.',
       },
@@ -358,7 +358,7 @@ export const salvageLab: GameDefinition = {
         name: 'Pebbles in the brine',
         story:
           'Someone dropped pebbles into my salt water. Can we get both back?',
-        task: 'Choose two steps to collect the pebbles, and then the dry salt.',
+        task: 'Collect the pebbles from the salt water first. Then get dry salt in one more step.',
         hints: [
           'Pebbles are big and do not dissolve.',
           'The salt will stay in the water until the water has gone.',
@@ -368,7 +368,7 @@ export const salvageLab: GameDefinition = {
         support:
           'Imagine lifting pasta out of salty water. What is left in the pan?',
       },
-      { mix: 'pebbles,salt', wet: 'yes' },
+      { mix: 'pebbles,salt', wet: 'yes', first: 'pebbles' },
       { s1: 'evaporate', s2: 'magnet' },
       { s1: 'sieve', s2: 'evaporate' },
     ),
@@ -409,6 +409,8 @@ export const salvageLab: GameDefinition = {
       'You have only counted the water. The dissolved solid still has mass.',
     'mass-sum':
       'That is not quite balanced. The solution’s mass is the water and the dissolved solid added together.',
+    'pebbles-first':
+      'Heating first dries the pebbles and salt together. How could you lift out the pebbles while the salt is still dissolved?',
     'needs-water':
       'One step needs a liquid, but the jar was dry. Filtering and evaporating only work when there is water.',
     'filter-dissolved':
@@ -489,6 +491,8 @@ export const salvageLab: GameDefinition = {
       if (reading === level.solution.reading) return yes;
       return no(reading === level.goal.water ? 'mass-lost' : 'mass-sum');
     }
+    if (level.goal.first === 'pebbles' && setup.s1 === 'evaporate')
+      return no('pebbles-first');
     const { piles, left, wet, idle, blocked } = separate(level, setup);
     if (blocked) return no('needs-water');
     if (piles.some((pile) => pile.length > 1) || (!wet && left.length > 1))

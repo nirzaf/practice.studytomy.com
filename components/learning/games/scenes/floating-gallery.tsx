@@ -1438,7 +1438,7 @@ function BalanceScene({
         {tested && withinStock && (
           <Tab
             x={0}
-            y={88}
+            y={-13}
             text={`${commas(sampleMass(stock, cut))} kg`}
             fill={ink}
             size={11.5}
@@ -1558,7 +1558,7 @@ function BalanceScene({
         cut={cutB}
         colour={colourB}
       />
-      {solved && <Sparkles x={240} y={70} spread={120} />}
+      {solved && <Sparkles x={240} y={70} spread={88} />}
       {/* Support: both samples over the same template of cells. */}
       {supported ? (
         <g>

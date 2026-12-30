@@ -61,7 +61,7 @@ Tutorial (stage 2). Skill: Draw an acute angle. ID: `bk-tutorial`.
 
 Guided exploration (stage 3). Skill: Read the correct scale. ID: `bk-guided`.
 
-**Captain Wren says:** The Marigold is out there. Two numbers meet at her mast, but only one is right.
+**Captain Wren says:** The Marigold is out there. Follow the beam past her mast to the two scales. Which one starts at the wall?
 
 **Player instruction:** Choose the zero that meets the harbour wall, then set the angle to the boat.
 
@@ -193,9 +193,9 @@ Advanced mission (stage 6). Skill: Draw an acute angle. ID: `bk-draw-2`.
 
 - **Turn the beam:** 0 to 180° in steps of 5
 
-**Starting setup:** Turn the beam: 30°
+**Starting setup:** Turn the beam: 150°
 
-**A correct setup:** Turn the beam: 105°
+**A correct setup:** Turn the beam: 75°
 
 **When it works:** Beautiful! You counted from the left, so the opening is 75°, not 105°.
 
@@ -325,9 +325,9 @@ Bonus mission (stage 8). Skill: Draw an acute angle. ID: `bk-bonus`.
 
 - **Turn the beam:** 0 to 180° in steps of 5
 
-**Starting setup:** Turn the beam: 20°
+**Starting setup:** Turn the beam: 160°
 
-**A correct setup:** Turn the beam: 95°
+**A correct setup:** Turn the beam: 85°
 
 **When it works:** 85° is acute, because it is less than 90°. Only just!
 

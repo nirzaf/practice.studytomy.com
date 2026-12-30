@@ -8,11 +8,11 @@ import {
   type Setup,
 } from './types';
 
-/** Centimetres travelled for each centimetre of ramp height, in this model. */
-const travelRate: Readonly<Record<string, number>> = {
-  card: 4.1,
-  cork: 2.7,
-  felt: 1.9,
+/** Tenths of a centimetre per cm of ramp height. Use integers until rounding so e.g. 61.5 rounds to 62. */
+const tenthsPerCm: Readonly<Record<string, number>> = {
+  card: 41,
+  cork: 27,
+  felt: 19,
 };
 export const SURFACES: Readonly<Record<string, string>> = {
   card: 'Card',
@@ -23,7 +23,9 @@ export const BLOCK_LENGTH = 6;
 
 /** A simple teaching model for this game, not a law about these materials. */
 export function distance(surface: unknown, height: unknown): number {
-  return Math.round((travelRate[String(surface)] ?? 0) * Number(height));
+  return Math.round(
+    ((tenthsPerCm[String(surface)] ?? 0) * Number(height)) / 10,
+  );
 }
 
 type LevelText = Pick<

@@ -428,15 +428,24 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
           fontWeight="700"
           fill="#fdf6e6"
         >
-          {solved
-            ? 'Mould struck cleanly! Miniature added to the exhibition case.'
-            : supported
-              ? 'Tip: click any brass die to cycle it · un- reverses, re- repeats, -er names a person, -able tests a material.'
-              : level.mode === 'left'
-                ? 'Left mould active · match the operation and history prefix'
-                : level.mode === 'right'
-                  ? 'Right mould active · match the trade and word-class suffix'
-                  : 'Coupled moulds · pair each emblem with its crew and container'}
+          {solved ? (
+            'Mould struck cleanly! Miniature added to the exhibition case.'
+          ) : supported ? (
+            <>
+              <tspan x="240" y="225">
+                Tap a die. Here un- reverses and re- repeats.
+              </tspan>
+              <tspan x="240" y="240">
+                -er names a person. -able means it can be done.
+              </tspan>
+            </>
+          ) : level.mode === 'left' ? (
+            'Left mould active · match the operation and history prefix'
+          ) : level.mode === 'right' ? (
+            'Right mould active · match the trade and word-class suffix'
+          ) : (
+            'Coupled moulds · pair each emblem with its crew and container'
+          )}
         </text>
       )}
     </g>

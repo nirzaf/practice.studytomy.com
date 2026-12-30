@@ -12,6 +12,7 @@ import {
   type Session,
 } from './engine';
 import { finishGame, emptySave } from './save';
+import { successLine } from './ending';
 import { route, sidewaysCity as city } from './sideways-city';
 import { validSetup, type Setup } from './types';
 
@@ -69,6 +70,8 @@ test('Grade 12 · 41,966 scored settings, 159 successes, plus ten unscored workb
     total += count;
     passes += right;
     const d = game.design;
+    // Design tasks also use stage 7 but have their own results and controls.
+    assert.equal(successLine(game, d, d.solution), d.success, d.id);
     assert.equal(game.evaluate(d, d.start).ok, false, d.id);
     assert.equal(game.evaluate(d, d.solution).ok, true, d.id);
     assert.ok(validSetup(game.controls(d, d.start), d.solution), d.id);

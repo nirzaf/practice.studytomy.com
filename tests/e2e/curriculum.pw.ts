@@ -78,7 +78,9 @@ test.describe('Grade 5 Curriculum end-to-end journeys', () => {
       await answerBox.fill('42');
       await expect(answerBox).toHaveValue('42');
       await lab.getByRole('button', { name: /Check Answer/i }).click();
-      await expect(lab.getByRole('status')).toBeVisible();
+      const feedback = lab.getByRole('status');
+      await expect(feedback).toBeVisible();
+      await expect(feedback).toContainText(/\S/);
       await page.reload();
       await expect(lab).toHaveAttribute('data-hydrated', 'true', {
         timeout: 25_000,

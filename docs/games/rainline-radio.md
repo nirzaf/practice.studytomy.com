@@ -8,7 +8,7 @@ Generated from `lib/games/rainline-radio.ts` by `bun run games:specs`. Edit the 
 - **Setting:** A sunlit school radio desk editing field recordings from fictional Reedbank Station into accurate weather bulletins.
 - **Player role:** Sound editor
 - **Guide:** Nila, a young radio presenter with a yellow pencil tucked into her headphones
-- **Mission:** Turn rain gauge frames, wind vane ribbons, cup-pass strips and archive cards into accurate radio captions.
+- **Mission:** Turn rain gauge frames, wind vane ribbons, rotor-turn strips and archive cards into accurate radio captions.
 - **Victory:** complete all 8 levels. There is no way to lose and no timer.
 
 ## Story introduction
@@ -79,7 +79,7 @@ Guided exploration (stage 3). Skill: Report direction and compare rotation rates
 2. The strip already lasts one minute.
 3. Choose west and count the six marks.
 
-**Another way to picture it:** A straight left-to-right airflow strip shows six embossed cup-pass circles.
+**Another way to picture it:** A straight left-to-right airflow strip shows six embossed marks, one per complete turn.
 
 ### Cut at eight
 
@@ -217,7 +217,7 @@ Final challenge (stage 7). Skill: Separate weather from a climate comparison. ID
 
 **Player instruction:** Build the eight o’clock morning comparison. Connect the archive card, set both bars and measure the gap.
 
-- **Archive card:** Sept 08·00 (25 °C) / Sept 14·00 (30 °C) / Aug 08·00 (24 °C)
+- **Archive card:** Sept 14·00 (30 °C) / Aug 08·00 (24 °C) / Sept 08·00 (25 °C)
 - **Today reading:** 20 to 32 °C in steps of 1
 - **Typical average:** 20 to 32 °C in steps of 1
 - **Temperature gap:** 0 to 12 °C in steps of 1
@@ -298,7 +298,7 @@ Problem-solving mission (stage 5). Skill: Separate weather from a climate compar
 
 **Player instruction:** Connect the matching March 14:00 archive card. Set both bars and the gap.
 
-- **Archive card:** Mar 14·00 (30 °C) / Mar 08·00 (25 °C) / Apr 14·00 (31 °C)
+- **Archive card:** Mar 08·00 (25 °C) / Mar 14·00 (30 °C) / Apr 14·00 (31 °C)
 - **Today reading:** 20 to 32 °C in steps of 1
 - **Typical average:** 20 to 32 °C in steps of 1
 - **Temperature gap:** 0 to 12 °C in steps of 1
@@ -367,6 +367,8 @@ Bonus mission (stage 8). Skill: Find a 24-hour rainfall depth. ID: `rainline-rad
 - `compare-card`: Match both the month and the observation hour.
 - `compare-afternoon`: That thermometer was read in the afternoon.
 - `compare-swapped`: Keep Today on the Today bar and Typical on the archive bar.
+- `compare-today`: Read the thermometer at the requested hour for today’s bar.
+- `compare-typical`: Copy the temperature on the matching archive card to the Typical bar.
 - `compare-gap`: Count the intervals between the two bar tops, whichever bar is taller.
 
 ## Rewards and recap

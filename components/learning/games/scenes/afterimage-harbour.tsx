@@ -10,7 +10,8 @@ import {
 import type { Setup } from '@/lib/games/types';
 import type { Model3D, Solid } from '@/lib/three-d/model';
 import { wasTested, type ModelProps, type SceneProps } from '../scene-kit';
-import { Tab, ball3, bar, box3, disc3, useSvgId } from './grade7-kit';
+import { Tab, ball3, box3, disc3, useSvgId } from './grade7-kit';
+import { stick } from './grade7-props';
 
 const night = '#0a1226';
 const brass = '#d9a441';
@@ -40,10 +41,10 @@ function Style() {
       .ah-tap:hover{opacity:.85}
       @keyframes ah-twinkle{0%,100%{opacity:.25}50%{opacity:1}}
       @keyframes ah-shimmer{0%,100%{opacity:.35}50%{opacity:.8}}
-      @keyframes ah-draw{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+      @keyframes ah-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
       .ah-twinkle{animation:ah-twinkle 3s ease-in-out infinite}
       .ah-shimmer{animation:ah-shimmer 2.6s ease-in-out infinite}
-      .ah-draw{stroke-dasharray:900;animation:ah-draw 1.6s ease-out both}
+      .ah-draw{stroke-dasharray:1;animation:ah-draw 1.6s ease-out both}
       @media (prefers-reduced-motion:reduce){
         .ah-move,.ah-fade{transition:none}
         .ah-twinkle,.ah-shimmer,.ah-draw{animation:none}
@@ -406,15 +407,52 @@ function FrameGrid({ id }: { id: string }) {
 }
 
 /** A parabola path across the frame, sampled from its coefficients. */
-function curvePath(fn: (x: number) => number): string {
-  const points: string[] = [];
-  for (let i = 0; i <= 60; i += 1) {
-    const x = -5.4 + (i / 60) * 10.8;
-    points.push(
-      `${i ? 'L' : 'M'}${px(x).toFixed(1)} ${py(clamp(fn(x), -6.4, 6.4)).toFixed(1)}`,
-    );
+// Clip the actual parabola at the four edges. A hidden turn can leave two
+// separate branches. Joining them along the rim would suggest a flat segment.
+function visibleSpans(fn: (x: number) => number) {
+  const c = fn(0);
+  const b = (fn(1) - fn(-1)) / 2;
+  const a = fn(1) - b - c;
+  const cuts = new Set([-5, 5]);
+  for (const edge of [-5, 5]) {
+    const discriminant = b * b - 4 * a * (c - edge);
+    if (discriminant <= 0) continue;
+    for (const sign of [-1, 1]) {
+      const x = (-b + sign * Math.sqrt(discriminant)) / (2 * a);
+      if (x > -5 && x < 5) cuts.add(x);
+    }
   }
-  return points.join('');
+  const sorted = [...cuts].sort((x, y) => x - y);
+  return sorted.slice(1).flatMap((right, i) => {
+    const left = sorted[i];
+    return Math.abs(fn((left + right) / 2)) <= 5
+      ? [[left, right] as const]
+      : [];
+  });
+}
+
+function curvePath(fn: (x: number) => number): string {
+  return visibleSpans(fn)
+    .map(([left, right]) => {
+      const centre = (left + right) / 2;
+      // A quadratic Bézier interpolates the midpoint with weights 1:2:1.
+      const control = 2 * fn(centre) - (fn(left) + fn(right)) / 2;
+      return `M${px(left)} ${py(fn(left))} Q${px(centre)} ${py(control)} ${px(right)} ${py(fn(right))}`;
+    })
+    .join(' ');
+}
+
+function Offscreen({ x, y }: { x: number; y: number }) {
+  return (
+    <Tab
+      x={px(x)}
+      y={py(y > 0 ? 4 : -3.7)}
+      text={`${y > 0 ? '↑' : '↓'} y=${y}`}
+      fill="#14555a"
+      size={10}
+      padding={4}
+    />
+  );
 }
 
 /** The trail function implied by a setup, for each mode. */
@@ -466,6 +504,7 @@ function Trail({
             strokeWidth="9"
             strokeLinecap="round"
             opacity="0.22"
+            pathLength="1"
             className="ah-draw"
           />
           <path
@@ -474,20 +513,9 @@ function Trail({
             stroke={solved ? trailHot : trail}
             strokeWidth="3.4"
             strokeLinecap="round"
+            pathLength="1"
             className="ah-draw"
           />
-          {/* Continuation marks where the graph leaves the frame */}
-          {[FX + 8, FX + CELL * 10 - 8].map((x, i) => (
-            <path
-              key={x}
-              d={`M${x - 5} ${i ? FY + 16 : FY + 10} l5 -6 l5 6`}
-              fill="none"
-              stroke={trail}
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              opacity="0.85"
-            />
-          ))}
         </>
       )}
     </g>
@@ -611,7 +639,7 @@ function PinScene({
         </g>
       )}
       {frame.supported &&
-        [-1, 0, 1].map((d) => {
+        [-1, 1].map((d) => {
           const height = (down ? -1 : 1) * d * d + k;
           return (
             <g key={d}>
@@ -621,11 +649,11 @@ function PinScene({
                 width="16"
                 height={Math.abs(py(clamp(height, -5, 5)) - py(0))}
                 fill={cyan}
-                opacity={d === 0 ? 0.5 : 0.28}
+                opacity={0.28}
               />
               <text
                 x={px(h + d)}
-                y={py(height) - 6}
+                y={py(clamp(height, -5, 4.5)) - 6}
                 textAnchor="middle"
                 fontSize="10"
                 fontWeight="800"
@@ -656,16 +684,14 @@ function PinScene({
         />
       </g>
       <Tab
-        x={px(h)}
-        y={py(k) + (k >= 3 ? 26 : -24)}
+        x={clamp(px(h), 196, 284)}
+        y={py(k) + (k >= 3 || k === -1 ? 26 : -24)}
         text={`turn (${h}, ${k}) ${down ? 'Down' : 'Up'}`}
         fill="#1c2f4d"
         size={10.5}
         padding={4}
       />
-      {frame.tested && !frame.solved && (
-        <MissMark x={px(h) + 24} y={py(k) - 18} />
-      )}
+      {frame.tested && !frame.solved && <MissMark x={FX - 25} y={py(k)} />}
       {!frame.solved && (
         <g>
           {/* Tap the frame to move the pin. */}
@@ -823,10 +849,13 @@ function PairScene({
             strokeDasharray="4 5"
             opacity="0.65"
           />
-          {frame.tested && (
-            <g
-              transform={`translate(${px(shutter.x)} ${py(clamp(shutter.y, -5, 5))})`}
-            >
+          {frame.tested &&
+            Math.abs(shutter.y) > 5 &&
+            (shutter.key === 'left' || left !== right) && (
+              <Offscreen x={shutter.x} y={shutter.y} />
+            )}
+          {frame.tested && Math.abs(shutter.y) <= 5 && (
+            <g transform={`translate(${px(shutter.x)} ${py(shutter.y)})`}>
               <circle r="15" fill={`url(#${frame.id}-halo)`} />
               <circle
                 r="6.5"
@@ -850,12 +879,12 @@ function PairScene({
           </g>
         </g>
       ))}
-      {frame.tested && equal && left !== right && (
+      {frame.tested && equal && Math.abs(leftY) <= 5 && left !== right && (
         <line
           x1={px(left)}
-          y1={py(clamp(leftY, -5, 5))}
+          y1={py(leftY)}
           x2={px(right)}
-          y2={py(clamp(rightY, -5, 5))}
+          y2={py(rightY)}
           stroke={cyan}
           strokeWidth="2.4"
           strokeDasharray="6 4"
@@ -864,7 +893,10 @@ function PairScene({
       {frame.tested && !frame.solved && (
         <MissMark
           x={px(leftY !== data.target ? left : right) + 22}
-          y={py(clamp(leftY !== data.target ? leftY : rightY, -5, 5)) - 16}
+          y={Math.max(
+            26,
+            py(clamp(leftY !== data.target ? leftY : rightY, -4, 4)) - 16,
+          )}
         />
       )}
       {!frame.solved && (
@@ -921,6 +953,8 @@ function WheelsScene({
   const [turnX, turnY] = wheelTurn(setup);
   const finale = levelId.endsWith('-l8') || levelId.endsWith('-bonus');
   const [z1, z2] = data.zeros;
+  const targetX = (z1 + z2) / 2;
+  const targetY = data.turnY ?? (down ? 1 : -1) * (data.turnDistance ?? 0);
   return (
     <g>
       <Tab
@@ -966,30 +1000,25 @@ function WheelsScene({
       {frame.supported && (
         <g>
           <line
-            x1={px(turnX)}
+            x1={px(targetX)}
             y1={FY + 14}
-            x2={px(turnX)}
+            x2={px(targetX)}
             y2={FY + CELL * 10 - 14}
             stroke={cyan}
             strokeWidth="2"
             strokeDasharray="6 5"
             opacity="0.8"
           />
-          {data.zeros.map((z) => (
-            <circle
-              key={z}
-              cx={px(z)}
-              cy={py(
-                clamp(data.turnY ?? data.turnDistance ?? 0, -5, 5) *
-                  (down ? 1 : -1),
-              )}
-              r="5"
-              fill="none"
-              stroke={cyan}
-              strokeWidth="2"
-              strokeDasharray="3 3"
-            />
-          ))}
+          <circle
+            data-harbour="target-turn"
+            cx={px(targetX)}
+            cy={py(targetY)}
+            r="5"
+            fill="none"
+            stroke={cyan}
+            strokeWidth="2"
+            strokeDasharray="3 3"
+          />
         </g>
       )}
       {/* Where the chosen factors actually cross. */}
@@ -1005,17 +1034,19 @@ function WheelsScene({
         </g>
       ))}
       {/* Predicted turn, as a dashed marker only. */}
-      <g
-        transform={`translate(${px(clamp(turnX, -5, 5))} ${py(clamp(turnY, -5, 5))})`}
-      >
-        <path
-          d="M0 -9 L8 0 L0 9 L-8 0z"
-          fill="none"
-          stroke={trail}
-          strokeWidth="2.2"
-          strokeDasharray="3.5 3"
-        />
-      </g>
+      {Math.abs(turnY) > 5 ? (
+        <Offscreen x={turnX} y={turnY} />
+      ) : (
+        <g transform={`translate(${px(turnX)} ${py(turnY)})`}>
+          <path
+            d="M0 -9 L8 0 L0 9 L-8 0z"
+            fill="none"
+            stroke={trail}
+            strokeWidth="2.2"
+            strokeDasharray="3.5 3"
+          />
+        </g>
+      )}
       {/* The ferry itself, once the finale is exposed. */}
       {frame.solved && finale && (
         <g className="ah-fade">
@@ -1164,10 +1195,7 @@ function WheelsScene({
         />
       )}
       {frame.tested && !frame.solved && (
-        <MissMark
-          x={px(clamp(turnX, -5, 5)) + 26}
-          y={py(clamp(turnY, -5, 5)) - 14}
-        />
+        <MissMark x={FX - 25} y={py(clamp(turnY, -4, 4))} />
       )}
       {frame.supported && (
         <g transform="translate(384 40)">
@@ -1334,44 +1362,31 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
   const solved = outcome === 'solved';
   const solids: Solid[] = [...harbour3()];
   // The viewfinder grid as a brass frame standing on the quay.
-  const gx = (x: number) => x * 0.34;
-  const gy = (y: number) => 0.55 + y * 0.34;
+  const gx = (x: number) => x * 0.29;
+  const gy = (y: number) => 0.95 + y * 0.29;
   for (let v = -5; v <= 5; v += 1) {
+    const width = v === 0 ? 0.036 : 0.015;
+    const colour = v === 0 ? brass : '#33507e';
     solids.push(
-      bar([gx(v), -0.55], [gx(v), -0.55], gy(0), v === 0 ? brass : '#33507e', {
-        width: 0.014,
-        height: 3.4,
-      }),
-    );
-    solids.push(
-      bar([gx(-5), -0.55], [gx(5), -0.55], gy(v), v === 0 ? brass : '#33507e', {
-        width: 0.014,
-        height: v === 0 ? 0.045 : 0.014,
-      }),
+      stick([gx(v), gy(-5), -0.55], [gx(v), gy(5), -0.55], width, colour),
+      stick([gx(-5), gy(v), -0.55], [gx(5), gy(v), -0.55], width, colour),
     );
   }
   if (outcome !== 'none') {
     const fn = trailOf(data, setup);
-    let previous: readonly [number, number] | null = null;
-    for (let i = 0; i <= 40; i += 1) {
-      const x = -5 + (i / 40) * 10;
-      const y = clamp(fn(x), -5.4, 5.4);
-      const point = [gx(x), gy(y)] as const;
-      if (previous)
+    for (const [left, right] of visibleSpans(fn)) {
+      const steps = Math.ceil((right - left) * 8);
+      const point = (i: number) => {
+        const x = left + ((right - left) * i) / steps;
+        return [gx(x), gy(fn(x)), -0.42] as const;
+      };
+      for (let i = 0; i < steps; i += 1) {
         solids.push(
-          bar(
-            [previous[0], -0.42],
-            [point[0], -0.42],
-            (previous[1] + point[1]) / 2,
-            trail,
-            {
-              width: 0.045,
-              height: Math.max(Math.abs(point[1] - previous[1]), 0.045),
-              glow: solved ? 0.95 : 0.55,
-            },
-          ),
+          stick(point(i), point(i + 1), 0.045, trail, {
+            glow: solved ? 0.95 : 0.55,
+          }),
         );
-      previous = point;
+      }
     }
   }
   if (data.mode === 'pin') {
@@ -1383,47 +1398,61 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
   } else if (data.mode === 'pair') {
     for (const key of ['left', 'right']) {
       const x = Number(setup[key]);
-      solids.push(
-        ball3(
-          [gx(x), gy(clamp(pairHeight(data, x), -5, 5)), -0.35],
-          0.18,
-          cyan,
-          { glow: 0.85 },
-        ),
-        disc3([gx(x), -0.5, 0.1], 0.14, 0.3, brass, { metal: true }),
-      );
+      const y = pairHeight(data, x);
+      if (Math.abs(y) <= 5)
+        solids.push(ball3([gx(x), gy(y), -0.35], 0.18, cyan, { glow: 0.85 }));
+      solids.push(disc3([gx(x), -0.5, 0.1], 0.14, 0.3, brass, { metal: true }));
     }
   } else {
     const [turnX, turnY] = wheelTurn(setup);
-    solids.push(
-      ball3(
-        [gx(clamp(turnX, -5, 5)), gy(clamp(turnY, -5, 5)), -0.35],
-        0.2,
-        trailHot,
-        { glow: 0.9 },
-      ),
-    );
-    if (solved && (level.id.endsWith('-l8') || level.id.endsWith('-bonus'))) {
-      const down = setup.opening === 'down';
+    if (Math.abs(turnY) <= 5)
       solids.push(
-        box3(
-          [gx(turnX), gy(0) + (down ? 0.32 : -0.05), 0.35],
-          [1.15, 0.34, 0.5],
-          down ? '#f4a261' : '#7a3b69',
-          { rough: 0.7 },
-        ),
-        box3(
-          [gx(turnX), gy(0) + (down ? -0.08 : 0.3), 0.35],
-          [0.85, 0.3, 0.44],
-          down ? '#7a3b69' : '#f4ecd8',
-          { rough: 0.7 },
+        ball3([gx(turnX), gy(turnY), -0.35], 0.2, trailHot, { glow: 0.9 }),
+      );
+    for (const key of ['p', 'q']) {
+      solids.push(
+        ball3(
+          [gx(-Number(setup[key])), gy(0), -0.35],
+          0.14,
+          key === 'p' ? cyan : coral,
+          { glow: 0.7 },
         ),
       );
+    }
+    if (solved && (level.id.endsWith('-l8') || level.id.endsWith('-bonus'))) {
+      // Leave the exposed graph visible above a model ferry at the quay.
+      const down = setup.opening === 'down';
+      const x = gx(turnX);
+      const z = 0.52;
+      solids.push(
+        {
+          shape: 'cylinder',
+          at: [x, -0.32, z],
+          size: [1.55, 0.34, 0.57],
+          sides: 8,
+          turn: [0, 180],
+          taper: 0.6,
+          color: down ? '#713b69' : '#ff9148',
+        },
+        box3([x, -0.12, z], [1.44, 0.065, 0.53], brass),
+        box3([x, 0.035, z], [0.88, 0.25, 0.39], '#fff2bf'),
+        box3([x, 0.19, z], [1.08, 0.055, 0.51], down ? '#ff9148' : '#713b69'),
+      );
+      for (let i = -1; i <= 1; i++)
+        solids.push(
+          ball3([x + i * 0.26, 0.045, 0.72], 0.135, '#274767', {
+            size: [0.135, 0.135, 0.04],
+          }),
+        );
+      for (const dir of [-1, 1])
+        solids.push(
+          stick([x + 0.47 * dir, 0.21, z], [x, 0.34, z], 0.052, brass),
+        );
     }
   }
   return {
     solids,
-    focus: [0, 0.55, -0.3],
+    focus: [0, 0.95, -0.3],
     distance: 5.4,
     sky: '#060b1d',
     horizon: '#16264a',

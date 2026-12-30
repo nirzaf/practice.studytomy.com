@@ -167,13 +167,13 @@
                   "correctFeedback": "Yes: 240 N ÷ 3 m² = 80 Pa, twice 40 Pa.",
                   "options": [
                     {
-                      "id": "three",
-                      "label": "Use 3 m²"
-                    },
-                    {
                       "id": "twelve",
                       "label": "Use 12 m²",
                       "feedback": "A larger area spreads the force: 240 N ÷ 12 m² is only 20 Pa."
+                    },
+                    {
+                      "id": "three",
+                      "label": "Use 3 m²"
                     },
                     {
                       "id": "six",
@@ -217,10 +217,6 @@
                   "correctFeedback": "Yes: doubling force and area together keeps 60 Pa.",
                   "options": [
                     {
-                      "id": "four",
-                      "label": "4 m²"
-                    },
-                    {
                       "id": "two",
                       "label": "2 m²",
                       "feedback": "With the same area and twice the force, the pressure doubles to 120 Pa."
@@ -229,6 +225,10 @@
                       "id": "one",
                       "label": "1 m²",
                       "feedback": "A smaller area would make the pressure even larger: 240 Pa."
+                    },
+                    {
+                      "id": "four",
+                      "label": "4 m²"
                     }
                   ],
                   "answerId": "four",
@@ -293,7 +293,7 @@
                 "textBlockId": "read-deep",
                 "startMs": 6000,
                 "endMs": 12000,
-                "text": "A plane mirror's image appears as far behind the mirror as the object is in front of it, on the same perpendicular line. No light actually reaches the image, so it cannot be caught on a screen. It is a virtual image."
+                "text": "A plane mirror's image appears as far behind the mirror as the object is in front of it, on the same perpendicular line. The reflected rays only appear to come from that point. They do not meet there, so a screen cannot capture this virtual image."
               },
               {
                 "id": "sec-3",
@@ -326,7 +326,7 @@
               "kind": "text",
               "title": "Virtual images",
               "paragraphs": [
-                "A plane mirror's image appears as far behind the mirror as the object is in front of it, on the same perpendicular line. No light actually reaches the image, so it cannot be caught on a screen. It is a virtual image.",
+                "A plane mirror's image appears as far behind the mirror as the object is in front of it, on the same perpendicular line. The reflected rays only appear to come from that point. They do not meet there, so a screen cannot capture this virtual image.",
                 "To find an image, draw two rays from the object to the mirror, reflect each one and extend the reflected rays backwards with dotted lines. They meet at the image. With several mirrors, follow the ray through each reflection in turn: different routes can end at the same place."
               ]
             },
@@ -425,13 +425,13 @@
                   "correctFeedback": "Correct.",
                   "options": [
                     {
-                      "id": "sixty-five",
-                      "label": "65°"
-                    },
-                    {
                       "id": "twenty-five",
                       "label": "25°",
                       "feedback": "25° is measured from the surface. Angles of reflection are measured from the normal."
+                    },
+                    {
+                      "id": "sixty-five",
+                      "label": "65°"
                     },
                     {
                       "id": "fifty",
@@ -446,17 +446,17 @@
                   "kind": "multiple_choice",
                   "prompt": "Why can a plane mirror's image not be caught on a screen placed behind the mirror?",
                   "hint": "Think about where the reflected light actually travels.",
-                  "workedSolution": "The reflected light stays in front of the mirror. It only seems to come from a point behind it, so the image is virtual.",
-                  "correctFeedback": "Yes.",
+                  "workedSolution": "The reflected rays spread out in front of the mirror. Only their backward extensions meet behind it, so the image is virtual.",
+                  "correctFeedback": "The reflected rays only appear to come from behind the mirror.",
                   "options": [
                     {
                       "id": "virtual",
-                      "label": "No light reaches the place where the image appears"
+                      "label": "The reflected rays do not actually meet behind the mirror"
                     },
                     {
                       "id": "dim",
                       "label": "The image is too dim to show up",
-                      "feedback": "Brightness is not the reason: no light travels behind the mirror at all."
+                      "feedback": "Even with a brighter object, the reflected rays would still spread out in front of the mirror."
                     },
                     {
                       "id": "small",

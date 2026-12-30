@@ -224,13 +224,9 @@
                   "objectiveCode": "B4.1C",
                   "prompt": "Which pair lists only non-flowering plants?",
                   "hint": "Look for plants that reproduce using spores instead of flowers.",
-                  "workedSolution": "Ferns and mosses are non-flowering plants; grasses and apple trees produce flowers.",
+                  "workedSolution": "Ferns and mosses reproduce by spores. Grasses, oak trees and rose bushes all produce flowers.",
                   "correctFeedback": "Yes! Ferns and mosses do not make flowers.",
                   "options": [
-                    {
-                      "id": "ferns-moss",
-                      "label": "Ferns and mosses"
-                    },
                     {
                       "id": "grass-fern",
                       "label": "Grasses and ferns",
@@ -240,6 +236,10 @@
                       "id": "oak-rose",
                       "label": "Oak trees and rose bushes",
                       "feedback": "Both oak trees and rose bushes produce flowers and seeds."
+                    },
+                    {
+                      "id": "ferns-moss",
+                      "label": "Ferns and mosses"
                     }
                   ],
                   "answerId": "ferns-moss"
@@ -275,8 +275,8 @@
                   "kind": "manipulative_task",
                   "objectiveCode": "B4.1D",
                   "prompt": "Use the Dichotomous Key Explorer to identify an organism with a backbone and feathers.",
-                  "hint": "Answer Yes to backbone, then Yes to feathers.",
-                  "workedSolution": "Backbone = yes and feathers = yes identifies a Bird.",
+                  "hint": "Start at the first question. Use one feature at a time and follow the branch it points to.",
+                  "workedSolution": "Follow Yes for a backbone and then Yes for feathers. In this key those two features identify a bird.",
                   "correctFeedback": "You followed the key to Vertebrate: Bird.",
                   "manipulativeId": "dichotomous-key-explorer",
                   "scenario": "animals",
@@ -551,10 +551,6 @@
                   "correctFeedback": "Correct! One contracts while the other relaxes.",
                   "options": [
                     {
-                      "id": "biceps-c",
-                      "label": "Biceps contracts and triceps relaxes"
-                    },
-                    {
                       "id": "both-c",
                       "label": "Both biceps and triceps push the bone up",
                       "feedback": "Muscles cannot push; they only pull when they contract."
@@ -563,6 +559,10 @@
                       "id": "triceps-c",
                       "label": "Triceps contracts and biceps relaxes",
                       "feedback": "Triceps contraction straightens the arm, rather than bending it up."
+                    },
+                    {
+                      "id": "biceps-c",
+                      "label": "Biceps contracts and triceps relaxes"
                     }
                   ],
                   "answerId": "biceps-c"
@@ -632,10 +632,10 @@
                   "id": "y4s-q5",
                   "kind": "fill_blank",
                   "objectiveCode": "B4.2C",
-                  "prompt": "When a muscle pulls on a bone, it gets shorter and thicker. We say the muscle ____.",
-                  "hint": "Opposite of relaxes.",
-                  "workedSolution": "When a muscle shortens to pull a bone, it contracts.",
-                  "correctFeedback": "Yes, contracts!",
+                  "prompt": "As you lift a book by bending your elbow, your biceps muscle gets shorter and thicker. We say the muscle ____.",
+                  "hint": "What is the opposite of relaxing?",
+                  "workedSolution": "As you raise the book, your biceps contracts and shortens to bend your elbow.",
+                  "correctFeedback": "Your biceps contracts as you raise the book.",
                   "acceptedAnswers": ["contracts", "contract"],
                   "comparison": "case_insensitive_text"
                 },
@@ -649,13 +649,13 @@
                   "correctFeedback": "Balanced nutrition and exercise keep the musculoskeletal system strong.",
                   "options": [
                     {
-                      "id": "diet-ex",
-                      "label": "Balanced diet (calcium & protein) plus regular exercise"
-                    },
-                    {
                       "id": "rest-only",
                       "label": "Avoiding all movement so joints never wear",
                       "feedback": "Lack of movement actually weakens both bones and muscles."
+                    },
+                    {
+                      "id": "diet-ex",
+                      "label": "Balanced diet (calcium & protein) plus regular exercise"
                     },
                     {
                       "id": "sugar-only",
@@ -937,8 +937,8 @@
                   "kind": "fair_test_designer",
                   "objectiveCode": "SE4.2",
                   "prompt": "Design a fair test to investigate how water volume affects bean plant height.",
-                  "hint": "Change only water volume (ml); measure height (cm).",
-                  "workedSolution": "Independent: water volume (ml); Dependent: plant height (cm); Control: light and temperature.",
+                  "hint": "Decide what to change, what to measure after 14 days and what to keep the same.",
+                  "workedSolution": "Change the volume of water each day and measure plant height after 14 days. Keep light and temperature the same for each plant.",
                   "correctFeedback": "Excellent fair test plan!",
                   "scenario": "Does giving 10 ml, 30 ml, or 60 ml of water affect bean growth over 14 days?",
                   "variables": [
@@ -963,10 +963,10 @@
                   "id": "y4p-q4",
                   "kind": "data_interpretation",
                   "objectiveCode": "SE4.3",
-                  "prompt": "Look at the bean height measurements (cm) and choose the valid conclusion.",
-                  "hint": "Compare height at 10 ml, 30 ml, and 80 ml (waterlogged).",
-                  "workedSolution": "Height peaked at 30 ml (18 cm), whereas 80 ml drowned the roots (7 cm).",
-                  "correctFeedback": "Correct—plants need the right amount of water, not flooding.",
+                  "prompt": "In a separate study, three bean plants received different amounts of water. Which conclusion do their heights support?",
+                  "hint": "Compare the heights for 5 ml, 30 ml and 80 ml. Which plant was tallest after 14 days?",
+                  "workedSolution": "The plant given 30 ml a day reached 18 cm. The plants given 5 ml and 80 ml reached 6 cm and 7 cm. These heights alone cannot tell us why they differed.",
+                  "correctFeedback": "In this study the plant given 30 ml a day was tallest at 18 cm.",
                   "chartType": "bar",
                   "title": "Bean height after 14 days vs. daily water",
                   "xLabel": "Daily water",
@@ -992,12 +992,12 @@
                   "options": [
                     {
                       "id": "moderate",
-                      "label": "30 ml gave the tallest growth; too little or too much reduced growth"
+                      "label": "The plant given 30 ml a day was tallest after 14 days"
                     },
                     {
                       "id": "more-better",
                       "label": "More water always makes plants taller",
-                      "feedback": "At 80 ml, height dropped to 7 cm because waterlogged roots cannot breathe."
+                      "feedback": "The plant given 80 ml reached 7 cm. Compare that with 18 cm at 30 ml."
                     }
                   ],
                   "answerId": "moderate"
@@ -1228,9 +1228,9 @@
                   "id": "y4f-q2",
                   "kind": "classify_sort",
                   "objectiveCode": "B4.4A",
-                  "prompt": "Sort each living thing by its diet/role.",
-                  "hint": "Plants are producers; check whether each animal eats plants, meat, or both.",
-                  "workedSolution": "Oak tree = producer; deer = herbivore; fox = omnivore; eagle = carnivore.",
+                  "prompt": "Sort each living thing by its role in this food web.",
+                  "hint": "Which makes its own food? Which animals eat plants and which hunt other animals?",
+                  "workedSolution": "The oak tree is a producer. The deer and sheep are herbivores. The eagle is a carnivore.",
                   "correctFeedback": "Well sorted!",
                   "buckets": [
                     {
@@ -1288,9 +1288,9 @@
                   "kind": "manipulative_task",
                   "objectiveCode": "B4.4C",
                   "prompt": "In the Food Web Builder, remove the Grass population to observe how rabbits are affected.",
-                  "hint": "Choose \"Remove Grass (Producer)\" in the simulation control.",
-                  "workedSolution": "Removing grass removes the rabbit’s food source.",
-                  "correctFeedback": "Notice how removing a producer ripples up the web!",
+                  "hint": "Follow the arrow that shows what the rabbits eat. Look for that plant in the controls.",
+                  "workedSolution": "In this food web the only food arrow leading to the rabbit comes from grass. Removing grass removes that food link.",
+                  "correctFeedback": "The rabbits have lost their only food source in this model.",
                   "manipulativeId": "food-web-builder",
                   "expectedKey": "removedId",
                   "expectedValue": "grass"
@@ -1305,13 +1305,13 @@
                   "correctFeedback": "Yes—energy flow!",
                   "options": [
                     {
-                      "id": "energy",
-                      "label": "The direction of energy transfer"
-                    },
-                    {
                       "id": "size",
                       "label": "Which animal is physically bigger",
                       "feedback": "Many parasites or packs eat larger animals; arrows track energy, not size."
+                    },
+                    {
+                      "id": "energy",
+                      "label": "The direction of energy transfer"
                     }
                   ],
                   "answerId": "energy"
@@ -1586,7 +1586,7 @@
                 {
                   "id": "name-freezing",
                   "kind": "fill_blank",
-                  "prompt": "Fill the gap: when liquid water changes into solid ice, the change is called ____.",
+                  "prompt": "Complete the sentence with the everyday word that starts with f. The change from liquid water to ice is called ____.",
                   "hint": "The new solid is ice. Which word describes how it formed?",
                   "workedSolution": "When liquid water cools enough to become solid ice, it freezes. The process is called freezing.",
                   "correctFeedback": "Freezing changes water from liquid to solid.",
@@ -1829,7 +1829,7 @@
                   "objectiveCode": "C4.1A",
                   "prompt": "Sort each substance into Solid, Liquid, or Gas at room temperature (20 °C).",
                   "hint": "Check whether it keeps its shape, flows to fill the bottom, or spreads everywhere.",
-                  "workedSolution": "Copper coin & ice cube are solids; milk & cooking oil are liquids; oxygen & carbon dioxide are gases.",
+                  "workedSolution": "The copper coin is solid. Milk and sunflower oil are liquids at 20 °C. The oxygen in the balloon is a gas.",
                   "correctFeedback": "Classified all three states accurately!",
                   "buckets": [
                     {
@@ -1860,7 +1860,7 @@
                     },
                     {
                       "id": "oil",
-                      "label": "Cooking oil"
+                      "label": "Sunflower oil"
                     }
                   ],
                   "answer": [
@@ -1886,10 +1886,10 @@
                   "id": "y4slg-q2",
                   "kind": "manipulative_task",
                   "objectiveCode": "C4.1B",
-                  "prompt": "In the Particle Model Lab, set the state to Gas and raise the temperature to 110 °C.",
-                  "hint": "Click Gas and drag the temperature slider to 110 °C.",
-                  "workedSolution": "At 110 °C, water is above its 100 °C boiling point in the gas state.",
-                  "correctFeedback": "Gas particles spread out rapidly at 110 °C!",
+                  "prompt": "In the Particle Model Lab, show water at normal atmospheric pressure. Set the state to Gas and the temperature to 110 °C.",
+                  "hint": "Use the state buttons and then set the temperature in degrees Celsius.",
+                  "workedSolution": "At normal atmospheric pressure, pure water boils at 100 °C. At 110 °C it is water vapour, a gas.",
+                  "correctFeedback": "At 110 °C and normal atmospheric pressure, water is a gas.",
                   "manipulativeId": "particle-model-lab",
                   "expectedKey": "state",
                   "expectedValue": "gas",
@@ -1900,10 +1900,10 @@
                   "id": "y4slg-q3",
                   "kind": "data_interpretation",
                   "objectiveCode": "SE4.4",
-                  "prompt": "Four damp cloths were hung in different places. Which condition evaporated water fastest?",
-                  "hint": "Lower final water mass or shorter drying time means faster evaporation.",
-                  "workedSolution": "Warm sunny breeze dried the cloth in 25 min, fastest of all.",
-                  "correctFeedback": "Warmth and moving air speed up evaporation!",
+                  "prompt": "Three matching cloths held equal amounts of water. Which cloth dried fastest in this test?",
+                  "hint": "Find the shortest drying time. What were the conditions for that cloth?",
+                  "workedSolution": "The cloth in warm, breezy air dried in 25 minutes. The cloth in warm, still air took 55 minutes and the cloth in cold shade took 120 minutes.",
+                  "correctFeedback": "The shortest drying time was 25 minutes in warm, breezy conditions.",
                   "chartType": "bar",
                   "title": "Time taken for damp cloth to dry (min)",
                   "xLabel": "Condition",
@@ -1929,12 +1929,12 @@
                   "options": [
                     {
                       "id": "fast-breeze",
-                      "label": "Warm and breezy conditions evaporate water fastest"
+                      "label": "The cloth in warm, breezy air"
                     },
                     {
                       "id": "cold-fast",
-                      "label": "Cold shade dries clothes fastest",
-                      "feedback": "120 min is the longest time, meaning evaporation was slowest in cold shade."
+                      "label": "The cloth in cold shade",
+                      "feedback": "The cloth in cold shade took 120 minutes, the longest time of the three."
                     }
                   ],
                   "answerId": "fast-breeze"
@@ -1943,9 +1943,9 @@
                   "id": "y4slg-q4",
                   "kind": "multiple_choice",
                   "objectiveCode": "C4.1A",
-                  "prompt": "Why can a sealed syringe full of air be squashed, whereas a syringe full of water cannot?",
+                  "prompt": "Why is it easy to compress air in a sealed syringe while water in a sealed syringe hardly compresses?",
                   "hint": "Compare the space between particles in a gas and a liquid.",
-                  "workedSolution": "Air is a gas with wide spaces between particles, so it is compressible.",
+                  "workedSolution": "Gas particles have large gaps between them, so they can move closer together. Liquid water particles are already close together.",
                   "correctFeedback": "Yes! Gases can be compressed because particles are far apart.",
                   "options": [
                     {
@@ -1955,7 +1955,7 @@
                     {
                       "id": "heavier",
                       "label": "Air has zero mass",
-                      "feedback": "Gases do have mass; they compress because of the empty space between particles."
+                      "feedback": "Air has mass. Think about the gaps between its particles."
                     }
                   ],
                   "answerId": "spaces"
@@ -1974,9 +1974,9 @@
                   "id": "y4slg-q6",
                   "kind": "fill_blank",
                   "objectiveCode": "C4.1B",
-                  "prompt": "Pure water melts at ____ °C.",
-                  "hint": "The freezing and melting point of pure water.",
-                  "workedSolution": "Pure ice melts and pure liquid water freezes at 0 °C.",
+                  "prompt": "At normal atmospheric pressure, pure ice melts at ____ °C.",
+                  "hint": "Think of the temperature at which pure liquid water freezes.",
+                  "workedSolution": "At normal atmospheric pressure, pure ice melts and pure liquid water freezes at 0 °C.",
                   "correctFeedback": "Yes, 0 °C.",
                   "acceptedAnswers": ["0", "0 °c", "zero"],
                   "comparison": "case_insensitive_text"
@@ -2155,8 +2155,8 @@
                   "kind": "classify_sort",
                   "objectiveCode": "P4.1D",
                   "prompt": "Sort each material into Electrical Conductor or Electrical Insulator.",
-                  "hint": "Metals usually conduct electricity; plastics, wood, and glass insulate.",
-                  "workedSolution": "Copper and steel are conductors; plastic, rubber, and glass are insulators.",
+                  "hint": "Which two objects are made of metal?",
+                  "workedSolution": "The copper wire and steel paperclip conduct electricity. The plastic ruler and rubber eraser are insulators.",
                   "correctFeedback": "Great conductor/insulator sorting!",
                   "buckets": [
                     {
@@ -2209,10 +2209,10 @@
                   "id": "y4e-q2",
                   "kind": "manipulative_task",
                   "objectiveCode": "P4.1C",
-                  "prompt": "Use the Circuit Builder to make the lamp glow BRIGHTLY using 2 cells and copper.",
-                  "hint": "Toggle Cells to 2 and check that Test material is Copper.",
-                  "workedSolution": "Set cells to 2 and testMaterial to copper with the switch closed.",
-                  "correctFeedback": "2 cells with copper makes a bright complete circuit!",
+                  "prompt": "In the Circuit Builder, use 2 cells and copper with the switch closed to make the lamp glow brightly.",
+                  "hint": "Follow the path around the circuit. Is there a gap anywhere?",
+                  "workedSolution": "Choose 2 cells and copper. Close the switch so current can flow around the whole loop.",
+                  "correctFeedback": "With 2 cells, copper and a closed switch, the lamp glows brightly in this model.",
                   "manipulativeId": "circuit-builder",
                   "expectedKey": "cells",
                   "expectedValue": "2",
@@ -2224,23 +2224,23 @@
                   "kind": "multiple_choice",
                   "objectiveCode": "P4.1C",
                   "prompt": "A circuit has 1 cell and 1 lit lamp. What happens if you add a second identical lamp into the same loop?",
-                  "hint": "Both lamps share the energy from the single cell.",
-                  "workedSolution": "Both lamps light, but each is dimmer than when there was only one lamp.",
-                  "correctFeedback": "Correct! Sharing the single cell makes both lamps dimmer.",
+                  "hint": "Trace the single loop. The second lamp adds resistance. What happens to the current?",
+                  "workedSolution": "The extra lamp increases the resistance of the loop. The same smaller current flows through both lamps, so each is dimmer than the original lamp.",
+                  "correctFeedback": "Both lamps carry the same current. It is smaller than before, so both lamps are dimmer.",
                   "options": [
-                    {
-                      "id": "dimmer",
-                      "label": "Both lamps light, but each is dimmer"
-                    },
                     {
                       "id": "brighter",
                       "label": "Both lamps glow twice as brightly",
-                      "feedback": "Adding lamps without adding cells shares the energy, so brightness decreases."
+                      "feedback": "Adding a lamp in the same loop increases resistance. With the same cell, the current decreases."
                     },
                     {
                       "id": "first-only",
                       "label": "Only the first lamp receives electricity",
-                      "feedback": "Current flows around the entire series loop, so both lamps share it."
+                      "feedback": "Current flows through both lamps in the single loop. It has the same value at each lamp."
+                    },
+                    {
+                      "id": "dimmer",
+                      "label": "Both lamps light, but each is dimmer"
                     }
                   ],
                   "answerId": "dimmer"
@@ -2456,8 +2456,8 @@
                   "kind": "manipulative_task",
                   "objectiveCode": "P4.2C",
                   "prompt": "Use the Sound Wave Bench to show a HIGH pitch and LOUD volume wave.",
-                  "hint": "Select Pitch: high and Volume: loud.",
-                  "workedSolution": "High pitch gives closely spaced waves; loud volume gives tall waves.",
+                  "hint": "Look at the spacing between peaks and the height of each peak. Which control changes each feature?",
+                  "workedSolution": "Choose high pitch for closely spaced peaks and loud volume for tall peaks.",
                   "correctFeedback": "Great! Tall, tightly packed waves show loud, high-pitched sound.",
                   "manipulativeId": "sound-wave-bench",
                   "expectedKey": "pitch",
@@ -2475,13 +2475,13 @@
                   "correctFeedback": "Yes—bigger vibrations make a louder sound.",
                   "options": [
                     {
-                      "id": "louder",
-                      "label": "The volume becomes louder"
-                    },
-                    {
                       "id": "higher",
                       "label": "The pitch rises much higher",
                       "feedback": "Force mainly changes vibration size (volume); tightening the skin changes pitch."
+                    },
+                    {
+                      "id": "louder",
+                      "label": "The volume becomes louder"
                     }
                   ],
                   "answerId": "louder"

@@ -41,15 +41,24 @@ export function parseCards(level: Level): ArchiveCard[] {
     .split('|')
     .filter(Boolean)
     .map((entry) => {
-      const [id, label, month, hour, temp] = entry.split(':');
+      // Archive times are HH:MM. The separator inside a time belongs to the clock.
+      const [id, label, month, hour, minute, temp] = entry.split(':');
       return {
         id: id as 'c1' | 'c2' | 'c3',
         label,
         month,
-        hour,
+        hour: hour + ':' + minute,
         temp: Number(temp),
       };
     });
+}
+
+/** A gauge reports accumulated depth. Only the difference fell during this cut. */
+export function intervalFor(level: Level, cut: string) {
+  const frames = parseFrames(level);
+  const first = frames.find((f) => f.id === cut[0])!;
+  const last = frames.find((f) => f.id === cut[1])!;
+  return { first, last, depth: last.mm - first.mm };
 }
 
 export function compareLabel(today: number, typical: number): string {
@@ -143,7 +152,7 @@ export const rainlineRadio: GameDefinition = {
     'Can you work out how much rain we caught and edit each weather clip?',
   ],
   mission:
-    'Turn rain gauge frames, wind vane ribbons, cup-pass strips and archive cards into accurate radio captions.',
+    'Turn rain gauge frames, wind vane ribbons, rotor-turn strips and archive cards into accurate radio captions.',
   testLabel: 'Rehearse',
   skills: [
     {
@@ -214,7 +223,7 @@ export const rainlineRadio: GameDefinition = {
         ],
         success: 'From the west, six turns per minute.',
         support:
-          'A straight left-to-right airflow strip shows six embossed cup-pass circles.',
+          'A straight left-to-right airflow strip shows six embossed marks, one per complete turn.',
       },
       { arrow: 'west', ribbon: 'east', turns: 6, minutes: 1 },
       { dir: 'north', rate: 0 },
@@ -381,7 +390,7 @@ export const rainlineRadio: GameDefinition = {
         dateLabel: '5 Sep 2026 · 08:00',
         todayReadings: '08:00 at 22 °C · 14:00 at 30 °C',
         cards:
-          'c1:Sept 08·00 (25 °C):Sept:08:00:25|c2:Sept 14·00 (30 °C):Sept:14:00:30|c3:Aug 08·00 (24 °C):Aug:08:00:24',
+          'c2:Sept 14·00 (30 °C):Sept:14:00:30|c3:Aug 08·00 (24 °C):Aug:08:00:24|c1:Sept 08·00 (25 °C):Sept:08:00:25',
         needCard: 'c1',
         needToday: 22,
         needTypical: 25,
@@ -447,7 +456,7 @@ export const rainlineRadio: GameDefinition = {
         dateLabel: '3 Mar 2026 · 14:00',
         todayReadings: '14:00 at 32 °C',
         cards:
-          'c1:Mar 14·00 (30 °C):Mar:14:00:30|c2:Mar 08·00 (25 °C):Mar:08:00:25|c3:Apr 14·00 (31 °C):Apr:14:00:31',
+          'c2:Mar 08·00 (25 °C):Mar:08:00:25|c1:Mar 14·00 (30 °C):Mar:14:00:30|c3:Apr 14·00 (31 °C):Apr:14:00:31',
         needCard: 'c1',
         needToday: 32,
         needTypical: 30,
@@ -515,6 +524,10 @@ export const rainlineRadio: GameDefinition = {
     'compare-afternoon': 'That thermometer was read in the afternoon.',
     'compare-swapped':
       'Keep Today on the Today bar and Typical on the archive bar.',
+    'compare-today':
+      'Read the thermometer at the requested hour for today’s bar.',
+    'compare-typical':
+      'Copy the temperature on the matching archive card to the Typical bar.',
     'compare-gap':
       'Count the intervals between the two bar tops, whichever bar is taller.',
   },
@@ -560,7 +573,6 @@ export const rainlineRadio: GameDefinition = {
       const cutChoice = String(setup.cut);
       const band = Number(setup.band);
       const needCut = String(level.goal.needCut);
-      const needMm = Number(level.goal.needMm);
       if (cutChoice !== needCut) {
         if (
           level.id === 'rainline-radio-l3' &&
@@ -574,9 +586,9 @@ export const rainlineRadio: GameDefinition = {
         band === Number(level.goal.sumTrap)
       )
         return no('cut-added-evening');
-      if (Number(level.goal.startMm) > 0 && band === Number(level.goal.endMm))
-        return no('cut-leftover');
-      if (band !== needMm) return no('cut-diff');
+      const { first, last, depth } = intervalFor(level, cutChoice);
+      if (first.mm > 0 && band === last.mm) return no('cut-leftover');
+      if (band !== depth) return no('cut-diff');
       return yes;
     }
     if (level.mode === 'join') {
@@ -588,7 +600,8 @@ export const rainlineRadio: GameDefinition = {
       if (mins !== Number(level.goal.m1) + Number(level.goal.m2))
         return no('join-mins');
       if (rate === 9) return no('join-unweighted');
-      if (rate !== Number(level.goal.needRate)) return no('join-rate');
+      if (rate * mins !== Number(level.goal.t1) + Number(level.goal.t2))
+        return no('join-rate');
       return yes;
     }
     // compare
@@ -598,9 +611,8 @@ export const rainlineRadio: GameDefinition = {
     const gap = Number(setup.gap);
     const needCard = String(level.goal.needCard);
     const needToday = Number(level.goal.needToday);
-    const needTypical = Number(level.goal.needTypical);
-    const needGap = Number(level.goal.needGap);
     if (card !== needCard) return no('compare-card');
+    const needTypical = parseCards(level).find((c) => c.id === card)!.temp;
     if (
       level.id === 'rainline-radio-l8' &&
       today === Number(level.goal.afternoonTemp)
@@ -608,20 +620,20 @@ export const rainlineRadio: GameDefinition = {
       return no('compare-afternoon');
     if (today === needTypical && typical === needToday)
       return no('compare-swapped');
-    if (today !== needToday || typical !== needTypical)
-      return no('compare-swapped');
-    if (gap !== needGap) return no('compare-gap');
+    if (today !== needToday) return no('compare-today');
+    if (typical !== needTypical) return no('compare-typical');
+    if (gap !== Math.abs(today - typical)) return no('compare-gap');
     return yes;
   },
   describe(level, setup) {
     if (level.mode === 'gauge') {
       const unitLabel =
         setup.unit === 'mm' ? 'mm' : setup.unit === 'c' ? '°C' : 'minutes';
-      return `Rain gauge from 0 to 20 mm. Selected unit ${unitLabel}, paper band at ${setup.band}.`;
+      return `Rain gauge from 0 to 20. The water is ${level.goal.target} small divisions above zero. Selected unit ${unitLabel}, paper band at ${setup.band}.`;
     }
     if (level.mode === 'vane') {
       const minWord = Number(level.goal.minutes) === 1 ? 'minute' : 'minutes';
-      return `Wind vane points ${level.goal.arrow}, ribbon streams ${level.goal.ribbon}. Strip shows ${level.goal.turns} cup passes in ${level.goal.minutes} ${minWord}. Studio dial: ${setup.dir}, rotor rate: ${setup.rate} turns per minute.`;
+      return `Wind vane points ${level.goal.arrow}, ribbon streams ${level.goal.ribbon}. Strip shows ${level.goal.turns} whole turns in ${level.goal.minutes} ${minWord}. Studio dial: ${setup.dir}, rotor rate: ${setup.rate} turns per minute.`;
     }
     if (level.mode === 'cut') {
       const frames = parseFrames(level);

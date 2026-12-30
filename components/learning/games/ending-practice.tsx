@@ -59,6 +59,7 @@ function EndingStill({
       <svg
         viewBox="0 0 480 260"
         className="ls-game-scene"
+        data-tomy-avoid=""
         role="img"
         aria-label={game.describe(level, setup)}
       >

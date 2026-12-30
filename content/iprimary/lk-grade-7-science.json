@@ -159,7 +159,7 @@
                   "prompt": "A drawing has wings and no feathers. The entrance asks about wings. Its Yes path asks about feathers. Which answers identify the route?",
                   "hint": "Read the signs in order.",
                   "workedSolution": "The first answer leads to the feather sign. The picture shows no feathers.",
-                  "correctFeedback": "Yes: Yes, then No.",
+                  "correctFeedback": "The wings give the first Yes. The absence of feathers gives the next No.",
                   "options": [
                     {
                       "id": "yes-no",
@@ -183,17 +183,17 @@
                   "kind": "multiple_choice",
                   "prompt": "Which animal is a vertebrate?",
                   "hint": "Look for a backbone, not a shell.",
-                  "workedSolution": "A tortoise has a backbone under its shell, so it is a vertebrate.",
-                  "correctFeedback": "Correct.",
+                  "workedSolution": "A tortoise has a backbone joined to its shell. A snail and a spider both lack a backbone.",
+                  "correctFeedback": "The tortoise has a backbone, which makes it a vertebrate.",
                   "options": [
-                    {
-                      "id": "tortoise",
-                      "label": "Tortoise"
-                    },
                     {
                       "id": "snail",
                       "label": "Snail",
                       "feedback": "A snail has a shell but no backbone."
+                    },
+                    {
+                      "id": "tortoise",
+                      "label": "Tortoise"
                     },
                     {
                       "id": "spider",
@@ -209,11 +209,11 @@
                   "prompt": "Why can wings not decide whether an animal is a vertebrate?",
                   "hint": "Think of a bat and a moth.",
                   "workedSolution": "A bat and a moth both have wings, but only the bat has a backbone. The backbone decides the group.",
-                  "correctFeedback": "Yes.",
+                  "correctFeedback": "A bat and a moth both have wings, but only the bat has a backbone.",
                   "options": [
                     {
                       "id": "both",
-                      "label": "Animals in both groups have wings"
+                      "label": "Some vertebrates and some invertebrates have wings"
                     },
                     {
                       "id": "none",
@@ -222,8 +222,8 @@
                     },
                     {
                       "id": "all",
-                      "label": "Every winged animal is an invertebrate",
-                      "feedback": "Birds and bats have backbones."
+                      "label": "Every winged animal has a backbone",
+                      "feedback": "A moth has wings but no backbone. It is an invertebrate."
                     }
                   ],
                   "answerId": "both",
@@ -387,12 +387,8 @@
                   "prompt": "Skate 5 m west, then 5 m east. What distance and displacement result?",
                   "hint": "Compare the endpoints separately from the path.",
                   "workedSolution": "The trip uses ten metres. The two endpoints coincide.",
-                  "correctFeedback": "Yes: 10 m travelled and zero displacement.",
+                  "correctFeedback": "The skater covers 10 m and finishes where the trip began, so the displacement is zero.",
                   "options": [
-                    {
-                      "id": "ten-zero",
-                      "label": "10 m and 0 m"
-                    },
                     {
                       "id": "zero-zero",
                       "label": "0 m and 0 m",
@@ -402,6 +398,10 @@
                       "id": "ten-east",
                       "label": "10 m and 10 m east",
                       "feedback": "The skater ends back at the start, so the displacement is zero."
+                    },
+                    {
+                      "id": "ten-zero",
+                      "label": "10 m and 0 m"
                     }
                   ],
                   "answerId": "ten-zero",
@@ -412,16 +412,16 @@
                   "prompt": "A robot moves 3 m east, 4 m north and 3 m west. What is its displacement?",
                   "hint": "The east and west moves cancel.",
                   "workedSolution": "The sideways moves cancel, leaving 4 m north.",
-                  "correctFeedback": "Correct.",
+                  "correctFeedback": "The 3 m east and 3 m west cancel, leaving a displacement of 4 m north.",
                   "options": [
-                    {
-                      "id": "n4",
-                      "label": "4 m north"
-                    },
                     {
                       "id": "n10",
                       "label": "10 m north",
                       "feedback": "10 m is the distance travelled, not the displacement."
+                    },
+                    {
+                      "id": "n4",
+                      "label": "4 m north"
                     },
                     {
                       "id": "w3",
@@ -437,7 +437,7 @@
                   "prompt": "Which statement is true?",
                   "hint": "Think of a round trip.",
                   "workedSolution": "A journey that returns to the start has travelled some distance but has zero displacement.",
-                  "correctFeedback": "Yes.",
+                  "correctFeedback": "A round trip ends at its starting point, giving zero displacement.",
                   "options": [
                     {
                       "id": "round",

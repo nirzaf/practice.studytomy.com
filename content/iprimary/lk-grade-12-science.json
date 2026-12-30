@@ -131,16 +131,16 @@
                 {
                   "id": "lk12-coupling-yard-check",
                   "kind": "multiple_choice",
-                  "prompt": "A 2 kg module moving at +3 m/s receives −4 N s. What is its final velocity?",
-                  "hint": "Find final momentum first.",
-                  "workedSolution": "B divides +2 by 2.",
-                  "correctFeedback": "Correct. B divides +2 by 2.",
+                  "prompt": "A 2 kg module moving at +3 m/s receives an impulse of −4 N s. What is its final velocity?",
+                  "hint": "Find the initial momentum, add the signed impulse and then divide by the mass.",
+                  "workedSolution": "Initial momentum = 2 × 3 = +6 kg m/s. Adding the impulse gives +6 − 4 = +2 kg m/s. Final velocity = +2 ÷ 2 = +1 m/s.",
+                  "correctFeedback": "The impulse reduces the momentum to +2 kg m/s. The 2 kg module still moves forwards at +1 m/s.",
                   "answerId": "b",
                   "options": [
                     {
                       "id": "a",
                       "label": "+2 m/s",
-                      "feedback": "A is the momentum value."
+                      "feedback": "The final momentum is +2 kg m/s. Divide by the mass in kilograms to get velocity in m/s."
                     },
                     {
                       "id": "b",
@@ -149,7 +149,7 @@
                     {
                       "id": "c",
                       "label": "−1 m/s",
-                      "feedback": "C reverses the direction too soon."
+                      "feedback": "The impulse removes 4 kg m/s from an initial +6 kg m/s. The remaining momentum is still positive."
                     }
                   ]
                 }
@@ -280,20 +280,20 @@
                   "id": "lk12-glass-detective-check",
                   "kind": "multiple_choice",
                   "prompt": "A 5 mm object forms a sharp image with object distance 30 cm and image distance 12 cm. What is the image height in magnitude?",
-                  "hint": "Which distance belongs on top?",
-                  "workedSolution": "C uses 5 × 12/30.",
-                  "correctFeedback": "Correct. C uses 5 × 12/30.",
+                  "hint": "The image is nearer the lens than the object. Should the image be larger or smaller?",
+                  "workedSolution": "The magnitude of the magnification is image distance ÷ object distance = 12 ÷ 30 = 0.4. The image height has magnitude 0.4 × 5 mm = 2 mm.",
+                  "correctFeedback": "The image is 0.4 times as tall as the object, so its height has magnitude 2 mm.",
                   "answerId": "c",
                   "options": [
                     {
                       "id": "a",
                       "label": "12.5 mm",
-                      "feedback": "A inverts the ratio."
+                      "feedback": "Using 30 ÷ 12 inverts the ratio. Divide the image distance by the object distance."
                     },
                     {
                       "id": "b",
                       "label": "5 mm",
-                      "feedback": "B assumes equal distances."
+                      "feedback": "An image the same size as the object would require equal distances. Here the image is closer to the lens."
                     },
                     {
                       "id": "c",
@@ -428,9 +428,9 @@
                   "id": "lk12-noon-gate-check",
                   "kind": "multiple_choice",
                   "prompt": "Two free ends advance 1.2 mm and 0.6 mm into a 2 mm gap. What remains?",
-                  "hint": "Both tips move into the gap.",
-                  "workedSolution": "A subtracts both advances.",
-                  "correctFeedback": "Correct. A subtracts both advances.",
+                  "hint": "Both ends move into the gap. How much of the original width do they close together?",
+                  "workedSolution": "The ends close 1.2 mm + 0.6 mm = 1.8 mm of the gap. The width left is 2.0 mm − 1.8 mm = 0.2 mm.",
+                  "correctFeedback": "Together the ends close 1.8 mm, leaving a 0.2 mm gap.",
                   "answerId": "a",
                   "options": [
                     {
@@ -440,12 +440,12 @@
                     {
                       "id": "b",
                       "label": "1.4 mm",
-                      "feedback": "B counts only one."
+                      "feedback": "Subtracting 0.6 mm accounts for just one end. The other end also advances by 1.2 mm."
                     },
                     {
                       "id": "c",
                       "label": "1.8 mm",
-                      "feedback": "C is the distance already closed."
+                      "feedback": "The ends have closed 1.8 mm of the gap. Subtract that distance from the original 2 mm."
                     }
                   ]
                 }
@@ -576,20 +576,20 @@
                   "id": "lk12-invisible-seats-check",
                   "kind": "multiple_choice",
                   "prompt": "Three single bonds and one lone pair surround a centre. What shape do the nuclei trace?",
-                  "hint": "Count the domains, then hide the lone pair.",
-                  "workedSolution": "C traces the three neighbours and the centre.",
-                  "correctFeedback": "Correct. C traces the three neighbours and the centre.",
+                  "hint": "Count the electron domains first. Then picture only the positions of the nuclei.",
+                  "workedSolution": "Three bonds and one lone pair give four electron domains in a tetrahedral arrangement. The three neighbouring nuclei form a triangular base with the central nucleus above it, giving a trigonal pyramid.",
+                  "correctFeedback": "The lone pair occupies one of four domains. The nuclei form a trigonal pyramid.",
                   "answerId": "c",
                   "options": [
                     {
                       "id": "a",
                       "label": "tetrahedral",
-                      "feedback": "A describes the domains."
+                      "feedback": "Tetrahedral describes the arrangement of all four electron domains. The lone pair has no nucleus at its position."
                     },
                     {
                       "id": "b",
                       "label": "trigonal planar",
-                      "feedback": "B omits the fourth domain."
+                      "feedback": "A trigonal planar arrangement would put the centre and its three neighbours in one plane. The lone pair occupies a fourth domain."
                     },
                     {
                       "id": "c",
@@ -723,16 +723,16 @@
                 {
                   "id": "lk12-enthalpy-hotel-check",
                   "kind": "multiple_choice",
-                  "prompt": "The change P → R is −6 kJ and P → Q is +3 kJ. Find Q → R.",
-                  "hint": "Return from Q to P first.",
-                  "workedSolution": "B gives −3 − 6.",
-                  "correctFeedback": "Correct. B gives −3 − 6.",
+                  "prompt": "The enthalpy change for P → R is −6 kJ and for P → Q is +3 kJ. Find the enthalpy change for Q → R.",
+                  "hint": "What happens to the sign of the enthalpy change when you reverse P → Q?",
+                  "workedSolution": "Reversing P → Q gives −3 kJ for Q → P. Add −6 kJ for P → R to get −9 kJ for Q → R.",
+                  "correctFeedback": "Going from Q through P to R gives −3 kJ + (−6 kJ) = −9 kJ.",
                   "answerId": "b",
                   "options": [
                     {
                       "id": "a",
                       "label": "−3 kJ",
-                      "feedback": "A adds the first leg the wrong way."
+                      "feedback": "Adding +3 kJ to −6 kJ uses P → Q in its original direction. Start at Q by reversing that step."
                     },
                     {
                       "id": "b",
@@ -741,7 +741,7 @@
                     {
                       "id": "c",
                       "label": "+9 kJ",
-                      "feedback": "C reverses the requested journey."
+                      "feedback": "The reverse journey R → Q has a change of +9 kJ. Change its sign to travel from Q to R."
                     }
                   ]
                 }
@@ -871,10 +871,10 @@
                 {
                   "id": "lk12-carbon-tailor-check",
                   "kind": "multiple_choice",
-                  "prompt": "A methyl group sits on carbon 5 of a six-carbon parent when counted from the left. Which name fits?",
-                  "hint": "Count from the nearer end.",
-                  "workedSolution": "A uses the lower locant.",
-                  "correctFeedback": "Correct. A uses the lower locant.",
+                  "prompt": "An alkane has one methyl branch on carbon 5 of a six-carbon parent chain when counted from the left. Which name fits?",
+                  "hint": "Count along the same parent chain from each end. Which number is lower at the branch?",
+                  "workedSolution": "The longest chain contains six carbons, so the parent is hexane. Carbon 5 from the left is carbon 2 from the right. The lower number gives 2-methylhexane.",
+                  "correctFeedback": "Counting from the nearer end places the methyl group on carbon 2 of hexane.",
                   "answerId": "a",
                   "options": [
                     {
@@ -884,12 +884,12 @@
                     {
                       "id": "b",
                       "label": "5-methylhexane",
-                      "feedback": "B retains the longer count."
+                      "feedback": "Starting from the other end puts the same branch on carbon 2. Use the lower number."
                     },
                     {
                       "id": "c",
                       "label": "heptane",
-                      "feedback": "C mistakes the total for one continuous path."
+                      "feedback": "There are seven carbons in total, but the longest continuous chain contains six. The seventh carbon forms a methyl branch."
                     }
                   ]
                 }
@@ -1020,20 +1020,20 @@
                   "id": "lk12-colour-of-ash-check",
                   "kind": "multiple_choice",
                   "prompt": "Dark individuals increase from 3 of 6 to 4 of 10. What happens to their share?",
-                  "hint": "Compare both fractions.",
-                  "workedSolution": "C compares 50% with 40%.",
-                  "correctFeedback": "Correct. C compares 50% with 40%.",
+                  "hint": "Divide the number of dark individuals by the total at each observation.",
+                  "workedSolution": "The first share is 3 ÷ 6 = 50%. The second is 4 ÷ 10 = 40%. The share falls by 10 percentage points even though the count rises.",
+                  "correctFeedback": "The dark count rises from 3 to 4 while its share falls from 50% to 40%.",
                   "answerId": "c",
                   "options": [
                     {
                       "id": "a",
                       "label": "rises",
-                      "feedback": "A tracks the count."
+                      "feedback": "The count rises by one. The whole population also grows, so compare the two fractions."
                     },
                     {
                       "id": "b",
                       "label": "stays equal",
-                      "feedback": "B misses the changed denominator."
+                      "feedback": "The first group is half dark. Half of 10 would be 5 dark individuals, but there are only 4."
                     },
                     {
                       "id": "c",
@@ -1167,16 +1167,16 @@
                 {
                   "id": "lk12-midnight-leaf-check",
                   "kind": "multiple_choice",
-                  "prompt": "Outside is −0.2 MPa and inside is −0.4 MPa. Which net direction is predicted initially?",
-                  "hint": "Locate both numbers below zero.",
-                  "workedSolution": "B starts at the higher value.",
-                  "correctFeedback": "Correct. B starts at the higher value.",
+                  "prompt": "Water can cross a cell membrane. Water potential is −0.2 MPa outside and −0.4 MPa inside. What is the initial direction of net water movement?",
+                  "hint": "Which water potential is closer to zero? Water moves overall from higher to lower water potential.",
+                  "workedSolution": "Outside, −0.2 MPa is higher than the −0.4 MPa inside. Water moves down this water potential gradient, so the initial net movement is into the cell.",
+                  "correctFeedback": "Water initially moves into the cell overall because the water potential is higher outside.",
                   "answerId": "b",
                   "options": [
                     {
                       "id": "a",
                       "label": "out",
-                      "feedback": "A reverses their order."
+                      "feedback": "For net movement out, water potential would have to be higher inside. Here −0.4 MPa is lower than −0.2 MPa."
                     },
                     {
                       "id": "b",
@@ -1185,7 +1185,7 @@
                     {
                       "id": "c",
                       "label": "neither",
-                      "feedback": "C requires equality."
+                      "feedback": "Equal water potentials would give no net movement. Here the two sides differ by 0.2 MPa."
                     }
                   ]
                 }

@@ -88,7 +88,7 @@ export const DATA: Readonly<Record<string, RavineData>> = {
     wavelength: 8,
     anchor: 2,
     anchorKind: 'trough',
-    extent: 12,
+    extent: 14,
   },
   [`${ID}-l4`]: {
     mode: 'loop',
@@ -96,7 +96,7 @@ export const DATA: Readonly<Record<string, RavineData>> = {
     period: 4,
     startTick: 2,
     startKind: 'up-zero',
-    extent: 12,
+    extent: 14,
   },
   [`${ID}-l5`]: {
     mode: 'launch',
@@ -111,7 +111,7 @@ export const DATA: Readonly<Record<string, RavineData>> = {
     wavelength: 5,
     anchor: 1,
     anchorKind: 'crest',
-    extent: 12,
+    extent: 13,
     cabin: true,
   },
   [`${ID}-l7`]: {
@@ -138,7 +138,7 @@ export const DATA: Readonly<Record<string, RavineData>> = {
     wavelength: 6,
     anchor: 3,
     anchorKind: 'trough',
-    extent: 12,
+    extent: 15,
   },
   [`${ID}-r2`]: {
     mode: 'loop',
@@ -216,13 +216,14 @@ export function loopDirection(
 /** Crest spacing in metres of a launched wave: speed divided by drive. */
 export const launchSpacing = (speed: number, drive: number) => speed / drive;
 
-/** Displacement in centimetres of a launched wave at x metres, crest at zero. */
+/** At the start a crest sits at zero. Both x and the wave’s travel are measured in metres. */
 export function launchDisplacement(
   lift: number,
   spacing: number,
   x: number,
+  travelled = 0,
 ): number {
-  return lift * Math.cos((2 * Math.PI * x) / spacing);
+  return lift * Math.cos((2 * Math.PI * (x - travelled)) / spacing);
 }
 
 /** The row a lift belongs to, when the lift matches one of the rows. */
@@ -635,12 +636,12 @@ export const neonRavine: GameDefinition = {
   },
   collectible: 'brass tag',
   recap: [
-    'Measure one spacing along the cord, from a point to the next point in the same phase.',
+    'Measure one spacing horizontally, from a point to the next point in the same phase.',
     'Measure one cycle at a single tag, and take frequency as one over the period in seconds.',
     'Multiply spacing by cycles per second for speed: at a fixed speed, more drive means closer crests.',
   ],
   sceneNotes:
-    'A glowing cyan cord crosses a charcoal ravine above stepped market stalls. The metre scale is a brass ruler with square notches; the tick scale is a violet film strip with round sprocket holes, so the two axes differ in texture as well as title. Brass tags keep their horizontal positions while a marked crest travels. Gauges, bridges, loop cuts and prediction pegs can all be set by tapping the scene.',
+    'A glowing cyan cord crosses a charcoal ravine above stepped market stalls. The metre scale is a brass ruler with square notches; the tick scale is a violet film strip with round sprocket holes, so the two axes differ in texture as well as title. The frozen profile stays still. During a launch each brass tag moves vertically while the crest pattern travels to the right. Gauges, bridges, loop cuts and prediction pegs can all be set by tapping the scene.',
   controls: (level) => {
     const data = ravineData(level);
     if (data.mode === 'freeze')

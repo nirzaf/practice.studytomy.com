@@ -233,6 +233,9 @@ function GuideDock({
       data-speaking={voice.talking}
       ref={dockRef}
       data-flying={shift.flying && !pinned}
+      data-compact={
+        shift.crowded && !pinned && !message && task?.kind === 'game'
+      }
       data-pinned={pinned}
       data-dragging={position.dragging}
       style={position.pinned?.dock ?? autoPosition}

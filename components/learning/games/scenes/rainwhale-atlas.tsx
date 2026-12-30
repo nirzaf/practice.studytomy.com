@@ -1699,7 +1699,7 @@ function SweepScene({
       <Bell active={hook === 'bell'} />
       {data.window && (
         <Tab
-          x={data.window.axis === 'x' ? px(data.window.value) : px(1)}
+          x={data.window.axis === 'x' ? px(data.window.value) : px(5)}
           y={data.window.axis === 'x' ? py(10) - 2 : py(data.window.value) - 13}
           text="window"
           fill="#9a6b12"

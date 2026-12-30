@@ -34,9 +34,9 @@
       "id": "y4v-q2",
       "answer": "ferns-moss",
       "options": [
-        "ferns-moss",
         "grass-fern",
-        "oak-rose"
+        "oak-rose",
+        "ferns-moss"
       ]
     },
     {
@@ -54,9 +54,9 @@
       "id": "y4s-q2",
       "answer": "biceps-c",
       "options": [
-        "biceps-c",
         "both-c",
-        "triceps-c"
+        "triceps-c",
+        "biceps-c"
       ]
     },
     {
@@ -64,8 +64,8 @@
       "id": "y4s-q6",
       "answer": "diet-ex",
       "options": [
-        "diet-ex",
         "rest-only",
+        "diet-ex",
         "sugar-only"
       ]
     },
@@ -83,8 +83,8 @@
       "id": "y4f-q4",
       "answer": "energy",
       "options": [
-        "energy",
-        "size"
+        "size",
+        "energy"
       ]
     },
     {
@@ -111,9 +111,9 @@
       "id": "y4e-q3",
       "answer": "dimmer",
       "options": [
-        "dimmer",
         "brighter",
-        "first-only"
+        "first-only",
+        "dimmer"
       ]
     },
     {
@@ -131,8 +131,8 @@
       "id": "y4snd-q2",
       "answer": "louder",
       "options": [
-        "louder",
-        "higher"
+        "higher",
+        "louder"
       ]
     },
     {
@@ -343,9 +343,9 @@
       "id": "lk7-kites-q2",
       "answer": "four",
       "options": [
-        "four",
         "two",
-        "one"
+        "one",
+        "four"
       ]
     },
     {
@@ -353,9 +353,9 @@
       "id": "lk7-kites-q3",
       "answer": "same",
       "options": [
-        "same",
         "one",
-        "edge"
+        "edge",
+        "same"
       ]
     },
     {
@@ -363,9 +363,9 @@
       "id": "lk7-ribbon-loom-check",
       "answer": "cm21",
       "options": [
-        "cm21",
         "cm15",
-        "cm42"
+        "cm42",
+        "cm21"
       ]
     },
     {
@@ -383,8 +383,8 @@
       "id": "lk7-ribbon-loom-q3",
       "answer": "cm20",
       "options": [
-        "cm20",
         "cm8",
+        "cm20",
         "cm14"
       ]
     },
@@ -393,8 +393,8 @@
       "id": "lk7-shadow-archive-check",
       "answer": "were-painting",
       "options": [
-        "were-painting",
         "was-painting",
+        "were-painting",
         "were-painted"
       ]
     },
@@ -403,9 +403,9 @@
       "id": "lk7-shadow-archive-q2",
       "answer": "was-opening",
       "options": [
-        "was-opening",
         "were-opening",
-        "was-opened"
+        "was-opened",
+        "was-opening"
       ]
     },
     {
@@ -413,8 +413,8 @@
       "id": "lk7-shadow-archive-q3",
       "answer": "no-werent",
       "options": [
-        "no-werent",
         "yes-were",
+        "no-werent",
         "no-wasnt"
       ]
     },
@@ -433,8 +433,8 @@
       "id": "lk7-lotus-bend-q2",
       "answer": "tortoise",
       "options": [
-        "tortoise",
         "snail",
+        "tortoise",
         "spider"
       ]
     },
@@ -453,9 +453,9 @@
       "id": "lk7-glowstep-crew-check",
       "answer": "ten-zero",
       "options": [
-        "ten-zero",
         "zero-zero",
-        "ten-east"
+        "ten-east",
+        "ten-zero"
       ]
     },
     {
@@ -463,8 +463,8 @@
       "id": "lk7-glowstep-crew-q2",
       "answer": "n4",
       "options": [
-        "n4",
         "n10",
+        "n4",
         "w3"
       ]
     },
@@ -553,9 +553,9 @@
       "id": "lk9-bitwing-cinema-q2",
       "answer": "v22",
       "options": [
-        "v22",
         "v13",
-        "v3"
+        "v3",
+        "v22"
       ]
     },
     {
@@ -613,8 +613,8 @@
       "id": "lk9-walking-grove-q2",
       "answer": "odd",
       "options": [
-        "odd",
         "same",
+        "odd",
         "seven"
       ]
     },
@@ -623,9 +623,9 @@
       "id": "lk9-walking-grove-q3",
       "answer": "e",
       "options": [
-        "e",
         "abde",
-        "c"
+        "c",
+        "e"
       ]
     },
     {
@@ -693,8 +693,8 @@
       "id": "lk9-clayback-parade-check",
       "answer": "three",
       "options": [
-        "three",
         "twelve",
+        "three",
         "six"
       ]
     },
@@ -713,9 +713,9 @@
       "id": "lk9-clayback-parade-q3",
       "answer": "four",
       "options": [
-        "four",
         "two",
-        "one"
+        "one",
+        "four"
       ]
     },
     {
@@ -733,8 +733,8 @@
       "id": "lk9-glass-reef-q2",
       "answer": "sixty-five",
       "options": [
-        "sixty-five",
         "twenty-five",
+        "sixty-five",
         "fifty"
       ]
     },
@@ -763,8 +763,8 @@
       "id": "lk10-city-in-a-drop-check",
       "answer": "minus-2",
       "options": [
-        "minus-2",
         "plus-2",
+        "minus-2",
         "plus-6"
       ]
     },
@@ -773,9 +773,9 @@
       "id": "lk10-rain-graffiti-club-check",
       "answer": "one-three",
       "options": [
-        "one-three",
         "one-one",
-        "minus-one-four"
+        "minus-one-four",
+        "one-three"
       ]
     },
     {
@@ -783,8 +783,8 @@
       "id": "lk10-verb-foundry-check",
       "answer": "rewrap-it",
       "options": [
-        "rewrap-it",
         "wrap-it",
+        "rewrap-it",
         "unwrap-it"
       ]
     },
@@ -793,9 +793,9 @@
       "id": "lk10-tomorrow-has-two-doors-check",
       "answer": "would-glide",
       "options": [
-        "would-glide",
         "will-glide",
-        "would-glided"
+        "would-glided",
+        "would-glide"
       ]
     },
     {
@@ -803,9 +803,9 @@
       "id": "lk10-ten-shirt-derby-check",
       "answer": "plus-2",
       "options": [
-        "plus-2",
         "minus-2",
-        "zero"
+        "zero",
+        "plus-2"
       ]
     },
     {
@@ -813,8 +813,8 @@
       "id": "lk10-brass-menagerie-check",
       "answer": "0-5-m",
       "options": [
-        "0-5-m",
         "0-75-m",
+        "0-5-m",
         "1-5-m"
       ]
     },

@@ -178,7 +178,7 @@ export function Scene(props: SceneProps) {
     frame,
   } = plan(props);
   const id = useId(),
-    unit = 107 / extent,
+    unit = 95 / extent,
     pos = ([x, y]: Point) => [126 + x * unit, 130 - y * unit] as const;
   const xy = (p: Point) => pos(p).join(','),
     moved = scaled(drift, +(level.goal.t ?? 1));
@@ -226,15 +226,40 @@ export function Scene(props: SceneProps) {
       strokeDasharray={dash}
     />
   );
-  function legLabel(a: Point, b: Point) {
-    const mid = add(a, add(b, a, -1), 0.5);
-    const [x, y] = pos(mid);
-    if (!junction) return [x, y].join(',');
-    // The half-way stop cards in the finale sit on the scaled legs.
-    const [dx, dy] = add(b, a, -1);
-    const distance = Math.hypot(dx, dy) || 1;
-    return [x + (dy * 15) / distance, y + (dx * 15) / distance].join(',');
-  }
+  // A correction can retrace the drift exactly, and a stop card may be at
+  // the very midpoint of a leg. Reserve the pins before placing the badges.
+  const occupied: Point[] = [
+    ...steps.map(pos),
+    pos(goal),
+    [116, 139],
+    ...(junction ? stops.map((k) => pos(cardAt(level.goal, k))) : []),
+    ...(plaza ? [pos(cornerV)] : []),
+  ];
+  const badges =
+    tested && !survey
+      ? steps.slice(1).map((b, i) => {
+          const a = steps[i];
+          const [x, y] = pos(add(a, add(b, a, -1), 0.5));
+          const [dx, dy] = add(b, a, -1);
+          const angle = Math.atan2(dx, dy);
+          for (const r of [13, 20, 27, 34]) {
+            for (const turn of [0, 4, 1, -1, 3, -3, 2, -2]) {
+              const direction = angle + (turn * Math.PI) / 4;
+              const px = x + r * Math.cos(direction),
+                py = y + r * Math.sin(direction);
+              if (px < 35 || px > 219 || py < 37 || py > 222) continue;
+              if (
+                occupied.some(([cx, cy]) => Math.hypot(cx - px, cy - py) < 16)
+              )
+                continue;
+              occupied.push([px, py]);
+              return { x, y, px, py };
+            }
+          }
+          // Original-grid mode deliberately crops points outside the eight tiles.
+          return null;
+        })
+      : [];
   const g = pos(goal),
     z = pos(origin);
   const gap =
@@ -438,24 +463,35 @@ export function Scene(props: SceneProps) {
               strokeDasharray="6 2"
             />
           )}
+          {/* The rulers stay outside the route, even if a stop lies on an axis. */}
+          <path d="M8 12H26V232H244V248H8Z" fill="#fff2d2" />
           {list(9).map((i) => {
             const n = (i - 4) * Math.ceil(extent / 4);
-            return n !== 0 && Math.abs(n) <= extent ? (
+            if (Math.abs(n) > extent) return null;
+            const x = 126 + n * unit,
+              y = 130 - n * unit;
+            return (
               <g key={n}>
-                <Label x={126 + n * unit} y={142} size={9}>
+                <path
+                  d={'M' + x + ' 228v6M25 ' + y + 'h5'}
+                  stroke="#614722"
+                  strokeWidth="1.5"
+                />
+                <Label x={x} y={243} size={9}>
                   {String(n)}
                 </Label>
-                <Label x={116} y={133 - n * unit} size={9}>
+                <Label x={18} y={y + 3} size={9}>
                   {String(n)}
                 </Label>
               </g>
-            ) : null;
+            );
           })}
-          <Label x={20} y={31} size={13}>
-            ↑ N
+          <path d="M126 14l-4 9h8ZM241 130l-9-4v8Z" fill="#614722" />
+          <Label x={138} y={24} size={11}>
+            N
           </Label>
-          <Label x={221} y={233} size={12}>
-            E →
+          <Label x={235} y={121} size={11}>
+            E
           </Label>
           <Label x={116} y={143} size={10}>
             O
@@ -531,18 +567,40 @@ export function Scene(props: SceneProps) {
                     steps[i],
                     b,
                     i % 2 ? wine : sea,
-                    tested ? undefined : '4 4',
-                  )}
-                  {tested && steps.length > 2 && (
-                    <g transform={'translate(' + legLabel(steps[i], b) + ')'}>
-                      <circle r="6" fill={sea} />
-                      <Label x={0} y={3.4} size={10} fill="white">
-                        {String(i + 1)}
-                      </Label>
-                    </g>
+                    tested
+                      ? i && address(b) === address(steps[i - 1])
+                        ? '5 3'
+                        : undefined
+                      : '4 4',
                   )}
                 </g>
               ))}
+          {badges.map(
+            (p, i) =>
+              p &&
+              !(plaza && !solved) && (
+                <g key={i} opacity={i >= frame ? 0.24 : 1}>
+                  <line
+                    x1={p.x}
+                    y1={p.y}
+                    x2={p.px}
+                    y2={p.py}
+                    stroke={i % 2 ? wine : sea}
+                    strokeWidth="1.4"
+                  />
+                  <circle
+                    cx={p.px}
+                    cy={p.py}
+                    r="6.5"
+                    fill={i % 2 ? wine : sea}
+                    stroke={cream}
+                  />
+                  <Label x={p.px} y={p.py + 3.4} size={10} fill="white">
+                    {String(i + 1)}
+                  </Label>
+                </g>
+              ),
+          )}
           {survey && gap !== 0 && (
             <path
               d={

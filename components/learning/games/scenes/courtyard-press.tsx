@@ -2027,34 +2027,23 @@ function SequenceScene({
       </g>
       {solved && (
         <g className="cp-sheet">
-          <rect
-            x="404"
-            y="158"
-            width="62"
-            height="30"
-            rx="2"
-            fill="#fffdf6"
-            stroke="#c9b48c"
-            transform="rotate(-3 435 173)"
-          />
-          <text
-            x="435"
-            y="170"
-            textAnchor="middle"
-            fontFamily={SERIF}
-            fontSize="7.5"
-            fontWeight="700"
-            fill={ink}
-            transform="rotate(-3 435 173)"
-          >
-            COURTYARD PRESS
-          </text>
-          <path
-            d="M412 176 h46 M412 181 h34"
-            stroke="#b9ac8e"
-            strokeWidth="2.4"
-            transform="rotate(-3 435 173)"
-          />
+          <g transform="rotate(-3 435 193)">
+            <rect
+              x="410"
+              y="187"
+              width="50"
+              height="13"
+              rx="2"
+              fill="#fffdf6"
+              stroke="#c9b48c"
+            />
+            <rect x="414" y="190" width="8" height="7" fill={teal} />
+            <path
+              d="M425 191 h31 M425 195 h23"
+              stroke="#86795d"
+              strokeWidth="2"
+            />
+          </g>
         </g>
       )}
       {/* dependency arrows in the support view, and the broken link on a miss */}
@@ -2141,6 +2130,8 @@ function SequenceScene({
           x="164"
           y="224"
           fontSize={run.length > 52 ? '9.3' : '10.5'}
+          textLength={run.length > 60 ? 298 : undefined}
+          lengthAdjust="spacingAndGlyphs"
           fontWeight="700"
           fill="#fff"
         >

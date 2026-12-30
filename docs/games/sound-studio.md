@@ -28,7 +28,7 @@ Generated from `lib/games/sound-studio.ts` by `bun run games:specs`. Edit the ga
 
 ## Scene
 
-A string is drawn at its real length, with a wave that is closer together for a higher pitch and taller for a louder sound. Particles show why sound travels faster in a solid. String notes can also be heard when sound is on.
+A scaled string and a schematic wave show pitch and volume. The race compares how far sound travels in equal time through steel, water and air. The empty lane stays silent. String notes can also be heard when sound is on.
 
 ## Levels
 
@@ -164,7 +164,7 @@ Challenge (stage 4). Skill: Change pitch and volume. ID: `ss-string-2`.
 
 Problem-solving mission (stage 5). Skill: Explain how sound travels. ID: `ss-race-1`.
 
-**Echo says:** I’ll tap two paths at the same moment. One should win. The other should never arrive!
+**Echo says:** I’ll send a tap down four paths of the same length at the same moment. One path will stay silent!
 
 **Player instruction:** Choose the path where sound arrives first, and the path where it never arrives.
 
@@ -175,21 +175,21 @@ Problem-solving mission (stage 5). Skill: Explain how sound travels. ID: `ss-rac
 
 **A correct setup:** Arrives first: Steel rail; Never arrives: Empty space with no particles
 
-**When it works:** What a race! Closely packed particles in steel pass the sound on quickly.
+**When it works:** The stiff steel rail passes vibrations along faster than water or air.
 
 **Hints, one at a time:**
 
 1. Sound is passed on by particles. What if there are none?
-2. Where are particles packed most closely together?
-3. Solids are fastest. Empty space carries no sound at all.
+2. Look for the longest orange trail after a tap.
+3. Steel wins this race. Empty space carries no sound at all.
 
-**Another way to picture it:** Passing a note is quick in a tight queue, slow in a loose one and impossible in an empty room.
+**Another way to picture it:** Each orange trail shows how far the sound travelled in the same time. Find the longest trail and the lane with no trail.
 
 ### The tightened string
 
 Advanced mission (stage 6). Skill: Change pitch and volume. ID: `ss-string-3`.
 
-**Echo says:** Now you can tighten the string too. Loose, a 50 cm string plays note 1. Tight, it plays note 6. Every 10 cm you take off raises it by one note.
+**Echo says:** Now you can tighten the string too. On this model, a loose 50 cm string plays note 1. Tight, it plays note 6. Every 10 cm you take off raises it by one note.
 
 **Player instruction:** Set the length, tightness and pluck to play note 8 at medium volume.
 
@@ -215,7 +215,7 @@ Advanced mission (stage 6). Skill: Change pitch and volume. ID: `ss-string-3`.
 
 Final challenge (stage 7). Skill: Explain how sound travels. ID: `ss-final`.
 
-**Echo says:** It’s time to record! I need three microphones, each at the end of a different path.
+**Echo says:** It’s time to record! I’ll test four paths of equal length. Find the first sound, the last sound and the silence.
 
 **Player instruction:** Choose the path where sound arrives first, the path where it arrives last, and the path where it never arrives.
 
@@ -233,9 +233,9 @@ Final challenge (stage 7). Skill: Explain how sound travels. ID: `ss-final`.
 
 1. Start with the one that never arrives.
 2. Now compare a solid, a liquid and a gas.
-3. Particles in air are far apart, so sound is slowest there.
+3. Air is easy to squeeze. Sound travels more slowly through it than through water or steel.
 
-**Another way to picture it:** Line up steel, water and air by how closely packed their particles are.
+**Another way to picture it:** Compare the length of the three orange trails. Which one has only just started?
 
 ## Review levels
 
@@ -332,8 +332,8 @@ Bonus mission (stage 8). Skill: Change pitch and volume. ID: `ss-bonus`.
 - `wrong-path`: That sound is travelling through a different material. What is touching the listener?
 - `mixed-up`: Check pitch and volume separately. Pitch is high or low. Volume is loud or quiet. A high sound can still be quiet.
 - `steps`: The sound could not get through in that order. Start with the thing that makes the sound.
-- `race-fast`: That was not the fastest path. Sound is passed on most quickly where particles are packed closely together.
-- `race-slow`: That was not the slowest path that works. Where are the particles furthest apart?
+- `race-fast`: Which material passed the vibration furthest in the same time? Look for the longest orange trail.
+- `race-slow`: Find the shortest orange trail. The silent path has no trail at all.
 - `race-silent`: Sound can get through there. Which path has no particles at all?
 
 ## Rewards and recap

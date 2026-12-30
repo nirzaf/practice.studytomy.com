@@ -27,6 +27,14 @@ const level = (n: number, extra: Partial<Level> = {}): Level => ({
   ...extra,
 });
 
+const cards = {
+  none: 'Choose a card',
+  'arch-blank': 'Empty arch',
+  'tram-blank': 'Empty tram',
+  arch: 'Arch',
+  tram: 'Tram',
+};
+
 /** A small game whose finale has two endings, Arch and Tram. */
 const game: GameDefinition = {
   id: 'plank-bridge',
@@ -55,7 +63,7 @@ const game: GameDefinition = {
   collectible: 'card',
   recap: ['One.', 'Two.', 'Three.'],
   sceneNotes: '',
-  controls: () => [choice('card', 'Card', { arch: 'Arch', tram: 'Tram' })],
+  controls: () => [choice('card', 'Card', cards)],
   evaluate: (_, setup) =>
     setup.card === 'arch' || setup.card === 'tram' ? yes : no('blank'),
   describe: (_, setup) => `Card ${String(setup.card)}`,
@@ -184,6 +192,10 @@ test('practice starts from the other ending and keeps its own count', () => {
 test('practice settles linked controls like the scored level', () => {
   const settled = {
     ...game,
+    controls: () => [
+      ...game.controls(finaleOf(game), {}),
+      choice('echo', 'Echo', cards),
+    ],
     settle: (_: Level, setup: Record<string, string | number>) => ({
       ...setup,
       echo: setup.card,

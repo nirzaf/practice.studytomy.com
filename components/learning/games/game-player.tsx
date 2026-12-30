@@ -224,6 +224,7 @@ function LoadedPlayer({
             <svg
               key={replay}
               className="ls-game-scene"
+              data-tomy-avoid=""
               aria-hidden="true"
               viewBox="0 0 480 180"
             >
@@ -481,12 +482,14 @@ function LoadedPlayer({
       </div>
       <div className="ls-game-says">
         <GuidePicture game={game.id} />
-        <div className="ls-game-speech">
+        <div className="ls-game-speech" data-tomy-avoid="">
           <strong>{game.guide.name}</strong>
           <p>{level.story}</p>
         </div>
       </div>
-      <p className="ls-game-task">{level.task}</p>
+      <p className="ls-game-task" data-tomy-avoid="">
+        {level.task}
+      </p>
       <div className={game.design ? 'ls-game-lab' : 'ls-game-flow'}>
         <div className="ls-game-workspace">
           <SceneFigure
@@ -540,7 +543,7 @@ function LoadedPlayer({
               />
             ))}
           </div>
-          <div role="status" className="ls-viewer-stack">
+          <div role="status" className="ls-viewer-stack" data-tomy-avoid="">
             {solved && (
               <LearningCallout tone="success" title="It works!">
                 {successLine(game, level, session.setup)}

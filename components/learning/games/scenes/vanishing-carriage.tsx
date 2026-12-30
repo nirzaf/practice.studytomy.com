@@ -1782,18 +1782,21 @@ function EvidenceArt({ id, kind }: { id: string; kind: Evidence }) {
           >
             ticket
           </text>
-          <g transform="rotate(-12 124 62)">
-            <circle
-              cx="124"
-              cy="62"
-              r="24"
+          <g transform="rotate(-3 119 62)">
+            <rect
+              x="81"
+              y="41"
+              width="76"
+              height="42"
+              rx="6"
               fill="none"
               stroke={miss}
-              strokeWidth="3"
+              strokeWidth="2.4"
             />
+            <path d="M86 62h66" stroke={miss} strokeWidth="1" />
             <text
-              x="124"
-              y="58"
+              x="119"
+              y="55"
               textAnchor="middle"
               fontSize="11"
               fontWeight="800"
@@ -1802,8 +1805,8 @@ function EvidenceArt({ id, kind }: { id: string; kind: Evidence }) {
               RECEIVED
             </text>
             <text
-              x="124"
-              y="72"
+              x="119"
+              y="76"
               textAnchor="middle"
               fontSize="11"
               fontWeight="800"
@@ -2679,27 +2682,7 @@ function TraceScene({
       )}
       {l6 && !solved && (
         <g transform="rotate(-8 276 26)">
-          <rect
-            x="254"
-            y="8"
-            width="46"
-            height="36"
-            fill="#fffaf0"
-            stroke={paperEdge}
-          />
-          <rect x="257" y="11" width="40" height="22" fill="#a89a84" />
-          <path d="M271 30 Q271 17 277 17 Q283 17 283 30z" fill="#6b5d4b" />
-          <text
-            x="277"
-            y="42"
-            textAnchor="middle"
-            fontSize="11"
-            fontWeight="800"
-            fill={ink}
-          >
-            Mon
-          </text>
-          {supported && (
+          {supported ? (
             <g>
               <path d="M250 6 h54 v42 h-54z" fill="#e8d6ae" stroke={woodDark} />
               <path d="M250 6 l27 20 l27 -20" fill="none" stroke={woodDark} />
@@ -2712,6 +2695,29 @@ function TraceScene({
                 fill={woodDark}
               >
                 old
+              </text>
+            </g>
+          ) : (
+            <g>
+              <rect
+                x="254"
+                y="8"
+                width="46"
+                height="36"
+                fill="#fffaf0"
+                stroke={paperEdge}
+              />
+              <rect x="257" y="11" width="40" height="22" fill="#a89a84" />
+              <path d="M271 30 Q271 17 277 17 Q283 17 283 30z" fill="#6b5d4b" />
+              <text
+                x="277"
+                y="42"
+                textAnchor="middle"
+                fontSize="11"
+                fontWeight="800"
+                fill={ink}
+              >
+                Mon
               </text>
             </g>
           )}

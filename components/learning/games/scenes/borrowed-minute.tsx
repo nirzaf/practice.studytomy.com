@@ -82,7 +82,7 @@ function Caption({
       fontWeight="650"
       fill={fill}
     >
-      {lines.slice(0, 4).map((line, i) => (
+      {lines.map((line, i) => (
         <tspan key={i} x={x + w / 2} dy={i === 0 ? 0 : size * 1.18}>
           {line}
         </tspan>
@@ -649,10 +649,10 @@ function Cast({
   solved: boolean;
 }) {
   const spots = [
-    [27, 108],
-    [61, 112],
-    [95, 108],
-    [128, 112],
+    [27, 99],
+    [61, 100],
+    [95, 99],
+    [128, 100],
   ] as const;
   const order = [0, 1, 2, 3];
   return (
@@ -711,7 +711,7 @@ function Cast({
             <Figure
               x={x}
               y={y}
-              s={0.78}
+              s={0.68}
               skin={style.skin}
               hair={style.hair}
               top={style.top}
@@ -730,7 +730,7 @@ function Cast({
             />
             <Tab
               x={x}
-              y={y + 8}
+              y={109}
               text={person.name}
               size={8.5}
               padding={3}
@@ -1293,7 +1293,7 @@ export function Scene(props: SceneProps) {
         stroke={ink}
         strokeWidth="3"
       />
-      <g clipPath={`url(#${id}-clip)`}>{art}</g>
+      <g clipPath={`url(#${id}-side)`}>{art}</g>
       <rect
         width="138"
         height="118"
@@ -1379,6 +1379,9 @@ export function Scene(props: SceneProps) {
         >
           <circle cx="2" cy="2" r="1.15" fill={ink} />
         </pattern>
+        <clipPath id={`${id}-side`}>
+          <rect width="138" height="118" />
+        </clipPath>
         <clipPath id={`${id}-clip`}>
           <rect width="148" height="118" />
         </clipPath>
@@ -1535,7 +1538,7 @@ export function Scene(props: SceneProps) {
                         data.people.findIndex((p) => p.name === strip.speaker),
                       )
                     ]
-                  },82`
+                  },58`
                 : '58,46 84,46 52,84'
             }
             fill="#ffffff"
@@ -1553,7 +1556,7 @@ export function Scene(props: SceneProps) {
                         data.people.findIndex((p) => p.name === strip.speaker),
                       )
                     ]
-                  },82`
+                  },58`
                 : '58,46 84,46 52,84'
             }
             fill="#ffffff"
@@ -1686,7 +1689,7 @@ export function Scene(props: SceneProps) {
       )}
 
       {/* Yara, the guide, with her literal ink pot */}
-      <g transform="translate(452 186)">
+      <g transform="translate(456 230) scale(0.51)">
         <Figure
           x={0}
           y={56}
@@ -1713,20 +1716,22 @@ export function Scene(props: SceneProps) {
           fill="none"
         />
         <circle cx="-17" cy="28" r="3" fill={violet} className="bm-pulse" />
-        <Tab
-          x={0}
-          y={66}
-          text="Yara"
-          size={8.5}
-          padding={3}
-          fill={ink}
-          color={pink}
-        />
+        {!supported && (
+          <Tab
+            x={-84}
+            y={35}
+            text="Yara"
+            size={16}
+            padding={3}
+            fill={ink}
+            color={pink}
+          />
+        )}
       </g>
 
       {solved && (
         <g>
-          {Array.from({ length: 14 }, (_, i) => (
+          {Array.from({ length: 12 }, (_, i) => (
             <path
               key={i}
               d="M0 -6 L1.8 -1.8 L6 -1.8 L2.6 1 L4 5.4 L0 2.8 L-4 5.4 L-2.6 1 L-6 -1.8 L-1.8 -1.8z"
@@ -1736,14 +1741,14 @@ export function Scene(props: SceneProps) {
               style={{ animationDelay: `${i * 0.13}s` }}
             />
           ))}
-          <g transform="translate(240 214)" className="bm-stamp">
+          <g transform="translate(240 243)" className="bm-stamp">
             <rect
-              x="-74"
-              y="-15"
-              width="148"
-              height="30"
+              x="-118"
+              y="-11"
+              width="236"
+              height="22"
               rx="6"
-              fill="none"
+              fill={ink}
               stroke={good}
               strokeWidth="3.4"
             />
@@ -2017,7 +2022,7 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
   return {
     solids,
     focus: [0, 0.35, -0.25],
-    distance: 4.6,
+    distance: 5.95,
     sky: '#241a4d',
     horizon: '#8a3b5e',
     lighting: 'night',
