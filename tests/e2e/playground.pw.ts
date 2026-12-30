@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { GAME_IDS } from '../../lib/games/ids';
+import { GRADE_LEVELS } from '../../lib/iprimary/schema';
 test('public discovery combines filters and plays a game with no login', async ({
   page,
 }) => {
@@ -114,24 +115,23 @@ test('the home page leads to the newest games and every year group', async ({
 }) => {
   await page.goto('/');
   const newest = page.locator('#games .activity').first();
-  await expect(newest).toContainText('The Echo Shells');
+  await expect(newest.getByRole('link', { name: 'Play now' })).toHaveAttribute(
+    'href',
+    '/games/' + GAME_IDS[GAME_IDS.length - 1] + '#play',
+  );
   const years = page.getByRole('navigation', { name: 'Years' });
-  for (const year of [
-    'Year 1',
-    'Year 4',
-    'Year 5',
-    'Year 6',
-    'Year 7',
-    'Year 8',
-    'Year 9',
-    'Year 10',
-  ])
+  for (const year of GRADE_LEVELS.map((grade) => 'Year ' + grade))
     await expect(
       years.getByRole('link', { name: year, exact: true }),
     ).toBeVisible();
   await years.getByRole('link', { name: 'Year 1', exact: true }).click();
   await expect(page).toHaveURL(/\/discover\/year-1$/);
   await expect(page.locator('main h1').first()).toBeVisible();
+  await page.goto('/');
+  await years.getByRole('link', { name: 'Year 11', exact: true }).click();
+  await expect(page).toHaveURL(/\/discover\/year-11$/);
+  await expect(page.locator('main h1').first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Play now' })).toHaveCount(9);
   await page.goto('/games');
   const search = page.getByRole('banner').getByRole('searchbox', {
     name: 'Search lessons and games',

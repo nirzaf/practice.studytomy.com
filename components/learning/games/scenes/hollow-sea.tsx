@@ -733,7 +733,9 @@ function SiphonScene({
   const tips = Number(setup.tips);
   const cx = 222;
   const mouthY = 66;
-  const halfW = radius * 13;
+  const scale = 13; // pixels per dm for both the radius and collar diameter
+  const collarStroke = 3.5;
+  const halfW = radius * scale;
   const coneH = 34 + data.height * 7;
   const apexY = mouthY + coneH;
   const delivered = siphonTriple(data, setup) / 3;
@@ -752,14 +754,15 @@ function SiphonScene({
       {data.diameter !== undefined && (
         <g>
           <rect
-            x={cx - data.diameter * 13}
-            y={mouthY - 12}
-            width={data.diameter * 26}
+            data-hollow-measure="collar"
+            x={cx - (data.diameter * scale + collarStroke) / 2}
+            y={mouthY - 7}
+            width={data.diameter * scale + collarStroke}
             height="14"
             rx="7"
             fill="none"
             stroke={brass}
-            strokeWidth="3.5"
+            strokeWidth={collarStroke}
           />
           <Tab
             x={cx}
@@ -785,6 +788,7 @@ function SiphonScene({
           style={{ transition: 'all .5s cubic-bezier(.34,1.3,.5,1)' }}
         />
         <ellipse
+          data-hollow-measure="mouth"
           cx={cx}
           cy={mouthY}
           rx={halfW}
@@ -1492,7 +1496,9 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
   } else if (data.mode === 'siphon') {
     const radius = Number(setup.radius);
     const tips = Number(setup.tips);
-    const d = radius * 0.34;
+    const scale = 0.17; // model units per dm
+    const d = 2 * radius * scale;
+    const collarTube = 0.07;
     const h = 0.4 + data.height * 0.09;
     solids.push({
       shape: 'cone',
@@ -1504,15 +1510,18 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
       rough: 0.15,
     });
     solids.push(disc3([-0.5, 0.75 + h / 2, 0], d, 0.05, water, { glow: 0.4 }));
-    if (data.diameter !== undefined)
+    if (data.diameter !== undefined) {
+      // A torus is sized by its outer diameter, so include both tube walls.
+      const outer = data.diameter * scale + 2 * collarTube;
       solids.push({
         shape: 'torus',
         at: [-0.5, 0.78 + h / 2, 0],
-        size: [data.diameter * 0.34, 0.07, data.diameter * 0.34],
+        size: [outer, collarTube, outer],
         color: brass,
         metal: true,
         rough: 0.3,
       });
+    }
     // Receiving tank and its fill.
     const fill =
       outcome === 'none'
