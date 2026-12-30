@@ -38,7 +38,7 @@ test('every game (including Grade 9) records core, review and bonus hints', asyn
   }
   assert.equal(FULL_HINT_GAMES.size, 7);
   for (const id of FULL_HINT_GAMES) assert.ok(id in games, id);
-  assert.equal(UNRECORDED_GAMES.size, 33);
+  assert.equal(UNRECORDED_GAMES.size, 41);
   for (const id of UNRECORDED_GAMES) assert.ok(id in games, id);
 });
 

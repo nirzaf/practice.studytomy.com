@@ -16,6 +16,14 @@ import { portrait as potionMeasures } from './portraits/potion-measures';
 import { portrait as festivalGrounds } from './portraits/festival-grounds';
 import { portrait as angleArchitects } from './portraits/angle-architects';
 import { portrait as libraryDataDesk } from './portraits/library-data-desk';
+import { portrait as clueLanterns } from './portraits/clue-lanterns';
+import { portrait as storyBridge } from './portraits/story-bridge';
+import { portrait as wordGarden } from './portraits/word-garden';
+import { portrait as sentenceForge } from './portraits/sentence-forge';
+import { portrait as punctuationPost } from './portraits/punctuation-post';
+import { portrait as noticeboardStudio } from './portraits/noticeboard-studio';
+import { portrait as simileStudio } from './portraits/simile-studio';
+import { portrait as spellingHarbour } from './portraits/spelling-harbour';
 import type { ReactNode } from 'react';
 import type { GameId } from '@/lib/games/ids';
 import { portrait as bitwingCinema } from './portraits/bitwing-cinema';
@@ -45,6 +53,14 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
   'festival-grounds': festivalGrounds,
   'angle-architects': angleArchitects,
   'library-data-desk': libraryDataDesk,
+  'clue-lanterns': clueLanterns,
+  'story-bridge': storyBridge,
+  'word-garden': wordGarden,
+  'sentence-forge': sentenceForge,
+  'punctuation-post': punctuationPost,
+  'noticeboard-studio': noticeboardStudio,
+  'simile-studio': simileStudio,
+  'spelling-harbour': spellingHarbour,
   'plank-bridge': (
     <g>
       <circle cx="20" cy="24" r="8" fill="#7a4a2b" />
@@ -1397,6 +1413,8 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
 };
 /** Characters with a beak rather than a smile. */
 const beaks: Partial<Record<GameId, string>> = {
+  'punctuation-post': 'M34 48h12l-6 10z',
+  'noticeboard-studio': 'M32 47h16l-8 12z',
   'beam-keeper': 'M34 48h12l-6 11z',
   'sliding-lab': 'M34 48h12l-6 11z',
   'sky-sea-rescue': 'M30 46h20l-6 26q-4 4-8 0z',

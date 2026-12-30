@@ -543,6 +543,46 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('@/lib/games/library-data-desk').then((m) => m.libraryDataDesk),
       import('./scenes/library-data-desk'),
     ),
+  'clue-lanterns': () =>
+    with3D(
+      import('@/lib/games/clue-lanterns').then((m) => m.clueLanterns),
+      import('./scenes/clue-lanterns'),
+    ),
+  'story-bridge': () =>
+    with3D(
+      import('@/lib/games/story-bridge').then((m) => m.storyBridge),
+      import('./scenes/story-bridge'),
+    ),
+  'word-garden': () =>
+    with3D(
+      import('@/lib/games/word-garden').then((m) => m.wordGarden),
+      import('./scenes/word-garden'),
+    ),
+  'sentence-forge': () =>
+    with3D(
+      import('@/lib/games/sentence-forge').then((m) => m.sentenceForge),
+      import('./scenes/sentence-forge'),
+    ),
+  'punctuation-post': () =>
+    with3D(
+      import('@/lib/games/punctuation-post').then((m) => m.punctuationPost),
+      import('./scenes/punctuation-post'),
+    ),
+  'noticeboard-studio': () =>
+    with3D(
+      import('@/lib/games/noticeboard-studio').then((m) => m.noticeboardStudio),
+      import('./scenes/noticeboard-studio'),
+    ),
+  'simile-studio': () =>
+    with3D(
+      import('@/lib/games/simile-studio').then((m) => m.simileStudio),
+      import('./scenes/simile-studio'),
+    ),
+  'spelling-harbour': () =>
+    with3D(
+      import('@/lib/games/spelling-harbour').then((m) => m.spellingHarbour),
+      import('./scenes/spelling-harbour'),
+    ),
 };
 
 const loaded = new Map<GameId, Promise<LoadedGame>>();

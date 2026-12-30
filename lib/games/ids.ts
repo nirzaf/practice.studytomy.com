@@ -98,5 +98,13 @@ export const GAME_IDS = [
   'festival-grounds',
   'angle-architects',
   'library-data-desk',
+  'clue-lanterns',
+  'story-bridge',
+  'word-garden',
+  'sentence-forge',
+  'punctuation-post',
+  'noticeboard-studio',
+  'simile-studio',
+  'spelling-harbour',
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];

@@ -32,6 +32,14 @@ import { potionMeasures } from './potion-measures';
 import { festivalGrounds } from './festival-grounds';
 import { angleArchitects } from './angle-architects';
 import { libraryDataDesk } from './library-data-desk';
+import { clueLanterns } from './clue-lanterns';
+import { storyBridge } from './story-bridge';
+import { wordGarden } from './word-garden';
+import { sentenceForge } from './sentence-forge';
+import { punctuationPost } from './punctuation-post';
+import { noticeboardStudio } from './noticeboard-studio';
+import { simileStudio } from './simile-studio';
+import { spellingHarbour } from './spelling-harbour';
 import type { GameId } from './ids';
 import type { GameDefinition } from './types';
 import { beamKeeper } from './beam-keeper';
@@ -199,4 +207,12 @@ export const games: Readonly<Record<GameId, GameDefinition>> = {
   'festival-grounds': festivalGrounds,
   'angle-architects': angleArchitects,
   'library-data-desk': libraryDataDesk,
+  'clue-lanterns': clueLanterns,
+  'story-bridge': storyBridge,
+  'word-garden': wordGarden,
+  'sentence-forge': sentenceForge,
+  'punctuation-post': punctuationPost,
+  'noticeboard-studio': noticeboardStudio,
+  'simile-studio': simileStudio,
+  'spelling-harbour': spellingHarbour,
 };

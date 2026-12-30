@@ -314,6 +314,18 @@ const lessons: readonly (readonly [GameId, string, number])[] = [
     768,
   ],
   ['library-data-desk', 'year-3/maths/statistics/y3-statistics', 1024],
+  ['clue-lanterns', 'year-4/english/reading-inference/y4-inference', 390],
+  ['story-bridge', 'year-4/english/story-structure/y4-story-structure', 320],
+  ['word-garden', 'year-4/english/vocabulary/y4-vocabulary', 768],
+  ['sentence-forge', 'year-4/english/grammar/y4-grammar', 1024],
+  ['punctuation-post', 'year-4/english/punctuation/y4-punctuation', 390],
+  [
+    'noticeboard-studio',
+    'year-4/english/purpose-audience/y4-purpose-audience',
+    320,
+  ],
+  ['simile-studio', 'year-4/english/writers-language/y4-writers-language', 768],
+  ['spelling-harbour', 'year-4/english/spelling/y4-spelling', 1024],
 ];
 
 /** Opens a game's page. Each game lives at /games/<id>; the path is its lesson in the content. */
