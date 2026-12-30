@@ -15,10 +15,8 @@ for (const width of [390, 1280]) {
       await viewer
         .getByRole('button', { name: 'Start the game' })
         .press('Enter');
-      const figure = viewer
-        .locator('figure')
-        .filter({ has: page.locator('.meridian-scene') });
-      await expect(figure).toBeVisible();
+      const figure = viewer.locator('figure').first();
+      await expect(figure.locator('.meridian-scene')).toBeVisible();
       const gradient = viewer.getByRole('slider', {
         name: 'Gradient m',
         exact: true,
