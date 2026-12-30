@@ -81,6 +81,8 @@ export interface GameDefinition {
   readonly role: string;
   readonly guide: { readonly name: string; readonly description: string };
   readonly intro: readonly string[];
+  /** A story-specific invitation shown just above the start button. */
+  readonly invitation?: string;
   readonly mission: string;
   readonly testLabel: string;
   readonly skills: readonly Skill[];

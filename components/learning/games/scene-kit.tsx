@@ -7,6 +7,8 @@ export interface SceneProps {
   outcome: Session['outcome'];
   misconception: string | null;
   onSet: (key: string, value: Value) => void;
+  /** True once the alternative explanation is showing, after two changed misses. */
+  supported?: boolean;
 }
 
 /** What a 3D model is drawn from: the same state as the flat picture. */

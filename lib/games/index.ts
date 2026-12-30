@@ -25,6 +25,11 @@ import { gardenOfDiscovery } from './garden-of-discovery';
 import { travellingWorkshop } from './travelling-workshop';
 import { lighthouseLetter } from './lighthouse-letter';
 import { toyParade } from './toy-parade';
+import { kitesOfWindPoint } from './kites-of-wind-point';
+import { ribbonLoom } from './ribbon-loom';
+import { shadowArchive } from './shadow-archive';
+import { lotusBend } from './lotus-bend';
+import { glowstepCrew } from './glowstep-crew';
 
 /** Every game, for tests and specifications. The app loads one at a time. */
 export const games: Readonly<Record<GameId, GameDefinition>> = {
@@ -53,4 +58,9 @@ export const games: Readonly<Record<GameId, GameDefinition>> = {
   'travelling-workshop': travellingWorkshop,
   'lighthouse-letter': lighthouseLetter,
   'toy-parade': toyParade,
+  'kites-of-wind-point': kitesOfWindPoint,
+  'ribbon-loom': ribbonLoom,
+  'shadow-archive': shadowArchive,
+  'lotus-bend': lotusBend,
+  'glowstep-crew': glowstepCrew,
 };

@@ -267,7 +267,10 @@ function LoadedPlayer({
   const next = () => {
     const after = reduce(game, session, { type: 'next' });
     if (after.phase === 'recap') {
-      const updated = finishGame(game, save, after);
+      // Returning from the bonus refreshes the save without a second finish.
+      const updated = finishGame(game, save, after, {
+        bonus: after.queue.includes(game.bonus.id),
+      });
       setSave(updated);
       setStored(storeSave(game.id, updated));
     }
@@ -317,6 +320,7 @@ function LoadedPlayer({
                 .join('; ')}.`}
           </p>
         )}
+        {game.invitation && <p className="ls-game-invite">{game.invitation}</p>}
         <div className="ls-viewer-controls">
           <LearningButton
             onClick={() => dispatch({ type: 'start', revise: save.revise })}
@@ -499,6 +503,7 @@ function LoadedPlayer({
             setup={session.setup}
             outcome={session.outcome}
             misconception={session.misconception}
+            supported={supported}
             onSet={(key, value) => dispatch({ type: 'set', key, value })}
           />
         </svg>
