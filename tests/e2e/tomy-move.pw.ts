@@ -291,7 +291,15 @@ test('a full-height obstruction keeps Tomy and help on screen through rotation',
   expect(left).toBeGreaterThanOrEqual(0);
   await dock.locator('.tg-avatar').click();
   await expect(dock.locator('.tg-bubble')).toBeInViewport({ ratio: 1 });
-  expect((await dock.boundingBox())?.x).toBeCloseTo(12, 0);
+  // Tomy glides with a small bounce, so read his place once he has stopped.
+  await expect
+    .poll(() =>
+      dock.evaluate((el) => ({
+        left: Math.round(el.getBoundingClientRect().left),
+        gliding: el.getAnimations().length > 0,
+      })),
+    )
+    .toEqual({ left: 12, gliding: false });
 });
 
 test('dragging an anchored hint takes priority over automatic movement and scrolling', async ({
