@@ -92,7 +92,8 @@ test('scrolling defers obstacle reads and help keeps the cleared spot', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1120, height: 720 });
-  await page.goto('/');
+  // This page leaves both edges free, so only the test’s obstacle moves Tomy.
+  await page.goto('/progress');
   const avatar = page.locator('.tg-avatar'),
     dock = page.locator('.tg-dock');
   await expect(avatar).toBeVisible();
@@ -262,7 +263,8 @@ test('a full-height obstruction keeps Tomy and help on screen through rotation',
   page,
 }) => {
   await page.setViewportSize({ width: 1120, height: 720 });
-  await page.goto('/');
+  // This page leaves both edges free, so only the test’s obstacle moves Tomy.
+  await page.goto('/progress');
   const dock = page.locator('.tg-dock');
   await expect(dock).toBeVisible();
   await page.evaluate(() => {
@@ -289,7 +291,15 @@ test('a full-height obstruction keeps Tomy and help on screen through rotation',
   expect(left).toBeGreaterThanOrEqual(0);
   await dock.locator('.tg-avatar').click();
   await expect(dock.locator('.tg-bubble')).toBeInViewport({ ratio: 1 });
-  expect((await dock.boundingBox())?.x).toBeCloseTo(12, 0);
+  // Tomy glides with a small bounce, so read his place once he has stopped.
+  await expect
+    .poll(() =>
+      dock.evaluate((el) => ({
+        left: Math.round(el.getBoundingClientRect().left),
+        gliding: el.getAnimations().length > 0,
+      })),
+    )
+    .toEqual({ left: 12, gliding: false });
 });
 
 test('dragging an anchored hint takes priority over automatic movement and scrolling', async ({

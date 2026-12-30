@@ -31,6 +31,8 @@ export type Activity = {
   /** For games: which game, and its place in the order games were added. */
   game?: string;
   added?: number;
+  /** For games: what the learner sets out to do, in one sentence. */
+  mission?: string;
 };
 export const slug = (s: string) =>
   s
@@ -133,6 +135,7 @@ export function activities(topics: readonly HomeLibraryTopic[]) {
         xp: 'Game XP',
         game: t.game.id,
         added: t.game.added,
+        mission: t.game.mission,
       });
   }
   return rows;

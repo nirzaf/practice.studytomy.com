@@ -1,5 +1,6 @@
 import { PlayNav } from '@/components/PlayNav';
 import '../styles/play.css';
+import '../styles/home.css';
 import '@fontsource-variable/outfit';
 import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource/ibm-plex-mono/400.css';

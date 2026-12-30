@@ -8,9 +8,12 @@ export const gameCover = (id: GameId) => `/game-covers/${id}.webp`;
 export function GameCover({
   game,
   featured = false,
+  sizes,
 }: {
   game: GameId;
   featured?: boolean;
+  /** How wide the picture is drawn, where it differs from a catalogue card. */
+  sizes?: string;
 }) {
   const [failed, setFailed] = useState<GameId>();
   return (
@@ -31,9 +34,10 @@ export function GameCover({
           src={gameCover(game)}
           srcSet={`/game-covers/${game}-480.webp 480w, ${gameCover(game)} 960w`}
           sizes={
-            featured
+            sizes ??
+            (featured
               ? '(max-width: 680px) 90vw, 360px'
-              : '(max-width: 680px) 94vw, (max-width: 960px) 47vw, (max-width: 1200px) 31vw, 388px'
+              : '(max-width: 680px) 94vw, (max-width: 960px) 47vw, (max-width: 1200px) 31vw, 388px')
           }
           loading={featured ? 'eager' : 'lazy'}
           decoding="async"
