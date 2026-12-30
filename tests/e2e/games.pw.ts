@@ -95,6 +95,19 @@ const lessons: readonly (readonly [GameId, string, number])[] = [
   ],
   ['lighthouse-letter', 'year-1/science/light-dark/y1-lighthouse-letter', 390],
   ['toy-parade', 'year-1/science/pushes-pulls/y1-toy-parade', 1024],
+  ['kites-of-wind-point', 'lk-grade-7/maths/symmetry/lk7-kites', 320],
+  ['ribbon-loom', 'lk-grade-7/maths/ratios/lk7-ribbon-loom', 1280],
+  [
+    'shadow-archive',
+    'lk-grade-7/english/wonders-around-us/lk7-shadow-archive',
+    390,
+  ],
+  ['lotus-bend', 'lk-grade-7/science/animal-diversity/lk7-lotus-bend', 768],
+  [
+    'glowstep-crew',
+    'lk-grade-7/science/force-and-motion/lk7-glowstep-crew',
+    1024,
+  ],
 ];
 
 /** Opens a game's page. Each game lives at /games/<id>; the path is its lesson in the content. */
@@ -114,8 +127,15 @@ async function arrange(
   level: Level,
   setup: Setup,
 ) {
-  for (const control of game.controls(level, level.start)) {
+  // Some labels follow earlier choices, so read each control as it now stands.
+  let current: Setup = level.start;
+  for (const { key } of game.controls(level, level.start)) {
+    const control = game
+      .controls(level, current)
+      .find((item) => item.key === key);
+    if (!control) throw new Error(`No control ${key}`);
     const value = setup[control.key];
+    current = { ...current, [key]: value };
     if (control.kind === 'range') {
       const slider = viewer.getByRole('slider', { name: control.label });
       await slider.fill(String(value));

@@ -67,6 +67,7 @@ export interface LearningNavigation {
 export const BOARD_LABELS: Readonly<Record<CurriculumBoard, string>> = {
   'edexcel-iprimary': 'Pearson Edexcel iPrimary',
   'cambridge-primary': 'Cambridge Primary (0097)',
+  'sri-lanka-national': 'Sri Lanka National Curriculum',
 };
 
 const link = (path: string, { title }: Entry): LinkItem => ({
@@ -100,6 +101,7 @@ function parseGradeSlug(part: string): GradeLevel | undefined {
   if (part === 'grade-1' || part === 'year-1' || part === 'stage-1') return 1;
   if (part === 'grade-4' || part === 'year-4' || part === 'stage-4') return 4;
   if (part === 'grade-5' || part === 'year-5' || part === 'stage-5') return 5;
+  if (part === 'grade-7') return 7;
   return undefined;
 }
 
@@ -108,6 +110,7 @@ function gradeSlugForBoard(board: CurriculumBoard, grade: GradeLevel): string {
 }
 
 function gradeLabelForBoard(board: CurriculumBoard, grade: GradeLevel): string {
+  if (board === 'sri-lanka-national') return `Grade ${grade}`;
   return board === 'cambridge-primary'
     ? `Stage ${grade} (Grade ${grade})`
     : `Year ${grade} (Grade ${grade})`;
@@ -353,7 +356,7 @@ export function buildLearningNavigation(
       title: home.label,
       eyebrow:
         boardFilter === 'combined'
-          ? 'Studytomy · Grades 1, 4 and 5 (Pearson Edexcel & Cambridge 0097)'
+          ? 'Studytomy · Grades 1, 4, 5 and 7 (Pearson Edexcel, Cambridge 0097 & Sri Lanka National Curriculum)'
           : `Studytomy · ${BOARD_LABELS[boardFilter]}`,
       introduction: 'Choose your year or stage to find a subject.',
       breadcrumbs: [home],

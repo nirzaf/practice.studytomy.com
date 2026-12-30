@@ -84,6 +84,15 @@ function Patterns({ id }: { id: string }) {
         <rect width="8" height="8" fill={FILL.C} />
         <path d="M0 0 L8 8 M8 0 L0 8" stroke="#c7b48a" strokeWidth="0.9" />
       </pattern>
+      <pattern
+        id={`${id}-weave`}
+        width="6"
+        height="4"
+        patternUnits="userSpaceOnUse"
+      >
+        <path d="M0 0.5 H6" stroke="#000000" strokeWidth="0.6" opacity="0.12" />
+        <path d="M0 0 V4" stroke="#ffffff" strokeWidth="0.8" opacity="0.18" />
+      </pattern>
     </defs>
   );
 }
@@ -197,6 +206,13 @@ function Strip({
               fill={`url(#${id}-${band})`}
               stroke={EDGE[band]}
               strokeWidth="1.2"
+            />
+            <rect
+              x={start}
+              y={y}
+              width={shown}
+              height={height}
+              fill={`url(#${id}-weave)`}
             />
             {frayed === band && (
               <path
@@ -496,6 +512,42 @@ function Boat({ x, y, afloat }: { x: number; y: number; afloat: boolean }) {
   );
 }
 
+/** A heron standing on the woven bank or in the woven river. */
+function Heron({ x, y, wet }: { x: number; y: number; wet: boolean }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path d="M-2 0 V-14 M3 0 V-14" stroke={ink} strokeWidth="1.4" />
+      <ellipse cx="0" cy="-20" rx="9" ry="6" fill="#f4f6f8" stroke={ink} />
+      <path
+        d="M6 -22 q6 -8 2 -16"
+        fill="none"
+        stroke="#f4f6f8"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+      />
+      <path d="M6 -22 q6 -8 2 -16" fill="none" stroke={ink} strokeWidth="0.8" />
+      <circle cx="8" cy="-39" r="3" fill="#f4f6f8" stroke={ink} />
+      <path d="M10 -39 l10 1 l-10 1z" fill="#e0b13c" />
+      {wet && (
+        <path
+          d="M-12 2 q4 -3 8 0 t8 0 t8 0"
+          fill="none"
+          stroke="#cfe3fb"
+          strokeWidth="1.5"
+        />
+      )}
+      {!wet && (
+        <path
+          d="M-8 2 h16"
+          stroke="#9a5d12"
+          strokeWidth="2"
+          strokeDasharray="1 2"
+        />
+      )}
+    </g>
+  );
+}
+
 function CutScene({
   id,
   data,
@@ -620,6 +672,12 @@ function CutScene({
           </text>
         </g>
       )}
+      {data.scene === 'heron' &&
+        (() => {
+          const at = 14;
+          const wet = made[0] < at && at <= made[0] + made[1];
+          return <Heron x={LEFT + at * px} y={146} wet={wet} />;
+        })()}
       {data.boat !== undefined &&
         (() => {
           const blueStart = made[0];

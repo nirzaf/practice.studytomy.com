@@ -21,6 +21,9 @@ test('every game has one page, grouped by year then subject, Grade 1 first', asy
     'Year 4 Science',
     'Year 5 Maths',
     'Year 5 Science',
+    'Sri Lanka · Grade 7 English',
+    'Sri Lanka · Grade 7 Maths',
+    'Sri Lanka · Grade 7 Science',
   ]);
   expect(
     pages.filter((page) => page.gradeLevel === 1).map((page) => page.title),
@@ -32,6 +35,45 @@ test('every game has one page, grouped by year then subject, Grade 1 first', asy
   ]);
   expect(gameHref('toy-parade')).toBe('/games/toy-parade');
   expect(groupAnchor('Year 1 Science')).toBe('year-1-science');
+});
+
+test('the Grade 7 games sit under their own board, apart from other grades', async () => {
+  const catalogue = await fileLearningRepository(
+    'content/iprimary',
+    'public',
+  ).load();
+  const grade7 = gamePages(catalogue).filter((page) => page.gradeLevel === 7);
+  expect(grade7.map((page) => [page.gameId, page.path])).toEqual([
+    [
+      'shadow-archive',
+      'lk-grade-7/english/wonders-around-us/lk7-shadow-archive',
+    ],
+    ['kites-of-wind-point', 'lk-grade-7/maths/symmetry/lk7-kites'],
+    ['ribbon-loom', 'lk-grade-7/maths/ratios/lk7-ribbon-loom'],
+    ['lotus-bend', 'lk-grade-7/science/animal-diversity/lk7-lotus-bend'],
+    ['glowstep-crew', 'lk-grade-7/science/force-and-motion/lk7-glowstep-crew'],
+  ]);
+  expect(new Set(grade7.map((page) => page.board))).toEqual(
+    new Set(['sri-lanka-national']),
+  );
+  expect(groupAnchor('Sri Lanka · Grade 7 Maths')).toBe(
+    'sri-lanka-grade-7-maths',
+  );
+  expect(
+    gamePageForPath(
+      catalogue,
+      'sri-lanka-national/grade-7/maths/ratios/lk7-ribbon-loom',
+    )?.gameId,
+  ).toBe('ribbon-loom');
+  for (const page of grade7) {
+    const lesson = catalogue
+      .allLessons()
+      .find((entry) => page.path.endsWith('/' + entry.lesson.id))?.lesson;
+    expect(lesson?.mapping).toBe('needs_review');
+    expect(lesson?.requiredChecks).toContain(`${lesson?.id}-check`);
+    const block = lesson?.blocks.find((b) => b.kind === 'game');
+    expect(block?.title).toBe(page.title);
+  }
 });
 
 test('old library addresses for a game lesson lead to its game page', async () => {

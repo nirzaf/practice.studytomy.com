@@ -75,6 +75,13 @@ function Person({
           strokeLinecap="round"
         />
       )}
+      <path
+        d={`${arm(left, -1)} ${arm(right, 1)}`}
+        stroke={dark}
+        strokeWidth={3.4 * s}
+        strokeLinecap="round"
+        fill="none"
+      />
       <rect
         x={x - 9 * s}
         y={shoulder}
@@ -84,13 +91,6 @@ function Person({
         fill={mid}
         stroke={dark}
         strokeWidth="1.2"
-      />
-      <path
-        d={`${arm(left, -1)} ${arm(right, 1)}`}
-        stroke={dark}
-        strokeWidth={3.4 * s}
-        strokeLinecap="round"
-        fill="none"
       />
       <circle
         cx={x}

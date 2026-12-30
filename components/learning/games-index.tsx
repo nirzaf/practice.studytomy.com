@@ -14,7 +14,7 @@ export function GamesIndex({ pages }: { pages: readonly GamePage[] }) {
   return (
     <div className="play-page">
       <p className="eyebrow">Free learning games</p>
-      <h1 tabIndex={-1}>Science and maths games</h1>
+      <h1 tabIndex={-1}>Science, maths and English games</h1>
       <p>
         Each game has a story, eight levels and a bonus mission. Pick a year to
         start.

@@ -94,7 +94,10 @@ export function decodeMasteryState(raw: unknown): CrossBoardMasteryState {
       lessonId,
       board: item.board,
       gradeLevel:
-        item.gradeLevel === 1 || item.gradeLevel === 4 || item.gradeLevel === 5
+        item.gradeLevel === 1 ||
+        item.gradeLevel === 4 ||
+        item.gradeLevel === 5 ||
+        item.gradeLevel === 7
           ? item.gradeLevel
           : undefined,
       subjectId: isContentId(item.subjectId) ? item.subjectId : undefined,

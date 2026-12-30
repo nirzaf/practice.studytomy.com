@@ -1,6 +1,7 @@
 import { games } from '@/lib/games';
 import type { GameId } from '@/lib/games/ids';
 import { inferGradeLevel, type LearningCatalogue } from './catalogue';
+import type { CurriculumBoard } from './schema';
 
 /**
  * Every playable game has its own page under /games. Each one is drawn from a
@@ -14,10 +15,15 @@ export interface GamePage {
   /** Where the lesson sits in the content, as year/subject/unit/lesson. */
   readonly path: string;
   readonly gradeLevel: number;
+  readonly board: CurriculumBoard;
   readonly subjectId: string;
   readonly subjectTitle: string;
   readonly unitTitle: string;
-  /** A short label for the group the game belongs to, such as “Year 1 Science”. */
+  /**
+   * A short label for the group the game belongs to, such as “Year 1 Science”
+   * or “Sri Lanka · Grade 7 Maths”. The board is named where it is not the
+   * default, so another curriculum's grade can never share a group.
+   */
   readonly group: string;
 }
 
@@ -45,10 +51,14 @@ export function gamePages(catalogue: LearningCatalogue): GamePage[] {
         '/',
       ),
       gradeLevel,
+      board: entry.board,
       subjectId: entry.subjectId,
       subjectTitle,
       unitTitle: entry.unitTitle,
-      group: `Year ${gradeLevel} ${subjectTitle}`,
+      group:
+        entry.board === 'sri-lanka-national'
+          ? `Sri Lanka · Grade ${gradeLevel} ${subjectTitle}`
+          : `Year ${gradeLevel} ${subjectTitle}`,
     });
   }
   // allLessons keeps each subject's unit order, so a stable sort by year and subject is enough.
@@ -57,6 +67,7 @@ export function gamePages(catalogue: LearningCatalogue): GamePage[] {
     .sort(
       (a, b) =>
         a.page.gradeLevel - b.page.gradeLevel ||
+        a.page.board.localeCompare(b.page.board) ||
         a.page.subjectId.localeCompare(b.page.subjectId) ||
         a.index - b.index,
     )

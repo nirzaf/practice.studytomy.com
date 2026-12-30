@@ -584,9 +584,9 @@ function Sign({
       <rect x={x - 3} y={y + 14} width="6" height="16" fill="#7a5a36" />
       {active && (
         <rect
-          x={x - 48}
+          x={x - 56}
           y={y - 18}
-          width="96"
+          width="112"
           height="36"
           rx="10"
           fill="#ffd166"
@@ -594,9 +594,9 @@ function Sign({
         />
       )}
       <rect
-        x={x - 44}
+        x={x - 52}
         y={y - 14}
-        width="88"
+        width="104"
         height="28"
         rx="8"
         fill={brass}
@@ -604,12 +604,12 @@ function Sign({
         strokeWidth={missed ? 3 : 1.5}
         strokeDasharray={missed ? '5 3' : undefined}
       />
-      <FeatureIcon feature={feature} x={x - 28} y={y} size={0.85} />
+      <FeatureIcon feature={feature} x={x - 36} y={y} size={0.8} />
       <text
-        x={x + 6}
+        x={x + 10}
         y={y + 4}
         textAnchor="middle"
-        fontSize="9.5"
+        fontSize="9"
         fontWeight="800"
         fill="#fffaf0"
       >
@@ -1084,16 +1084,19 @@ function SignsScene({
                 {ANIMALS[id]}
               </svg>
             ))}
-            <text
-              x={x}
-              y={y + 34}
-              textAnchor="middle"
-              fontSize="7.5"
-              fontWeight="700"
-              fill={ink}
-            >
-              {group.map((id) => CARDS[id].name).join(' + ')}
-            </text>
+            {group.map((id, k) => (
+              <text
+                key={id}
+                x={x}
+                y={y + (group.length > 1 ? 27 + k * 8 : 34)}
+                textAnchor="middle"
+                fontSize={group.length > 1 ? 6.5 : 7.5}
+                fontWeight="700"
+                fill={ink}
+              >
+                {CARDS[id].name}
+              </text>
+            ))}
           </CaseBox>
         );
       })}

@@ -12,7 +12,10 @@ test('the games page lists every game by year and opens one with the keyboard', 
   await expect(page).toHaveURL(/\/games$/);
   const main = page.getByRole('main');
   await expect(
-    main.getByRole('heading', { name: 'Science and maths games', level: 1 }),
+    main.getByRole('heading', {
+      name: 'Science, maths and English games',
+      level: 1,
+    }),
   ).toBeVisible();
   for (const group of [
     'Year 1 Science',
@@ -20,11 +23,14 @@ test('the games page lists every game by year and opens one with the keyboard', 
     'Year 4 Science',
     'Year 5 Maths',
     'Year 5 Science',
+    'Sri Lanka · Grade 7 English',
+    'Sri Lanka · Grade 7 Maths',
+    'Sri Lanka · Grade 7 Science',
   ])
     await expect(
       main.getByRole('heading', { name: group, level: 2 }),
     ).toBeVisible();
-  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(25);
+  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(30);
   const play = main.getByRole('link', {
     name: 'Play now: Pip’s Moving Toy Parade',
   });
@@ -69,7 +75,7 @@ test('old library addresses move to the games, and unknown games return a 404', 
   expect(response?.status()).toBe(404);
   await page.getByRole('link', { name: 'See all games' }).click();
   await expect(
-    page.getByRole('heading', { name: 'Science and maths games' }),
+    page.getByRole('heading', { name: 'Science, maths and English games' }),
   ).toBeVisible();
   expect((await page.goto('/unit/U01'))?.status()).toBe(200);
   expect((await page.goto('/lesson/L01'))?.status()).toBe(200);
@@ -80,7 +86,7 @@ for (const width of [320, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/games');
     await expect(
-      page.getByRole('heading', { name: 'Science and maths games' }),
+      page.getByRole('heading', { name: 'Science, maths and English games' }),
     ).toBeVisible();
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),

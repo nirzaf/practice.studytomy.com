@@ -37,8 +37,7 @@ function extent(data: GlowData): {
     data.routes.forEach((r) => points.push(...corners(r.moves)));
   else if (data.mode === 'beam' || data.mode === 'circuit')
     points.push(...corners(data.moves));
-  else if (data.mode === 'mirror')
-    points.push([0, -8], [8, 8], [8, -8], [0, 8]);
+  else if (data.mode === 'mirror') points.push([0, -5], [8, 5]);
   else points.push([-8, 0], [8, 0], [0, -2], [0, 2]);
   const xs = points.map((p) => p[0]);
   const ys = points.map((p) => p[1]);
@@ -378,7 +377,7 @@ function Route({
                 x={
                   (ax + bx) / 2 +
                   dx +
-                  (seg.dir === 'north' || seg.dir === 'south' ? 9 : 0)
+                  (seg.dir === 'north' || seg.dir === 'south' ? -10 : 0)
                 }
                 y={
                   (ay + by) / 2 +
@@ -662,21 +661,21 @@ export function Scene({ level, setup, outcome, supported }: SceneProps) {
               return (
                 <>
                   <rect
-                    x={px + 6}
+                    x={px + 8}
                     y={py - 18}
                     width="5"
                     height="18"
                     fill="#e6e8ff"
                   />
                   <rect
-                    x={px + 6}
+                    x={px + 8}
                     y={py - 14}
                     width="5"
                     height="3"
                     fill="#9b1d3d"
                   />
                   <ellipse
-                    cx={dx + 14}
+                    cx={dx + 26}
                     cy={dy}
                     rx="8"
                     ry="5"

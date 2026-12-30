@@ -89,8 +89,16 @@ export function activities(topics: readonly HomeLibraryTopic[]) {
       title: t.title,
       topic: t.unitTitle,
       subject: t.subjectId.charAt(0).toUpperCase() + t.subjectId.slice(1),
-      year: 'Year ' + t.gradeLevel,
-      board: t.board === 'cambridge-primary' ? 'Cambridge' : 'Edexcel',
+      year:
+        t.board === 'sri-lanka-national'
+          ? 'Grade ' + t.gradeLevel
+          : 'Year ' + t.gradeLevel,
+      board:
+        t.board === 'cambridge-primary'
+          ? 'Cambridge'
+          : t.board === 'sri-lanka-national'
+            ? 'Sri Lanka'
+            : 'Edexcel',
       difficulty: 'Core',
       duration: '',
       words: [
@@ -221,9 +229,10 @@ export function distance(a: string, b: string, limit = 2): number {
 export function parseQuery(raw: string) {
   let q = norm(raw.slice(0, 100));
   let year: string | undefined;
-  const found = /\b(?:year|y)\s*([1-6])\b/.exec(q);
+  const found = /\b(?:year|y|grade)\s*([1-7])\b/.exec(q);
   if (found) {
-    year = 'Year ' + found[1];
+    // Grade 7 follows the Sri Lanka National Curriculum, which counts grades.
+    year = found[1] === '7' ? 'Grade 7' : 'Year ' + found[1];
     q = (q.slice(0, found.index) + ' ' + q.slice(found.index + found[0].length))
       .replace(/\s+/g, ' ')
       .trim();

@@ -30,6 +30,7 @@ const keyed = <T extends { id: string }>(
 export const CURRICULUM_BOARDS = [
   'edexcel-iprimary',
   'cambridge-primary',
+  'sri-lanka-national',
 ] as const;
 export type CurriculumBoard = (typeof CURRICULUM_BOARDS)[number];
 
@@ -44,7 +45,7 @@ export const SCIENCE_STRANDS = [
 export type ScienceStrand = (typeof SCIENCE_STRANDS)[number];
 
 export const boardDecoder = choice(...CURRICULUM_BOARDS);
-export const GRADE_LEVELS = [1, 4, 5] as const;
+export const GRADE_LEVELS = [1, 4, 5, 7] as const;
 export type GradeLevel = (typeof GRADE_LEVELS)[number];
 export const gradeLevelDecoder = choice(...GRADE_LEVELS);
 export const strandDecoder = choice(...SCIENCE_STRANDS);

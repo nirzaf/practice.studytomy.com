@@ -3,8 +3,9 @@ import { learningRepository } from '../src/server/learning-catalogue.server';
 import rewards from '../lib/progress/rewards.json';
 const questions = (await learningRepository.load())
   .allLessons()
-  // Grade 1 questions are too young for the shared Grade 4 and 5 challenge.
-  .filter(({ gradeLevel }) => gradeLevel !== 1)
+  // The shared challenge is for Grades 4 and 5: Grade 1 is too young and
+  // Grade 7 follows another curriculum.
+  .filter(({ gradeLevel }) => gradeLevel !== 1 && gradeLevel !== 7)
   .flatMap(({ lesson }) =>
     lesson.blocks.flatMap((b) =>
       b.kind === 'practice'
