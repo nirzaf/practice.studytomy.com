@@ -22,16 +22,18 @@ import {
 } from '@/lib/games/kites-of-wind-point';
 import type { Model3D, Solid } from '@/lib/three-d/model';
 import { ink, wasTested, type ModelProps, type SceneProps } from '../scene-kit';
+import { Shadow, Tab, ball3, bar, box3, disc3, useSvgId } from './grade7-kit';
 import {
-  Shadow,
-  Tab,
-  ball3,
-  bar,
-  box3,
-  disc3,
-  ring3,
-  useSvgId,
-} from './grade7-kit';
+  kite,
+  pennant,
+  place,
+  post,
+  rope,
+  ropeAt,
+  spool,
+  stick,
+  table,
+} from './grade7-props';
 
 const linen = '#f7f0e2';
 const gridLine = '#cbbd9e';
@@ -1187,125 +1189,263 @@ const g3 = ([c, r]: Point): [number, number] => [
   (r - 4) * 0.22,
 ];
 
-function bench3(offsetX = 0): Solid[] {
+/** The linen sheet with its sewn grid, in a wooden stretcher frame, lying on the table. */
+function bench3(offsetX = 0, scale = 1): Solid[] {
+  const half = 0.88 * scale;
   const solids: Solid[] = [
-    box3([offsetX, -0.07, 0], [2.25, 0.12, 2.25], '#a47148'),
-    box3([offsetX, 0.0, 0], [1.98, 0.02, 1.98], linen),
+    box3([offsetX, 0.0, 0], [1.98 * scale, 0.02, 1.98 * scale], linen, {
+      rough: 0.95,
+    }),
   ];
-  for (let i = 0; i <= 8; i += 1) {
-    const p = (i - 4) * 0.22;
+  // The stretcher frame and its brass corner clips.
+  const edge = half + 0.13 * scale;
+  for (const [x, z, w, d] of [
+    [0, -edge, edge * 2 + 0.08, 0.08],
+    [0, edge, edge * 2 + 0.08, 0.08],
+    [-edge, 0, 0.08, edge * 2],
+    [edge, 0, 0.08, edge * 2],
+  ] as const)
     solids.push(
-      bar([offsetX + p, -0.88], [offsetX + p, 0.88], 0.014, gridLine, {
-        width: 0.008,
-        height: 0.004,
-      }),
+      box3([offsetX + x, 0.02, z], [w, 0.06, d], '#8a5a34', { rough: 0.6 }),
     );
+  for (const sx of [-1, 1])
+    for (const sz of [-1, 1])
+      solids.push(
+        box3(
+          [
+            offsetX + sx * (half + 0.04 * scale),
+            0.02,
+            sz * (half + 0.04 * scale),
+          ],
+          [0.12 * scale, 0.025, 0.12 * scale],
+          brass,
+          { metal: true, rough: 0.35 },
+        ),
+      );
+  for (let i = 0; i <= 8; i += 1) {
+    const p = (i - 4) * 0.22 * scale;
+    const strong = i === 0 || i === 8;
+    const line = { width: strong ? 0.012 : 0.007, height: 0.004 };
     solids.push(
-      bar([offsetX - 0.88, p], [offsetX + 0.88, p], 0.014, gridLine, {
-        width: 0.008,
-        height: 0.004,
-      }),
+      bar([offsetX + p, -half], [offsetX + p, half], 0.012, gridLine, line),
+      bar([offsetX - half, p], [offsetX + half, p], 0.012, gridLine, line),
     );
   }
+  return solids;
+}
+
+const TABLE_TOP = -0.02;
+const GROUND = -0.92;
+const CABLE_Z = -1.55;
+const CABLE_FROM = [-2.0, 1.45, CABLE_Z] as const;
+const CABLE_TO = [2.0, 1.45, CABLE_Z] as const;
+
+/** The beach at Wind Point: sand, dunes with grass, the sea and the workbench. */
+function beach3(tableWidth: number): Solid[] {
+  const solids: Solid[] = [
+    box3([0, GROUND - 0.02, 0], [40, 0.04, 10], '#ecd3a2', { rough: 1 }),
+    box3([0, GROUND - 0.05, -11], [40, 0.04, 12], '#3f93bd', { rough: 0.15 }),
+    box3([0, GROUND - 0.03, -5.05], [40, 0.03, 0.18], '#f4f1e8', {
+      rough: 0.6,
+    }),
+  ];
+  const dunes: [number, number, number, number, string][] = [
+    [-3.6, -3.7, 2.6, 1.3, '#e2c189'],
+    [-1.0, -4.4, 2.4, 1.0, '#dcb882'],
+    [2.7, -4.0, 3.0, 1.5, '#e5c690'],
+    [5.4, -3.2, 2.2, 1.1, '#d9b37a'],
+  ];
+  for (const [x, z, w, h, c] of dunes) {
+    solids.push(
+      ball3([x, GROUND, z], 1, c, { size: [w, h, w * 0.6], rough: 1 }),
+    );
+    for (let k = 0; k < 3; k += 1)
+      solids.push({
+        shape: 'cone',
+        at: [x - w * 0.18 + k * w * 0.16, GROUND + h * 0.48, z + 0.05 * k],
+        size: [0.05, 0.28 + 0.06 * k, 0.05],
+        color: k % 2 ? '#7c9450' : '#8fa65a',
+        turn: [k * 40, 8 - k * 6, 0],
+      });
+  }
+  solids.push(
+    ...place(
+      table({ width: tableWidth, depth: 2.6, height: -GROUND + TABLE_TOP }),
+      [0, GROUND, 0],
+    ),
+  );
+  // A crate of kite spools beside the bench.
+  solids.push(
+    box3([-1.9, GROUND + 0.18, 0.9], [0.5, 0.36, 0.4], '#b98552', {
+      rough: 0.8,
+    }),
+    box3([-1.9, GROUND + 0.37, 0.9], [0.54, 0.03, 0.44], '#a0703f'),
+    ...spool([-2.02, GROUND + 0.38, 0.86], coral, 0.14),
+    ...spool([-1.82, GROUND + 0.38, 0.96], teal, 0.14),
+  );
+  // A striped windsock on its pole, catching the sea breeze.
+  const sock: [number, string][] = [
+    [0, '#e76f51'],
+    [1, '#f8f4ec'],
+    [2, '#e76f51'],
+  ];
+  solids.push(
+    stick([-2.9, GROUND, -2.3], [-2.9, 1.0, -2.3], 0.04, '#d8d2c4', {
+      metal: true,
+    }),
+  );
+  for (const [i, c] of sock)
+    solids.push({
+      shape: 'cylinder',
+      at: [-2.9 + 0.12 + i * 0.16, 0.92 - i * 0.025, -2.3],
+      size: [0.2 - i * 0.035, 0.16, 0.2 - i * 0.035],
+      color: c,
+      taper: 0.82,
+      turn: [0, 0, 98],
+      rough: 0.7,
+    });
   return solids;
 }
 
 function cable3(count: number): Solid[] {
   const solids: Solid[] = [
-    box3([-1.75, 0.55, -1.35], [0.06, 1.3, 0.06], '#7a5230'),
-    box3([1.75, 0.55, -1.35], [0.06, 1.3, 0.06], '#7a5230'),
-    {
-      shape: 'cylinder',
-      at: [0, 1.18, -1.35],
-      size: [0.015, 3.5, 0.015],
-      color: '#5b4636',
-      turn: [0, 0, 90],
-    },
+    ...post(
+      [CABLE_FROM[0], GROUND, CABLE_Z],
+      CABLE_FROM[1] - GROUND + 0.06,
+      '#7a5230',
+    ),
+    ...post(
+      [CABLE_TO[0], GROUND, CABLE_Z],
+      CABLE_TO[1] - GROUND + 0.06,
+      '#7a5230',
+    ),
+    ...rope(CABLE_FROM, CABLE_TO, 0.14, 0.014, '#5b4636', 10),
+    // Guy lines hold each post up against the wind.
+    stick(
+      CABLE_FROM,
+      [CABLE_FROM[0] - 0.7, GROUND, CABLE_Z - 0.4],
+      0.008,
+      '#8a7a66',
+    ),
+    stick(
+      CABLE_TO,
+      [CABLE_TO[0] + 0.7, GROUND, CABLE_Z - 0.4],
+      0.008,
+      '#8a7a66',
+    ),
   ];
-  for (let i = 0; i < count; i += 1) {
-    const x = -1.4 + i * 0.4;
+  // Bunting along the top of the cable.
+  for (let i = 1; i < 16; i += 1) {
+    const [x, y, z] = ropeAt(CABLE_FROM, CABLE_TO, 0.14, i / 16);
     solids.push(
-      box3(
-        [x, 0.98, -1.35],
-        [0.2, 0.2, 0.012],
-        KITE_COLOURS[i % KITE_COLOURS.length],
-        { turn: [0, 0, 45] },
+      pennant(
+        [x, y - 0.006, z + 0.02],
+        0.09,
+        i % 3 === 0 ? saffron : i % 3 === 1 ? '#f8f4ec' : teal,
       ),
-      {
-        shape: 'cylinder',
-        at: [x, 0.78, -1.35],
-        size: [0.008, 0.22, 0.008],
-        color: '#ffffff',
-      },
+    );
+  }
+  for (let i = 0; i < count; i += 1) {
+    const t = (i + 1) / 9;
+    const [x, y, z] = ropeAt(CABLE_FROM, CABLE_TO, 0.14, t);
+    const colour = KITE_COLOURS[i % KITE_COLOURS.length];
+    const accent = KITE_COLOURS[(i + 3) % KITE_COLOURS.length];
+    solids.push(
+      stick([x, y, z + 0.03], [x, y - 0.1, z + 0.03], 0.005, '#f3ead8'),
+      box3([x, y + 0.005, z + 0.03], [0.025, 0.05, 0.02], '#c9a16a'),
+      ...kite([x, y - 0.3, z + 0.03], 0.3, colour, accent, 3, i),
     );
   }
   return solids;
 }
 
-const outline3 = (
-  outline: readonly Point[],
+const SCENE = {
+  sky: '#86c1e8',
+  horizon: '#fbe6c6',
+  lighting: 'studio',
+  shadowSpan: 3.4,
+  sun: [3, 5, 2.4],
+} as const;
+
+/** A map pin: a steel point with a round coloured head, standing on the linen. */
+const pin3 = ([x, z]: readonly [number, number]): Solid[] => [
+  {
+    shape: 'cone',
+    at: [x, 0.05, z],
+    size: [0.025, 0.08, 0.025],
+    color: '#c9ced6',
+    metal: true,
+    turn: [0, 180, 0],
+  },
+  ball3([x, 0.12, z], 0.08, berry, { rough: 0.25 }),
+  ball3([x - 0.012, 0.135, z + 0.012], 0.022, '#ffd6e2', { rough: 0.2 }),
+];
+
+/** A brass ring lying on the linen, glowing softly once the design is right. */
+const ring3d = ([x, z]: readonly [number, number], solved: boolean): Solid => ({
+  shape: 'torus',
+  at: [x, 0.03, z],
+  size: [0.17, 0.035, 0.17],
+  color: teal,
+  rough: 0.3,
+  glow: solved ? 0.45 : 0,
+});
+
+/** A brass guide rod lying along a fold line. */
+const rod3 = (
+  a: readonly [number, number],
+  b: readonly [number, number],
+  y = 0.03,
+): Solid =>
+  stick([a[0], y, a[1]], [b[0], y, b[1]], 0.022, '#d6a334', {
+    metal: true,
+    rough: 0.28,
+  });
+
+/** A cord sewn along a path on the linen. */
+const cord3 = (
+  points: readonly (readonly [number, number])[],
   colour: string,
-  offsetX = 0,
-  y = 0.035,
+  close: boolean,
 ) =>
-  outline.map((p, i) => {
-    const a = g3(p);
-    const b = g3(outline[(i + 1) % outline.length]);
-    return bar([a[0] + offsetX, a[1]], [b[0] + offsetX, b[1]], y, colour, {
-      width: 0.05,
-      height: 0.04,
+  points.slice(0, close ? points.length : points.length - 1).map((p, i) => {
+    const q = points[(i + 1) % points.length];
+    return stick([p[0], 0.035, p[1]], [q[0], 0.035, q[1]], 0.045, colour, {
+      rough: 0.85,
     });
   });
 
 export function model({ level, setup, outcome }: ModelProps): Model3D {
   const data = kiteData(level);
   const solved = outcome === 'solved';
-  const solids: Solid[] = [...cable3(hung(level.id, solved))];
+  const twin = data.mode === 'guides' && data.frames.length > 1;
+  const solids: Solid[] = [
+    ...beach3(twin ? 3.1 : 2.6),
+    ...cable3(hung(level.id, solved)),
+  ];
   if (data.mode === 'guides') {
-    const twin = data.frames.length > 1;
     data.frames.forEach((frameData, i) => {
-      const dx = twin ? (i ? 1.25 : -1.25) : 0;
+      const dx = twin ? (i ? 0.78 : -0.78) : 0;
       const scale = twin ? 0.62 : 1;
       const local = (p: Point): [number, number] => {
         const [x, z] = g3(p);
         return [x * scale + dx, z * scale];
       };
+      solids.push(...bench3(dx, scale));
       solids.push(
-        box3([dx, -0.05, 0], [2.25 * scale, 0.1, 2.25 * scale], '#a47148'),
-        box3([dx, 0.005, 0], [1.98 * scale, 0.02, 1.98 * scale], linen),
+        ...cord3(frameData.outline.map(local), i ? teal : coral, true),
       );
-      frameData.outline.forEach((p, k) => {
-        solids.push(
-          bar(
-            local(p),
-            local(frameData.outline[(k + 1) % frameData.outline.length]),
-            0.035,
-            i ? teal : coral,
-            {
-              width: 0.05,
-              height: 0.05,
-            },
-          ),
-        );
-      });
       for (const guide of GUIDES)
         if (setup[guideKey(frameData, guide)] === 'lay') {
           const [a, b] = GUIDE_ENDS[guide];
-          solids.push(
-            bar(local(a), local(b), 0.03, '#d69e2e', {
-              width: 0.025,
-              height: 0.02,
-              glow: 0.5,
-              metal: true,
-            }),
-          );
+          solids.push(rod3(local(a), local(b), 0.045));
         }
     });
     return {
+      ...SCENE,
       solids,
-      focus: [0, 0.2, -0.2],
-      distance: twin ? 4.4 : 3.6,
-      sky: '#bfdcef',
+      focus: [0, 0.15, -0.3],
+      distance: twin ? 4.2 : 3.7,
     };
   }
   solids.push(...bench3());
@@ -1314,24 +1454,11 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
       data.axis === 'col'
         ? [g3([data.crease, 0]), g3([data.crease, 8])]
         : [g3([0, data.crease]), g3([8, data.crease])];
-    solids.push(
-      bar(a, b, 0.025, '#d69e2e', {
-        width: 0.03,
-        height: 0.015,
-        glow: 0.4,
-        metal: true,
-      }),
-    );
+    solids.push(rod3(a, b));
     data.pins.forEach((pin) => {
-      const [px, pz] = g3(pin.at);
-      const ring = g3(ringAt(setup, pin));
-      solids.push(
-        disc3([px, 0.06, pz], 0.1, 0.1, berry),
-        ball3([px, 0.12, pz], 0.07, '#ffffff', { metal: true }),
-      );
-      solids.push(...ring3(ring, 0.08, 0.04, teal, { glow: solved ? 0.4 : 0 }));
+      solids.push(...pin3(g3(pin.at)), ring3d(g3(ringAt(setup, pin)), solved));
     });
-    return { solids, focus: [0, 0.2, -0.2], distance: 3.6, sky: '#bfdcef' };
+    return { ...SCENE, solids, focus: [0, 0.2, -0.35], distance: 4.5 };
   }
   const crease = seamCrease(data, setup);
   const moving = seamMoving(setup);
@@ -1369,25 +1496,19 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
   const [k1, k2] = vertical
     ? [g3([crease, 0]), g3([crease, 8])]
     : [g3([0, crease]), g3([8, crease])];
-  solids.push(
-    bar(k1, k2, 0.025, '#d69e2e', {
-      width: 0.03,
-      height: 0.015,
-      glow: 0.4,
-      metal: true,
-    }),
-  );
-  solids.push(
-    bar(g3(capA[0]), g3(capA[1]), 0.04, indigo, { width: 0.07, height: 0.05 }),
-  );
-  solids.push(
-    bar(g3(capB[0]), g3(capB[1]), 0.04, indigo, { width: 0.07, height: 0.05 }),
-  );
-  solids.push(...outline3(fixedSide, indigo).slice(0, -1));
-  solids.push(...outline3(movingSide, coral).slice(0, -1));
+  solids.push(rod3(k1, k2));
+  solids.push(...cord3([g3(capA[0]), g3(capA[1])], indigo, false));
+  solids.push(...cord3([g3(capB[0]), g3(capB[1])], indigo, false));
+  solids.push(...cord3(fixedSide.map(g3), indigo, false));
+  solids.push(...cord3(movingSide.map(g3), coral, false));
   movingSide.slice(1, -1).forEach((p) => {
     const [x, z] = g3(p);
-    solids.push(disc3([x, 0.06, z], 0.09, 0.06, solved ? coral : '#ffffff'));
+    solids.push(
+      disc3([x, 0.05, z], 0.1, 0.05, solved ? coral : '#ffffff', {
+        rough: 0.35,
+      }),
+      disc3([x, 0.078, z], 0.05, 0.01, solved ? '#ffd2c4' : '#d9dde3'),
+    );
   });
-  return { solids, focus: [0, 0.2, -0.2], distance: 3.6, sky: '#bfdcef' };
+  return { ...SCENE, solids, focus: [0, 0.2, -0.35], distance: 4.5 };
 }

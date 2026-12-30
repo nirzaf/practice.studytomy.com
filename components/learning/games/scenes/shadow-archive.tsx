@@ -8,6 +8,17 @@ import {
 import type { Model3D, Solid } from '@/lib/three-d/model';
 import { wasTested, type ModelProps, type SceneProps } from '../scene-kit';
 import { Tab, ball3, box3, disc3, useSvgId } from './grade7-kit';
+import {
+  chair,
+  lamp,
+  place,
+  planks,
+  shelves,
+  stick,
+  table,
+  triangle,
+  type V3,
+} from './grade7-props';
 
 /* Silent-film palette: every clue reads in tone and shape alone. */
 const film = '#efe6d2';
@@ -1160,52 +1171,310 @@ export function Scene(props: SceneProps) {
   );
 }
 
-/* ---------- 3D: the editing desk with its two projectors ---------- */
+/* ---------- 3D: the archive room with its projectors ---------- */
+
+const FLOOR = -0.9;
+const DESK = -0.04;
+const SCREEN_Z = -1.55;
+
+/** A film reel standing on edge, facing ±x: rim, hub and three spokes. */
+function reel3(at: V3, size: number): Solid[] {
+  const [x, y, z] = at;
+  const solids: Solid[] = [
+    {
+      shape: 'torus',
+      at,
+      size: [size, 0.035, size],
+      color: '#4a4b55',
+      metal: true,
+      rough: 0.35,
+      turn: [0, 0, 90],
+    },
+    disc3(at, size * 0.82, 0.012, '#6b5a44', { turn: [0, 0, 90], rough: 0.8 }),
+    disc3(at, size * 0.22, 0.05, '#8d8f99', { turn: [0, 0, 90], metal: true }),
+  ];
+  for (let k = 0; k < 3; k += 1) {
+    const a = (k * 2 * Math.PI) / 3 + 0.3;
+    solids.push(
+      stick(
+        [x + 0.014, y, z],
+        [
+          x + 0.014,
+          y + Math.sin(a) * size * 0.45,
+          z + Math.cos(a) * size * 0.45,
+        ],
+        0.022,
+        '#8d8f99',
+        { metal: true },
+      ),
+    );
+  }
+  return solids;
+}
+
+/** A film projector on the desk, pointing at the screen (towards -z), with its light beam. */
+function projector3(x: number, screenX: number, running: boolean): Solid[] {
+  const y = DESK;
+  const body = '#30323b';
+  const solids: Solid[] = [
+    box3([x, y + 0.16, 0.35], [0.3, 0.28, 0.46], body, {
+      metal: true,
+      rough: 0.4,
+    }),
+    box3([x, y + 0.03, 0.35], [0.36, 0.06, 0.52], '#22242b', { metal: true }),
+    // Lamp house with vents.
+    box3([x, y + 0.24, 0.62], [0.2, 0.22, 0.16], '#3a3c46', { metal: true }),
+    ...[0, 1, 2].map((k) =>
+      box3([x, y + 0.36 + k * 0.03, 0.62], [0.22, 0.012, 0.18], '#4a4c57', {
+        metal: true,
+      }),
+    ),
+    // Arms and the two reels.
+    stick([x, y + 0.28, 0.24], [x, y + 0.56, 0.1], 0.03, body, { metal: true }),
+    stick([x, y + 0.28, 0.48], [x, y + 0.56, 0.6], 0.03, body, { metal: true }),
+    ...reel3([x, y + 0.6, 0.08], 0.34),
+    ...reel3([x, y + 0.6, 0.62], 0.34),
+    // Film running from the reels into the gate.
+    stick(
+      [x + 0.01, y + 0.45, 0.08],
+      [x + 0.01, y + 0.22, 0.14],
+      0.012,
+      '#6b4d2d',
+    ),
+    stick(
+      [x + 0.01, y + 0.45, 0.62],
+      [x + 0.01, y + 0.22, 0.56],
+      0.012,
+      '#6b4d2d',
+    ),
+    // Lens barrel.
+    stick([x, y + 0.17, 0.12], [x, y + 0.17, 0.02], 0.12, '#25262d', {
+      metal: true,
+      rough: 0.25,
+    }),
+    stick([x, y + 0.17, 0.02], [x, y + 0.17, -0.02], 0.1, '#fff3c4', {
+      glow: running ? 1 : 0.5,
+    }),
+  ];
+  // The beam: a faint cone of light from the lens to the screen.
+  const from: V3 = [x, y + 0.17, -0.02];
+  const to: V3 = [screenX, 0.95, SCREEN_Z + 0.05];
+  const length = Math.hypot(to[0] - from[0], to[1] - from[1], to[2] - from[2]);
+  const middle: V3 = [
+    (from[0] + to[0]) / 2,
+    (from[1] + to[1]) / 2,
+    (from[2] + to[2]) / 2,
+  ];
+  const beam = stick(from, to, 1, '#fff1c7', { clear: 0.86, glow: 0.35 });
+  solids.push({
+    ...beam,
+    shape: 'cylinder',
+    at: middle,
+    size: [0.95, length, 0.62],
+    taper: 0.08,
+    // The narrow end of the cone sits at the lens.
+    turn: [beam.turn?.[0] ?? 0, (beam.turn?.[1] ?? 0) + 180, 0],
+  });
+  return solids;
+}
+
+/** One silent film frame on the screen: sepia glow, vignette and two figures. */
+function screen3(x: number, width: number): Solid[] {
+  const h = width * 0.7;
+  const solids: Solid[] = [
+    box3([x, 0.95, SCREEN_Z - 0.02], [width + 0.12, h + 0.12, 0.04], '#15161c'),
+    box3([x, 0.95, SCREEN_Z], [width, h, 0.02], film, {
+      glow: 0.55,
+      rough: 0.9,
+    }),
+    box3(
+      [x, 0.95 - h * 0.36, SCREEN_Z + 0.012],
+      [width, h * 0.22, 0.01],
+      '#d9c9a6',
+      { glow: 0.3 },
+    ),
+  ];
+  for (const [dx, tall] of [
+    [-0.18, 1],
+    [0.16, 0.92],
+  ] as const) {
+    const bodyHeight = 0.36 * width * tall;
+    const centre = 0.86 + (bodyHeight - 0.36 * width) / 2;
+    solids.push(
+      {
+        shape: 'capsule',
+        at: [x + dx * width, centre, SCREEN_Z + 0.02],
+        size: [0.11 * width, bodyHeight, 0.01],
+        color: '#4a3c2e',
+      },
+      ball3(
+        [
+          x + dx * width,
+          centre + bodyHeight / 2 + 0.035 * width,
+          SCREEN_Z + 0.02,
+        ],
+        0.1 * width,
+        '#4a3c2e',
+        { size: [0.1 * width, 0.1 * width, 0.01] },
+      ),
+    );
+  }
+  return solids;
+}
+
+/** Shelves of film tins along the side wall. */
+function tins3(x: number): Solid[] {
+  const solids: Solid[] = [
+    ...place(
+      shelves([0, FLOOR, 0], 1.3, 1.9, 4, '#4a3324'),
+      [x, 0, -1.2],
+      x < 0 ? 90 : -90,
+    ),
+  ];
+  for (let level = 0; level < 4; level += 1)
+    for (let k = 0; k < 4; k += 1) {
+      const stack = (k + level) % 3;
+      for (let j = 0; j <= stack; j += 1)
+        solids.push(
+          disc3(
+            [
+              x + (x < 0 ? 0.04 : -0.04),
+              FLOOR + 0.06 + level * 0.475 + j * 0.05 + 0.02,
+              -1.65 + k * 0.3,
+            ],
+            0.26,
+            0.045,
+            (k + j) % 2 ? '#8d8f99' : '#a7a9b2',
+            { metal: true, rough: 0.4 },
+          ),
+        );
+    }
+  return solids;
+}
+
+/** A paper bird hanging from the ceiling; it lights up once a frame is restored. */
+function bird3(solved: boolean): Solid[] {
+  const at: V3 = [0.9, 1.75, -0.2];
+  return [
+    stick([at[0], 2.6, at[2]], at, 0.006, dark),
+    ...place(
+      [
+        triangle([0, 0, 0], 0.08, 0.26, '#ffffff', 90, {
+          glow: solved ? 0.6 : 0,
+        }),
+        triangle([0, 0, 0], 0.08, 0.26, '#f4efe4', -90, {
+          glow: solved ? 0.6 : 0,
+        }),
+        triangle([0, 0, 0], 0.12, 0.18, '#ffffff', 0, {
+          glow: solved ? 0.6 : 0,
+        }),
+      ],
+      at,
+      25,
+    ),
+  ];
+}
+
+/** The interview corner: a small table, two chairs and an old microphone. */
+function interview3(): Solid[] {
+  return [
+    ...place(
+      table({
+        width: 0.9,
+        depth: 0.7,
+        height: 0.7,
+        top: '#6b4429',
+        legs: '#4a2e1b',
+      }),
+      [1.7, FLOOR, 0.15],
+    ),
+    ...chair([1.25, FLOOR, 0.15], '#5c3a22', 90),
+    ...chair([2.15, FLOOR, 0.15], '#5c3a22', -90),
+    disc3([1.7, FLOOR + 0.715, 0.15], 0.12, 0.02, '#2b2c33', { metal: true }),
+    stick(
+      [1.7, FLOOR + 0.72, 0.15],
+      [1.7, FLOOR + 0.92, 0.15],
+      0.015,
+      '#8d8f99',
+      { metal: true },
+    ),
+    {
+      shape: 'capsule',
+      at: [1.7, FLOOR + 0.98, 0.15],
+      size: [0.07, 0.13, 0.07],
+      color: '#c9ced6',
+      metal: true,
+      rough: 0.25,
+    },
+  ];
+}
 
 export function model({ level, outcome }: ModelProps): Model3D {
   const data = archiveData(level);
   const solved = outcome === 'solved';
   const screens = data.mode === 'verify' ? 2 : 1;
   const solids: Solid[] = [
-    box3([0, -0.1, 0.4], [3.6, 0.12, 1.4], '#5a3a22'),
-    box3([0, 0.9, -1.0], [3.4, 1.9, 0.05], '#262a38'),
-  ];
-  for (let i = 0; i < screens; i += 1) {
-    const x = screens === 2 ? (i ? 0.85 : -0.85) : -0.4;
-    solids.push(box3([x, 1.0, -0.96], [1.5, 0.95, 0.03], film, { glow: 0.35 }));
-    solids.push(
-      box3([x, 0.08, 0.5], [0.34, 0.22, 0.42], '#2d2d33', { metal: true }),
-      disc3([x - 0.08, 0.3, 0.5], 0.22, 0.04, '#3b3b44', { turn: [0, 90] }),
-      disc3([x + 0.1, 0.3, 0.5], 0.22, 0.04, '#3b3b44', { turn: [0, 90] }),
-      {
-        shape: 'cylinder',
-        at: [x, 0.1, 0.24],
-        size: [0.09, 0.14, 0.09],
-        color: glow,
-        turn: [0, 90],
-        glow: 0.8,
-      },
-    );
-  }
-  if (data.mode !== 'verify')
-    solids.push(
-      box3([1.05, 0.35, 0.3], [0.9, 0.6, 0.05], '#1d2130', {
-        turn: [-15, -10],
-      }),
-    );
-  // A paper bird hangs over the desk; it lights up once a frame is restored.
-  solids.push(
-    box3([0.2, 1.7, 0.2], [0.34, 0.02, 0.14], '#ffffff', {
-      turn: [20, 0, 8],
-      glow: solved ? 0.6 : 0,
+    ...planks(7, 4.4, ['#4a3020', '#432b1c'], 10, FLOOR).map((plank) => ({
+      ...plank,
+      at: [plank.at[0], plank.at[1], plank.at[2] - 0.2] as const,
+    })),
+    box3([0, 0.85, SCREEN_Z - 0.1], [7, 3.5, 0.1], '#262a38', { rough: 0.95 }),
+    // Wainscot panelling along the wall.
+    box3([0, FLOOR + 0.45, SCREEN_Z - 0.03], [7, 0.9, 0.05], '#3b2a1e', {
+      rough: 0.7,
     }),
-    {
-      shape: 'cylinder',
-      at: [0.2, 2.0, 0.2],
-      size: [0.006, 0.6, 0.006],
-      color: dark,
-    },
-    ball3([1.3, 0.12, 0.6], 0.16, '#8a7d6b'),
+    box3([0, FLOOR + 0.92, SCREEN_Z - 0.0], [7, 0.05, 0.08], '#5a3d27'),
+    ...place(
+      table({
+        width: 2.6,
+        depth: 1.3,
+        height: DESK - FLOOR,
+        top: '#5a3a22',
+        legs: '#3b2616',
+      }),
+      [-0.3, FLOOR, 0.4],
+    ),
+    ...tins3(-3.0),
+    ...bird3(solved),
+  ];
+  const screenWidth = screens === 2 ? 1.3 : 1.7;
+  for (let i = 0; i < screens; i += 1) {
+    const sx = screens === 2 ? (i ? 0.75 : -0.75) : -0.3;
+    const px = screens === 2 ? (i ? 0.25 : -0.85) : -0.3;
+    solids.push(...screen3(sx, screenWidth), ...projector3(px, sx, solved));
+  }
+  // Loose film and a splicer on the desk.
+  solids.push(
+    box3([-1.25, DESK + 0.02, 0.75], [0.36, 0.04, 0.16], '#8d8f99', {
+      metal: true,
+    }),
+    box3([-1.25, DESK + 0.045, 0.75], [0.5, 0.008, 0.06], '#6b4d2d'),
+    ...reel3([-1.25, DESK + 0.17, 0.35], 0.3).map((part) => part),
   );
-  return { solids, focus: [0, 0.6, 0], distance: 4.2, sky: '#1b1f2a' };
+  if (data.mode !== 'verify') solids.push(...interview3());
+  // A shaded desk lamp.
+  solids.push(...lamp([0.75, DESK, 0.75], 0.42, '#2f6f62'));
+  return {
+    solids,
+    focus: [0, 0.45, -0.1],
+    distance: 4.4,
+    sky: '#1b1f2a',
+    lighting: 'stage',
+    shadowSpan: 3.2,
+    sun: [1.5, 4.5, 3],
+    lamps: [
+      {
+        at: [0.75, DESK + 0.4, 0.75],
+        color: '#ffd9a0',
+        power: 1.2,
+        reach: 2.2,
+      },
+      {
+        at: [-0.3, 0.95, SCREEN_Z + 0.3],
+        color: '#ffe8bc',
+        power: 1.4,
+        reach: 2.4,
+      },
+    ],
+  };
 }

@@ -12,7 +12,8 @@ import {
 } from '@/lib/games/glowstep-crew';
 import type { Model3D, Solid } from '@/lib/three-d/model';
 import { wasTested, type ModelProps, type SceneProps } from '../scene-kit';
-import { Tab, ball3, bar, box3, disc3, ring3, useSvgId } from './grade7-kit';
+import { Tab, ball3, bar, box3, disc3, useSvgId } from './grade7-kit';
+import { place, stick, type V3 } from './grade7-props';
 
 const neon = ['#5ef2d6', '#ff7ac6'];
 const lampGold = '#ffd166';
@@ -924,22 +925,152 @@ const m3 = (
   scale: number,
 ): [number, number] => [x * scale, y * scale];
 
+/** Loop, the crew's little stage robot, standing at the origin and facing +z. */
+function loop3(at: V3, lit: boolean): Solid[] {
+  const parts: Solid[] = [
+    {
+      shape: 'torus',
+      at: [-0.07, 0.04, 0],
+      size: [0.08, 0.03, 0.08],
+      color: '#2b2f5a',
+      turn: [0, 0, 90],
+    },
+    {
+      shape: 'torus',
+      at: [0.07, 0.04, 0],
+      size: [0.08, 0.03, 0.08],
+      color: '#2b2f5a',
+      turn: [0, 0, 90],
+    },
+    {
+      shape: 'capsule',
+      at: [0, 0.17, 0],
+      size: [0.16, 0.2, 0.13],
+      color: '#eef0ff',
+      rough: 0.3,
+    },
+    disc3([0, 0.17, 0.064], 0.07, 0.01, lit ? '#7cf3e0' : '#9aa3d6', {
+      turn: [0, 90, 0],
+      glow: lit ? 0.9 : 0.2,
+    }),
+    ball3([0, 0.33, 0], 0.15, '#eef0ff', { rough: 0.3 }),
+    ball3([0, 0.33, 0.035], 0.12, '#1b1d40', {
+      size: [0.12, 0.07, 0.09],
+      rough: 0.15,
+    }),
+    ball3([-0.025, 0.335, 0.08], 0.022, '#7cf3e0', { glow: 1 }),
+    ball3([0.025, 0.335, 0.08], 0.022, '#7cf3e0', { glow: 1 }),
+    stick([0, 0.4, 0], [0, 0.48, 0], 0.01, '#9aa3d6', { metal: true }),
+    ball3([0, 0.49, 0], 0.03, lampGold, { glow: lit ? 1 : 0.4 }),
+  ];
+  return place(parts, at, 0, 1.4);
+}
+
+/** The theatre around the stage: wooden boards, curtains, wings and a lighting truss. */
+function theatre3(
+  cx: number,
+  cz: number,
+  width: number,
+  depth: number,
+): Solid[] {
+  const solids: Solid[] = [];
+  const back = cz - depth / 2 - 0.25;
+  const left = cx - width / 2 - 0.25;
+  const right = cx + width / 2 + 0.25;
+  // The raised stage and its front lip.
+  solids.push(
+    box3([cx, -0.22, cz], [width + 0.9, 0.34, depth + 0.9], '#2a1d18', {
+      rough: 0.7,
+    }),
+    box3(
+      [cx, -0.05, cz + depth / 2 + 0.43],
+      [width + 0.9, 0.04, 0.06],
+      lampGold,
+      { glow: 0.25, metal: true },
+    ),
+    box3([cx, -0.6, cz + 2.2], [width + 6, 0.1, 4], '#17141f', { rough: 0.95 }),
+  );
+  // Back curtain: deep red folds.
+  const folds = Math.round((width + 1.2) / 0.22);
+  for (let k = 0; k <= folds; k += 1) {
+    const x = cx - (width + 1.2) / 2 + k * 0.22;
+    solids.push({
+      shape: 'cylinder',
+      at: [x, 1.1, back - (k % 2) * 0.05],
+      size: [0.2, 2.6, 0.12],
+      color: k % 2 ? '#7a1430' : '#93203d',
+      rough: 0.85,
+    });
+  }
+  // Side wings.
+  for (const x of [left - 0.15, right + 0.15])
+    for (let k = 0; k < 4; k += 1)
+      solids.push({
+        shape: 'cylinder',
+        at: [x, 1.1, back + 0.4 + k * 0.24],
+        size: [0.12, 2.6, 0.2],
+        color: k % 2 ? '#7a1430' : '#93203d',
+        rough: 0.85,
+      });
+  // A valance across the top.
+  solids.push(
+    box3([cx, 2.3, back + 0.3], [width + 1.6, 0.36, 0.1], '#6a1029', {
+      rough: 0.85,
+    }),
+  );
+  // Lighting truss with spotlights.
+  solids.push(
+    stick([left, 2.05, cz], [right, 2.05, cz], 0.06, '#8d8f99', {
+      metal: true,
+    }),
+  );
+  solids.push(
+    stick([left, 2.15, cz], [right, 2.15, cz], 0.04, '#8d8f99', {
+      metal: true,
+    }),
+  );
+  const spots = [
+    [-0.35, '#ff5fb5'],
+    [0, '#fff1c2'],
+    [0.35, '#5fe0ff'],
+  ] as const;
+  for (const [t, colour] of spots) {
+    const x = cx + t * width;
+    solids.push(
+      stick([x, 2.05, cz], [x, 1.9, cz + 0.05], 0.02, '#3b3742', {
+        metal: true,
+      }),
+      {
+        shape: 'cylinder',
+        at: [x, 1.85, cz + 0.08],
+        size: [0.16, 0.24, 0.16],
+        color: '#2d2a32',
+        metal: true,
+        turn: [0, 40, 0],
+        taper: 0.75,
+      },
+      disc3([x, 1.79, cz + 0.16], 0.13, 0.02, colour, {
+        turn: [0, 40, 0],
+        glow: 1,
+      }),
+    );
+  }
+  return solids;
+}
+
 export function model({ level, setup, outcome }: ModelProps): Model3D {
   const data = glowData(level);
   const box = extent(data);
   const scale = 3 / Math.max(box.maxX - box.minX, box.maxY - box.minY);
   const cx = ((box.minX + box.maxX) / 2) * scale;
   const cz = ((box.minY + box.maxY) / 2) * scale;
+  const width = (box.maxX - box.minX) * scale;
+  const depth = (box.maxY - box.minY) * scale;
   const solids: Solid[] = [
-    box3(
-      [cx, -0.05, cz],
-      [
-        (box.maxX - box.minX) * scale + 0.3,
-        0.08,
-        (box.maxY - box.minY) * scale + 0.3,
-      ],
-      '#1b1d40',
-    ),
+    ...theatre3(cx, cz, width, depth),
+    box3([cx, -0.03, cz], [width + 0.3, 0.04, depth + 0.3], '#1b1d40', {
+      rough: 0.35,
+    }),
   ];
   for (let x = box.minX; x <= box.maxX; x += 1)
     solids.push(
@@ -955,7 +1086,13 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
         height: 0.004,
       }),
     );
-  solids.push(...ring3([0, 0], 0.14, 0.02, '#e6e8ff'));
+  solids.push({
+    shape: 'torus',
+    at: [0, 0.015, 0],
+    size: [0.3, 0.035, 0.3],
+    color: '#e6e8ff',
+    glow: 0.5,
+  });
   const routes = routesFor(data, setup);
   const lit = (i: number) =>
     data.mode === 'cut'
@@ -990,23 +1127,14 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
       );
     });
     const [ex, ez] = m3(corners(moves).at(-1) ?? [0, 0], scale);
-    solids.push(
-      ball3([ex, 0.14, ez], 0.2, '#e9ecff'),
-      disc3([ex, 0.03, ez], 0.12, 0.04, '#2b2f5a'),
-    );
+    solids.push(...loop3([ex, 0.0, ez], outcome === 'solved'));
   });
   if (data.mode === 'beam' || data.mode === 'circuit') {
     const length = Number(setup.length);
     const dir = setup.bearing as Compass;
     if (length > 0 && dir in STEP)
       solids.push(
-        bar(
-          [0, 0],
-          m3([STEP[dir][0] * length, STEP[dir][1] * length], scale),
-          0.25,
-          lampGold,
-          { width: 0.05, height: 0.05, glow: 0.8 },
-        ),
+        ...beam3(m3([STEP[dir][0] * length, STEP[dir][1] * length], scale)),
       );
   }
   if (data.mode === 'mirror' || data.mode === 'reversal') {
@@ -1016,8 +1144,26 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
       scale,
     );
     solids.push(
-      disc3([tx, 0.01, tz], 0.4, 0.01, lampGold, { glow: 0.6, clear: 0.5 }),
-      box3([tx, 1.1, tz], [0.12, 0.12, 0.12], lampGold, { glow: 0.8 }),
+      disc3([tx, 0.01, tz], 0.5, 0.01, lampGold, { glow: 0.6, clear: 0.5 }),
+      // The stage lantern hanging over the target.
+      stick([tx, 2.05, tz], [tx, 1.3, tz], 0.012, '#3b3742'),
+      {
+        shape: 'cylinder',
+        at: [tx, 1.22, tz],
+        size: [0.22, 0.18, 0.22],
+        color: '#2d2a32',
+        metal: true,
+        taper: 1.4,
+      },
+      ball3([tx, 1.12, tz], 0.12, lampGold, { glow: 1 }),
+      {
+        shape: 'cone',
+        at: [tx, 0.56, tz],
+        size: [0.5, 1.1, 0.5],
+        color: lampGold,
+        clear: 0.88,
+        glow: 0.4,
+      },
     );
     if (data.mode === 'reversal' && data.gate) {
       const [gx, gz] = m3(
@@ -1028,11 +1174,55 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
         scale,
       );
       solids.push(
-        box3([gx, 0.2, gz - 0.2], [0.05, 0.4, 0.05], '#e6e8ff'),
-        box3([gx, 0.2, gz + 0.2], [0.05, 0.4, 0.05], '#e6e8ff'),
-        box3([gx, 0.42, gz], [0.05, 0.05, 0.45], '#9b1d3d'),
+        disc3([gx, 0.3, gz - 0.25], 0.06, 0.6, '#e6e8ff', { metal: true }),
+        disc3([gx, 0.3, gz + 0.25], 0.06, 0.6, '#e6e8ff', { metal: true }),
+        box3([gx, 0.62, gz], [0.08, 0.08, 0.6], '#9b1d3d'),
+        ...[-0.2, -0.07, 0.07, 0.2].map((dz) =>
+          ball3([gx + 0.045, 0.62, gz + dz], 0.035, lampGold, { glow: 1 }),
+        ),
       );
     }
   }
-  return { solids, focus: [cx, 0.1, cz], distance: 4.4, sky: '#12132b' };
+  return {
+    solids,
+    focus: [cx, 0.3, cz],
+    distance: 5,
+    sky: '#12132b',
+    lighting: 'stage',
+    shadowSpan: 2.8,
+    sun: [1.2, 5, 2.5],
+    lamps: [
+      {
+        at: [cx - 0.35 * width, 1.7, cz + 0.4],
+        color: '#ff5fb5',
+        power: 1.2,
+        reach: 3,
+      },
+      {
+        at: [cx + 0.35 * width, 1.7, cz + 0.4],
+        color: '#5fe0ff',
+        power: 1.2,
+        reach: 3,
+      },
+      { at: [cx, 1.7, cz + 0.4], color: '#fff1c2', power: 1.5, reach: 3.2 },
+    ],
+  };
+}
+
+/** The spotlight's beam from the start mark, with an arrowhead where it ends. */
+function beam3([x, z]: readonly [number, number]): Solid[] {
+  const length = Math.hypot(x, z) || 0.001;
+  const head: V3 = [x, 0.25, z];
+  const back: V3 = [x - (x / length) * 0.16, 0.25, z - (z / length) * 0.16];
+  return [
+    stick([0, 0.25, 0], back, 0.05, lampGold, { glow: 0.9 }),
+    {
+      ...stick(back, head, 0.13, lampGold, { glow: 1 }),
+      shape: 'cone' as const,
+    },
+    disc3([0, 0.12, 0], 0.16, 0.24, '#2d2a32', { metal: true }),
+    stick([0, 0.24, 0], [x * 0.02, 0.25, z * 0.02], 0.1, '#3b3742', {
+      metal: true,
+    }),
+  ];
 }

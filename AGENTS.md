@@ -29,6 +29,7 @@ Keep these rules:
 - **Draw only on change.** Keep `frameloop="demand"`, so a still scene uses no battery.
 - **Size budget.** The 3D chunk is about 250 KB gzipped. Keep it under 300 KB gzipped, and do not add model, texture or HDRI downloads without measuring the cost on a slow phone first.
 - **Colour.** Keep `NeutralToneMapping` and give colours as sRGB hex values in the model, so the 3D view matches the flat picture.
+- **Lighting and shapes.** A model can choose a lighting preset (`day`, `studio`, `stage` or `night`), add up to four lamps and a sky gradient, and use rings, pills, tapered and faceted solids (`lib/three-d/geometry.ts`). Studio reflections come from Three.js's built-in room, so nothing downloads. Each solid is one draw call: keep a scene under about 260 solids. Older games use the original day light and are unchanged.
 
 Why Three.js and not Filament (measured on 29 December 2026, software rendering, CPU slowed 4 times, 390 px phone screen):
 

@@ -17,7 +17,8 @@ import {
   type ModelProps,
   type SceneProps,
 } from '../scene-kit';
-import { Shadow, Tab, ball3, box3, useSvgId } from './grade7-kit';
+import { Shadow, Tab, ball3, box3, disc3, useSvgId } from './grade7-kit';
+import { place, stick, table, triangle, type V3 } from './grade7-props';
 
 const leaf = '#2f7d5b';
 const paper = '#fffaf0';
@@ -1149,71 +1150,445 @@ const CARD_COLOUR: Readonly<Record<CardId, string>> = {
   skink: '#a7b36b',
 };
 
+/* ---------- 3D models of the animals, about 0.2 m long, standing at the origin ---------- */
+
+function animal3(id: CardId): Solid[] {
+  const c = CARD_COLOUR[id];
+  const eye = (x: number, y: number, z: number) =>
+    ball3([x, y, z], 0.016, '#172b3a', { rough: 0.2 });
+  switch (id) {
+    case 'egret':
+      return [
+        stick([-0.01, 0, 0], [-0.01, 0.09, 0], 0.008, '#2b2b2b'),
+        stick([0.02, 0, 0], [0.02, 0.09, 0], 0.008, '#2b2b2b'),
+        {
+          shape: 'capsule',
+          at: [0, 0.13, 0],
+          size: [0.07, 0.15, 0.07],
+          color: c,
+          turn: [0, 0, 75],
+        },
+        stick([0.05, 0.14, 0], [0.08, 0.25, 0], 0.024, c),
+        ball3([0.085, 0.265, 0], 0.045, c),
+        {
+          shape: 'cone',
+          at: [0.14, 0.265, 0],
+          size: [0.014, 0.08, 0.014],
+          color: '#e7b53c',
+          turn: [0, 0, -90],
+        },
+        eye(0.098, 0.275, 0.018),
+      ];
+    case 'pigeon':
+      return [
+        stick([-0.01, 0, 0], [-0.01, 0.04, 0], 0.008, '#d06a6a'),
+        stick([0.02, 0, 0], [0.02, 0.04, 0], 0.008, '#d06a6a'),
+        ball3([0, 0.09, 0], 0.13, c, { size: [0.15, 0.11, 0.1] }),
+        ball3([0.07, 0.15, 0], 0.065, '#8e9aa6'),
+        {
+          shape: 'cone',
+          at: [0.11, 0.145, 0],
+          size: [0.014, 0.03, 0.014],
+          color: '#4a4a4a',
+          turn: [0, 0, -90],
+        },
+        box3([-0.09, 0.09, 0], [0.08, 0.015, 0.05], '#8e9aa6', {
+          turn: [0, 0, 15],
+        }),
+        ball3([0.02, 0.1, 0], 0.05, '#6e8a7a', { size: [0.05, 0.04, 0.105] }),
+        eye(0.085, 0.16, 0.025),
+      ];
+    case 'bat':
+      return [
+        {
+          shape: 'capsule',
+          at: [0, 0.12, 0],
+          size: [0.05, 0.11, 0.045],
+          color: c,
+        },
+        ball3([0, 0.19, 0], 0.045, c),
+        {
+          shape: 'cone',
+          at: [-0.012, 0.22, 0],
+          size: [0.012, 0.03, 0.012],
+          color: c,
+        },
+        {
+          shape: 'cone',
+          at: [0.012, 0.22, 0],
+          size: [0.012, 0.03, 0.012],
+          color: c,
+        },
+        triangle([-0.02, 0.14, 0], 0.14, 0.13, '#5e4838', 90),
+        triangle([0.02, 0.14, 0], 0.14, 0.13, '#5e4838', -90),
+        eye(-0.01, 0.195, 0.02),
+        eye(0.01, 0.195, 0.02),
+      ];
+    case 'moth':
+      return [
+        {
+          shape: 'capsule',
+          at: [0, 0.1, 0],
+          size: [0.03, 0.12, 0.03],
+          color: '#8a6a44',
+        },
+        triangle([-0.012, 0.12, 0.002], 0.07, 0.1, c, 90),
+        triangle([0.012, 0.12, 0.002], 0.07, 0.1, c, -90),
+        triangle([-0.012, 0.07, 0.002], 0.05, 0.07, '#c49a62', 110),
+        triangle([0.012, 0.07, 0.002], 0.05, 0.07, '#c49a62', -110),
+        stick([-0.004, 0.16, 0], [-0.03, 0.21, 0], 0.004, '#5a4630'),
+        stick([0.004, 0.16, 0], [0.03, 0.21, 0], 0.004, '#5a4630'),
+      ];
+    case 'tortoise':
+      return [
+        ...[-1, 1].flatMap((sx) =>
+          [-1, 1].map((sz) =>
+            disc3([sx * 0.055, 0.025, sz * 0.045], 0.035, 0.05, '#7b8a4e'),
+          ),
+        ),
+        ball3([0, 0.05, 0], 0.2, c, { size: [0.2, 0.13, 0.16] }),
+        {
+          shape: 'torus',
+          at: [0, 0.05, 0],
+          size: [0.2, 0.02, 0.16],
+          color: '#6e5432',
+        },
+        ball3([0, 0.1, 0], 0.08, '#b8925a', { size: [0.08, 0.03, 0.07] }),
+        ball3([0.11, 0.06, 0], 0.05, '#7b8a4e'),
+        eye(0.13, 0.07, 0.016),
+      ];
+    case 'snail':
+      return [
+        {
+          shape: 'capsule',
+          at: [0.01, 0.02, 0],
+          size: [0.04, 0.17, 0.04],
+          color: '#b9a892',
+          turn: [0, 0, 90],
+        },
+        ball3([-0.01, 0.08, 0], 0.11, c, { size: [0.11, 0.11, 0.07] }),
+        {
+          shape: 'torus',
+          at: [-0.01, 0.08, 0],
+          size: [0.11, 0.025, 0.11],
+          color: '#9e6a3c',
+          turn: [0, 90, 0],
+        },
+        {
+          shape: 'torus',
+          at: [-0.01, 0.085, 0],
+          size: [0.06, 0.02, 0.06],
+          color: '#9e6a3c',
+          turn: [0, 90, 0],
+        },
+        stick([0.08, 0.03, 0.008], [0.1, 0.09, 0.012], 0.006, '#b9a892'),
+        stick([0.08, 0.03, -0.008], [0.1, 0.09, -0.012], 0.006, '#b9a892'),
+        ball3([0.1, 0.093, 0.012], 0.012, '#172b3a'),
+        ball3([0.1, 0.093, -0.012], 0.012, '#172b3a'),
+      ];
+    case 'spider': {
+      const legs: Solid[] = [];
+      for (const side of [-1, 1])
+        for (let k = 0; k < 4; k += 1) {
+          const a = (k - 1.5) * 0.45;
+          const knee: V3 = [
+            Math.sin(a) * 0.06,
+            0.09,
+            side * Math.cos(a) * 0.06,
+          ];
+          const foot: V3 = [Math.sin(a) * 0.12, 0, side * Math.cos(a) * 0.12];
+          legs.push(
+            stick([0, 0.05, 0], knee, 0.008, '#3d3150'),
+            stick(knee, foot, 0.007, '#3d3150'),
+          );
+        }
+      return [
+        ...legs,
+        ball3([-0.04, 0.06, 0], 0.09, c),
+        ball3([0.03, 0.055, 0], 0.055, '#4a3c5e'),
+        ball3([-0.04, 0.09, 0.025], 0.02, '#f4e3a1'),
+        ball3([-0.04, 0.09, -0.025], 0.02, '#f4e3a1'),
+        eye(0.055, 0.065, 0.012),
+        eye(0.055, 0.065, -0.012),
+      ];
+    }
+    case 'skink':
+      return [
+        {
+          shape: 'capsule',
+          at: [0, 0.03, 0],
+          size: [0.05, 0.16, 0.045],
+          color: c,
+          turn: [0, 0, 90],
+        },
+        ball3([0.1, 0.035, 0], 0.045, c, { size: [0.055, 0.04, 0.04] }),
+        {
+          shape: 'cone',
+          at: [-0.15, 0.025, 0],
+          size: [0.035, 0.16, 0.03],
+          color: '#8f9a58',
+          turn: [0, 0, 90],
+        },
+        ...[-1, 1].flatMap((sz) => [
+          stick([0.05, 0.02, sz * 0.02], [0.06, 0, sz * 0.05], 0.01, '#8f9a58'),
+          stick(
+            [-0.05, 0.02, sz * 0.02],
+            [-0.06, 0, sz * 0.05],
+            0.01,
+            '#8f9a58',
+          ),
+        ]),
+        eye(0.115, 0.045, 0.018),
+        eye(0.115, 0.045, -0.018),
+      ];
+  }
+}
+
+/** The bank of Lotus Bend: grass, the pond with pads and flowers, reeds and trees. */
+function bank3(): Solid[] {
+  const solids: Solid[] = [
+    box3([0, -0.09, 2.5], [12, 0.1, 8.4], '#79a96a', { rough: 1 }),
+    disc3([0.4, -0.05, -2.9], 6, 0.03, '#3d7f86', { rough: 0.08 }),
+    disc3([0.4, -0.06, -2.9], 6.3, 0.03, '#a4875c', { rough: 1 }),
+  ];
+  const pads: [number, number, number][] = [
+    [-1.8, -2.2, 0.42],
+    [-0.9, -2.6, 0.34],
+    [0.2, -2.1, 0.46],
+    [1.2, -2.5, 0.38],
+    [2.2, -2.2, 0.32],
+    [-0.3, -3.3, 0.5],
+    [1.8, -3.4, 0.44],
+    [-2.3, -3.2, 0.4],
+  ];
+  pads.forEach(([x, z, d], i) => {
+    solids.push(
+      disc3([x, -0.03, z], d, 0.012, i % 2 ? '#3f8f4f' : '#4f9f5a', {
+        rough: 0.55,
+      }),
+    );
+    if (i % 2 === 0) {
+      const fy = 0.02;
+      solids.push(
+        {
+          shape: 'cone',
+          at: [x + 0.05, fy + 0.05, z],
+          size: [0.14, 0.12, 0.14],
+          color: '#f29bb8',
+          sides: 6,
+          turn: [0, 180, 0],
+        },
+        {
+          shape: 'cone',
+          at: [x + 0.05, fy + 0.07, z],
+          size: [0.1, 0.1, 0.1],
+          color: '#f7c1d3',
+          sides: 6,
+          turn: [30, 180, 0],
+        },
+        ball3([x + 0.05, fy + 0.03, z], 0.05, '#f2c94c'),
+      );
+    }
+  });
+  // Reeds along the water's edge.
+  for (let k = 0; k < 14; k += 1) {
+    const x = -3.4 + k * 0.5 + (k % 3) * 0.1;
+    const z = -1.55 - (k % 2) * 0.15;
+    const h = 0.5 + (k % 4) * 0.12;
+    solids.push(stick([x, -0.05, z], [x + 0.03, h, z], 0.018, '#6f8f3f'));
+    if (k % 2)
+      solids.push({
+        shape: 'capsule',
+        at: [x + 0.03, h - 0.06, z],
+        size: [0.035, 0.14, 0.035],
+        color: '#7a5233',
+      });
+  }
+  // Trees on the far bank.
+  for (const [x, z, h] of [
+    [-3.2, -5.6, 1.9],
+    [-1.6, -6.1, 2.4],
+    [1.0, -6.0, 2.1],
+    [3.0, -5.5, 2.6],
+  ] as const)
+    solids.push(
+      disc3([x, h * 0.25, z], 0.16, h * 0.5, '#6b4a2b', { taper: 0.7 }),
+      ball3([x, h * 0.62, z], h * 0.6, '#3f7f4a', { rough: 0.95 }),
+      ball3([x + h * 0.18, h * 0.5, z + 0.2], h * 0.42, '#4b8f52', {
+        rough: 0.95,
+      }),
+    );
+  return solids;
+}
+
+/** A signpost with a brass plate. */
+function signpost3(x: number, z: number, glow = 0): Solid[] {
+  return [
+    disc3([x, 0.32, z], 0.06, 0.64, '#7a5a36', { taper: 0.85, sides: 6 }),
+    box3([x, 0.58, z], [0.56, 0.18, 0.04], brass, {
+      metal: true,
+      rough: 0.35,
+      glow,
+    }),
+    box3([x, 0.58, z + 0.022], [0.46, 0.1, 0.01], '#5a4224'),
+    ball3([x, 0.67, z], 0.07, brass, { metal: true }),
+  ];
+}
+
+/** A glass display case on a wooden plinth. */
+function case3(x: number, z: number): Solid[] {
+  return [
+    box3([x, 0.07, z], [0.66, 0.14, 0.54], '#7a5a36', { rough: 0.6 }),
+    box3([x, 0.31, z], [0.6, 0.34, 0.48], '#e8f4f2', {
+      clear: 0.8,
+      rough: 0.05,
+    }),
+    box3([x, 0.49, z - 0.25], [0.64, 0.03, 0.03], brass, { metal: true }),
+    box3([x, 0.49, z + 0.25], [0.64, 0.03, 0.03], brass, { metal: true }),
+    box3([x - 0.31, 0.49, z], [0.03, 0.03, 0.5], brass, { metal: true }),
+    box3([x + 0.31, 0.49, z], [0.03, 0.03, 0.5], brass, { metal: true }),
+  ];
+}
+
 export function model({ level, setup, outcome }: ModelProps): Model3D {
   const data = lotusData(level);
   const solved = outcome === 'solved';
-  const solids: Solid[] = [
-    box3([0, -0.06, 0], [4, 0.1, 2.6], '#6f9f6a'),
-    box3([0, -0.02, 1.0], [4, 0.04, 0.6], '#3f7f79'),
-  ];
+  const solids: Solid[] = [...bank3()];
+  const look = {
+    sky: '#9fd0e4',
+    horizon: '#e9f4dc',
+    lighting: 'studio' as const,
+    shadowSpan: 3.2,
+    sun: [2.5, 4.6, 3] as const,
+  };
   const caseX = [-1.35, -0.45, 0.45, 1.35];
-  const sign = (x: number, z: number, glow = 0) =>
-    solids.push(
-      box3([x, 0.25, z], [0.04, 0.5, 0.04], '#7a5a36'),
-      box3([x, 0.55, z], [0.5, 0.18, 0.04], brass, { metal: true, glow }),
-    );
   if (data.mode === 'drawers') {
+    const bench: Solid[] = [];
+    // The sorting table with its two open specimen trays.
+    const tray = (x: number, wood: string): Solid[] => [
+      box3([x, 0.02, 0.3], [1.0, 0.04, 0.8], wood),
+      box3([x, 0.07, -0.08], [1.0, 0.1, 0.04], wood),
+      box3([x, 0.07, 0.68], [1.0, 0.1, 0.04], wood),
+      box3([x - 0.48, 0.07, 0.3], [0.04, 0.1, 0.8], wood),
+      box3([x + 0.48, 0.07, 0.3], [0.04, 0.1, 0.8], wood),
+    ];
+    bench.push(...tray(-0.6, '#b07b4a'), ...tray(0.6, '#7a4a5a'));
+    // Tray badges: a backbone for vertebrates, a spiral shell for invertebrates.
+    for (let k = 0; k < 5; k += 1)
+      bench.push(
+        ball3([-0.75 + k * 0.075, 0.14, -0.1], 0.05, '#f7f2e6', {
+          size: [0.05, 0.04, 0.035],
+        }),
+      );
+    bench.push(
+      {
+        shape: 'torus',
+        at: [0.6, 0.15, -0.1],
+        size: [0.14, 0.03, 0.14],
+        color: '#f2c94c',
+        turn: [0, 90, 0],
+      },
+      {
+        shape: 'torus',
+        at: [0.6, 0.15, -0.1],
+        size: [0.07, 0.025, 0.07],
+        color: '#f2c94c',
+        turn: [0, 90, 0],
+      },
+    );
     data.cards.forEach((id, i) => {
-      const x = caseX[i];
-      const drawer = setup[id] === 'V' ? -0.6 : 0.6;
-      solids.push(box3([x, 0.35, -0.7], [0.5, 0.6, 0.03], CARD_COLOUR[id]));
-      solids.push(
-        box3(
-          [
-            drawer + (i % 2 ? 0.15 : -0.15),
-            0.12,
-            0.2 + Math.floor(i / 2) * 0.2,
-          ],
-          [0.24, 0.02, 0.18],
-          CARD_COLOUR[id],
-        ),
+      const side = setup[id] === 'V' ? -0.6 : 0.6;
+      const x = side + (i % 2 ? 0.22 : -0.22);
+      const z = 0.15 + Math.floor(i / 2) * 0.32;
+      bench.push(
+        disc3([x, 0.055, z], 0.2, 0.03, '#efe6d2'),
+        ...place(animal3(id), [x, 0.07, z], 20, 1.4),
       );
     });
     solids.push(
-      box3([-0.6, 0.04, 0.3], [0.9, 0.08, 0.7], '#9c6b3f'),
-      box3([0.6, 0.04, 0.3], [0.9, 0.08, 0.7], '#7a4a5a'),
+      ...place(table({ width: 3.0, depth: 1.5, height: 0.5 }), [0, -0.04, 0.2]),
+      ...place(bench, [0, 0.46, 0]),
     );
-    return { solids, focus: [0, 0.3, 0], distance: 3.8, sky: '#cfe9dc' };
+    return { ...look, solids, focus: [0, 0.5, 0.2], distance: 3.6 };
   }
-  sign(0, -0.9);
-  sign(-0.9, -0.3, data.mode === 'walk' && setup.first === 'yes' ? 0.5 : 0);
-  sign(0.9, -0.3, data.mode === 'walk' && setup.first === 'no' ? 0.5 : 0);
-  caseX.forEach((x) =>
-    solids.push(
-      box3([x, 0.2, 0.4], [0.6, 0.4, 0.5], '#fdfaf2', { clear: 0.35 }),
-      box3([x, 0.42, 0.4], [0.62, 0.04, 0.52], '#7a5a36'),
+  // Stepping stones from the first sign down each branch to the cases.
+  const stones: [number, number][] = [
+    [0, -0.6],
+    [-0.45, -0.45],
+    [0.45, -0.45],
+    [-1.1, 0.0],
+    [-0.7, 0.0],
+    [0.7, 0.0],
+    [1.1, 0.0],
+  ];
+  for (const [x, z] of stones)
+    solids.push(disc3([x, -0.035, z], 0.22, 0.03, '#b9b2a3', { sides: 7 }));
+  solids.push(...signpost3(0, -0.9));
+  solids.push(
+    ...signpost3(
+      -0.9,
+      -0.3,
+      data.mode === 'walk' && setup.first === 'yes' ? 0.5 : 0,
     ),
   );
+  solids.push(
+    ...signpost3(
+      0.9,
+      -0.3,
+      data.mode === 'walk' && setup.first === 'no' ? 0.5 : 0,
+    ),
+  );
+  caseX.forEach((x) => solids.push(...case3(x, 0.45)));
   if (data.mode === 'walk') {
     const index =
       (setup.first === 'yes' ? 0 : 2) + (setup.second === 'yes' ? 0 : 1);
+    const x = caseX[index];
+    // The visitor's lantern stops in front of the chosen case.
     solids.push(
-      ball3([caseX[index], 0.12, 0.4], 0.16, '#f4b740', {
-        glow: solved ? 0.6 : 0.2,
+      stick([x, -0.04, 0.85], [x, 0.4, 0.85], 0.02, '#4a3324'),
+      box3([x, 0.42, 0.85], [0.1, 0.12, 0.1], '#2d2a32', {
+        metal: true,
+        clear: 0.2,
       }),
+      ball3([x, 0.42, 0.85], 0.07, '#ffd166', { glow: solved ? 1 : 0.5 }),
+      ...place(animal3(data.mystery), [x, 0.14, 0.45], 15, 1.7),
     );
   } else if (solved || wasTested(outcome)) {
     route(data.cards, setup).cases.forEach((group, i) =>
       group.forEach((id, k) =>
         solids.push(
-          box3(
-            [caseX[i] - 0.1 + k * 0.2, 0.18, 0.4],
-            [0.16, 0.24, 0.03],
-            CARD_COLOUR[id],
+          ...place(
+            animal3(id),
+            [caseX[i] - 0.14 * (group.length - 1) + k * 0.28, 0.14, 0.45],
+            15,
+            1.3,
           ),
         ),
       ),
     );
   }
-  return { solids, focus: [0, 0.3, 0], distance: 3.8, sky: '#cfe9dc' };
+  return {
+    ...look,
+    solids,
+    focus: [0, 0.2, -0.1],
+    distance: 3.9,
+    lamps:
+      data.mode === 'walk'
+        ? [
+            {
+              at: [
+                caseX[
+                  (setup.first === 'yes' ? 0 : 2) +
+                    (setup.second === 'yes' ? 0 : 1)
+                ],
+                0.45,
+                0.85,
+              ],
+              color: '#ffd166',
+              power: 0.6,
+              reach: 1.2,
+            },
+          ]
+        : undefined,
+  };
 }
