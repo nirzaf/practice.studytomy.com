@@ -51,14 +51,14 @@ export function finishGame(
   game: GameDefinition,
   previous: GameSave,
   session: Session,
-  options: { readonly bonus?: boolean } = {},
+  options: { countFinish?: boolean } = {},
 ): GameSave {
+  const countFinish = options.countFinish ?? true;
   const badges = new Set([...previous.badges, ...earnedBadges(game, session)]);
   return {
     schemaVersion: 1,
     bestXp: Math.max(previous.bestXp, sessionXp(session)),
-    // The main mission counts once per run; a bonus return does not add another.
-    finishes: previous.finishes + (options.bonus ? 0 : 1),
+    finishes: previous.finishes + (countFinish ? 1 : 0),
     badges: Object.values(game.badges).filter((badge) => badges.has(badge)),
     revise: game.skills
       .filter(({ id }) => skillStatus(game, session, id) !== 'secure')

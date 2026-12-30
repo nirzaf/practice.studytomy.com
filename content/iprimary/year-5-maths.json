@@ -21,6 +21,11 @@
           "contentVersion": 1,
           "assessmentVersion": 1,
           "mapping": "needs_review",
+          "boards": [
+            "edexcel-iprimary",
+            "cambridge-primary",
+            "sri-lanka-national"
+          ],
           "objectives": [
             {
               "id": "measure-an-angle",

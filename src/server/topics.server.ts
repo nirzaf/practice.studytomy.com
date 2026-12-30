@@ -27,6 +27,7 @@ export function describe(catalogue: LearningCatalogue) {
       unitTitle: entry.unitTitle,
       subjectId: entry.subjectId,
       board: entry.board,
+      boards: [...entry.boards],
       gradeLevel: entry.gradeLevel ?? 4,
       strand: entry.strand,
       path: [entry.yearId, entry.subjectId, entry.unitId, lesson.id].join('/'),

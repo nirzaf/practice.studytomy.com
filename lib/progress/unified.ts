@@ -97,6 +97,7 @@ export function decodeMasteryState(raw: unknown): CrossBoardMasteryState {
         item.gradeLevel === 1 ||
         item.gradeLevel === 4 ||
         item.gradeLevel === 5 ||
+        item.gradeLevel === 6 ||
         item.gradeLevel === 7
           ? item.gradeLevel
           : undefined,

@@ -1,4 +1,5 @@
 import { curriculumManifest as manifest } from './curriculum/manifest';
+import { BOARD_SHORT_LABELS, parseCurriculumBoards } from './iprimary/boards';
 import type { HomeLibraryTopic } from '../src/server/home-topics.functions';
 export const fields = [
   'subject',
@@ -17,6 +18,7 @@ export type Activity = {
   subject: string;
   year: string;
   board: string;
+  boards: string[];
   topic: string;
   difficulty: string;
   type: string;
@@ -42,6 +44,7 @@ export function activities(topics: readonly HomeLibraryTopic[]) {
     subject: 'Maths',
     year: 'Year 5',
     board: 'Edexcel',
+    boards: ['Edexcel'],
     difficulty: 'Standard',
     duration: '',
     xp: 'Session XP',
@@ -84,21 +87,17 @@ export function activities(topics: readonly HomeLibraryTopic[]) {
       xp: 'Marks',
     });
   for (const t of topics) {
+    const boardLabels = (t.boards?.length ? t.boards : [t.board]).map(
+      (b) => BOARD_SHORT_LABELS[b],
+    );
     const base = {
       id: t.id,
       title: t.title,
       topic: t.unitTitle,
       subject: t.subjectId.charAt(0).toUpperCase() + t.subjectId.slice(1),
-      year:
-        t.board === 'sri-lanka-national'
-          ? 'Grade ' + t.gradeLevel
-          : 'Year ' + t.gradeLevel,
-      board:
-        t.board === 'cambridge-primary'
-          ? 'Cambridge'
-          : t.board === 'sri-lanka-national'
-            ? 'Sri Lanka'
-            : 'Edexcel',
+      year: 'Year ' + t.gradeLevel,
+      board: boardLabels[0] ?? 'Edexcel',
+      boards: boardLabels,
       difficulty: 'Core',
       duration: '',
       words: [
@@ -231,8 +230,7 @@ export function parseQuery(raw: string) {
   let year: string | undefined;
   const found = /\b(?:year|y|grade)\s*([1-7])\b/.exec(q);
   if (found) {
-    // Grade 7 follows the Sri Lanka National Curriculum, which counts grades.
-    year = found[1] === '7' ? 'Grade 7' : 'Year ' + found[1];
+    year = 'Year ' + found[1];
     q = (q.slice(0, found.index) + ' ' + q.slice(found.index + found[0].length))
       .replace(/\s+/g, ' ')
       .trim();
@@ -259,6 +257,7 @@ function indexOf(a: Activity): Index {
         a.words,
         a.year,
         a.board,
+        ...a.boards,
         a.subject,
         a.type,
         ...a.format,
@@ -297,6 +296,21 @@ function termScore(term: string, words: readonly string[], weight: number) {
   return 0;
 }
 
+function matchesBoardFilter(
+  activityBoards: readonly string[],
+  filterValue: string,
+) {
+  const parsed = parseCurriculumBoards(filterValue);
+  const wanted = parsed.length
+    ? parsed.map((board) => BOARD_SHORT_LABELS[board])
+    : filterValue
+        .split(',')
+        .map((item) => item.trim())
+        .filter(Boolean);
+  if (!wanted.length) return true;
+  return activityBoards.some((board) => wanted.includes(board));
+}
+
 export function findActivities(rows: Activity[], filters: Filters) {
   const { q, year, terms } = parseQuery(filters.q ?? '');
   return rows
@@ -307,7 +321,9 @@ export function findActivities(rows: Activity[], filters: Filters) {
             filters[k] &&
             (k === 'format'
               ? !a.format.includes(filters[k]!)
-              : a[k] !== filters[k]),
+              : k === 'board'
+                ? !matchesBoardFilter(a.boards, filters[k]!)
+                : a[k] !== filters[k]),
         )
       )
         return [];
@@ -422,10 +438,13 @@ const collectionTitles: Record<string, string> = {
   Questions: 'Maths and science questions',
   Game: 'Maths and science games',
   Assessment: 'Year 5 maths assessments',
-  Cambridge: 'Cambridge Primary science activities',
+  Cambridge: 'Cambridge Primary maths and science activities',
   Edexcel: 'Edexcel maths and science activities',
+  'Sri Lankan National Syllabus':
+    'Sri Lankan National Syllabus maths and science activities',
   Maths: 'Maths practice and games',
   Science: 'Science practice and games',
+  English: 'English practice and games',
 };
 export function groups(rows: Activity[]) {
   const map = new Map<string, { title: string; items: Activity[] }>();
@@ -436,15 +455,18 @@ export function groups(rows: Activity[]) {
       items: [row],
     });
     for (const field of ['subject', 'year', 'board', 'type'] as const) {
-      const path = collectionPath(field, row[field]);
-      if (!map.has(path))
-        map.set(path, {
-          title:
-            collectionTitles[row[field]] ??
-            row[field] + ' maths and science activities',
-          items: [],
-        });
-      map.get(path)!.items.push(row);
+      const values = field === 'board' ? row.boards : [row[field]];
+      for (const value of values) {
+        const path = collectionPath(field, value);
+        if (!map.has(path))
+          map.set(path, {
+            title:
+              collectionTitles[value] ??
+              value + ' maths and science activities',
+            items: [],
+          });
+        map.get(path)!.items.push(row);
+      }
     }
   }
   return map;

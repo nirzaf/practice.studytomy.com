@@ -1,3 +1,4 @@
+import { normalizeBoards } from './boards';
 import {
   CURRICULUM_BOARDS,
   parseContentDocument,
@@ -26,6 +27,7 @@ export interface LessonAddress {
 
 export interface CatalogLessonEntry {
   readonly board: CurriculumBoard;
+  readonly boards: readonly CurriculumBoard[];
   readonly frameworkVersion?: string;
   readonly gradeLevel?: GradeLevel;
   readonly yearId: string;
@@ -90,11 +92,18 @@ export function inferGradeLevel(
   explicit: GradeLevel | undefined,
   id: string,
 ): GradeLevel | undefined {
-  if (explicit === 1 || explicit === 4 || explicit === 5 || explicit === 7)
+  if (
+    explicit === 1 ||
+    explicit === 4 ||
+    explicit === 5 ||
+    explicit === 6 ||
+    explicit === 7
+  )
     return explicit;
   if (/(?:^|-)1$/.test(id)) return 1;
   if (/(?:^|-)4$/.test(id)) return 4;
   if (/(?:^|-)5$/.test(id)) return 5;
+  if (/(?:^|-)6$/.test(id)) return 6;
   if (/(?:^|-)7$/.test(id)) return 7;
   return undefined;
 }
@@ -220,7 +229,8 @@ export function makeCatalogue(
     const entries = subjects.get(year.id) ?? [];
     for (const subject of entries) {
       const board = resolveBoard(subject.board, year.board);
-      boardSet.add(board);
+      const subjectBoards = normalizeBoards(board, subject.boards);
+      for (const b of subjectBoards) boardSet.add(b);
       const gradeLevel = inferGradeLevel(
         subject.gradeLevel ?? year.gradeLevel,
         year.id,
@@ -232,8 +242,15 @@ export function makeCatalogue(
         for (const lesson of unit.lessons) {
           const canonicalTopicId =
             lesson.canonicalTopicId ?? unit.canonicalTopicId;
+          const primaryBoard = lesson.board ?? board;
+          const lessonBoards = normalizeBoards(
+            primaryBoard,
+            lesson.boards ?? subject.boards,
+          );
+          for (const b of lessonBoards) boardSet.add(b);
           const entry: CatalogLessonEntry = {
-            board: lesson.board ?? board,
+            board: primaryBoard,
+            boards: lessonBoards,
             frameworkVersion: lesson.frameworkVersion ?? frameworkVersion,
             gradeLevel: lesson.gradeLevel ?? gradeLevel,
             yearId: year.id,

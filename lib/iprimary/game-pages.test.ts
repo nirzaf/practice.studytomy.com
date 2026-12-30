@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 import { GAME_IDS } from '../games/ids';
 import { fileLearningRepository } from './files';
 import {
+  filterGamePagesByBoards,
   gameHref,
   gamePageForPath,
   gamePages,
@@ -21,6 +22,9 @@ test('every game has one page, grouped by year then subject, Grade 1 first', asy
     'Year 4 Science',
     'Year 5 Maths',
     'Year 5 Science',
+    'Sri Lanka · Grade 6 English',
+    'Sri Lanka · Grade 6 Maths',
+    'Sri Lanka · Grade 6 Science',
     'Sri Lanka · Grade 7 English',
     'Sri Lanka · Grade 7 Maths',
     'Sri Lanka · Grade 7 Science',
@@ -35,6 +39,34 @@ test('every game has one page, grouped by year then subject, Grade 1 first', asy
   ]);
   expect(gameHref('toy-parade')).toBe('/games/toy-parade');
   expect(groupAnchor('Year 1 Science')).toBe('year-1-science');
+});
+
+test('games can be filtered by Edexcel, Cambridge, and Sri Lankan National Syllabus', async () => {
+  const catalogue = await fileLearningRepository(
+    'content/iprimary',
+    'public',
+  ).load();
+  const pages = gamePages(catalogue);
+  expect(filterGamePagesByBoards(pages, [])).toHaveLength(GAME_IDS.length);
+
+  const edexcel = filterGamePagesByBoards(pages, ['edexcel-iprimary']);
+  const cambridge = filterGamePagesByBoards(pages, ['cambridge-primary']);
+  const sriLanka = filterGamePagesByBoards(pages, ['sri-lanka-national']);
+
+  expect(edexcel).toHaveLength(25);
+  expect(cambridge).toHaveLength(24);
+  expect(sriLanka).toHaveLength(30);
+  expect(cambridge.some((page) => page.gameId === 'life-nursery')).toBe(false);
+  expect(sriLanka.some((page) => page.gameId === 'key-keepers')).toBe(false);
+  expect(sriLanka.some((page) => page.gameId === 'life-nursery')).toBe(true);
+  expect(sriLanka.some((page) => page.gameId === 'mosaic-ferry')).toBe(true);
+  expect(sriLanka.some((page) => page.gameId === 'rainline-radio')).toBe(true);
+
+  const combined = filterGamePagesByBoards(pages, [
+    'cambridge-primary',
+    'sri-lanka-national',
+  ]);
+  expect(combined).toHaveLength(34);
 });
 
 test('the Grade 7 games sit under their own board, apart from other grades', async () => {

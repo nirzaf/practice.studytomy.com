@@ -219,7 +219,7 @@ test('a bonus return refreshes the save without counting a second finish', () =>
   assert.equal(first.finishes, 1);
   assert.equal(first.bestXp, 240);
   session = solve(reduce(game, session, { type: 'bonus' }));
-  const after = finishGame(game, first, session, { bonus: true });
+  const after = finishGame(game, first, session, { countFinish: false });
   assert.equal(after.finishes, 1);
   assert.equal(after.bestXp, sessionXp(session));
   assert.equal(after.bestXp, 270);

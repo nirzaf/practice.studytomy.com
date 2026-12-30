@@ -23,6 +23,9 @@ test('the games page lists every game by year and opens one with the keyboard', 
     'Year 4 Science',
     'Year 5 Maths',
     'Year 5 Science',
+    'Sri Lanka · Grade 6 English',
+    'Sri Lanka · Grade 6 Maths',
+    'Sri Lanka · Grade 6 Science',
     'Sri Lanka · Grade 7 English',
     'Sri Lanka · Grade 7 Maths',
     'Sri Lanka · Grade 7 Science',
@@ -30,7 +33,7 @@ test('the games page lists every game by year and opens one with the keyboard', 
     await expect(
       main.getByRole('heading', { name: group, level: 2 }),
     ).toBeVisible();
-  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(30);
+  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(34);
   const play = main.getByRole('link', {
     name: 'Play now: Pip’s Moving Toy Parade',
   });
@@ -79,6 +82,61 @@ test('old library addresses move to the games, and unknown games return a 404', 
   ).toBeVisible();
   expect((await page.goto('/unit/U01'))?.status()).toBe(200);
   expect((await page.goto('/lesson/L01'))?.status()).toBe(200);
+});
+
+test('learners can add Edexcel, Cambridge, or Sri Lankan National Syllabus to filter games and persist the choice', async ({
+  page,
+}) => {
+  await page.goto('/games');
+  const main = page.getByRole('main');
+  const syllabus = main.getByRole('group', { name: 'Syllabus options' });
+
+  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(29);
+  await expect(
+    syllabus.getByRole('button', { name: /All syllabuses/ }),
+  ).toHaveAttribute('aria-pressed', 'true');
+
+  const slButton = syllabus.getByRole('button', {
+    name: /Sri Lankan National Syllabus/,
+  });
+  await slButton.click();
+  await expect(slButton).toHaveAttribute('aria-pressed', 'true');
+  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(25);
+  await expect(
+    main.getByRole('link', { name: 'Play now: The Key Keepers' }),
+  ).toHaveCount(0);
+
+  // Saved syllabus persists across reloads and also filters the homepage.
+  await page.reload();
+  await expect(slButton).toHaveAttribute('aria-pressed', 'true');
+  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(25);
+
+  // Adding Cambridge alongside Sri Lankan National Syllabus widens the games shown.
+  const cambridgeButton = syllabus.getByRole('button', { name: /Cambridge/ });
+  await cambridgeButton.click();
+  await expect(cambridgeButton).toHaveAttribute('aria-pressed', 'true');
+  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(29);
+
+  await page.goto('/');
+  await expect(
+    page
+      .getByRole('group', { name: 'Syllabus options' })
+      .getByRole('button', { name: /Sri Lankan National Syllabus/ }),
+  ).toHaveAttribute('aria-pressed', 'true');
+
+  // Clearing returns to all syllabuses and removes saved localStorage state.
+  await page
+    .getByRole('group', { name: 'Syllabus options' })
+    .getByRole('button', { name: /All syllabuses/ })
+    .click();
+  await expect(
+    page
+      .getByRole('group', { name: 'Syllabus options' })
+      .getByRole('button', { name: /All syllabuses/ }),
+  ).toHaveAttribute('aria-pressed', 'true');
+  expect(
+    await page.evaluate(() => localStorage.getItem('studytomy.syllabuses.v1')),
+  ).toBeNull();
 });
 
 for (const width of [320, 768, 1024, 1440]) {

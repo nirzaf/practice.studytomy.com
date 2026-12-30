@@ -19,17 +19,25 @@ export interface GamePage {
   readonly subjectId: string;
   readonly subjectTitle: string;
   readonly unitTitle: string;
-  /**
-   * A short label for the group the game belongs to, such as “Year 1 Science”
-   * or “Sri Lanka · Grade 7 Maths”. The board is named where it is not the
-   * default, so another curriculum's grade can never share a group.
-   */
+  /** Every syllabus this game aligns with. */
+  readonly boards: readonly CurriculumBoard[];
+  /** A short label for the group the game belongs to, such as “Year 1 Science”. */
   readonly group: string;
 }
 
 export const gameHref = (gameId: string) => `/games/${gameId}`;
 export const groupAnchor = (group: string) =>
   group.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+/** Filters games to those aligned with at least one selected syllabus (or all when none selected). */
+export function filterGamePagesByBoards(
+  pages: readonly GamePage[],
+  selectedBoards: readonly CurriculumBoard[],
+): GamePage[] {
+  if (!selectedBoards.length) return [...pages];
+  const wanted = new Set(selectedBoards);
+  return pages.filter((page) => page.boards.some((board) => wanted.has(board)));
+}
 
 /** The game pages, ordered by year, then subject, then the order of the units. */
 export function gamePages(catalogue: LearningCatalogue): GamePage[] {
@@ -55,6 +63,7 @@ export function gamePages(catalogue: LearningCatalogue): GamePage[] {
       subjectId: entry.subjectId,
       subjectTitle,
       unitTitle: entry.unitTitle,
+      boards: [...entry.boards],
       group:
         entry.board === 'sri-lanka-national'
           ? `Sri Lanka · Grade ${gradeLevel} ${subjectTitle}`

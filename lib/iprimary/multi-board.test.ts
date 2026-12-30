@@ -295,6 +295,25 @@ test('multi-board catalogue supports storyboard schema, board filtering, and 5-s
   assert.deepEqual(validateScienceCatalogue(catalogue), []);
 });
 
+test('multi-board catalogue supports Sri Lankan National Syllabus and multi-syllabus lessons', () => {
+  const catalogue = buildSampleCatalogue({
+    boards: ['edexcel-iprimary', 'cambridge-primary', 'sri-lanka-national'],
+  });
+  assert.deepEqual(catalogue.boards, [
+    'edexcel-iprimary',
+    'cambridge-primary',
+    'sri-lanka-national',
+  ]);
+  const cambridgeLesson = catalogue
+    .allLessons()
+    .find((entry) => entry.lesson.id === 's4-cambridge-states');
+  assert.deepEqual(cambridgeLesson?.boards, [
+    'edexcel-iprimary',
+    'cambridge-primary',
+    'sri-lanka-national',
+  ]);
+});
+
 test('science validator rejects non-metric units and unregistered manipulatives', () => {
   const catalogue = buildSampleCatalogue({
     manipulativeIds: ['unknown-widget'],

@@ -28,9 +28,16 @@ import {
   type Filters,
 } from '@/lib/discover';
 import { sync, useProfile } from '@/lib/progress/account';
+import { toggleSyllabus, useSyllabusPreference } from '@/lib/progress/syllabus';
+import {
+  BOARD_SHORT_LABELS,
+  parseCurriculumBoards,
+} from '@/lib/iprimary/boards';
+import { CURRICULUM_BOARDS, type CurriculumBoard } from '@/lib/iprimary/schema';
 import type { HomeLibraryTopic } from '@/src/server/home-topics.functions';
 import { nextSteps } from '@/lib/progress/insights';
 import { GuidePicture } from '@/components/learning/games/guides';
+import { SyllabusSelector } from '@/components/SyllabusSelector';
 import { GAME_IDS, type GameId } from '@/lib/games/ids';
 
 const isGame = (id?: string): id is GameId =>
@@ -56,7 +63,7 @@ export function Cards({ items, q = '' }: { items: Activity[]; q?: string }) {
         const Icon =
           a.type === 'Game'
             ? Gamepad2
-            : a.type === 'Assessment'
+            : a.type === 'Assessment' || a.subject === 'English'
               ? BookOpen
               : a.subject === 'Science'
                 ? FlaskConical
@@ -103,7 +110,7 @@ export function Cards({ items, q = '' }: { items: Activity[]; q?: string }) {
               </a>
             </h3>
             <p>
-              {a.board} · {a.type} · {a.difficulty}
+              {a.boards.join(', ')} · {a.type} · {a.difficulty}
               {a.count ? ' · ' + a.count + ' questions' : ''}
               {a.duration ? ' · ' + a.duration : ''}
             </p>
@@ -202,12 +209,44 @@ export function Playground({
     [focus, show] = useState(false),
     [example, rotate] = useState(0);
   const profile = useProfile();
-  const results = useMemo(() => findActivities(all, filters), [all, filters]);
+  const savedSyllabus = useSyllabusPreference();
+  const selectedSyllabuses = useMemo(
+    () =>
+      filters.board
+        ? parseCurriculumBoards(filters.board)
+        : savedSyllabus.boards,
+    [filters.board, savedSyllabus.boards],
+  );
+  const scopedAll = useMemo(
+    () =>
+      selectedSyllabuses.length
+        ? findActivities(all, { board: selectedSyllabuses.join(',') })
+        : all,
+    [all, selectedSyllabuses],
+  );
+  const syllabusCounts = useMemo(() => {
+    const counts: Partial<Record<CurriculumBoard, number>> = {};
+    for (const board of CURRICULUM_BOARDS) {
+      counts[board] = findActivities(all, { board }).length;
+    }
+    return counts;
+  }, [all]);
+  const results = useMemo(
+    () => findActivities(scopedAll, filters),
+    [scopedAll, filters],
+  );
   const q = filters.q ?? '',
     searching = !!q || fields.some((k) => filters[k]);
-  const games = all.filter((a) => a.type === 'Game');
+  const games = useMemo(
+    () => scopedAll.filter((a) => a.type === 'Game'),
+    [scopedAll],
+  );
   const values = (field: (typeof fields)[number]) =>
-    [...new Set(all.flatMap((a) => a[field]).filter(Boolean))].sort();
+    field === 'board'
+      ? CURRICULUM_BOARDS.map((board) => BOARD_SHORT_LABELS[board]).filter(
+          (label) => all.some((a) => a.boards.includes(label)),
+        )
+      : [...new Set(all.flatMap((a) => a[field]).filter(Boolean))].sort();
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = setInterval(() => rotate((v) => (v + 1) % examples.length), 4200);
@@ -222,6 +261,15 @@ export function Playground({
       if (next[k]) params.set(k, next[k]!);
     history.replaceState(history.state, '', params.size ? '/?' + params : '/');
   }
+  const handleToggleSyllabus = (board: CurriculumBoard) => {
+    const next = toggleSyllabus(selectedSyllabuses, board);
+    savedSyllabus.setBoards(next);
+    if (filters.board) change({ ...filters, board: undefined });
+  };
+  const handleClearSyllabus = () => {
+    savedSyllabus.clear();
+    if (filters.board) change({ ...filters, board: undefined });
+  };
   const jump = (a?: Activity) => {
     if (a) location.assign(a.url);
   };
@@ -245,10 +293,10 @@ export function Playground({
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
   }, []);
-  const newest = useMemo(() => newestGames(all), [all]);
+  const newest = useMemo(() => newestGames(scopedAll), [scopedAll]);
   const fixed = useMemo(
-    () => (q && !results.length ? didYouMean(all, q) : null),
-    [all, q, results.length],
+    () => (q && !results.length ? didYouMean(scopedAll, q) : null),
+    [scopedAll, q, results.length],
   );
   const active = fields.filter((k) => filters[k]);
   return (
@@ -337,12 +385,15 @@ export function Playground({
             </ul>
           </div>
           <div className="play-actions">
-            <a href={newest[0]?.url}>
+            <a href={newest[0]?.url ?? '/games'}>
               <Gamepad2 />
               Play a game
             </a>
             <button
-              onClick={() => jump(all[Math.floor(Math.random() * all.length)])}
+              onClick={() => {
+                const pool = scopedAll.length ? scopedAll : all;
+                jump(pool[Math.floor(Math.random() * pool.length)]);
+              }}
             >
               <Dices />
               Surprise me
@@ -353,6 +404,15 @@ export function Playground({
           </small>
         </div>
       </section>
+      <SyllabusSelector
+        selected={selectedSyllabuses}
+        onToggle={handleToggleSyllabus}
+        onClear={handleClearSyllabus}
+        counts={syllabusCounts}
+        totalCount={all.length}
+        visibleCount={scopedAll.length}
+        itemLabel="activities"
+      />
       <div className="filter-bar">
         <div>
           {['Fractions', 'Plants', 'Light', 'Forces', 'Electricity'].map(
@@ -562,7 +622,7 @@ export function Playground({
             <h2>Good places to start</h2>
             <Cards
               items={variety(
-                all.filter(
+                scopedAll.filter(
                   (a) => a.type === 'Practice' || a.type === 'Questions',
                 ),
                 (a) => a.subject + a.year,

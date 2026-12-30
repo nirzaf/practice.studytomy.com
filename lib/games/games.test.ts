@@ -212,3 +212,105 @@ test('unfinished skills are revised next time, and saved data is checked', () =>
   });
   assert.deepEqual(decodeSave('nonsense', game), emptySave);
 });
+
+test('Grade 6 domain audit matches exact specification counts (109,513 setups, 51 accepted)', () => {
+  const expected: Record<string, number> = {
+    'mosaic-ferry': 86_085,
+    'moonlit-puppet-post': 2_004,
+    'firefly-freight': 256,
+    'rainline-radio': 21_168,
+  };
+  let grandTotal = 0;
+  let totalAccepted = 0;
+
+  for (const [id, wantCount] of Object.entries(expected)) {
+    const g = games[id as keyof typeof games];
+    let gameTotal = 0;
+    for (const level of allLevels(g)) {
+      const setups = everySetup(g, level);
+      gameTotal += setups.length;
+      const accepted = setups.filter((s) => g.evaluate(level, s).ok).length;
+      totalAccepted += accepted;
+      const wantAccepted =
+        id === 'mosaic-ferry' && level.mode === 'rows' ? 2 : 1;
+      assert.equal(accepted, wantAccepted, `${level.id} accepted count`);
+    }
+    assert.equal(gameTotal, wantCount, `${id} domain total`);
+    grandTotal += gameTotal;
+  }
+
+  assert.equal(grandTotal, 109_513);
+  assert.equal(totalAccepted, 51);
+});
+
+test('Grade 6 script edge cases and bonus finish count protection', () => {
+  // Ferry L6: sideways fails with right numbers; turning gives 25 XP correction
+  const ferry = games['mosaic-ferry'];
+  const l6 = levelById(ferry, 'mosaic-ferry-l6');
+  assert.deepEqual(
+    ferry.evaluate(l6, {
+      impressions: 10,
+      area: 30,
+      unit: 'cm2',
+      dir: 'across',
+    }),
+    { ok: false, misconception: 'stamp-turn' },
+  );
+  // Ferry L8: portrait 3×4 fails only mounting requirement
+  const l8 = levelById(ferry, 'mosaic-ferry-l8');
+  assert.deepEqual(
+    ferry.evaluate(l8, { width: 3, height: 4, cut: 14, saving: 2 }),
+    { ok: false, misconception: 'reframe-portrait' },
+  );
+  // Radio L3 B–C 9 fails; L7 9 rpm fails; Bonus A–B 0 succeeds; L8 swapped fails
+  const radio = games['rainline-radio'];
+  assert.equal(
+    radio.evaluate(levelById(radio, 'rainline-radio-l3'), {
+      cut: 'BC',
+      band: 9,
+    }).ok,
+    false,
+  );
+  assert.deepEqual(
+    radio.evaluate(levelById(radio, 'rainline-radio-l7'), {
+      dir: 'east',
+      mins: 3,
+      rate: 9,
+    }),
+    { ok: false, misconception: 'join-unweighted' },
+  );
+  assert.deepEqual(
+    radio.evaluate(levelById(radio, 'rainline-radio-bonus'), {
+      cut: 'AB',
+      band: 0,
+    }),
+    { ok: true },
+  );
+  assert.deepEqual(
+    radio.evaluate(levelById(radio, 'rainline-radio-l8'), {
+      card: 'c1',
+      today: 25,
+      typical: 22,
+      gap: 3,
+    }),
+    { ok: false, misconception: 'compare-swapped' },
+  );
+  // finishGame with countFinish: false preserves finishes while updating bestXp
+  let session = reduce(ferry, newSession, { type: 'start' });
+  while (session.phase === 'play') {
+    session = reduce(ferry, solve(ferry, session), { type: 'next' });
+  }
+  const coreSave = finishGame(ferry, emptySave, session);
+  assert.equal(coreSave.finishes, 1);
+  assert.equal(coreSave.bestXp, 240);
+  const afterBonus = reduce(
+    ferry,
+    solve(ferry, reduce(ferry, session, { type: 'bonus' })),
+    { type: 'next' },
+  );
+  const bonusSave = finishGame(ferry, coreSave, afterBonus, {
+    countFinish: false,
+  });
+  assert.equal(bonusSave.finishes, 1);
+  assert.equal(bonusSave.bestXp, 270);
+});

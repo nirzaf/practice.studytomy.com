@@ -7,8 +7,10 @@ export interface SceneProps {
   outcome: Session['outcome'];
   misconception: string | null;
   onSet: (key: string, value: Value) => void;
-  /** True once the alternative explanation is showing, after two changed misses. */
+  /** True after two changed unsuccessful tests, when alternate visual support should appear. */
   supported?: boolean;
+  /** Increments on every real test so scenes can track latest delivered snapshots. */
+  runs?: number;
 }
 
 /** What a 3D model is drawn from: the same state as the flat picture. */

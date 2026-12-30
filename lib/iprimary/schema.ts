@@ -45,7 +45,7 @@ export const SCIENCE_STRANDS = [
 export type ScienceStrand = (typeof SCIENCE_STRANDS)[number];
 
 export const boardDecoder = choice(...CURRICULUM_BOARDS);
-export const GRADE_LEVELS = [1, 4, 5, 7] as const;
+export const GRADE_LEVELS = [1, 4, 5, 6, 7] as const;
 export type GradeLevel = (typeof GRADE_LEVELS)[number];
 export const gradeLevelDecoder = choice(...GRADE_LEVELS);
 export const strandDecoder = choice(...SCIENCE_STRANDS);
@@ -458,6 +458,7 @@ const lesson = decodeObject({
   mapping: choice('needs_review', 'verified'),
   curriculumRef: maybe(alignmentRef),
   board: maybe(boardDecoder),
+  boards: maybe(unique(boardDecoder, (value) => value, 1)),
   frameworkVersion: maybe(short),
   gradeLevel: maybe(gradeLevelDecoder),
   strand: maybe(strandDecoder),
@@ -630,6 +631,7 @@ export const subjectDecoder = decodeObject({
   title: short,
   order,
   board: maybe(boardDecoder),
+  boards: maybe(unique(boardDecoder, (value) => value, 1)),
   frameworkVersion: maybe(short),
   gradeLevel: maybe(gradeLevelDecoder),
   accent: choice('prussian', 'cinnabar', 'orange', 'maize', 'bone', 'slate'),

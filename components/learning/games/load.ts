@@ -163,6 +163,28 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('@/lib/games/toy-parade').then((m) => m.toyParade),
       import('./scenes/toy-parade'),
     ),
+  'mosaic-ferry': () =>
+    with3D(
+      import('@/lib/games/mosaic-ferry').then((m) => m.mosaicFerry),
+      import('./scenes/mosaic-ferry'),
+    ),
+  'moonlit-puppet-post': () =>
+    with3D(
+      import('@/lib/games/moonlit-puppet-post').then(
+        (m) => m.moonlitPuppetPost,
+      ),
+      import('./scenes/moonlit-puppet-post'),
+    ),
+  'firefly-freight': () =>
+    with3D(
+      import('@/lib/games/firefly-freight').then((m) => m.fireflyFreight),
+      import('./scenes/firefly-freight'),
+    ),
+  'rainline-radio': () =>
+    with3D(
+      import('@/lib/games/rainline-radio').then((m) => m.rainlineRadio),
+      import('./scenes/rainline-radio'),
+    ),
   'kites-of-wind-point': () =>
     with3D(
       import('@/lib/games/kites-of-wind-point').then((m) => m.kitesOfWindPoint),

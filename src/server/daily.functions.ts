@@ -3,9 +3,8 @@ import { learningRepository } from './learning-catalogue.server';
 export const loadDaily = createServerFn({ method: 'GET' }).handler(async () => {
   const all = (await learningRepository.load())
     .allLessons()
-    // The shared challenge is for Grades 4 and 5: Grade 1 is too young and
-    // Grade 7 follows another curriculum.
-    .filter(({ gradeLevel }) => gradeLevel !== 1 && gradeLevel !== 7)
+    // Grade 1 is too young for the shared challenge.
+    .filter(({ gradeLevel }) => gradeLevel !== 1)
     .flatMap(({ lesson }) =>
       lesson.blocks.flatMap((b) =>
         b.kind === 'practice'
