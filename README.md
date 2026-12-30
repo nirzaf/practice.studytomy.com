@@ -1,13 +1,15 @@
 # Studytomy Practice
 
-Free Maths and Science lessons and games for children in Years 1, 4 and 5, live at [practice.studytomy.com](https://practice.studytomy.com). Children learn by doing: they play a game, work with a model, or answer questions that explain mistakes. No account is needed.
+Free Maths, Science and English lessons and games for Years 1, 4 and 5 and Sri Lanka Grades 6, 7, 8, 9, 10 and 11, live at [practice.studytomy.com](https://practice.studytomy.com). Children learn by doing: they play a game, work with a model, or answer questions that explain mistakes. No account is needed.
 
 ## What it teaches
 
-| Area                                      | Content                                                                                                                      |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Year 5 Maths Learning Studio              | 8 strands, 16 units and 48 animated lessons, with 147 objectives, a question generator for each objective and 21 assessments |
-| Science and maths games, Years 1, 4 and 5 | 25 [learning games](docs/games/README.md) at `/games`, each with a short lesson, eight levels and a bonus mission            |
+| Area                         | Content                                                                                                                                                                                       |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Year 5 Maths Learning Studio | 8 strands, 16 units and 48 animated lessons, with 147 objectives, a question generator for each objective and 21 assessments                                                                  |
+| Learning games               | 64 [learning games](docs/games/README.md) at `/games` across Years 1, 4 and 5 and Sri Lanka Grades 6, 7, 8, 9, 10 and 11, each with a short lesson, eight levels, reviews and a bonus mission |
+
+See the [Grade 11 release notes](docs/grade-11-release.md) for the nine new games and review fixes.
 
 The old learning library at `/learn` and its Cambridge Primary lessons were removed on 29 December 2026. Old library addresses redirect to the matching game, or to `/games`. The Maths and Science lessons also share 31 interactive SVG models, such as fraction bars, a protractor and a circuit builder.
 

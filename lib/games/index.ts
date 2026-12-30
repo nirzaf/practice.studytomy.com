@@ -55,6 +55,15 @@ import { tomorrowHasTwoDoors } from './tomorrow-has-two-doors';
 import { tenShirtDerby } from './ten-shirt-derby';
 import { brassMenagerie } from './brass-menagerie';
 import { echoShells } from './echo-shells';
+import { hollowSea } from './hollow-sea';
+import { afterimageHarbour } from './afterimage-harbour';
+import { foldawaySky } from './foldaway-sky';
+import { borrowedMinute } from './borrowed-minute';
+import { tandemDrift } from './tandem-drift';
+import { parcelZero } from './parcel-zero';
+import { neonRavine } from './neon-ravine';
+import { hushLine } from './hush-line';
+import { lastGreenRoof } from './last-green-roof';
 
 /** Every game, for tests and specifications. The app loads one at a time. */
 export const games: Readonly<Record<GameId, GameDefinition>> = {
@@ -113,4 +122,13 @@ export const games: Readonly<Record<GameId, GameDefinition>> = {
   'ten-shirt-derby': tenShirtDerby,
   'brass-menagerie': brassMenagerie,
   'echo-shells': echoShells,
+  'hollow-sea': hollowSea,
+  'afterimage-harbour': afterimageHarbour,
+  'foldaway-sky': foldawaySky,
+  'borrowed-minute': borrowedMinute,
+  'tandem-drift': tandemDrift,
+  'parcel-zero': parcelZero,
+  'neon-ravine': neonRavine,
+  'hush-line': hushLine,
+  'last-green-roof': lastGreenRoof,
 };

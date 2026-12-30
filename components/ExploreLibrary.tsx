@@ -184,7 +184,7 @@ export function ExploreLibrary({
           <div className="space-y-2.5 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-900 text-xs font-semibold">
               <Compass className="w-3.5 h-3.5" aria-hidden="true" />
-              Year 5 Maths &amp; Grade 1, 4, 5, 7, 8, 9 and 10 Science
+              Year 5 Maths &amp; Grade 1, 4, 5, 7, 8, 9, 10 and 11 Science
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold text-slate-950 font-display tracking-tight">
               Year 5 Maths Learning Studio

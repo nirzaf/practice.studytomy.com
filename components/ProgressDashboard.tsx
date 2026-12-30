@@ -65,7 +65,7 @@ export function ProgressDashboard() {
     'all',
   );
   const [gradeFilter, setGradeFilter] = useState<
-    'all' | '1' | '4' | '5' | '6' | '7' | '8' | '9' | '10'
+    'all' | '1' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11'
   >('all');
   const [subjectFilter, setSubjectFilter] = useState<
     'all' | 'maths' | 'science' | 'english'
@@ -282,7 +282,7 @@ export function ProgressDashboard() {
             onChange={(e) =>
               setGradeFilter(
                 e.currentTarget.value as
-                  'all' | '1' | '4' | '5' | '6' | '7' | '8' | '9' | '10',
+                  'all' | '1' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11',
               )
             }
             className="min-h-11 rounded-lg border border-slate-300 bg-white px-2.5 text-sm font-medium text-slate-900"
@@ -296,6 +296,7 @@ export function ProgressDashboard() {
             <option value="8">Grade 8 (Sri Lanka)</option>
             <option value="9">Grade 9 (Sri Lanka)</option>
             <option value="10">Grade 10 (Sri Lanka)</option>
+            <option value="11">Grade 11 (Sri Lanka)</option>
           </select>
         </label>
         <label className="flex flex-col gap-1 text-xs font-semibold text-slate-700">

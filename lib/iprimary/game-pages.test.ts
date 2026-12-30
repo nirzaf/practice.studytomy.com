@@ -37,6 +37,9 @@ test('every game has one page, grouped by year then subject, Grade 1 first', asy
     'Sri Lanka · Grade 10 English',
     'Sri Lanka · Grade 10 Maths',
     'Sri Lanka · Grade 10 Science',
+    'Sri Lanka · Grade 11 English',
+    'Sri Lanka · Grade 11 Maths',
+    'Sri Lanka · Grade 11 Science',
   ]);
   expect(
     pages.filter((page) => page.gradeLevel === 1).map((page) => page.title),
@@ -64,7 +67,7 @@ test('games can be filtered by Edexcel, Cambridge, and Sri Lankan National Sylla
 
   expect(edexcel).toHaveLength(25);
   expect(cambridge).toHaveLength(24);
-  expect(sriLanka).toHaveLength(51);
+  expect(sriLanka).toHaveLength(60);
   expect(cambridge.some((page) => page.gameId === 'life-nursery')).toBe(false);
   expect(sriLanka.some((page) => page.gameId === 'key-keepers')).toBe(false);
   expect(sriLanka.some((page) => page.gameId === 'life-nursery')).toBe(true);
@@ -75,7 +78,7 @@ test('games can be filtered by Edexcel, Cambridge, and Sri Lankan National Sylla
     'cambridge-primary',
     'sri-lanka-national',
   ]);
-  expect(combined).toHaveLength(55);
+  expect(combined).toHaveLength(64);
 });
 
 test('the Grade 7 games sit under their own board, apart from other grades', async () => {
@@ -250,4 +253,47 @@ test('old library addresses for a game lesson lead to its game page', async () =
       'stage-4/science/skeleton/s4-cambridge-skeleton-muscles',
     ),
   ).toBeUndefined();
+});
+
+test('the Grade 11 games sit under Sri Lanka Grade 11, apart from Grade 1', async () => {
+  const catalogue = await fileLearningRepository(
+    'content/iprimary',
+    'public',
+  ).load();
+  const grade11 = gamePages(catalogue).filter((page) => page.gradeLevel === 11);
+  expect(grade11.map((page) => [page.gameId, page.path])).toEqual([
+    ['borrowed-minute', 'lk-grade-11/english/time-idioms/lk11-borrowed-minute'],
+    ['tandem-drift', 'lk-grade-11/english/conjunctions/lk11-tandem-drift'],
+    ['parcel-zero', 'lk-grade-11/english/modal-deductions/lk11-parcel-zero'],
+    ['hollow-sea', 'lk-grade-11/maths/volume-of-solids/lk11-hollow-sea'],
+    [
+      'afterimage-harbour',
+      'lk-grade-11/maths/quadratic-graphs/lk11-afterimage-harbour',
+    ],
+    ['foldaway-sky', 'lk-grade-11/maths/matrices/lk11-foldaway-sky'],
+    ['neon-ravine', 'lk-grade-11/science/waves/lk11-neon-ravine'],
+    [
+      'hush-line',
+      'lk-grade-11/science/electromagnetic-induction/lk11-hush-line',
+    ],
+    ['last-green-roof', 'lk-grade-11/science/biosphere/lk11-last-green-roof'],
+  ]);
+  expect(new Set(grade11.map((page) => page.board))).toEqual(
+    new Set(['sri-lanka-national']),
+  );
+  expect(
+    gamePageForPath(
+      catalogue,
+      'sri-lanka-national/grade-11/maths/volume-of-solids/lk11-hollow-sea',
+    )?.gameId,
+  ).toBe('hollow-sea');
+  for (const page of grade11) {
+    const lesson = catalogue
+      .allLessons()
+      .find((entry) => page.path.endsWith('/' + entry.lesson.id))?.lesson;
+    expect(lesson?.mapping).toBe('needs_review');
+    expect(lesson?.requiredChecks).toEqual([`${lesson?.id}-check`]);
+    const block = lesson?.blocks.find((b) => b.kind === 'game');
+    expect(block?.title).toBe(page.title);
+  }
 });

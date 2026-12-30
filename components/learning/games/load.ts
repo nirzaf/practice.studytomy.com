@@ -317,6 +317,51 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('@/lib/games/echo-shells').then((m) => m.echoShells),
       import('./scenes/echo-shells'),
     ),
+  'hollow-sea': () =>
+    with3D(
+      import('@/lib/games/hollow-sea').then((m) => m.hollowSea),
+      import('./scenes/hollow-sea'),
+    ),
+  'afterimage-harbour': () =>
+    with3D(
+      import('@/lib/games/afterimage-harbour').then((m) => m.afterimageHarbour),
+      import('./scenes/afterimage-harbour'),
+    ),
+  'foldaway-sky': () =>
+    with3D(
+      import('@/lib/games/foldaway-sky').then((m) => m.foldawaySky),
+      import('./scenes/foldaway-sky'),
+    ),
+  'borrowed-minute': () =>
+    with3D(
+      import('@/lib/games/borrowed-minute').then((m) => m.borrowedMinute),
+      import('./scenes/borrowed-minute'),
+    ),
+  'tandem-drift': () =>
+    with3D(
+      import('@/lib/games/tandem-drift').then((m) => m.tandemDrift),
+      import('./scenes/tandem-drift'),
+    ),
+  'parcel-zero': () =>
+    with3D(
+      import('@/lib/games/parcel-zero').then((m) => m.parcelZero),
+      import('./scenes/parcel-zero'),
+    ),
+  'neon-ravine': () =>
+    with3D(
+      import('@/lib/games/neon-ravine').then((m) => m.neonRavine),
+      import('./scenes/neon-ravine'),
+    ),
+  'hush-line': () =>
+    with3D(
+      import('@/lib/games/hush-line').then((m) => m.hushLine),
+      import('./scenes/hush-line'),
+    ),
+  'last-green-roof': () =>
+    with3D(
+      import('@/lib/games/last-green-roof').then((m) => m.lastGreenRoof),
+      import('./scenes/last-green-roof'),
+    ),
 };
 
 const loaded = new Map<GameId, Promise<LoadedGame>>();

@@ -827,6 +827,96 @@
         "zero",
         "one"
       ]
+    },
+    {
+      "lesson": "lk11-hollow-sea",
+      "id": "lk11-hollow-sea-check",
+      "answer": "18pi",
+      "options": [
+        "6pi",
+        "18pi",
+        "54pi"
+      ]
+    },
+    {
+      "lesson": "lk11-afterimage-harbour",
+      "id": "lk11-afterimage-harbour-check",
+      "answer": "neg2-3",
+      "options": [
+        "neg2-3",
+        "2-neg3",
+        "2-3"
+      ]
+    },
+    {
+      "lesson": "lk11-foldaway-sky",
+      "id": "lk11-foldaway-sky-check",
+      "answer": "11",
+      "options": [
+        "11",
+        "14",
+        "10"
+      ]
+    },
+    {
+      "lesson": "lk11-borrowed-minute",
+      "id": "lk11-borrowed-minute-check",
+      "answer": "pass",
+      "options": [
+        "pass",
+        "buy",
+        "make-up"
+      ]
+    },
+    {
+      "lesson": "lk11-tandem-drift",
+      "id": "lk11-tandem-drift-check",
+      "answer": "because",
+      "options": [
+        "because",
+        "but",
+        "while"
+      ]
+    },
+    {
+      "lesson": "lk11-parcel-zero",
+      "id": "lk11-parcel-zero-check",
+      "answer": "must",
+      "options": [
+        "must",
+        "might",
+        "cannot"
+      ]
+    },
+    {
+      "lesson": "lk11-neon-ravine",
+      "id": "lk11-neon-ravine-check",
+      "answer": "3hz",
+      "options": [
+        "3hz",
+        "8hz",
+        "48hz"
+      ]
+    },
+    {
+      "lesson": "lk11-hush-line",
+      "id": "lk11-hush-line-check",
+      "answer": "flat",
+      "options": [
+        "up",
+        "flat",
+        "down"
+      ]
+    },
+    {
+      "lesson": "lk11-last-green-roof",
+      "id": "lk11-last-green-roof-check",
+      "answer": "150",
+      "options": [
+        "15",
+        "150",
+        "1500"
+      ]
     }
   ]
 }
