@@ -250,6 +250,11 @@ const lessons: readonly (readonly [GameId, string, number])[] = [
     'lk-grade-12/english/descriptive-language/lk12-room-in-words',
     320,
   ],
+  [
+    'meridian-relay',
+    'lk-grade-13/maths/straight-lines/lk13-meridian-relay',
+    390,
+  ],
 ];
 
 /** Opens a game's page. Each game lives at /games/<id>; the path is its lesson in the content. */

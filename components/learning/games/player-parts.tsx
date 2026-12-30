@@ -318,7 +318,7 @@ export function SceneFigure({
       )}
       <svg
         key={level.id}
-        viewBox="0 0 480 260"
+        viewBox={game.sceneViewBox ?? '0 0 480 260'}
         className="ls-game-scene"
         aria-hidden="true"
         style={view.on && shape ? { display: 'none' } : undefined}

@@ -132,6 +132,8 @@ export interface GameDefinition {
   readonly collectible: string;
   readonly recap: readonly string[];
   readonly sceneNotes: string;
+  /** Optional measured flat-scene viewBox. Existing games use 480 × 260. */
+  readonly sceneViewBox?: string;
   readonly controls: (level: Level, setup: Setup) => readonly Control[];
   readonly evaluate: (level: Level, setup: Setup) => Verdict;
   /** Text description of the picture, for screen readers. */

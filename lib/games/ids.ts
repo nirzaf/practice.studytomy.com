@@ -74,6 +74,7 @@ export const GAME_IDS = [
   'colour-of-ash',
   'midnight-leaf',
   'room-in-words',
+  'meridian-relay',
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];
 

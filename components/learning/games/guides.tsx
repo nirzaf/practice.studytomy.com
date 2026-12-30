@@ -29,6 +29,44 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
   'colour-of-ash': colourOfAsh,
   'midnight-leaf': midnightLeaf,
   'room-in-words': roomInWords,
+  'meridian-relay': (
+    <g>
+      <path
+        d="M13 30L40 12 67 30V66H13Z"
+        fill="#164b60"
+        stroke="#d8b975"
+        strokeWidth="3"
+      />
+      <path
+        d="M13 42L67 54M28 20V66M51 20V66"
+        stroke="#66929b"
+        strokeWidth="1.5"
+      />
+      <path
+        d="M17 60L63 25"
+        stroke="#42d9c8"
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+      <circle
+        cx="29"
+        cy="51"
+        r="6"
+        fill="#f7c966"
+        stroke="#082d47"
+        strokeWidth="2"
+      />
+      <circle
+        cx="57"
+        cy="30"
+        r="6"
+        fill="#f7c966"
+        stroke="#082d47"
+        strokeWidth="2"
+      />
+      <path d="M20 19L40 3 60 19 40 12Z" fill="#f7c966" />
+    </g>
+  ),
   'plank-bridge': (
     <g>
       <circle cx="20" cy="24" r="8" fill="#7a4a2b" />

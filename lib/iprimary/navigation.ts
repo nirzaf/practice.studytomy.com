@@ -105,6 +105,7 @@ function parseGradeSlug(part: string): GradeLevel | undefined {
   if (part === 'grade-10') return 10;
   if (part === 'grade-11') return 11;
   if (part === 'grade-12') return 12;
+  if (part === 'grade-13') return 13;
   return undefined;
 }
 
@@ -358,7 +359,7 @@ export function buildLearningNavigation(
       title: home.label,
       eyebrow:
         boardFilter === 'combined'
-          ? 'Studytomy · Grades 1, 4, 5, 6, 7, 8, 9, 10, 11 and 12 (Edexcel, Cambridge & Sri Lankan National Syllabus)'
+          ? 'Studytomy · Grades 1, 4, 5, 6, 7, 8, 9, 10, 11, 12 and 13 (Edexcel, Cambridge & Sri Lankan National Syllabus)'
           : `Studytomy · ${BOARD_LABELS[boardFilter]}`,
       introduction: 'Choose your year or stage to find a subject.',
       breadcrumbs: [home],

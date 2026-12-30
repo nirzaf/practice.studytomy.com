@@ -8,6 +8,7 @@ import { carbonTailor } from './carbon-tailor';
 import { colourOfAsh } from './colour-of-ash';
 import { midnightLeaf } from './midnight-leaf';
 import { roomInWords } from './room-in-words';
+import { meridianRelay } from './meridian-relay';
 import type { GameId } from './ids';
 import type { GameDefinition } from './types';
 import { beamKeeper } from './beam-keeper';
@@ -151,4 +152,5 @@ export const games: Readonly<Record<GameId, GameDefinition>> = {
   'colour-of-ash': colourOfAsh,
   'midnight-leaf': midnightLeaf,
   'room-in-words': roomInWords,
+  'meridian-relay': meridianRelay,
 };

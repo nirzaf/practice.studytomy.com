@@ -57,7 +57,7 @@ function EndingStill({
         {name && <span className="ls-ending-name">{name}</span>}
       </h5>
       <svg
-        viewBox="0 0 480 260"
+        viewBox={game.sceneViewBox ?? '0 0 480 260'}
         className="ls-game-scene"
         role="img"
         aria-label={game.describe(level, setup)}
