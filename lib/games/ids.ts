@@ -74,6 +74,22 @@ export const GAME_IDS = [
   'colour-of-ash',
   'midnight-leaf',
   'room-in-words',
+  'tens-harbour',
+  'market-change',
+  'array-orchard',
+  'picnic-sharing',
+  'quilt-quarters',
+  'workshop-measures',
+  'turning-tile-yard',
+  'birdwatch-chart',
+  'rainbow-lunchbox',
+  'healthy-habits',
+  'growing-up-hollow',
+  'texture-trail',
+  'raincoat-workshop',
+  'hedgerow-homes',
+  'sprout-station',
+  'season-wheel',
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];
 

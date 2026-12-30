@@ -61,6 +61,22 @@ export const UNRECORDED_GAMES: ReadonlySet<GameId> = new Set<GameId>([
   'neon-ravine',
   'hush-line',
   'last-green-roof',
+  'tens-harbour',
+  'market-change',
+  'array-orchard',
+  'picnic-sharing',
+  'quilt-quarters',
+  'workshop-measures',
+  'turning-tile-yard',
+  'birdwatch-chart',
+  'rainbow-lunchbox',
+  'healthy-habits',
+  'growing-up-hollow',
+  'texture-trail',
+  'raincoat-workshop',
+  'hedgerow-homes',
+  'sprout-station',
+  'season-wheel',
 ]);
 
 /** The levels whose hints Tomy speaks from recordings, for one game. */
@@ -123,7 +139,7 @@ export async function tomyLines(): Promise<readonly string[]> {
   }
   const catalogue = await learningRepository.load();
   for (const { lesson, gradeLevel } of catalogue.allLessons())
-    if (gradeLevel !== 1 && gradeLevel !== 11)
+    if (gradeLevel !== 1 && gradeLevel !== 2 && gradeLevel !== 11)
       for (const block of lesson.blocks)
         if (block.kind === 'practice')
           for (const question of block.questions)
