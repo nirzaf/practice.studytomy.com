@@ -3,21 +3,37 @@
 export type Audience = 'young' | 'older';
 export type ActivityKind = 'game' | 'question';
 
-/** Year 1 gets the simplest wording; everyone else the standard one. */
+/** Years 1 and 2 get the simplest wording; everyone else the standard one. */
 export function audienceFor(gradeLevel?: number): Audience {
-  return gradeLevel === 1 ? 'young' : 'older';
+  return gradeLevel !== undefined && gradeLevel <= 2 ? 'young' : 'older';
 }
 
-/** The Year 1 games, which get the simplest wording wherever they live. */
-const YEAR_1_GAMES: ReadonlySet<string> = new Set([
+/** The Year 1 and Year 2 games, which get the simplest wording wherever they live. */
+const YOUNG_GAMES: ReadonlySet<string> = new Set([
   'garden-of-discovery',
   'travelling-workshop',
   'lighthouse-letter',
   'toy-parade',
+  'tens-harbour',
+  'market-change',
+  'array-orchard',
+  'picnic-sharing',
+  'quilt-quarters',
+  'workshop-measures',
+  'turning-tile-yard',
+  'birdwatch-chart',
+  'rainbow-lunchbox',
+  'healthy-habits',
+  'growing-up-hollow',
+  'texture-trail',
+  'raincoat-workshop',
+  'hedgerow-homes',
+  'sprout-station',
+  'season-wheel',
 ]);
 
 export function audienceForGame(gameId: string): Audience {
-  return YEAR_1_GAMES.has(gameId) ? 'young' : 'older';
+  return YOUNG_GAMES.has(gameId) ? 'young' : 'older';
 }
 
 export const GUIDE_NAME = 'Tomy';

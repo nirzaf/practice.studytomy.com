@@ -207,6 +207,7 @@ test('replies recognise experiments, persistence and clues without assuming a fi
 
 test('Year 1 wording is short and simple', () => {
   assert.equal(audienceFor(1), 'young');
+  assert.equal(audienceFor(2), 'young');
   assert.equal(audienceFor(4), 'older');
   assert.equal(audienceFor(undefined), 'older');
   const young = [
