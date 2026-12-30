@@ -246,7 +246,7 @@ export const turningTileYard: GameDefinition = {
         stage: 6,
         name: 'The butterfly pattern',
         story:
-          'A butterfly tile has matching wings. There are 3 pairs of spots, one pair on each side.',
+          'A butterfly tile has matching wings. Its spots come in pairs: each spot on one wing has a partner on the other wing.',
         task: 'Choose the fold line that makes the wings match, and say how many pairs of spots there are.',
         hints: [
           'Fold the butterfly so one wing lands on the other wing.',
@@ -379,7 +379,7 @@ export const turningTileYard: GameDefinition = {
     'count-corners':
       '“Corners are where sides meet,” says Tilly. “They are not the same as sides, so count them too.”',
     'shape-name':
-      '“That name belongs to a different shape,” says Tilly. “Count the sides to find the right name.”',
+      '“That name belongs to a different shape,” says Tilly. “Count the sides, then look at how long they are.”',
     'wrong-solid':
       '“Feel the solid in your mind,” says Tilly. “Does it roll, slide, or sit flat?”',
     'count-faces':

@@ -8,6 +8,8 @@ import { allLevels } from '../../lib/games/engine';
 // JSX into locator data, which the React server renderer cannot interpret.
 const id = process.argv[2] as GameId;
 const { game, Scene } = await loadGame(id);
+const viewBox = game.sceneViewBox ?? '0 0 480 260';
+const [, , wide, high] = viewBox.split(' ').map(Number);
 const levels = game.design
   ? [...allLevels(game), game.design]
   : allLevels(game);
@@ -19,7 +21,7 @@ const frames = levels.flatMap((level) =>
     return renderToStaticMarkup(
       createElement(
         'svg',
-        { id: key, viewBox: '0 0 480 260', width: 480, height: 260 },
+        { id: key, viewBox, width: 480, height: (480 * high) / wide },
         createElement(Scene, {
           level,
           setup,

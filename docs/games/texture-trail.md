@@ -39,15 +39,15 @@ Tutorial (stage 2). Skill: Describe properties. ID: `tt-first-finds`.
 
 **Skye says:** Look what I found: a stone, a sponge and a rubber band. Feel each one in your mind.
 
-**Player instruction:** Choose the best property word for each object.
+**Player instruction:** Do the test named for each object. Choose the word that the test shows.
 
-- **Stone:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
-- **Sponge:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
-- **Rubber band:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
+- **Stone: press it:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
+- **Sponge: press it:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
+- **Rubber band: pull it gently:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
 
-**Starting setup:** Stone: Dull; Sponge: Dull; Rubber band: Dull
+**Starting setup:** Stone: press it: Dull; Sponge: press it: Dull; Rubber band: pull it gently: Dull
 
-**A correct setup:** Stone: Hard; Sponge: Soft; Rubber band: Stretchy
+**A correct setup:** Stone: press it: Hard; Sponge: press it: Soft; Rubber band: pull it gently: Stretchy
 
 **When it works:** Hard stone, soft sponge, stretchy band. Great describing!
 
@@ -65,15 +65,15 @@ Guided exploration (stage 3). Skill: Natural or made by people. ID: `tt-wooden-s
 
 **Skye says:** This spoon is for stirring soup. Spoon is the object — but what material is it made from?
 
-**Player instruction:** Name the material, say if it is natural or made by people, and where it comes from.
+**Player instruction:** Name the material, say if it is natural or made by people, and how we get it.
 
 - **Material:** Wood / Wool / Stone / Plastic / Glass / Metal / Spoon / Jar / Key / Chair
 - **Origin:** Natural material / Made by people
-- **Where it comes from:** From a tree / From a sheep / From rocks in the ground / Made in a factory from natural materials / Fake, so it is bad
+- **How we get it:** From a tree / From a sheep / From rocks in the ground / Made in a factory from natural materials / Fake, so it is bad
 
-**Starting setup:** Material: Spoon; Origin: Made by people; Where it comes from: Fake, so it is bad
+**Starting setup:** Material: Spoon; Origin: Made by people; How we get it: Fake, so it is bad
 
-**A correct setup:** Material: Wood; Origin: Natural material; Where it comes from: From a tree
+**A correct setup:** Material: Wood; Origin: Natural material; How we get it: From a tree
 
 **When it works:** Yes! A spoon is an object made from wood, a natural material from trees.
 
@@ -117,15 +117,15 @@ Challenge (stage 4). Skill: Describe properties. ID: `tt-shiny-rough-smooth`.
 
 **Skye says:** Three more finds: a metal spoon, sandpaper and a polished pebble from the stream.
 
-**Player instruction:** Choose the best property word for each object.
+**Player instruction:** Do the test named for each object. Choose the word that the test shows.
 
-- **Metal spoon:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
-- **Sandpaper:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
-- **Polished pebble:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
+- **Metal spoon: shine a light on it:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
+- **Sandpaper: stroke it:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
+- **Polished pebble: stroke it:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
 
-**Starting setup:** Metal spoon: Dull; Sandpaper: Dull; Polished pebble: Dull
+**Starting setup:** Metal spoon: shine a light on it: Dull; Sandpaper: stroke it: Dull; Polished pebble: stroke it: Dull
 
-**A correct setup:** Metal spoon: Shiny; Sandpaper: Rough; Polished pebble: Smooth
+**A correct setup:** Metal spoon: shine a light on it: Shiny; Sandpaper: stroke it: Rough; Polished pebble: stroke it: Smooth
 
 **When it works:** Shiny spoon, rough sandpaper, smooth pebble. Your fingers know!
 
@@ -143,15 +143,15 @@ Challenge (stage 4). Skill: Natural or made by people. ID: `tt-glass-jar`.
 
 **Skye says:** This jar holds my acorns. Glass is made by people, using sand — a natural material.
 
-**Player instruction:** Name the material, say if it is natural or made by people, and where it comes from.
+**Player instruction:** Name the material, say if it is natural or made by people, and how we get it.
 
 - **Material:** Wood / Wool / Stone / Plastic / Glass / Metal / Spoon / Jar / Key / Chair
 - **Origin:** Natural material / Made by people
-- **Where it comes from:** From a tree / From a sheep / From rocks in the ground / Made in a factory from natural materials / Fake, so it is bad
+- **How we get it:** From a tree / From a sheep / From rocks in the ground / Made in a factory from natural materials / Fake, so it is bad
 
-**Starting setup:** Material: Jar; Origin: Natural material; Where it comes from: From rocks in the ground
+**Starting setup:** Material: Jar; Origin: Natural material; How we get it: From rocks in the ground
 
-**A correct setup:** Material: Glass; Origin: Made by people; Where it comes from: Made in a factory from natural materials
+**A correct setup:** Material: Glass; Origin: Made by people; How we get it: Made in a factory from natural materials
 
 **When it works:** Exactly! Glass is manufactured, even though it starts from natural sand.
 
@@ -195,15 +195,15 @@ Advanced mission (stage 6). Skill: Describe properties. ID: `tt-stiff-bendy-soft
 
 **Skye says:** On the bench: a wooden ruler, a plastic straw and my woollen jumper.
 
-**Player instruction:** Choose the best property word for each object.
+**Player instruction:** Do the test named for each object. Choose the word that the test shows.
 
-- **Wooden ruler:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
-- **Plastic straw:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
-- **Woollen jumper:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
+- **Wooden ruler: bend it gently:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
+- **Plastic straw: bend it gently:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
+- **Woollen jumper: press it:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
 
-**Starting setup:** Wooden ruler: Dull; Plastic straw: Dull; Woollen jumper: Dull
+**Starting setup:** Wooden ruler: bend it gently: Dull; Plastic straw: bend it gently: Dull; Woollen jumper: press it: Dull
 
-**A correct setup:** Wooden ruler: Stiff; Plastic straw: Bendy; Woollen jumper: Soft
+**A correct setup:** Wooden ruler: bend it gently: Stiff; Plastic straw: bend it gently: Bendy; Woollen jumper: press it: Soft
 
 **When it works:** Stiff ruler, bendy straw, soft jumper. You are a property expert!
 
@@ -221,15 +221,15 @@ Final challenge (stage 7). Skill: Natural or made by people. ID: `tt-metal-key`.
 
 **Skye says:** This key opens my acorn store. Metal comes from rocks in the ground, but people must make it into metal first.
 
-**Player instruction:** Name the material, say if it is natural or made by people, and where it comes from.
+**Player instruction:** Name the material, say if it is natural or made by people, and how we get it.
 
 - **Material:** Wood / Wool / Stone / Plastic / Glass / Metal / Spoon / Jar / Key / Chair
 - **Origin:** Natural material / Made by people
-- **Where it comes from:** From a tree / From a sheep / From rocks in the ground / Made in a factory from natural materials / Fake, so it is bad
+- **How we get it:** From a tree / From a sheep / From rocks in the ground / Made in a factory from natural materials / Fake, so it is bad
 
-**Starting setup:** Material: Key; Origin: Natural material; Where it comes from: From a tree
+**Starting setup:** Material: Key; Origin: Natural material; How we get it: From a tree
 
-**A correct setup:** Material: Metal; Origin: Made by people; Where it comes from: Made in a factory from natural materials
+**A correct setup:** Material: Metal; Origin: Made by people; How we get it: Made in a factory from natural materials
 
 **When it works:** Mystery solved! Metal is manufactured from natural materials, and it makes a strong key.
 
@@ -251,15 +251,15 @@ Challenge (stage 4). Skill: Describe properties. ID: `tt-describe-review`.
 
 **Skye says:** Sort these into hoops: cotton wool, a brick and a hair band.
 
-**Player instruction:** Choose the best property word for each object.
+**Player instruction:** Do the test named for each object. Choose the word that the test shows.
 
-- **Cotton wool:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
-- **Brick:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
-- **Hair band:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
+- **Cotton wool: press it:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
+- **Brick: press it:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
+- **Hair band: pull it gently:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
 
-**Starting setup:** Cotton wool: Dull; Brick: Dull; Hair band: Dull
+**Starting setup:** Cotton wool: press it: Dull; Brick: press it: Dull; Hair band: pull it gently: Dull
 
-**A correct setup:** Cotton wool: Soft; Brick: Hard; Hair band: Stretchy
+**A correct setup:** Cotton wool: press it: Soft; Brick: press it: Hard; Hair band: pull it gently: Stretchy
 
 **When it works:** Soft, hard and stretchy — all in the right hoops!
 
@@ -277,15 +277,15 @@ Challenge (stage 4). Skill: Natural or made by people. ID: `tt-origin-review`.
 
 **Skye says:** My jumper keeps me warm. It is made from wool. Where does wool come from?
 
-**Player instruction:** Name the material, say if it is natural or made by people, and where it comes from.
+**Player instruction:** Name the material, say if it is natural or made by people, and how we get it.
 
 - **Material:** Wood / Wool / Stone / Plastic / Glass / Metal / Spoon / Jar / Key / Chair
 - **Origin:** Natural material / Made by people
-- **Where it comes from:** From a tree / From a sheep / From rocks in the ground / Made in a factory from natural materials / Fake, so it is bad
+- **How we get it:** From a tree / From a sheep / From rocks in the ground / Made in a factory from natural materials / Fake, so it is bad
 
-**Starting setup:** Material: Chair; Origin: Made by people; Where it comes from: Made in a factory from natural materials
+**Starting setup:** Material: Chair; Origin: Made by people; How we get it: Made in a factory from natural materials
 
-**A correct setup:** Material: Wool; Origin: Natural material; Where it comes from: From a sheep
+**A correct setup:** Material: Wool; Origin: Natural material; How we get it: From a sheep
 
 **When it works:** Yes! Wool is a natural material from sheep.
 
@@ -333,15 +333,15 @@ Bonus mission (stage 8). Skill: Describe properties. ID: `tt-bonus`.
 
 **Skye says:** Last finds: a glass bead, tree bark and a cushion. Careful — shiny does not always mean metal!
 
-**Player instruction:** Choose the best property word for each object.
+**Player instruction:** Do the test named for each object. Choose the word that the test shows.
 
-- **Glass bead:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
-- **Tree bark:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
-- **Cushion:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
+- **Glass bead: shine a light on it:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
+- **Tree bark: stroke it:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
+- **Cushion: press it:** Hard / Soft / Bendy / Stiff / Shiny / Dull / Rough / Smooth / Stretchy
 
-**Starting setup:** Glass bead: Dull; Tree bark: Dull; Cushion: Dull
+**Starting setup:** Glass bead: shine a light on it: Dull; Tree bark: stroke it: Dull; Cushion: press it: Dull
 
-**A correct setup:** Glass bead: Shiny; Tree bark: Rough; Cushion: Soft
+**A correct setup:** Glass bead: shine a light on it: Shiny; Tree bark: stroke it: Rough; Cushion: press it: Soft
 
 **When it works:** Shiny glass, rough bark, soft cushion. Natural is not always soft, and shiny is not always metal!
 
@@ -356,10 +356,12 @@ Bonus mission (stage 8). Skill: Describe properties. ID: `tt-bonus`.
 ## Feedback for each misconception
 
 - `property-word`: That property word does not match. Think about squashing, bending, stretching, shining, or how the surface feels.
+- `other-test`: That word belongs to a different test. An object can have many properties, so choose the word this test shows: press for hard or soft, bend for bendy or stiff, stroke for rough or smooth, light for shiny or dull, and pull for stretchy.
 - `shiny-not-metal`: Shiny does not mean metal. Glass can be shiny too, because shiny means it reflects light.
 - `natural-not-soft`: Natural materials are not always soft. Stone and bark are natural and hard or rough.
 - `material-not-object`: That is the object’s name, not its material. A chair is an object made from a material like wood or plastic.
 - `made-from-natural`: Glass and metal are made by people, even though they start from natural materials like sand and rocks.
+- `changed-by-people`: It does start in the ground, as rock or sand. But people must change it before it is glass or metal, so choose the answer that includes that step.
 - `natural-material`: This material comes from nature, like wood from trees or wool from sheep. It is natural.
 - `where-from`: Think about where this material comes from: a tree, a sheep, rocks, or a factory.
 - `manufactured-not-bad`: Made by people does not mean fake or bad. Plastic, glass and metal are useful manufactured materials.

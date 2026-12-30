@@ -164,7 +164,7 @@ export const birdwatchChart: GameDefinition = {
         hints: [
           'One block stands for one bird.',
           'The robin tower needs seven blocks.',
-          'Seven robin blocks and four sparrow blocks, with 1 picture = 1 bird.',
+          'Seven robin blocks and four sparrow blocks, with 1 block = 1 bird.',
         ],
         success: '“Seven and four,” says Fern. “The robin tower is taller.”',
         support: 'Block charts use towers. Taller towers mean more birds.',
@@ -337,7 +337,7 @@ export const birdwatchChart: GameDefinition = {
     'picture-is-two':
       '“Read the key!” says Fern. “Each picture stands for two birds, so we need half as many pictures.”',
     'chart-count':
-      '“Count the pictures in the row again,” says Fern. “Match them to the birds I counted.”',
+      '“Count that bird again,” says Fern. “Match them to the birds I counted.”',
     'chart-scale':
       '“Check the key under the chart,” says Fern. “It tells us what one picture stands for.”',
     'most-not-last':
@@ -365,14 +365,21 @@ export const birdwatchChart: GameDefinition = {
   sceneNotes:
     'Birds sit on branches while tally gates build on the board, picture rows stack on the pictogram grid, and bars show the chart to compare.',
   controls: (level) => {
+    const piece = level.goal.kind === 'blocks' ? 'block' : 'picture';
     const all: Record<string, Control> = {
       bundles: range('bundles', 'Bundles of five tally marks', 0, 4),
       singles: range('singles', 'Single tally marks', 0, 4),
       total: range('total', 'Total birds', 0, 24),
-      robinPics: range('robinPics', 'Robin pictures', 0, 10),
-      sparrowPics: range('sparrowPics', 'Sparrow pictures', 0, 10),
+      robinPics: range('robinPics', `Robin ${piece}s`, 0, 10),
+      sparrowPics: range('sparrowPics', `Sparrow ${piece}s`, 0, 10),
       blackbirdPics: range('blackbirdPics', 'Blackbird pictures', 0, 10),
-      scale: choice('scale', 'Chart key', SCALES),
+      scale: choice(
+        'scale',
+        'Chart key',
+        piece === 'block'
+          ? { '1': '1 block = 1 bird', '2': '1 block = 2 birds' }
+          : SCALES,
+      ),
       most: choice('most', 'Which bird visited most?', SPECIES),
       least: choice('least', 'Which bird visited least?', SPECIES),
       more: range('more', 'How many more?', 0, 12),

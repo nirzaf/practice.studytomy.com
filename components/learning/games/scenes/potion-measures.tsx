@@ -393,7 +393,7 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
         const row = Math.floor(pile / cols);
         const col = pile % cols;
         const cx = 70 + col * 72 + (groups > 5 && row === 1 ? 20 : 0);
-        const cy = groups > 5 ? 108 + row * 84 : 150;
+        const cy = groups > 5 ? 94 + row * 78 : 150;
         return (
           <g key={pile}>
             <ellipse

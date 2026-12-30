@@ -369,7 +369,7 @@ Bonus mission (stage 8). Skill: Wake seeds up. ID: `ss-bonus`.
 - `too-wet`: More water is not always better. Soaking soil harms roots, which need air as well as water.
 - `changed-none`: Both trays are the same, so there is nothing to compare. Change the one thing you are testing.
 - `unfair-test`: More than one thing is different, so we could not tell what caused any change. Match tray A, then change only what you are testing.
-- `wrong-amount`: That amount is not the one in our test plan. Set tray B to the planned amount and keep everything else the same.
+- `wrong-amount`: You changed the right thing, but not to the setting in our test plan. Read the plan for tray B again.
 - `wrong-measure`: Read the ruler again from zero at the soil to the top of the sprout in tray B.
 - `wrong-unit`: Height is measured in centimetres. Millilitres measure water, and grams measure mass.
 - `wrong-compare`: Compare the two heights in centimetres. The bigger number is the taller sprout.
@@ -384,6 +384,6 @@ Bonus mission (stage 8). Skill: Wake seeds up. ID: `ss-bonus`.
 - **Seed Expert:** make every skill secure.
 - One sunflower seed packet is collected for each level.
 
-- Seeds need water, warmth and air to germinate. They do not need light to germinate, and the root grows before the shoot.
+- Seeds need water, warmth and air to germinate. Most seeds, like our beans, do not need light to germinate, and the root grows before the shoot.
 - Seedlings need bright light and the right amount of water. In the dark they grow pale and leggy, and too much water harms roots.
 - Measure height in centimetres. In a fair test, change only one thing.

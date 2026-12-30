@@ -43,9 +43,23 @@ const EVENTS: Readonly<Record<string, string>> = {
 };
 const JUG: Readonly<Record<string, string>> = {
   '3 litres': '3 litres',
-  '3 kg': '3 kg',
+  '3 metres': '3 metres',
   '30 litres': '30 litres',
 };
+
+/**
+ * How far round the short hand has turned, in degrees. “Quarter to five” names
+ * the hour that is coming, so its short hand is still between 4 and 5.
+ */
+export const shortHandAngle = (hour: number, minute: number) =>
+  (((hour % 12) + (minute === 45 ? minute / 60 - 1 : minute / 60)) * 30 + 360) %
+  360;
+
+function shortHandPlace(hour: number, minute: number) {
+  if (!minute) return `The short hand points at ${hour}.`;
+  const from = minute === 45 ? ((hour + 10) % 12) + 1 : hour;
+  return `The short hand is between ${from} and ${(from % 12) + 1}.`;
+}
 
 const length = levelsFor('length', 'length');
 const compare = levelsFor('length', 'compare');
@@ -151,9 +165,9 @@ export const workshopMeasures: GameDefinition = {
           'Bruno always stops for tea at half past three. “Set the clock, please!”',
         task: 'Set the clock hands to show half past three.',
         hints: [
-          'The short hand tells us the hour. It points just past 3.',
+          'The short hand tells us the hour. At half past, it is halfway between 3 and 4.',
           'Half past means the long hand points down at 6.',
-          'Short hand past 3, long hand on 6: half past three.',
+          'Choose hour 3, with the long hand on 6: half past three.',
         ],
         success: '“Half past three,” says Bruno. “Time for tea and a biscuit.”',
         support:
@@ -260,7 +274,7 @@ export const workshopMeasures: GameDefinition = {
         hints: [
           'Quarter to five is before five o’clock, not after it.',
           'The long hand points at 9 for quarter to.',
-          'The short hand is nearly at 5, and the long hand is on 9.',
+          'Choose hour 5, with the long hand on 9. The short hand is nearly at 5.',
         ],
         success: '“Quarter to five,” says Bruno. “Tools away. Home time soon!”',
         support:
@@ -345,13 +359,13 @@ export const workshopMeasures: GameDefinition = {
       hints: [
         'Litres measure how much liquid a jug holds.',
         'Fill up to the 3 mark on the jug.',
-        'The jug holds 3 litres of water, not 3 kilograms.',
+        'The jug holds 3 litres of water. Metres measure length.',
       ],
       success: '“3 litres!” says Bruno. “The seedlings say thank you.”',
       support: 'A big bottle of milk holds about 2 litres.',
     },
     { litres: 3 },
-    { fill: 1, label: '3 kg' },
+    { fill: 1, label: '3 metres' },
     { fill: 3, label: '3 litres' },
   ),
   misconceptions: {
@@ -383,6 +397,10 @@ export const workshopMeasures: GameDefinition = {
       '“Look at the short hand,” says Bruno. “It creeps towards the next hour number.”',
     'event-order':
       '“Think about your day,” says Bruno. “Morning first, then the middle of the day, then night.”',
+    'jug-unit':
+      '“Metres measure how long things are,” says Bruno. “We measure how much water a jug holds in litres.”',
+    'jug-amount':
+      '“Thirty litres is ten times as much,” says Bruno. “Read the water level again.”',
     'jug-fill':
       '“Check the marks on the jug,” says Bruno. “Fill it right up to the 3 litre mark.”',
   },
@@ -424,7 +442,7 @@ export const workshopMeasures: GameDefinition = {
         level.mode === 'capacity' ? JUG : LABELS,
       ),
       heavier: choice('heavier', 'Which is heavier?', HEAVIER),
-      hour: range('hour', 'Short hand points just past', 1, 12),
+      hour: range('hour', 'Hour in the clock time', 1, 12),
       minute: choice('minute', 'Long hand', MINUTES),
       first: choice('first', 'First', EVENTS),
       second: choice('second', 'Next', EVENTS),
@@ -472,7 +490,8 @@ export const workshopMeasures: GameDefinition = {
     }
     if (level.mode === 'capacity') {
       if (setup.fill !== want.fill) return no('jug-fill');
-      if (setup.label !== want.label) return no('grams-kilograms');
+      if (setup.label !== want.label)
+        return no(setup.label === '30 litres' ? 'jug-amount' : 'jug-unit');
       return yes;
     }
     if (level.mode === 'order') {
@@ -511,6 +530,6 @@ export const workshopMeasures: GameDefinition = {
       return `The jug holds ${setup.fill} litres of water. Your label says ${setup.label}.`;
     if (level.mode === 'order')
       return `You put the day in this order: ${EVENTS[String(setup.first)] ?? '?'}, then ${EVENTS[String(setup.second)] ?? '?'}, then ${EVENTS[String(setup.third)] ?? '?'}.`;
-    return `The workshop clock shows the short hand just past ${setup.hour} and the long hand set to ${MINUTES[String(setup.minute)] ?? 'a mark'}.`;
+    return `The workshop clock shows hour ${setup.hour} with the long hand set to ${MINUTES[String(setup.minute)] ?? 'a mark'}. ${shortHandPlace(Number(setup.hour), Number(setup.minute))}`;
   },
 };

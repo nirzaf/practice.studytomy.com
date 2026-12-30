@@ -141,7 +141,7 @@ Challenge (stage 4). Skill: Sort foods into groups. ID: `rl-market-mixup`.
 
 Challenge (stage 4). Skill: Build a balanced meal. ID: `rl-whole-day`.
 
-**Bea says:** Balance is about the whole day, not just one meal. Today I need mixed meals, 4 or 5 portions of fruit and vegetables across the day, and at least 400 millilitres of water in my bottle to start.
+**Bea says:** Balance is about the whole day, not just one meal. Today I need mixed meals, at least 5 portions of fruit and vegetables across the day, and at least 400 millilitres of water in my bottle to start.
 
 **Player instruction:** Plan my day: meal mix, fruit and vegetable portions, and water.
 
@@ -158,7 +158,7 @@ Challenge (stage 4). Skill: Build a balanced meal. ID: `rl-whole-day`.
 **Hints, one at a time:**
 
 1. Different foods at different meals give variety.
-2. Across a whole day, 4 or 5 portions is the aim here.
+2. Across a whole day, we aim for at least 5 portions.
 3. Water is the best drink for thirst.
 
 **Another way to picture it:** Breakfast, lunch and tea together make the day’s balance.
@@ -169,7 +169,7 @@ Problem-solving mission (stage 5). Skill: Know why we eat and drink. ID: `rl-gra
 
 **Bea says:** Pip the mouse grazed a knee. A grown-up cleaned it. Now Pip’s body is busy repairing the skin.
 
-**Player instruction:** Choose what the body needs, the food that helps, and a sensible amount.
+**Player instruction:** Choose what the body needs, the food group we link with growth and repair, and a sensible amount.
 
 - **What the body needs:** Energy to move and play / Help the body grow / Help the body repair itself / Replace water the body uses
 - **Food or drink that helps:** Bread, rice or pasta / Egg, beans or lentils / Milk, cheese or yoghurt / A drink of water / A bag of sweets
@@ -245,28 +245,28 @@ Final challenge (stage 7). Skill: Build a balanced meal. ID: `rl-rainbow-picnic`
 
 One is added before the final challenge when a learner needs more practice with a skill.
 
-### Cucumber, butter and pasta
+### Cucumber, spread and pasta
 
 Challenge (stage 4). Skill: Sort foods into groups. ID: `rl-groups-review`.
 
-**Bea says:** Three more foods to sort: cucumber, butter and pasta.
+**Bea says:** Three more foods to sort: cucumber, olive oil spread and pasta.
 
 **Player instruction:** Choose the food group for each food.
 
 - **Cucumber group:** Fruit and vegetables / Starchy foods / Protein foods / Dairy or alternatives / Oils and spreads / Sometimes food
-- **Butter group:** Fruit and vegetables / Starchy foods / Protein foods / Dairy or alternatives / Oils and spreads / Sometimes food
+- **Olive oil spread group:** Fruit and vegetables / Starchy foods / Protein foods / Dairy or alternatives / Oils and spreads / Sometimes food
 - **Pasta group:** Fruit and vegetables / Starchy foods / Protein foods / Dairy or alternatives / Oils and spreads / Sometimes food
 
-**Starting setup:** Cucumber group: Sometimes food; Butter group: Sometimes food; Pasta group: Sometimes food
+**Starting setup:** Cucumber group: Sometimes food; Olive oil spread group: Sometimes food; Pasta group: Sometimes food
 
-**A correct setup:** Cucumber group: Fruit and vegetables; Butter group: Oils and spreads; Pasta group: Starchy foods
+**A correct setup:** Cucumber group: Fruit and vegetables; Olive oil spread group: Oils and spreads; Pasta group: Starchy foods
 
-**When it works:** Sorted! You remembered butter goes with oils and spreads.
+**When it works:** Sorted! You remembered that spreads made from oils go with oils.
 
 **Hints, one at a time:**
 
 1. Cucumber is a vegetable.
-2. Butter is a spread. We use only a little.
+2. The spread is made from olive oil. We use only a little.
 3. Pasta is a starchy food.
 
 **Another way to picture it:** Oils and spreads are used in small amounts.
@@ -361,6 +361,7 @@ Bonus mission (stage 8). Skill: Sort foods into groups. ID: `rl-bonus`.
 - `one-food-enough`: One food on its own is not balanced, even a healthy one. Bodies need a mix from different groups.
 - `missing-variety`: There are not enough fruit and vegetable portions here. Add more variety.
 - `bigger-better`: Bigger is not always better. A sensible portion is enough for this meal.
+- `save-for-later`: Fruit and vegetables are good for you, but this one meal asks for 2 or 3 portions. Save the rest for your other meals today.
 - `water-optional`: Water is not optional. Bodies need water every day, so fill the bottle well.
 - `too-little`: That is too little to help the body. Choose a sensible amount.
 - `wrong-need`: Think again about what the body is doing here: moving, growing, repairing, or using water.

@@ -673,7 +673,8 @@ export const raincoatWorkshop: GameDefinition = {
     if (level.mode === 'purpose') {
       if (setup.material !== solution.material) {
         if (setup.material === 'thick-cotton') return no('thick-soaks');
-        if (setup.material === 'metal') return no('too-heavy');
+        if (setup.material === 'metal' && solution.property === 'strong')
+          return no('too-heavy');
         const chosen = MATERIALS[String(setup.material)];
         if (solution.property === 'waterproof' && chosen?.absorbent)
           return no('soaks-in');

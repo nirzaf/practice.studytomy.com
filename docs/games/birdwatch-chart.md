@@ -145,13 +145,13 @@ Challenge (stage 4). Skill: Build pictograms and block charts. ID: `y2st-block-c
 
 **Player instruction:** Build the block chart. Stack the right blocks for robins and sparrows, and choose the scale.
 
-- **Robin pictures:** 0 to 10 in steps of 1
-- **Sparrow pictures:** 0 to 10 in steps of 1
-- **Chart key:** 1 picture = 1 bird / 1 picture = 2 birds
+- **Robin blocks:** 0 to 10 in steps of 1
+- **Sparrow blocks:** 0 to 10 in steps of 1
+- **Chart key:** 1 block = 1 bird / 1 block = 2 birds
 
-**Starting setup:** Robin pictures: 4; Sparrow pictures: 7; Chart key: 1 picture = 1 bird
+**Starting setup:** Robin blocks: 4; Sparrow blocks: 7; Chart key: 1 block = 1 bird
 
-**A correct setup:** Robin pictures: 7; Sparrow pictures: 4; Chart key: 1 picture = 1 bird
+**A correct setup:** Robin blocks: 7; Sparrow blocks: 4; Chart key: 1 block = 1 bird
 
 **When it works:** “Seven and four,” says Fern. “The robin tower is taller.”
 
@@ -159,7 +159,7 @@ Challenge (stage 4). Skill: Build pictograms and block charts. ID: `y2st-block-c
 
 1. One block stands for one bird.
 2. The robin tower needs seven blocks.
-3. Seven robin blocks and four sparrow blocks, with 1 picture = 1 bird.
+3. Seven robin blocks and four sparrow blocks, with 1 block = 1 bird.
 
 **Another way to picture it:** Block charts use towers. Taller towers mean more birds.
 
@@ -361,7 +361,7 @@ Bonus mission (stage 8). Skill: Build pictograms and block charts. ID: `y2st-bon
 - `gate-is-five`: “The gate mark counts too,” says Fern. “A whole bundle is worth five, not four.”
 - `tally-total`: “Add the bundles and singles again,” says Fern. “Count in fives, then count on.”
 - `picture-is-two`: “Read the key!” says Fern. “Each picture stands for two birds, so we need half as many pictures.”
-- `chart-count`: “Count the pictures in the row again,” says Fern. “Match them to the birds I counted.”
+- `chart-count`: “Count that bird again,” says Fern. “Match them to the birds I counted.”
 - `chart-scale`: “Check the key under the chart,” says Fern. “It tells us what one picture stands for.”
 - `most-not-last`: “Most does not mean last on the chart,” says Fern. “Look for the longest bar.”
 - `most-count`: “Compare the bar lengths again,” says Fern. “The longest bar visited most.”

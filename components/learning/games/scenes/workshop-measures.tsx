@@ -1,3 +1,4 @@
+import { shortHandAngle } from '@/lib/games/workshop-measures';
 import { Label, ink, list, wasTested, type SceneProps } from '../scene-kit';
 
 /** Bruno the beaver builder in his workshop. */
@@ -302,7 +303,7 @@ function BalanceScene({ level, setup, outcome }: SceneProps) {
 function ClockScene({ setup }: SceneProps) {
   const hour = Number(setup.hour) || 12;
   const minute = Number(setup.minute) || 0;
-  const hourAngle = ((hour % 12) + minute / 60) * 30;
+  const hourAngle = shortHandAngle(hour, minute);
   const minuteAngle = minute * 6;
   const hand = (angle: number, length: number) => {
     const rad = ((angle - 90) * Math.PI) / 180;

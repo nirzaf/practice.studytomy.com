@@ -19,7 +19,7 @@ export const FOOD_LABELS: Readonly<Record<string, string>> = {
   yoghurt: 'Yoghurt',
   banana: 'Banana',
   cucumber: 'Cucumber',
-  butter: 'Butter',
+  spread: 'Olive oil spread',
   pasta: 'Pasta',
   sweet: 'Jelly sweets',
   oil: 'Olive oil',
@@ -238,17 +238,17 @@ export const rainbowLunchbox: GameDefinition = {
         stage: 4,
         name: 'A whole day of meals',
         story:
-          'Balance is about the whole day, not just one meal. Today I need mixed meals, 4 or 5 portions of fruit and vegetables across the day, and at least 400 millilitres of water in my bottle to start.',
+          'Balance is about the whole day, not just one meal. Today I need mixed meals, at least 5 portions of fruit and vegetables across the day, and at least 400 millilitres of water in my bottle to start.',
         task: 'Plan my day: meal mix, fruit and vegetable portions, and water.',
         hints: [
           'Different foods at different meals give variety.',
-          'Across a whole day, 4 or 5 portions is the aim here.',
+          'Across a whole day, we aim for at least 5 portions.',
           'Water is the best drink for thirst.',
         ],
         success: 'A whole rainbow day! Variety, portions and water all sorted.',
         support: 'Breakfast, lunch and tea together make the day’s balance.',
       },
-      { vegMin: 4, vegMax: 5, waterMin: 400 },
+      { vegMin: 5, vegMax: 5, waterMin: 400 },
       { meal: 'single', veg: 1, water: 100 },
       { meal: 'rainbow', veg: 5, water: 500 },
     ),
@@ -259,7 +259,7 @@ export const rainbowLunchbox: GameDefinition = {
         name: 'Helping a grazed knee',
         story:
           'Pip the mouse grazed a knee. A grown-up cleaned it. Now Pip’s body is busy repairing the skin.',
-        task: 'Choose what the body needs, the food that helps, and a sensible amount.',
+        task: 'Choose what the body needs, the food group we link with growth and repair, and a sensible amount.',
         hints: [
           'The body is mending itself. That is repair.',
           'Protein foods help the body grow and repair.',
@@ -321,18 +321,20 @@ export const rainbowLunchbox: GameDefinition = {
       {
         id: 'rl-groups-review',
         stage: 4,
-        name: 'Cucumber, butter and pasta',
-        story: 'Three more foods to sort: cucumber, butter and pasta.',
+        name: 'Cucumber, spread and pasta',
+        story:
+          'Three more foods to sort: cucumber, olive oil spread and pasta.',
         task: 'Choose the food group for each food.',
         hints: [
           'Cucumber is a vegetable.',
-          'Butter is a spread. We use only a little.',
+          'The spread is made from olive oil. We use only a little.',
           'Pasta is a starchy food.',
         ],
-        success: 'Sorted! You remembered butter goes with oils and spreads.',
+        success:
+          'Sorted! You remembered that spreads made from oils go with oils.',
         support: 'Oils and spreads are used in small amounts.',
       },
-      'cucumber,butter,pasta',
+      'cucumber,spread,pasta',
       { a: 'fruitveg', b: 'oils', c: 'starchy' },
     ),
     balance(
@@ -409,6 +411,8 @@ export const rainbowLunchbox: GameDefinition = {
       'There are not enough fruit and vegetable portions here. Add more variety.',
     'bigger-better':
       'Bigger is not always better. A sensible portion is enough for this meal.',
+    'save-for-later':
+      'Fruit and vegetables are good for you, but this one meal asks for 2 or 3 portions. Save the rest for your other meals today.',
     'water-optional':
       'Water is not optional. Bodies need water every day, so fill the bottle well.',
     'too-little':
@@ -465,7 +469,7 @@ export const rainbowLunchbox: GameDefinition = {
       if (setup.meal === 'sweets') return no('sweets-energy');
       if (setup.meal !== 'rainbow') return no('one-food-enough');
       if (Number(setup.veg) > Number(level.goal.vegMax))
-        return no('bigger-better');
+        return no('save-for-later');
       if (Number(setup.veg) < Number(level.goal.vegMin))
         return no('missing-variety');
       if (Number(setup.water) < Number(level.goal.waterMin))

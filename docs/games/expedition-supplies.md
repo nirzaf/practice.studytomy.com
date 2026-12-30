@@ -393,7 +393,7 @@ Unscored design challenge. Skill: Solve two-step problems. ID: `expedition-suppl
 
 - `wrong-operation`: That operation does not match the story. Ask: am I sharing, making equal lots, finding a difference, or putting amounts together?
 - `operation-mismatch`: The operation and the result do not match each other or the story. Choose the operation first, then work it out.
-- `inverse-slip`: That is not the operation that undoes the equation. Addition undoes subtraction, and division undoes multiplication.
+- `inverse-slip`: That operation does not find the missing number. Think about which part is missing: a whole, a part of the whole, or a number of equal groups.
 - `method-slip`: That answer comes from a slip in the method. Use the inverse operation carefully, step by step.
 - `one-step-only`: That is only the answer to step 1. There is a second step to do.
 - `step-order`: The two operations are in the wrong order. Do the first part of the story first.
@@ -418,4 +418,4 @@ Unscored design challenge. Skill: Solve two-step problems. ID: `expedition-suppl
 
 - Sharing equally is division, equal lots are multiplication, and change is subtraction.
 - Two-step problems need both steps, in the right order.
-- Missing numbers can be found with the inverse operation.
+- Missing numbers can be found by working backwards with a fact you know.

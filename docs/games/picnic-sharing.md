@@ -361,6 +361,7 @@ Bonus mission (stage 8). Skill: Share equally. ID: `ps-bonus-ten-plates`.
 - `added-instead`: You added instead of dividing. Sharing out means splitting into equal groups.
 - `wrong-operation`: That operation does not match the story. Sharing equally means divide.
 - `statement-order`: The numbers are in the wrong order. Division starts with the whole amount being shared.
+- `different-question`: That fact is true, but it answers a different question. Divide by the number in the story.
 - `total-mismatch`: Your groups are right, but the total does not match them yet.
 
 ## Rewards and recap

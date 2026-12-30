@@ -9,7 +9,7 @@ function Seal({ x, y }: { x: number; y: number }) {
       <ellipse cx="40" cy="-9" rx="6" ry="4" fill="#5b7180" />
       <path d="M-30 4l-22 10 20 6z" fill="#718b9b" />
       <path d="M-4 16q10 12 26 8-8-12-26-8z" fill="#718b9b" />
-      <Label x={0} y={42} size={15}>
+      <Label x={-5} y={6} size={15}>
         Noor
       </Label>
     </g>

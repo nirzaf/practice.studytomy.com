@@ -307,7 +307,7 @@ export const hedgerowHomes: GameDefinition = {
       {
         creature: 'bluebell',
         plant: 'yes',
-        habitats: 'woodland,seashore,pond,hedgerow',
+        habitats: 'woodland,seashore,pond',
         provides: 'shady-soil,salty-pools,swim-eggs,dry-sand',
         ...qty('Shady patches', 5),
       },
@@ -378,20 +378,20 @@ export const hedgerowHomes: GameDefinition = {
         stage: 4,
         name: 'Robin’s hedge home',
         story:
-          'Robin is looking for a home. Four young robins need feeding, and each berry bush can feed 2 of them.',
-        task: 'Choose Robin’s habitat, what it provides, and enough berry bushes for 4 young robins.',
+          'Robin is looking for a home with a place to nest and food to find. In autumn, 4 birds will visit for berries, and each berry bush can feed 2 of them.',
+        task: 'Choose Robin’s habitat, what it provides, and enough berry bushes for 4 birds.',
         hints: [
           'Robins build nests in hedge branches.',
-          'Berries in the hedge feed the young robins.',
+          'Robins eat insects, and berries in autumn and winter.',
           'Count in twos to 4: that is 2 berry bushes.',
         ],
         success:
-          'A nest in the branches and berries for the young robins. The hedgerow provides both!',
+          'A nest in the branches, and berries to eat in autumn. The hedgerow provides both!',
         support: 'Where do garden birds hide their nests in spring?',
       },
       {
         creature: 'robin',
-        habitats: 'hedgerow,pond,seashore,woodland',
+        habitats: 'hedgerow,pond,seashore',
         provides: 'branches-berries,swim-eggs,salty-pools,dry-sand',
         ...qty('Berry bushes'),
       },
@@ -512,7 +512,7 @@ export const hedgerowHomes: GameDefinition = {
   collectible: 'hazelnut',
   recap: [
     'A habitat provides food, water and shelter. It is more than just a house.',
-    'Frogs and newts need pond water, crabs need salty rock pools, dormice and robins need the hedgerow, and bluebells need the shady woodland floor.',
+    'Frogs and newts need pond water, crabs need salty rock pools, dormice and robins find food and nesting places in the hedgerow, and bluebells grow on the shady woodland floor.',
     'Microhabitats are tiny homes. Woodlice and worms need damp, dark places, but ladybirds hunt in sunny leaves.',
   ],
   sceneNotes:

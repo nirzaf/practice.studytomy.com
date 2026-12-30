@@ -118,13 +118,13 @@ Challenge (stage 4). Skill: Tenths and unit fractions. ID: `potion-measures-past
 
 **Player instruction:** Place 7/10 on the number line, say whether it is bigger or smaller than 1/2, then write the fraction.
 
-- **Tenths to pour:** 0 to 10tenths in steps of 1
+- **Marker on the number line:** 0 to 10tenths in steps of 1
 - **Compared with 1/2, it is:** Smaller / Bigger / The same size
 - **Write the fraction:** 1/10 / 2/10 / 3/10 / 5/10 / 7/10 / 9/10 / 1/2 / 1/4 / 2/4 / 3/4
 
-**Starting setup:** Tenths to pour: 3tenths; Compared with 1/2, it is: Smaller; Write the fraction: 3/10
+**Starting setup:** Marker on the number line: 3tenths; Compared with 1/2, it is: Smaller; Write the fraction: 3/10
 
-**A correct setup:** Tenths to pour: 7tenths; Compared with 1/2, it is: Bigger; Write the fraction: 7/10
+**A correct setup:** Marker on the number line: 7tenths; Compared with 1/2, it is: Bigger; Write the fraction: 7/10
 
 **When it works:** “Past half by two tenths,” says Mina. “Well spotted.”
 

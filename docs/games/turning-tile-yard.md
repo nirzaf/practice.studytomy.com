@@ -192,7 +192,7 @@ Problem-solving mission (stage 5). Skill: Know shapes and solids. ID: `y2sh-hexa
 
 Advanced mission (stage 6). Skill: Sort and fold shapes. ID: `y2sh-butterfly-fold`.
 
-**Tilly says:** A butterfly tile has matching wings. There are 3 pairs of spots, one pair on each side.
+**Tilly says:** A butterfly tile has matching wings. Its spots come in pairs: each spot on one wing has a partner on the other wing.
 
 **Player instruction:** Choose the fold line that makes the wings match, and say how many pairs of spots there are.
 
@@ -355,7 +355,7 @@ Bonus mission (stage 8). Skill: Know shapes and solids. ID: `y2sh-bonus`.
 
 - `count-sides`: “Count the sides slowly,” says Tilly. “Touch each straight side as you count.”
 - `count-corners`: “Corners are where sides meet,” says Tilly. “They are not the same as sides, so count them too.”
-- `shape-name`: “That name belongs to a different shape,” says Tilly. “Count the sides to find the right name.”
+- `shape-name`: “That name belongs to a different shape,” says Tilly. “Count the sides, then look at how long they are.”
 - `wrong-solid`: “Feel the solid in your mind,” says Tilly. “Does it roll, slide, or sit flat?”
 - `count-faces`: “Count the flat faces one by one,” says Tilly. “A sphere has none at all.”
 - `count-edges`: “Edges are where two faces meet,” says Tilly. “Trace them with a finger.”

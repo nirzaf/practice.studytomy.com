@@ -246,7 +246,7 @@ Challenge (stage 4). Skill: Split numbers into tens and ones. ID: `th-partition-
 
 **Noor says:** Let us build one more number together. This boat needs 62.
 
-**Player instruction:** Build 62 with ten-crates and one-crates.
+**Player instruction:** Build 62 with ten-crates and one-crates, any way you like.
 
 - **Ten-crates (10 each):** 0 to 9 in steps of 1
 - **One-crates:** 0 to 29 in steps of 1
@@ -265,7 +265,7 @@ Challenge (stage 4). Skill: Split numbers into tens and ones. ID: `th-partition-
 
 **Another way to picture it:** Sixty-two: sixty is 6 tens, two is 2 ones.
 
-### Which cargo is heavier
+### Which boat carries more
 
 Challenge (stage 4). Skill: Compare two-digit numbers. ID: `th-compare-review`.
 

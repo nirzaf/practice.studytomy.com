@@ -171,7 +171,7 @@ Problem-solving mission (stage 5). Skill: Match living things to habitats. ID: `
 
 **Player instruction:** Choose the bluebells’ habitat, what it provides, and enough shady patches for 10 bluebells.
 
-- **Habitat:** Woodland floor / Seashore / Pond / Hedgerow
+- **Habitat:** Woodland floor / Seashore / Pond
 - **What it provides:** Shady, damp soil to grow in / Salty rock pools to hide and feed in / Water to swim in and lay eggs in / Dry sand to bask on all day
 - **Shady patches:** 1 to 5 in steps of 1
 
@@ -249,11 +249,11 @@ One is added before the final challenge when a learner needs more practice with 
 
 Challenge (stage 4). Skill: Match living things to habitats. ID: `hh-home-review`.
 
-**Hazel says:** Robin is looking for a home. Four young robins need feeding, and each berry bush can feed 2 of them.
+**Hazel says:** Robin is looking for a home with a place to nest and food to find. In autumn, 4 birds will visit for berries, and each berry bush can feed 2 of them.
 
-**Player instruction:** Choose Robin’s habitat, what it provides, and enough berry bushes for 4 young robins.
+**Player instruction:** Choose Robin’s habitat, what it provides, and enough berry bushes for 4 birds.
 
-- **Habitat:** Hedgerow / Pond / Seashore / Woodland floor
+- **Habitat:** Hedgerow / Pond / Seashore
 - **What it provides:** Branches for a nest and berries to eat / Water to swim in and lay eggs in / Salty rock pools to hide and feed in / Dry sand to bask on all day
 - **Berry bushes:** 1 to 6 in steps of 1
 
@@ -261,12 +261,12 @@ Challenge (stage 4). Skill: Match living things to habitats. ID: `hh-home-review
 
 **A correct setup:** Habitat: Hedgerow; What it provides: Branches for a nest and berries to eat; Berry bushes: 2
 
-**When it works:** A nest in the branches and berries for the young robins. The hedgerow provides both!
+**When it works:** A nest in the branches, and berries to eat in autumn. The hedgerow provides both!
 
 **Hints, one at a time:**
 
 1. Robins build nests in hedge branches.
-2. Berries in the hedge feed the young robins.
+2. Robins eat insects, and berries in autumn and winter.
 3. Count in twos to 4: that is 2 berry bushes.
 
 **Another way to picture it:** Where do garden birds hide their nests in spring?
@@ -375,5 +375,5 @@ Bonus mission (stage 8). Skill: Match living things to habitats. ID: `hh-bonus`.
 - One hazelnut is collected for each level.
 
 - A habitat provides food, water and shelter. It is more than just a house.
-- Frogs and newts need pond water, crabs need salty rock pools, dormice and robins need the hedgerow, and bluebells need the shady woodland floor.
+- Frogs and newts need pond water, crabs need salty rock pools, dormice and robins find food and nesting places in the hedgerow, and bluebells grow on the shady woodland floor.
 - Microhabitats are tiny homes. Woodlice and worms need damp, dark places, but ladybirds hunt in sunny leaves.

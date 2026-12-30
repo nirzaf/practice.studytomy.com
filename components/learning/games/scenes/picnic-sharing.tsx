@@ -126,7 +126,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           <Plate
             key={i}
             x={86 + (i % 5) * 78}
-            y={142 + Math.floor(i / 5) * 72}
+            y={(groups > 5 ? 128 : 142) + Math.floor(i / 5) * 68}
             count={perGroup}
           />
         ))}

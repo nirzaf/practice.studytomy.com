@@ -81,7 +81,7 @@ Guided exploration (stage 3). Skill: Care for offspring. ID: `gu-rabbit-kit`.
 
 1. Baby rabbits drink their mother’s milk.
 2. A burrow keeps them warm and safe.
-3. Their mother stays nearby to care for them.
+3. Their mother comes back to the burrow to feed them.
 
 **Another way to picture it:** Babies are not tiny adults. They need help with almost everything.
 
@@ -271,11 +271,11 @@ Challenge (stage 4). Skill: Match babies to parents. ID: `gu-match-review`.
 
 **Another way to picture it:** Say each baby’s name and think of the adult.
 
-### Chicks in the nest
+### Robin chicks in the nest
 
 Challenge (stage 4). Skill: Care for offspring. ID: `gu-needs-review`.
 
-**Uma says:** New chicks are cheeping in the nest. They cannot fly or find food yet.
+**Uma says:** New robin chicks are cheeping in the nest. They cannot see, fly or find food yet.
 
 **Player instruction:** Pack their care kit: food, shelter and carer.
 
@@ -291,11 +291,11 @@ Challenge (stage 4). Skill: Care for offspring. ID: `gu-needs-review`.
 
 **Hints, one at a time:**
 
-1. The mother hen brings food to the chicks.
+1. The parent robins bring insects to the chicks.
 2. The nest keeps them warm and safe.
-3. A parent stays nearby to guard them.
+3. The parents keep coming back to care for them.
 
-**Another way to picture it:** Baby birds need parents to bring every meal.
+**Another way to picture it:** Robin chicks stay in the nest and need their parents to bring every meal.
 
 ### How a lamb grows up
 
@@ -331,9 +331,9 @@ Unlocked when every skill is secure.
 
 Bonus mission (stage 8). Skill: Order and measure growth. ID: `gu-bonus`.
 
-**Uma says:** My album shows a human life: baby, toddler, child, teenager and adult. Show me the start, middle and end.
+**Uma says:** My album shows a human life: baby, toddler, child, teenager and adult. Show me the first stage, the middle one and the last.
 
-**Player instruction:** Put these stages in order: first, next, last.
+**Player instruction:** Choose the first, the middle and the last of the five stages.
 
 - **First stage:** Baby / Toddler / Child / Teenager / Adult
 - **Next stage:** Baby / Toddler / Child / Teenager / Adult
@@ -348,7 +348,7 @@ Bonus mission (stage 8). Skill: Order and measure growth. ID: `gu-bonus`.
 **Hints, one at a time:**
 
 1. Life starts as a baby.
-2. A child comes after a toddler and before a teenager.
+2. There are five stages. The middle one is number three: child.
 3. An adult is the last stage here.
 
 **Another way to picture it:** Stages go in age order, youngest first.
@@ -360,7 +360,7 @@ Bonus mission (stage 8). Skill: Order and measure growth. ID: `gu-bonus`.
 - `babies-need-care`: Babies are not tiny adults. They need a parent or trusted carer to feed, warm and protect them.
 - `right-food`: That is not the right food for this baby at this age. Needs change as offspring grow.
 - `warm-safe`: Babies need a warm, safe place to sleep, away from cold, rain and danger.
-- `stage-order`: The stages are in the wrong order. Growing up goes from youngest to oldest, one stage at a time.
+- `stage-order`: Those are not the stages we need, in order. Growing up goes from youngest to oldest. Read the task and check each one.
 - `only-taller`: Growing means more than getting taller. Teeth, words, skills and strength change too.
 - `measure-carefully`: Read the height chart carefully in centimetres, and set the marker on the new mark.
 

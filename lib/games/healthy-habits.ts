@@ -13,6 +13,11 @@ export const ACTIVITY_SHORT: Readonly<Record<string, string>> = {
   sit: 'Sitting',
   lie: 'Lying down',
 };
+const INDOORS: Readonly<Record<string, string>> = {
+  dance: 'Dance and skip in the kitchen',
+  sit: ACTIVITIES.sit,
+  lie: ACTIVITIES.lie,
+};
 const RESTS: Readonly<Record<string, string>> = {
   sleep: 'Rest, then sleep well tonight',
   none: 'No rest at all',
@@ -389,10 +394,10 @@ export const healthyHabits: GameDefinition = {
           'Set 30 minutes or more.',
           'Rest and sleep tonight.',
         ],
-        success: 'Dancing counts! My heart is beating faster.',
+        success: 'Moving indoors counts! My heart is beating faster.',
         support: 'Exercise does not need a sports field.',
       },
-      { minMinutes: 30 },
+      { minMinutes: 30, indoors: 1 },
       { activity: 'lie', minutes: 0, rest: 'none' },
       { activity: 'dance', minutes: 45, rest: 'sleep' },
     ),
@@ -499,7 +504,11 @@ export const healthyHabits: GameDefinition = {
   controls: (level) => {
     if (level.mode === 'move')
       return [
-        choice('activity', 'Activity', ACTIVITIES),
+        choice(
+          'activity',
+          'Activity',
+          level.goal.indoors ? INDOORS : ACTIVITIES,
+        ),
         range('minutes', 'Active minutes', 0, 90, 15, ' min'),
         choice('rest', 'Rest', RESTS),
       ];

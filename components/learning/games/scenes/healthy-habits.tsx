@@ -420,7 +420,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         />
         <circle cy="8" r="4" fill={ink} />
       </g>
-      <Label x={361} y={162} size={15}>
+      <Label x={361} y={24} size={15}>
         locked cabinet
       </Label>
       <Hana x={118} y={92} />

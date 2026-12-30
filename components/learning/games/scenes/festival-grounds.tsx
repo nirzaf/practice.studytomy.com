@@ -263,7 +263,7 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
               rx="6"
               fill="#7a4a12"
             />
-            <Label x={195} y={240} size={16}>
+            <Label x={332} y={215} size={16}>
               On the scales
             </Label>
           </g>

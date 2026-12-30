@@ -252,7 +252,7 @@ Challenge (stage 4). Skill: Split numbers into hundreds, tens and ones. ID: `hun
 
 **Aster says:** Let us build one more number together. This chart shows 384 stars.
 
-**Player instruction:** Build 384 with hundred-flats, ten-rods and one-cubes.
+**Player instruction:** Build 384 with hundred-flats, ten-rods and one-cubes, any way you like.
 
 - **Hundred-flats (100 each):** 0 to 9 in steps of 1
 - **Ten-rods (10 each):** 0 to 19 in steps of 1

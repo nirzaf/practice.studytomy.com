@@ -230,7 +230,7 @@ export const tensHarbour: GameDefinition = {
         stage: 4,
         name: 'Crates for the rowing boat',
         story: 'Let us build one more number together. This boat needs 62.',
-        task: 'Build 62 with ten-crates and one-crates.',
+        task: 'Build 62 with ten-crates and one-crates, any way you like.',
         hints: [
           'The first digit tells you the tens.',
           '6 tens make 60, then add the ones.',
@@ -239,7 +239,7 @@ export const tensHarbour: GameDefinition = {
         success: '62 is 6 tens and 2 ones. Nicely stacked!',
         support: 'Sixty-two: sixty is 6 tens, two is 2 ones.',
       },
-      { target: 62, tens: 6, ones: 2 },
+      { target: 62, tens: 6, ones: 2, anySplit: 1 },
       { tens: 2, ones: 6 },
       { tens: 6, ones: 2 },
     ),
@@ -247,7 +247,7 @@ export const tensHarbour: GameDefinition = {
       {
         id: 'th-compare-review',
         stage: 4,
-        name: 'Which cargo is heavier',
+        name: 'Which boat carries more',
         story: 'One boat carries 38 crates. The other carries 83.',
         task: 'Choose the boat with more crates. Then build that number.',
         hints: [
@@ -365,7 +365,7 @@ export const tensHarbour: GameDefinition = {
       if (tens === goal.tens && ones === goal.ones) return yes;
       if (tens === goal.ones && ones === goal.tens) return no('digit-swap');
       const total = tens * 10 + ones;
-      if (total === goal.target) return no('wrong-split');
+      if (total === goal.target) return goal.anySplit ? yes : no('wrong-split');
       return no(total < Number(goal.target) ? 'too-few' : 'too-many');
     }
     if (level.mode === 'compare') {

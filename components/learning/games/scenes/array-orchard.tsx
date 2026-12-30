@@ -20,7 +20,7 @@ function Robin({ x, y }: { x: number; y: number }) {
       <circle cx="20" cy="-13" r="3" fill={ink} />
       <path d="M27-10l12 3-12 4z" fill="#f2b01e" />
       <path d="M-20 2l-20 8 18 6z" fill="#6b4f33" />
-      <Label x={0} y={38} size={15}>
+      <Label x={0} y={-28} size={15}>
         Wren
       </Label>
     </g>

@@ -293,6 +293,8 @@ export const arrayOrchard: GameDefinition = {
       'That is the array before turning. Swap the rows and the trees in each row.',
     'rows-columns':
       'The rows and columns are swapped. Check how many rows, and how many in each row.',
+    'array-size':
+      'That array is not the one in the story. Check how many rows, and how many trees in each row.',
     'count-miscount':
       'The total is not right yet. Count in equal groups, one row at a time.',
     'total-mismatch':
@@ -363,7 +365,7 @@ export const arrayOrchard: GameDefinition = {
     }
     if (total === rows + perRow && rows > 0 && perRow > 0)
       return no('added-instead');
-    return no('rows-columns');
+    return no('array-size');
   },
   describe: (level, setup) => {
     if (level.mode === 'doubles')

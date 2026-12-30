@@ -322,6 +322,8 @@ export const picnicSharing: GameDefinition = {
       'That operation does not match the story. Sharing equally means divide.',
     'statement-order':
       'The numbers are in the wrong order. Division starts with the whole amount being shared.',
+    'different-question':
+      'That fact is true, but it answers a different question. Divide by the number in the story.',
     'total-mismatch':
       'Your groups are right, but the total does not match them yet.',
   },
@@ -393,10 +395,14 @@ export const picnicSharing: GameDefinition = {
     }
     if (setup.statement !== goal.answer) {
       const chosen = String(setup.statement);
-      if (chosen.includes('+') || chosen.includes('−'))
-        return no('added-instead');
-      if (chosen.includes('×')) return no('wrong-operation');
-      return no('statement-order');
+      if (chosen.includes('+')) return no('added-instead');
+      if (!chosen.includes('÷')) return no('wrong-operation');
+      // Such as 5 ÷ 15 = 3, or a true fact that answers a different question.
+      return no(
+        chosen.startsWith(`${level.goal.total} `)
+          ? 'different-question'
+          : 'statement-order',
+      );
     }
     if (
       Number(setup.groups) === goal.groups &&

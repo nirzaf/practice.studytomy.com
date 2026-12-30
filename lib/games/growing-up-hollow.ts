@@ -198,7 +198,7 @@ export const growingUpHollow: GameDefinition = {
         hints: [
           'Baby rabbits drink their mother’s milk.',
           'A burrow keeps them warm and safe.',
-          'Their mother stays nearby to care for them.',
+          'Their mother comes back to the burrow to feed them.',
         ],
         success: 'Warm, fed and safe. Baby rabbits need lots of care at first.',
         support:
@@ -359,17 +359,18 @@ export const growingUpHollow: GameDefinition = {
       {
         id: 'gu-needs-review',
         stage: 4,
-        name: 'Chicks in the nest',
+        name: 'Robin chicks in the nest',
         story:
-          'New chicks are cheeping in the nest. They cannot fly or find food yet.',
+          'New robin chicks are cheeping in the nest. They cannot see, fly or find food yet.',
         task: 'Pack their care kit: food, shelter and carer.',
         hints: [
-          'The mother hen brings food to the chicks.',
+          'The parent robins bring insects to the chicks.',
           'The nest keeps them warm and safe.',
-          'A parent stays nearby to guard them.',
+          'The parents keep coming back to care for them.',
         ],
         success: 'Fed, warm and guarded. The chicks are safe in the nest.',
-        support: 'Baby birds need parents to bring every meal.',
+        support:
+          'Robin chicks stay in the nest and need their parents to bring every meal.',
       },
       {},
       { food: 'family', shelter: 'cold', carer: 'alone' },
@@ -401,11 +402,11 @@ export const growingUpHollow: GameDefinition = {
       stage: 8,
       name: 'Uma’s family album',
       story:
-        'My album shows a human life: baby, toddler, child, teenager and adult. Show me the start, middle and end.',
-      task: 'Put these stages in order: first, next, last.',
+        'My album shows a human life: baby, toddler, child, teenager and adult. Show me the first stage, the middle one and the last.',
+      task: 'Choose the first, the middle and the last of the five stages.',
       hints: [
         'Life starts as a baby.',
-        'A child comes after a toddler and before a teenager.',
+        'There are five stages. The middle one is number three: child.',
         'An adult is the last stage here.',
       ],
       success: 'Baby, child, adult. A whole life of growing and changing!',
@@ -427,7 +428,7 @@ export const growingUpHollow: GameDefinition = {
     'warm-safe':
       'Babies need a warm, safe place to sleep, away from cold, rain and danger.',
     'stage-order':
-      'The stages are in the wrong order. Growing up goes from youngest to oldest, one stage at a time.',
+      'Those are not the stages we need, in order. Growing up goes from youngest to oldest. Read the task and check each one.',
     'only-taller':
       'Growing means more than getting taller. Teeth, words, skills and strength change too.',
     'measure-carefully':

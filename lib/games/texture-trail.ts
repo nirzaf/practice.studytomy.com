@@ -37,6 +37,32 @@ const PROPERTIES: Readonly<Record<string, string>> = {
   stretchy: 'Stretchy',
 };
 export const PROPERTY_LABELS = PROPERTIES;
+/** Most objects have several properties, so each one names the test to do. */
+const OBJECT_TESTS: Readonly<Record<string, keyof typeof TESTS>> = {
+  stone: 'press',
+  sponge: 'press',
+  band: 'pull',
+  spoon: 'light',
+  sandpaper: 'stroke',
+  pebble: 'stroke',
+  ruler: 'bend',
+  straw: 'bend',
+  jumper: 'press',
+  cotton: 'press',
+  brick: 'press',
+  hairband: 'pull',
+  bead: 'light',
+  bark: 'stroke',
+  cushion: 'press',
+};
+const TESTS = {
+  press: { ask: 'press it', words: ['hard', 'soft'] },
+  bend: { ask: 'bend it gently', words: ['bendy', 'stiff'] },
+  light: { ask: 'shine a light on it', words: ['shiny', 'dull'] },
+  stroke: { ask: 'stroke it', words: ['rough', 'smooth'] },
+  pull: { ask: 'pull it gently', words: ['stretchy'] },
+} as const;
+const testOf = (object: string) => TESTS[OBJECT_TESTS[object] ?? 'press'];
 const MATERIALS: Readonly<Record<string, string>> = {
   wood: 'Wood',
   wool: 'Wool',
@@ -177,7 +203,7 @@ export const textureTrail: GameDefinition = {
         name: 'First finds on the trail',
         story:
           'Look what I found: a stone, a sponge and a rubber band. Feel each one in your mind.',
-        task: 'Choose the best property word for each object.',
+        task: 'Do the test named for each object. Choose the word that the test shows.',
         hints: [
           'A stone does not squash. It is hard.',
           'A sponge squashes easily. It is soft.',
@@ -196,7 +222,7 @@ export const textureTrail: GameDefinition = {
         name: 'The wooden spoon',
         story:
           'This spoon is for stirring soup. Spoon is the object — but what material is it made from?',
-        task: 'Name the material, say if it is natural or made by people, and where it comes from.',
+        task: 'Name the material, say if it is natural or made by people, and how we get it.',
         hints: [
           'The material is wood, not spoon.',
           'Wood is a natural material.',
@@ -240,7 +266,7 @@ export const textureTrail: GameDefinition = {
         name: 'Shiny, rough and smooth',
         story:
           'Three more finds: a metal spoon, sandpaper and a polished pebble from the stream.',
-        task: 'Choose the best property word for each object.',
+        task: 'Do the test named for each object. Choose the word that the test shows.',
         hints: [
           'The spoon reflects light. It is shiny.',
           'Sandpaper feels scratchy. It is rough.',
@@ -261,7 +287,7 @@ export const textureTrail: GameDefinition = {
         name: 'The glass jar puzzle',
         story:
           'This jar holds my acorns. Glass is made by people, using sand — a natural material.',
-        task: 'Name the material, say if it is natural or made by people, and where it comes from.',
+        task: 'Name the material, say if it is natural or made by people, and how we get it.',
         hints: [
           'The material is glass. Jar is the object.',
           'People manufacture glass, so it is made by people.',
@@ -305,7 +331,7 @@ export const textureTrail: GameDefinition = {
         name: 'Stiff, bendy and soft',
         story:
           'On the bench: a wooden ruler, a plastic straw and my woollen jumper.',
-        task: 'Choose the best property word for each object.',
+        task: 'Do the test named for each object. Choose the word that the test shows.',
         hints: [
           'The ruler does not bend easily. It is stiff.',
           'The straw bends without breaking. It is bendy.',
@@ -325,7 +351,7 @@ export const textureTrail: GameDefinition = {
         name: 'The metal key mystery',
         story:
           'This key opens my acorn store. Metal comes from rocks in the ground, but people must make it into metal first.',
-        task: 'Name the material, say if it is natural or made by people, and where it comes from.',
+        task: 'Name the material, say if it is natural or made by people, and how we get it.',
         hints: [
           'The material is metal. Key is the object.',
           'People manufacture metal, so it is made by people.',
@@ -348,7 +374,7 @@ export const textureTrail: GameDefinition = {
         stage: 4,
         name: 'Cotton wool, brick and band',
         story: 'Sort these into hoops: cotton wool, a brick and a hair band.',
-        task: 'Choose the best property word for each object.',
+        task: 'Do the test named for each object. Choose the word that the test shows.',
         hints: [
           'Cotton wool is soft and fluffy.',
           'A brick is hard.',
@@ -367,7 +393,7 @@ export const textureTrail: GameDefinition = {
         name: 'Where wool comes from',
         story:
           'My jumper keeps me warm. It is made from wool. Where does wool come from?',
-        task: 'Name the material, say if it is natural or made by people, and where it comes from.',
+        task: 'Name the material, say if it is natural or made by people, and how we get it.',
         hints: [
           'The material is wool.',
           'Wool is a natural material.',
@@ -409,7 +435,7 @@ export const textureTrail: GameDefinition = {
       name: 'The shiny glass bead',
       story:
         'Last finds: a glass bead, tree bark and a cushion. Careful — shiny does not always mean metal!',
-      task: 'Choose the best property word for each object.',
+      task: 'Do the test named for each object. Choose the word that the test shows.',
       hints: [
         'The glass bead reflects light. It is shiny, but it is not metal.',
         'Bark feels rough, even though it is natural.',
@@ -426,6 +452,8 @@ export const textureTrail: GameDefinition = {
   misconceptions: {
     'property-word':
       'That property word does not match. Think about squashing, bending, stretching, shining, or how the surface feels.',
+    'other-test':
+      'That word belongs to a different test. An object can have many properties, so choose the word this test shows: press for hard or soft, bend for bendy or stiff, stroke for rough or smooth, light for shiny or dull, and pull for stretchy.',
     'shiny-not-metal':
       'Shiny does not mean metal. Glass can be shiny too, because shiny means it reflects light.',
     'natural-not-soft':
@@ -434,6 +462,8 @@ export const textureTrail: GameDefinition = {
       'That is the object’s name, not its material. A chair is an object made from a material like wood or plastic.',
     'made-from-natural':
       'Glass and metal are made by people, even though they start from natural materials like sand and rocks.',
+    'changed-by-people':
+      'It does start in the ground, as rock or sand. But people must change it before it is glass or metal, so choose the answer that includes that step.',
     'natural-material':
       'This material comes from nature, like wood from trees or wool from sheep. It is natural.',
     'where-from':
@@ -464,14 +494,18 @@ export const textureTrail: GameDefinition = {
     if (level.mode === 'describe') {
       const objects = String(level.goal.objects).split(',');
       return ['a', 'b', 'c'].map((key, i) =>
-        choice(key, OBJECT_LABELS[objects[i]] ?? 'Object', PROPERTIES),
+        choice(
+          key,
+          `${OBJECT_LABELS[objects[i]] ?? 'Object'}: ${testOf(objects[i]).ask}`,
+          PROPERTIES,
+        ),
       );
     }
     if (level.mode === 'origin')
       return [
         choice('material', 'Material', MATERIALS),
         choice('origin', 'Origin', ORIGINS),
-        choice('source', 'Where it comes from', SOURCES),
+        choice('source', 'How we get it', SOURCES),
       ];
     if (level.goal.kind === 'absorb')
       return [
@@ -498,7 +532,12 @@ export const textureTrail: GameDefinition = {
             setup[keys[i]] === 'soft'
           )
             return no('natural-not-soft');
-          return no('property-word');
+          const words: readonly string[] = testOf(objects[i]).words;
+          return no(
+            words.includes(String(setup[keys[i]]))
+              ? 'property-word'
+              : 'other-test',
+          );
         }
       }
       return yes;
@@ -514,7 +553,12 @@ export const textureTrail: GameDefinition = {
             ? 'made-from-natural'
             : 'natural-material',
         );
-      if (setup.source !== level.solution.source) return no('where-from');
+      if (setup.source !== level.solution.source)
+        return no(
+          level.solution.source === 'factory' && setup.source === 'rocks'
+            ? 'changed-by-people'
+            : 'where-from',
+        );
       return yes;
     }
     if (level.goal.kind === 'absorb') {

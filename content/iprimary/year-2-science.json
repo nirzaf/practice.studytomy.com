@@ -168,9 +168,9 @@
                 {
                   "id": "y2bd-q1",
                   "kind": "multiple_choice",
-                  "prompt": "Which food is a protein food: an apple, a boiled egg, a bread roll or butter?",
+                  "prompt": "Which food is a protein food: an apple, a boiled egg, a bread roll or olive oil spread?",
                   "hint": "Protein foods help the body grow and repair.",
-                  "workedSolution": "A boiled egg is a protein food. An apple is fruit, a bread roll is starchy and butter is a spread.",
+                  "workedSolution": "A boiled egg is a protein food. An apple is fruit, a bread roll is starchy and olive oil spread is in the oils and spreads group.",
                   "correctFeedback": "Yes! Egg is a protein food.",
                   "options": [
                     {
@@ -189,8 +189,8 @@
                     },
                     {
                       "id": "butter",
-                      "label": "Butter",
-                      "feedback": "Butter is in the oils and spreads group."
+                      "label": "Olive oil spread",
+                      "feedback": "Olive oil spread is in the oils and spreads group."
                     }
                   ],
                   "answerId": "egg"

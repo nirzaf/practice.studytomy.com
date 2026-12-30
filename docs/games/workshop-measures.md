@@ -91,20 +91,20 @@ Challenge (stage 4). Skill: Tell the time. ID: `y2me-half-past`.
 
 **Player instruction:** Set the clock hands to show half past three.
 
-- **Short hand points just past:** 1 to 12 in steps of 1
+- **Hour in the clock time:** 1 to 12 in steps of 1
 - **Long hand:** O'clock — long hand on 12 / Quarter past — long hand on 3 / Half past — long hand on 6 / Quarter to — long hand on 9
 
-**Starting setup:** Short hand points just past: 6; Long hand: Half past — long hand on 6
+**Starting setup:** Hour in the clock time: 6; Long hand: Half past — long hand on 6
 
-**A correct setup:** Short hand points just past: 3; Long hand: Half past — long hand on 6
+**A correct setup:** Hour in the clock time: 3; Long hand: Half past — long hand on 6
 
 **When it works:** “Half past three,” says Bruno. “Time for tea and a biscuit.”
 
 **Hints, one at a time:**
 
-1. The short hand tells us the hour. It points just past 3.
+1. The short hand tells us the hour. At half past, it is halfway between 3 and 4.
 2. Half past means the long hand points down at 6.
-3. Short hand past 3, long hand on 6: half past three.
+3. Choose hour 3, with the long hand on 6: half past three.
 
 **Another way to picture it:** The long hand goes all the way round in one hour. Halfway round is half past.
 
@@ -216,12 +216,12 @@ Final challenge (stage 7). Skill: Tell the time. ID: `y2me-quarter-to`.
 
 **Player instruction:** Set the clock hands to show quarter to five.
 
-- **Short hand points just past:** 1 to 12 in steps of 1
+- **Hour in the clock time:** 1 to 12 in steps of 1
 - **Long hand:** O'clock — long hand on 12 / Quarter past — long hand on 3 / Half past — long hand on 6 / Quarter to — long hand on 9
 
-**Starting setup:** Short hand points just past: 5; Long hand: Quarter past — long hand on 3
+**Starting setup:** Hour in the clock time: 5; Long hand: Quarter past — long hand on 3
 
-**A correct setup:** Short hand points just past: 5; Long hand: Quarter to — long hand on 9
+**A correct setup:** Hour in the clock time: 5; Long hand: Quarter to — long hand on 9
 
 **When it works:** “Quarter to five,” says Bruno. “Tools away. Home time soon!”
 
@@ -229,7 +229,7 @@ Final challenge (stage 7). Skill: Tell the time. ID: `y2me-quarter-to`.
 
 1. Quarter to five is before five o’clock, not after it.
 2. The long hand points at 9 for quarter to.
-3. The short hand is nearly at 5, and the long hand is on 9.
+3. Choose hour 5, with the long hand on 9. The short hand is nearly at 5.
 
 **Another way to picture it:** Quarter to means a quarter of an hour is left before the next hour.
 
@@ -326,9 +326,9 @@ Bonus mission (stage 8). Skill: Weigh and pour. ID: `y2me-bonus`.
 **Player instruction:** Fill the jug to 3 litres, then choose the label for how much water it holds.
 
 - **Water in the jug:** 0 to 5 litres in steps of 1
-- **Choose the label:** 3 litres / 3 kg / 30 litres
+- **Choose the label:** 3 litres / 3 metres / 30 litres
 
-**Starting setup:** Water in the jug: 1 litres; Choose the label: 3 kg
+**Starting setup:** Water in the jug: 1 litres; Choose the label: 3 metres
 
 **A correct setup:** Water in the jug: 3 litres; Choose the label: 3 litres
 
@@ -338,7 +338,7 @@ Bonus mission (stage 8). Skill: Weigh and pour. ID: `y2me-bonus`.
 
 1. Litres measure how much liquid a jug holds.
 2. Fill up to the 3 mark on the jug.
-3. The jug holds 3 litres of water, not 3 kilograms.
+3. The jug holds 3 litres of water. Metres measure length.
 
 **Another way to picture it:** A big bottle of milk holds about 2 litres.
 
@@ -358,6 +358,8 @@ Bonus mission (stage 8). Skill: Weigh and pour. ID: `y2me-bonus`.
 - `minute-hand`: “Look at the long hand,” says Bruno. “It points to 12, 3, 6 or 9 for o’clock, quarter past, half past and quarter to.”
 - `hour-hand`: “Look at the short hand,” says Bruno. “It creeps towards the next hour number.”
 - `event-order`: “Think about your day,” says Bruno. “Morning first, then the middle of the day, then night.”
+- `jug-unit`: “Metres measure how long things are,” says Bruno. “We measure how much water a jug holds in litres.”
+- `jug-amount`: “Thirty litres is ten times as much,” says Bruno. “Read the water level again.”
 - `jug-fill`: “Check the marks on the jug,” says Bruno. “Fill it right up to the 3 litre mark.”
 
 ## Rewards and recap

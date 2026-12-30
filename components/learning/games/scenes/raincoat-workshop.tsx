@@ -372,7 +372,7 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
             strokeWidth="3"
           />
           <Duck x={170} y={126} soggy={tested && through} />
-          <Label x={170} y={248} size={15}>
+          <Label x={170} y={222} size={15}>
             {`${setup.qty} panels, ${materialLabel(setup.part2)} supports`}
           </Label>
         </g>

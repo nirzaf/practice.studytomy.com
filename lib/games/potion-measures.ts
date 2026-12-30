@@ -481,7 +481,14 @@ export const potionMeasures: GameDefinition = {
     'A measuring bottle is split into equal bands and filled to the chosen fraction. Berries are shared into equal piles, and fractions sit on a number line from 0 to 1.',
   controls: (level) => {
     const all: Record<string, Control> = {
-      tenths: range('tenths', 'Tenths to pour', 0, 10, 1, 'tenths'),
+      tenths: range(
+        'tenths',
+        level.mode === 'line' ? 'Marker on the number line' : 'Tenths to pour',
+        0,
+        10,
+        1,
+        'tenths',
+      ),
       parts: range('parts', 'Equal parts in the bottle', 2, 10),
       shaded:
         level.mode === 'unit'

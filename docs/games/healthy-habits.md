@@ -253,15 +253,15 @@ Challenge (stage 4). Skill: Move, rest and sleep. ID: `hh-move-review`.
 
 **Player instruction:** Choose my activity, active minutes and rest.
 
-- **Activity:** Run and play outside / Dance and skip / Sit and watch a screen / Lie in bed all day
+- **Activity:** Dance and skip in the kitchen / Sit and watch a screen / Lie in bed all day
 - **Active minutes:** 0 to 90 min in steps of 15
 - **Rest:** Rest, then sleep well tonight / No rest at all / Stay up all night / Sit still all day tomorrow
 
 **Starting setup:** Activity: Lie in bed all day; Active minutes: 0 min; Rest: No rest at all
 
-**A correct setup:** Activity: Dance and skip; Active minutes: 45 min; Rest: Rest, then sleep well tonight
+**A correct setup:** Activity: Dance and skip in the kitchen; Active minutes: 45 min; Rest: Rest, then sleep well tonight
 
-**When it works:** Dancing counts! My heart is beating faster.
+**When it works:** Moving indoors counts! My heart is beating faster.
 
 **Hints, one at a time:**
 

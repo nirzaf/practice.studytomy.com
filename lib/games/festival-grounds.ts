@@ -520,7 +520,7 @@ export const festivalGrounds: GameDefinition = {
       if (setup.hour !== goal.hour) return no('clock-hour');
       if (setup.minute !== goal.minute)
         return no(
-          Number(setup.minute) === (Number(goal.hour) % 12) * 5
+          goal.hour !== 12 && Number(setup.minute) === Number(goal.hour) * 5
             ? 'hands-swapped'
             : 'clock-minute',
         );

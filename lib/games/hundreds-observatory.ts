@@ -292,7 +292,7 @@ export const hundredsObservatory: GameDefinition = {
         name: 'Chart for the small dome',
         story:
           'Let us build one more number together. This chart shows 384 stars.',
-        task: 'Build 384 with hundred-flats, ten-rods and one-cubes.',
+        task: 'Build 384 with hundred-flats, ten-rods and one-cubes, any way you like.',
         hints: [
           'The first digit tells you the hundreds.',
           '384 is 300 and 80 and 4.',
@@ -301,7 +301,7 @@ export const hundredsObservatory: GameDefinition = {
         success: '384 is 3 hundreds, 8 tens and 4 ones. Nicely charted!',
         support: 'Three hundred, eighty, four. One digit for each part.',
       },
-      { target: 384, hundreds: 3, tens: 8, ones: 4 },
+      { target: 384, hundreds: 3, tens: 8, ones: 4, anySplit: 1 },
       { hundreds: 4, tens: 8, ones: 3 },
       { hundreds: 3, tens: 8, ones: 4 },
     ),
@@ -514,10 +514,7 @@ export const hundredsObservatory: GameDefinition = {
     }
     if (level.mode === 'partition') {
       const total = builtTotal(setup);
-      if (g.anySplit) {
-        if (total === Number(g.target)) return yes;
-        return no(total < Number(g.target) ? 'too-few' : 'too-many');
-      }
+      if (g.anySplit && total === Number(g.target)) return yes;
       if (
         Number(setup.hundreds) === g.hundreds &&
         Number(setup.tens) === g.tens &&

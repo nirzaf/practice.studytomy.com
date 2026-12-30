@@ -355,6 +355,7 @@ Bonus mission (stage 8). Skill: Doubles and halves. ID: `ao-bonus-near`.
 - `added-instead`: You added the rows and columns. Multiplication means lots of: count each row.
 - `not-turned`: That is the array before turning. Swap the rows and the trees in each row.
 - `rows-columns`: The rows and columns are swapped. Check how many rows, and how many in each row.
+- `array-size`: That array is not the one in the story. Check how many rows, and how many trees in each row.
 - `count-miscount`: The total is not right yet. Count in equal groups, one row at a time.
 - `total-mismatch`: Your groups are right, but the total does not match them yet.
 
