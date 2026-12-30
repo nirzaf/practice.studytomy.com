@@ -185,6 +185,31 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('@/lib/games/rainline-radio').then((m) => m.rainlineRadio),
       import('./scenes/rainline-radio'),
     ),
+  'kites-of-wind-point': () =>
+    with3D(
+      import('@/lib/games/kites-of-wind-point').then((m) => m.kitesOfWindPoint),
+      import('./scenes/kites-of-wind-point'),
+    ),
+  'ribbon-loom': () =>
+    with3D(
+      import('@/lib/games/ribbon-loom').then((m) => m.ribbonLoom),
+      import('./scenes/ribbon-loom'),
+    ),
+  'shadow-archive': () =>
+    with3D(
+      import('@/lib/games/shadow-archive').then((m) => m.shadowArchive),
+      import('./scenes/shadow-archive'),
+    ),
+  'lotus-bend': () =>
+    with3D(
+      import('@/lib/games/lotus-bend').then((m) => m.lotusBend),
+      import('./scenes/lotus-bend'),
+    ),
+  'glowstep-crew': () =>
+    with3D(
+      import('@/lib/games/glowstep-crew').then((m) => m.glowstepCrew),
+      import('./scenes/glowstep-crew'),
+    ),
 };
 
 const loaded = new Map<GameId, Promise<LoadedGame>>();

@@ -20,13 +20,14 @@ export const Route = createFileRoute('/games/')({
     seo({
       title: 'Free Science, Maths and English Learning Games | Studytomy',
       description:
-        'Play free science, maths and English games for Years 1, 4, 5 and Grade 6, each with a story, levels and a bonus mission.',
+        'Play free science, maths and English games for Years 1, 4 and 5 and Sri Lanka Grades 6 and 7, each with a story, levels and a bonus mission.',
       path: '/games',
       jsonLd: [
         itemListJsonLd({
           idSuffix: 'games',
           name: 'Science, maths and English games',
-          description: 'Free learning games for Years 1, 4, 5 and Grade 6.',
+          description:
+            'Free learning games for Years 1, 4 and 5 and Sri Lanka Grades 6 and 7.',
           path: '/games',
           items: (loaderData?.pages ?? []).map((page) => ({
             name: page.title,

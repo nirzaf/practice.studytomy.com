@@ -64,9 +64,9 @@ export function ProgressDashboard() {
   const [boardFilter, setBoardFilter] = useState<CurriculumBoard | 'all'>(
     'all',
   );
-  const [gradeFilter, setGradeFilter] = useState<'all' | '1' | '4' | '5' | '6'>(
-    'all',
-  );
+  const [gradeFilter, setGradeFilter] = useState<
+    'all' | '1' | '4' | '5' | '6' | '7'
+  >('all');
   const [subjectFilter, setSubjectFilter] = useState<
     'all' | 'maths' | 'science' | 'english'
   >('all');
@@ -281,7 +281,7 @@ export function ProgressDashboard() {
             value={gradeFilter}
             onChange={(e) =>
               setGradeFilter(
-                e.currentTarget.value as 'all' | '1' | '4' | '5' | '6',
+                e.currentTarget.value as 'all' | '1' | '4' | '5' | '6' | '7',
               )
             }
             className="min-h-11 rounded-lg border border-slate-300 bg-white px-2.5 text-sm font-medium text-slate-900"
@@ -291,6 +291,7 @@ export function ProgressDashboard() {
             <option value="4">Grade 4 (Year 4 / Stage 4)</option>
             <option value="5">Grade 5 (Year 5 / Stage 5)</option>
             <option value="6">Grade 6 (Sri Lanka)</option>
+            <option value="7">Grade 7 (Sri Lanka)</option>
           </select>
         </label>
         <label className="flex flex-col gap-1 text-xs font-semibold text-slate-700">
@@ -344,16 +345,17 @@ export function ProgressDashboard() {
       {showScience && (
         <section
           className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3"
-          aria-label="Multi-board Science and cross-board concept mastery"
+          aria-label="Multi-board lessons and cross-board concept mastery"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="font-display text-2xl font-semibold text-slate-950">
-                Multi-board Science mastery
+                Multi-board lesson mastery
               </h2>
               <p className="text-sm text-slate-600">
                 Completed lessons sync shared canonical concepts across Pearson
-                Edexcel iPrimary and Cambridge Primary (0097).
+                Edexcel iPrimary, Cambridge Primary (0097) and the Sri Lanka
+                National Curriculum.
               </p>
             </div>
             <Link

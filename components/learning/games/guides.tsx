@@ -464,6 +464,131 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
       <polygon points="76,14 78,10 73,12" fill="#f7c8a8" />
     </g>
   ),
+  'kites-of-wind-point': (
+    <g>
+      <path
+        d="M58 6l10 10-10 10-10-10z"
+        fill="#e76f51"
+        stroke="#fff"
+        strokeWidth="1.5"
+      />
+      <path d="M58 26q-4 6 2 10" fill="none" stroke="#e76f51" strokeWidth="2" />
+      <ellipse cx="40" cy="44" rx="25" ry="27" fill="#b9825a" />
+      <path
+        d="M15 40q2-26 25-26t25 24q-10-12-26-12q-12 0-24 14z"
+        fill="#2b1d14"
+      />
+      <path
+        d="M22 30q8 4 18-2"
+        fill="none"
+        stroke="#2b1d14"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
+    </g>
+  ),
+  'ribbon-loom': (
+    <g>
+      <ellipse cx="40" cy="45" rx="24" ry="26" fill="#a5704a" />
+      <path d="M14 42q0-30 26-30t26 30q-6-18-26-18t-26 18z" fill="#3a2416" />
+      <rect x="15" y="22" width="50" height="8" rx="4" fill="#3f7cc4" />
+      <path
+        d="M19 26h4M27 26h4M35 26h4M43 26h4M51 26h4M59 26h3"
+        stroke="#e9a23b"
+        strokeWidth="2.5"
+      />
+      <path
+        d="M64 44q8 10 2 26"
+        fill="none"
+        stroke="#3a2416"
+        strokeWidth="6"
+        strokeLinecap="round"
+      />
+      <rect
+        x="6"
+        y="56"
+        width="16"
+        height="5"
+        rx="1.5"
+        fill="#f2d79a"
+        stroke="#c69c4c"
+        transform="rotate(-30 14 58)"
+      />
+    </g>
+  ),
+  'shadow-archive': (
+    <g>
+      <ellipse cx="40" cy="45" rx="25" ry="27" fill="#8d5a3b" />
+      <path
+        d="M14 30q4-18 26-18q24 0 28 16q-14-6-30-4q-14 2-24 6z"
+        fill="#2b2520"
+      />
+      <ellipse cx="44" cy="16" rx="22" ry="6" fill="#2b2520" />
+      <circle
+        cx="29"
+        cy="40"
+        r="8"
+        fill="#f4efe3"
+        fillOpacity="0.35"
+        stroke="#2b2520"
+        strokeWidth="2"
+      />
+      <circle
+        cx="51"
+        cy="40"
+        r="8"
+        fill="#f4efe3"
+        fillOpacity="0.35"
+        stroke="#2b2520"
+        strokeWidth="2"
+      />
+      <path d="M37 40h6" stroke="#2b2520" strokeWidth="2" />
+    </g>
+  ),
+  'lotus-bend': (
+    <g>
+      <ellipse cx="40" cy="45" rx="25" ry="27" fill="#c48c62" />
+      {[18, 28, 40, 52, 62].map((x, i) => (
+        <circle key={x} cx={x} cy={i % 2 ? 18 : 22} r="9" fill="#2b1d14" />
+      ))}
+      <circle cx="14" cy="32" r="7" fill="#2b1d14" />
+      <circle cx="66" cy="32" r="7" fill="#2b1d14" />
+      <path
+        d="M62 30l14-14"
+        stroke="#e0b13c"
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M76 16l2-3"
+        stroke="#2b1d14"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      <path d="M10 64q6-10 14-4q-6 8-14 4z" fill="#2f7d5b" />
+    </g>
+  ),
+  'glowstep-crew': (
+    <g>
+      <ellipse cx="40" cy="45" rx="24" ry="26" fill="#a5704a" />
+      <path d="M16 38q0-24 24-24t24 24q-4-14-24-14t-24 14z" fill="#1f1830" />
+      <path
+        d="M12 44a28 28 0 0 1 56 0"
+        fill="none"
+        stroke="#3b3f6b"
+        strokeWidth="4"
+      />
+      <rect x="8" y="40" width="9" height="14" rx="4" fill="#5ef2d6" />
+      <rect x="63" y="40" width="9" height="14" rx="4" fill="#5ef2d6" />
+      <path
+        d="M12 52q2 14 18 14"
+        fill="none"
+        stroke="#3b3f6b"
+        strokeWidth="2.5"
+      />
+      <circle cx="31" cy="66" r="3" fill="#ffd166" />
+    </g>
+  ),
 };
 /** Characters with a beak rather than a smile. */
 const beaks: Partial<Record<GameId, string>> = {

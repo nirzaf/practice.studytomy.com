@@ -10,24 +10,31 @@ import {
 } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import {
-  BoxGeometry,
+  BackSide,
   Color,
-  ConeGeometry,
-  CylinderGeometry,
   DoubleSide,
+  Float32BufferAttribute,
+  FrontSide,
   MathUtils,
   NeutralToneMapping,
   PCFShadowMap,
+  PMREMGenerator,
   Quaternion,
   SphereGeometry,
   Spherical,
   Vector3,
-  type BufferGeometry,
   type DirectionalLight,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { rotation, type Model3D, type Solid } from '@/lib/three-d/model';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { solidFinish, solidShape } from '@/lib/three-d/geometry';
+import {
+  rotation,
+  type Lamp,
+  type Lighting,
+  type Model3D,
+  type Solid,
+} from '@/lib/three-d/model';
 
 /*
  * Draws a game's model with Three.js through React Three Fiber, on WebGL2.
@@ -38,33 +45,11 @@ import { rotation, type Model3D, type Solid } from '@/lib/three-d/model';
 const START = { yaw: 25, pitch: 22 };
 const MIN_DISTANCE = 1.5;
 const MAX_DISTANCE = 12;
-
-/** Shared unit shapes. Boxes are built per size so their rounded edges stay even. */
-const unit = {
-  sphere: new SphereGeometry(0.5, 32, 20),
-  cylinder: new CylinderGeometry(0.5, 0.5, 1, 32),
-  cone: new ConeGeometry(0.5, 1, 32),
-};
-const boxes = new Map<string, BufferGeometry>();
-/** A box with softly rounded edges, like a wooden toy. Very thin boxes stay sharp. */
-function boxGeometry(size: Solid['size']): BufferGeometry {
-  const key = size.map((s) => s.toFixed(3)).join(',');
-  let geometry = boxes.get(key);
-  if (!geometry) {
-    const [w, h, d] = size.map((s) => Math.max(s, 0.001));
-    const radius = Math.min(0.04, Math.min(w, h, d) * 0.18);
-    geometry =
-      radius < 0.004
-        ? new BoxGeometry(w, h, d)
-        : new RoundedBoxGeometry(w, h, d, 3, radius);
-    boxes.set(key, geometry);
-  }
-  return geometry;
-}
+/** Point lights cost every pixel a little, so a scene may use only a few. */
+const MAX_LAMPS = 4;
 
 function SolidMesh({ solid }: { solid: Solid }) {
-  const glow = Math.min(1, Math.max(0, solid.glow ?? 0));
-  const alpha = 1 - Math.min(0.9, Math.max(0, solid.clear ?? 0));
+  const finish = solidFinish(solid);
   const [y = 0, x = 0, z = 0] = solid.turn ?? [];
   const quaternion = useMemo(() => {
     const turn = rotation(solid.turn ? [y, x, z] : undefined);
@@ -72,29 +57,33 @@ function SolidMesh({ solid }: { solid: Solid }) {
     // The rotation depends only on these three numbers.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [y, x, z, !!solid.turn]);
-  const box = solid.shape === 'box';
-  const scale = box
-    ? ([1, 1, 1] as const)
-    : (solid.size.map((s) => Math.max(s, 0.001)) as [number, number, number]);
+  const shape = solidShape(solid);
+  const see = finish.opacity < 1;
   return (
     <mesh
-      geometry={box ? boxGeometry(solid.size) : unit[solid.shape]}
+      geometry={shape.geometry}
       position={[...solid.at]}
       quaternion={quaternion}
-      scale={[...scale]}
-      castShadow={alpha > 0.5}
+      scale={[...shape.scale]}
+      castShadow={finish.opacity > 0.5}
       receiveShadow
     >
       <meshStandardMaterial
         color={solid.color}
-        emissive={glow ? solid.color : '#000000'}
-        emissiveIntensity={glow * 1.4}
-        metalness={solid.metal ? 0.75 : 0}
-        roughness={solid.metal ? 0.3 : 0.62}
-        transparent={alpha < 1}
-        opacity={alpha}
-        depthWrite={alpha >= 1}
-        side={DoubleSide}
+        emissive={finish.glow ? solid.color : '#000000'}
+        emissiveIntensity={finish.glow * 1.4}
+        metalness={finish.metalness}
+        roughness={finish.roughness}
+        flatShading={shape.flat}
+        transparent={see}
+        opacity={finish.opacity}
+        depthWrite={!see}
+        // Closed shapes only need their outside; flat panels need both faces.
+        side={
+          solid.shape === 'box' && Math.min(...solid.size) > 0.004
+            ? FrontSide
+            : DoubleSide
+        }
       />
     </mesh>
   );
@@ -191,37 +180,152 @@ function Controls({
   return null;
 }
 
+interface Rig {
+  readonly sky: number;
+  readonly ground: string;
+  readonly sun: number;
+  readonly sunColor: string;
+  /** How strongly the soft room reflections show, or 0 for none. */
+  readonly env: number;
+}
+const RIGS: Readonly<Record<Lighting, Rig>> = {
+  day: { sky: 1.6, ground: '#b89b72', sun: 2.4, sunColor: '#fff6ea', env: 0 },
+  studio: {
+    sky: 1.05,
+    ground: '#a58a66',
+    sun: 2.3,
+    sunColor: '#fff3e2',
+    env: 0.55,
+  },
+  stage: {
+    sky: 0.55,
+    ground: '#1a1526',
+    sun: 0.9,
+    sunColor: '#c9d4ff',
+    env: 0.2,
+  },
+  night: {
+    sky: 0.4,
+    ground: '#141a2b',
+    sun: 0.6,
+    sunColor: '#b9c8ff',
+    env: 0.12,
+  },
+};
+
 /** A warm sun with soft shadows, and sky light so shaded faces are never black. */
-function Lights({ sky }: { sky?: string }) {
+function Lights({ model }: { model: Model3D }) {
+  const rig = RIGS[model.lighting ?? 'day'];
+  const span = model.shadowSpan ?? 3;
+  const [fx, , fz] = model.focus ?? [0, 0.4, 0];
+  const [sx, sy, sz] = model.sun ?? [2.2, 4.5, 3];
   const sun = useRef<DirectionalLight>(null);
   useLayoutEffect(() => {
     const light = sun.current;
     if (!light) return;
-    light.shadow.mapSize.set(1024, 1024);
+    light.shadow.mapSize.set(span > 3 ? 2048 : 1024, span > 3 ? 2048 : 1024);
     Object.assign(light.shadow.camera, {
-      left: -3,
-      right: 3,
-      top: 3,
-      bottom: -3,
+      left: -span,
+      right: span,
+      top: span,
+      bottom: -span,
+      far: 40,
     });
     light.shadow.camera.updateProjectionMatrix();
     light.shadow.normalBias = 0.02;
     // Soft, lighter shadows read as contact without hiding what is underneath.
-    light.shadow.intensity = 0.55;
-  }, []);
+    light.shadow.intensity = model.lighting === 'stage' ? 0.75 : 0.55;
+    light.target.position.set(fx, 0, fz);
+    light.target.updateMatrixWorld();
+  }, [span, model.lighting, fx, fz]);
+  const scale = Math.max(1, span / 3);
   return (
     <>
       <hemisphereLight
-        args={[new Color(sky ?? '#eaf3ff'), new Color('#b89b72'), 1.6]}
+        args={[
+          new Color(model.sky ?? '#eaf3ff'),
+          new Color(rig.ground),
+          rig.sky,
+        ]}
       />
       <directionalLight
         ref={sun}
-        position={[2.2, 4.5, 3]}
-        intensity={2.4}
-        color="#fff6ea"
+        position={[fx + sx * scale, sy * scale, fz + sz * scale]}
+        intensity={rig.sun}
+        color={rig.sunColor}
         castShadow
       />
+      {(model.lamps ?? []).slice(0, MAX_LAMPS).map((lamp, i) => (
+        <LampLight key={i} lamp={lamp} />
+      ))}
+      {rig.env > 0 && <Reflections strength={rig.env} />}
     </>
+  );
+}
+
+function LampLight({ lamp }: { lamp: Lamp }) {
+  return (
+    <pointLight
+      position={[...lamp.at]}
+      color={lamp.color}
+      intensity={Math.max(0, lamp.power) * 3}
+      distance={lamp.reach ?? 4}
+      decay={2}
+    />
+  );
+}
+
+/** Soft reflections from a simple built-in room, so no image has to download. */
+function Reflections({ strength }: { strength: number }) {
+  const { gl, scene, invalidate } = useThree();
+  useEffect(() => {
+    const generator = new PMREMGenerator(gl);
+    const room = new RoomEnvironment();
+    const texture = generator.fromScene(room, 0.04).texture;
+    scene.environment = texture;
+    scene.environmentIntensity = strength;
+    invalidate();
+    return () => {
+      scene.environment = null;
+      texture.dispose();
+      generator.dispose();
+      room.traverse((part) => {
+        if ('geometry' in part && part.geometry) {
+          (part.geometry as { dispose: () => void }).dispose();
+        }
+      });
+    };
+  }, [gl, scene, strength, invalidate]);
+  return null;
+}
+
+/** A large sky that fades from the horizon colour to the sky colour overhead. */
+function SkyDome({ top, horizon }: { top: string; horizon: string }) {
+  const geometry = useMemo(() => {
+    const dome = new SphereGeometry(60, 24, 16);
+    const high = new Color(top);
+    const low = new Color(horizon);
+    const position = dome.getAttribute('position');
+    const colours: number[] = [];
+    const mix = new Color();
+    for (let i = 0; i < position.count; i++) {
+      const t = MathUtils.smoothstep(position.getY(i) / 60, -0.05, 0.55);
+      mix.copy(low).lerp(high, t);
+      colours.push(mix.r, mix.g, mix.b);
+    }
+    dome.setAttribute('color', new Float32BufferAttribute(colours, 3));
+    return dome;
+  }, [top, horizon]);
+  useEffect(() => () => geometry.dispose(), [geometry]);
+  return (
+    <mesh geometry={geometry} renderOrder={-1}>
+      <meshBasicMaterial
+        vertexColors
+        side={BackSide}
+        depthWrite={false}
+        toneMapped={false}
+      />
+    </mesh>
   );
 }
 
@@ -283,7 +387,7 @@ export function Stage3D({
             frameloop="demand"
             dpr={[1, 2]}
             shadows={{ type: PCFShadowMap }}
-            camera={{ fov: 40, near: 0.05, far: 100 }}
+            camera={{ fov: 40, near: 0.05, far: 140 }}
             gl={{
               antialias: false,
               powerPreference: 'low-power',
@@ -292,7 +396,10 @@ export function Stage3D({
             onCreated={() => setReady(true)}
           >
             <color attach="background" args={[model.sky ?? '#e6f0f2']} />
-            <Lights sky={model.sky} />
+            {model.horizon && (
+              <SkyDome top={model.sky ?? '#e6f0f2'} horizon={model.horizon} />
+            )}
+            <Lights model={model} />
             {model.solids.map((solid, i) => (
               <SolidMesh key={i} solid={solid} />
             ))}

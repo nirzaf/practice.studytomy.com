@@ -8,7 +8,7 @@ export function buildLlmsTxt(catalogue: LearningCatalogue): string {
   const lines: string[] = [
     `# ${SITE_NAME} Practice`,
     '',
-    '> Free maths practice, interactive models, quizzes and science and maths games for Years 1, 4 and 5. Written in British English. No account is required to practise.',
+    '> Free maths practice, interactive models, quizzes and science, maths and English games for Years 1, 4 and 5 and Sri Lanka Grade 7. Written in British English. No account is required to practise.',
     '',
     '## Search and Discovery',
     `- [XML Sitemap](${SITE_ORIGIN}/sitemap.xml): Canonical URLs for the curriculum, games and activity collections.`,
@@ -40,7 +40,7 @@ export function buildLlmsTxt(catalogue: LearningCatalogue): string {
 
   lines.push(
     '',
-    '## Science and Maths Games (Year 1, Year 4 and Year 5)',
+    '## Science, Maths and English Games (Year 1, Year 4, Year 5 and Sri Lanka Grade 7)',
     `- [Practice search](${SITE_ORIGIN}/): Search interactive questions, assessments and educational games. No sign-in required.`,
     `- [All games](${SITE_ORIGIN}/games): Every game, grouped by year and subject.`,
   );
@@ -92,7 +92,10 @@ export async function buildLlmsFullTxt(catalogue: LearningCatalogue) {
     }
   }
 
-  lines.push('', '## Game pages (Year 1, Year 4 and Year 5)');
+  lines.push(
+    '',
+    '## Game pages (Year 1, Year 4, Year 5 and Sri Lanka Grade 7)',
+  );
   for (const page of gamePages(catalogue))
     lines.push(
       `- [${page.title}](${SITE_ORIGIN}${gameHref(page.gameId)}) — ${page.group}, ${page.lessonTitle}. ${page.mission}`,

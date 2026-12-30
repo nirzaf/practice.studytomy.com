@@ -29,6 +29,11 @@ import { mosaicFerry } from './mosaic-ferry';
 import { moonlitPuppetPost } from './moonlit-puppet-post';
 import { fireflyFreight } from './firefly-freight';
 import { rainlineRadio } from './rainline-radio';
+import { kitesOfWindPoint } from './kites-of-wind-point';
+import { ribbonLoom } from './ribbon-loom';
+import { shadowArchive } from './shadow-archive';
+import { lotusBend } from './lotus-bend';
+import { glowstepCrew } from './glowstep-crew';
 
 /** Every game, for tests and specifications. The app loads one at a time. */
 export const games: Readonly<Record<GameId, GameDefinition>> = {
@@ -61,4 +66,9 @@ export const games: Readonly<Record<GameId, GameDefinition>> = {
   'moonlit-puppet-post': moonlitPuppetPost,
   'firefly-freight': fireflyFreight,
   'rainline-radio': rainlineRadio,
+  'kites-of-wind-point': kitesOfWindPoint,
+  'ribbon-loom': ribbonLoom,
+  'shadow-archive': shadowArchive,
+  'lotus-bend': lotusBend,
+  'glowstep-crew': glowstepCrew,
 };

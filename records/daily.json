@@ -327,6 +327,156 @@
         "27mm",
         "15mm"
       ]
+    },
+    {
+      "lesson": "lk7-kites",
+      "id": "lk7-kites-check",
+      "answer": "c7r2",
+      "options": [
+        "c7r2",
+        "c5r2",
+        "c7r4"
+      ]
+    },
+    {
+      "lesson": "lk7-kites",
+      "id": "lk7-kites-q2",
+      "answer": "four",
+      "options": [
+        "four",
+        "two",
+        "one"
+      ]
+    },
+    {
+      "lesson": "lk7-kites",
+      "id": "lk7-kites-q3",
+      "answer": "same",
+      "options": [
+        "same",
+        "one",
+        "edge"
+      ]
+    },
+    {
+      "lesson": "lk7-ribbon-loom",
+      "id": "lk7-ribbon-loom-check",
+      "answer": "cm21",
+      "options": [
+        "cm21",
+        "cm15",
+        "cm42"
+      ]
+    },
+    {
+      "lesson": "lk7-ribbon-loom",
+      "id": "lk7-ribbon-loom-q2",
+      "answer": "r23",
+      "options": [
+        "r23",
+        "r46",
+        "r32"
+      ]
+    },
+    {
+      "lesson": "lk7-ribbon-loom",
+      "id": "lk7-ribbon-loom-q3",
+      "answer": "cm20",
+      "options": [
+        "cm20",
+        "cm8",
+        "cm14"
+      ]
+    },
+    {
+      "lesson": "lk7-shadow-archive",
+      "id": "lk7-shadow-archive-check",
+      "answer": "were-painting",
+      "options": [
+        "were-painting",
+        "was-painting",
+        "were-painted"
+      ]
+    },
+    {
+      "lesson": "lk7-shadow-archive",
+      "id": "lk7-shadow-archive-q2",
+      "answer": "was-opening",
+      "options": [
+        "was-opening",
+        "were-opening",
+        "was-opened"
+      ]
+    },
+    {
+      "lesson": "lk7-shadow-archive",
+      "id": "lk7-shadow-archive-q3",
+      "answer": "no-werent",
+      "options": [
+        "no-werent",
+        "yes-were",
+        "no-wasnt"
+      ]
+    },
+    {
+      "lesson": "lk7-lotus-bend",
+      "id": "lk7-lotus-bend-check",
+      "answer": "yes-no",
+      "options": [
+        "yes-no",
+        "yes-yes",
+        "no-yes"
+      ]
+    },
+    {
+      "lesson": "lk7-lotus-bend",
+      "id": "lk7-lotus-bend-q2",
+      "answer": "tortoise",
+      "options": [
+        "tortoise",
+        "snail",
+        "spider"
+      ]
+    },
+    {
+      "lesson": "lk7-lotus-bend",
+      "id": "lk7-lotus-bend-q3",
+      "answer": "both",
+      "options": [
+        "both",
+        "none",
+        "all"
+      ]
+    },
+    {
+      "lesson": "lk7-glowstep-crew",
+      "id": "lk7-glowstep-crew-check",
+      "answer": "ten-zero",
+      "options": [
+        "ten-zero",
+        "zero-zero",
+        "ten-east"
+      ]
+    },
+    {
+      "lesson": "lk7-glowstep-crew",
+      "id": "lk7-glowstep-crew-q2",
+      "answer": "n4",
+      "options": [
+        "n4",
+        "n10",
+        "w3"
+      ]
+    },
+    {
+      "lesson": "lk7-glowstep-crew",
+      "id": "lk7-glowstep-crew-q3",
+      "answer": "round",
+      "options": [
+        "round",
+        "equal",
+        "nodir"
+      ]
     }
   ]
 }

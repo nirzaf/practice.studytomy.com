@@ -92,12 +92,19 @@ export function inferGradeLevel(
   explicit: GradeLevel | undefined,
   id: string,
 ): GradeLevel | undefined {
-  if (explicit === 1 || explicit === 4 || explicit === 5 || explicit === 6)
+  if (
+    explicit === 1 ||
+    explicit === 4 ||
+    explicit === 5 ||
+    explicit === 6 ||
+    explicit === 7
+  )
     return explicit;
   if (/(?:^|-)1$/.test(id)) return 1;
   if (/(?:^|-)4$/.test(id)) return 4;
   if (/(?:^|-)5$/.test(id)) return 5;
   if (/(?:^|-)6$/.test(id)) return 6;
+  if (/(?:^|-)7$/.test(id)) return 7;
   return undefined;
 }
 

@@ -61,6 +61,12 @@
   border-radius: 0.25rem var(--ls-radius-card) var(--ls-radius-card);
   background: #edf5fa;
 }
+.ls-game-invite {
+  color: var(--ls-ink);
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 700;
+}
 .ls-game-task {
   padding-inline-start: var(--ls-space-3);
   border-inline-start: 4px solid var(--ls-highlight);

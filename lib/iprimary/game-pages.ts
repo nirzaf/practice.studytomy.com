@@ -15,6 +15,7 @@ export interface GamePage {
   /** Where the lesson sits in the content, as year/subject/unit/lesson. */
   readonly path: string;
   readonly gradeLevel: number;
+  readonly board: CurriculumBoard;
   readonly subjectId: string;
   readonly subjectTitle: string;
   readonly unitTitle: string;
@@ -58,6 +59,7 @@ export function gamePages(catalogue: LearningCatalogue): GamePage[] {
         '/',
       ),
       gradeLevel,
+      board: entry.board,
       subjectId: entry.subjectId,
       subjectTitle,
       unitTitle: entry.unitTitle,
@@ -74,6 +76,7 @@ export function gamePages(catalogue: LearningCatalogue): GamePage[] {
     .sort(
       (a, b) =>
         a.page.gradeLevel - b.page.gradeLevel ||
+        a.page.board.localeCompare(b.page.board) ||
         a.page.subjectId.localeCompare(b.page.subjectId) ||
         a.index - b.index,
     )

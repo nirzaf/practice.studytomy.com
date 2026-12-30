@@ -319,6 +319,7 @@ function LoadedPlayer({
                 .join('; ')}.`}
           </p>
         )}
+        {game.invitation && <p className="ls-game-invite">{game.invitation}</p>}
         <div className="ls-viewer-controls">
           <LearningButton
             onClick={() => dispatch({ type: 'start', revise: save.revise })}

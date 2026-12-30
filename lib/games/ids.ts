@@ -29,5 +29,10 @@ export const GAME_IDS = [
   'moonlit-puppet-post',
   'firefly-freight',
   'rainline-radio',
+  'kites-of-wind-point',
+  'ribbon-loom',
+  'shadow-archive',
+  'lotus-bend',
+  'glowstep-crew',
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];

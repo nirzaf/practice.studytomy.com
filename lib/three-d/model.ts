@@ -6,7 +6,15 @@
  * have to be downloaded and every picture stays in step with the game state.
  */
 
-export type Shape = 'box' | 'sphere' | 'cylinder' | 'cone';
+export type Shape =
+  | 'box'
+  | 'sphere'
+  | 'cylinder'
+  | 'cone'
+  /** A ring lying flat: size is outer width, tube thickness and outer depth. */
+  | 'torus'
+  /** A pill standing up: size is width, full height and depth. */
+  | 'capsule';
 
 export interface Solid {
   readonly shape: Shape;
@@ -26,7 +34,33 @@ export interface Solid {
   readonly metal?: boolean;
   /** 0 to 1, where 1 is fully transparent. */
   readonly clear?: number;
+  /** Surface roughness from 0 (polished) to 1 (chalky). Defaults to 0.62, or 0.3 for metal. */
+  readonly rough?: number;
+  /** Cylinders only: top width as a share of the bottom, for tapered posts, pots and lamps. */
+  readonly taper?: number;
+  /**
+   * Cylinders and cones only: the number of flat sides, from 3 to 8, for
+   * prisms, pyramids and diamond shapes. They are drawn with crisp facets.
+   */
+  readonly sides?: number;
 }
+
+/** A coloured light inside the scene, such as a lamp or a glowing strip. */
+export interface Lamp {
+  readonly at: readonly [number, number, number];
+  readonly color: string;
+  /** Brightness, about 1 for a desk lamp and 4 for a stage light. */
+  readonly power: number;
+  /** How far the light reaches, in metres. */
+  readonly reach?: number;
+}
+
+/**
+ * How a scene is lit. Day is the original warm sun and sky. Studio adds soft
+ * reflections for a finished, product-like look. Stage and night dim the sky
+ * so lamps and glowing solids carry the picture.
+ */
+export type Lighting = 'day' | 'studio' | 'stage' | 'night';
 
 export interface Model3D {
   readonly solids: readonly Solid[];
@@ -34,6 +68,14 @@ export interface Model3D {
   readonly focus?: readonly [number, number, number];
   readonly distance?: number;
   readonly sky?: string;
+  /** A second sky colour at the horizon, drawn as a soft gradient behind the scene. */
+  readonly horizon?: string;
+  readonly lighting?: Lighting;
+  readonly lamps?: readonly Lamp[];
+  /** Half the width, in metres, that the sun's shadows cover. Defaults to 3. */
+  readonly shadowSpan?: number;
+  /** Where the sun shines from, relative to the focus. */
+  readonly sun?: readonly [number, number, number];
 }
 
 type Quaternion = [number, number, number, number];
