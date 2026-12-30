@@ -78,6 +78,14 @@ export const UNRECORDED_GAMES: ReadonlySet<GameId> = new Set<GameId>([
   'sprout-station',
   'season-wheel',
   'meridian-relay',
+  'hundreds-observatory',
+  'parcel-post-office',
+  'honeycomb-works',
+  'expedition-supplies',
+  'potion-measures',
+  'festival-grounds',
+  'angle-architects',
+  'library-data-desk',
 ]);
 
 /** The levels whose hints Tomy speaks from recordings, for one game. */
@@ -140,9 +148,11 @@ export async function tomyLines(): Promise<readonly string[]> {
   }
   const catalogue = await learningRepository.load();
   for (const { lesson, gradeLevel } of catalogue.allLessons())
+    // Year 3 practice hints join the unrecorded set until clips are made.
     if (
       gradeLevel !== 1 &&
       gradeLevel !== 2 &&
+      gradeLevel !== 3 &&
       gradeLevel !== 11 &&
       !lesson.blocks.some(
         (block) => block.kind === 'game' && UNRECORDED_GAMES.has(block.gameId),
