@@ -576,6 +576,8 @@ export const carbonTailor: GameDefinition = {
       : l.success,
   compareEndings: {
     buttonLabel: 'Hang the second banner',
+    predictionInvite:
+      'Before fastening the second banner, predict whether moving the branch one step inwards gives a new chemical name or just turns the banner round.',
     prompt:
       'Make the other chemical name. How can you change which carbons are neighbours while keeping the formula?',
     reflection:

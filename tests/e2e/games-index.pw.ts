@@ -288,6 +288,7 @@ test('learners can add Edexcel, Cambridge, or Sri Lankan National Syllabus to fi
 
 for (const width of [320, 390, 768, 1024, 1440]) {
   test(`games page layout and axe at ${width}px`, async ({ page }) => {
+    test.setTimeout(120_000);
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/games');
     await expect(

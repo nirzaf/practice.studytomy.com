@@ -672,6 +672,8 @@ export const roomInWords: GameDefinition = {
       : l.success,
   compareEndings: {
     buttonLabel: 'Send the other signal',
+    predictionInvite:
+      'Before you change towers, predict which three words shift when you trade the paper lighthouse for the steel radio mast.',
     prompt:
       'Identify the other tower. Choose the relationship and role its crew card supports.',
     initialSetup: (first) => ({
