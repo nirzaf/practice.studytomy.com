@@ -122,8 +122,11 @@
 }
 .tg-figure {
   pointer-events: none;
-  filter: drop-shadow(0 -1px 0 white) drop-shadow(0 1px 1px white)
-    drop-shadow(0 3px 3px rgb(0 41 67 / 12%));
+  /* Trace the artwork's alpha, not its rectangular canvas or tap target.
+     The pale side edges keep the slim navy limbs readable on the hero;
+     the ink edge separates the same rim from pale cards. */
+  filter: drop-shadow(1.25px 0 0 #e3f3fa) drop-shadow(-1.25px 0 0 #e3f3fa)
+    drop-shadow(0 0 1px #f2faff) drop-shadow(0 1px 1px rgb(8 37 53 / 85%));
   position: absolute;
   inset: 0;
   display: block;
