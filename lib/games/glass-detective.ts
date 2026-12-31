@@ -78,7 +78,7 @@ function evaluate(level: Level, s: Setup): Verdict {
     return (o.h - o.H) * (b.h - o.H) < 0 ? yes : no('swap');
   }
   const o = optics(level, s),
-    { u, v, f, h, H } = o;
+    { u, v, h } = o;
   const miss = judgement(o);
   if (miss) {
     if (level.stage === 2 && v === 6) return no('focusPoint');
