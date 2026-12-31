@@ -71,6 +71,7 @@ export const UNRECORDED_GAMES: ReadonlySet<GameId> = new Set<GameId>([
   'growing-up-hollow',
   'pulse-courier',
   'microbe-commons',
+  'aurora-switchworks',
   'digit-lift-depot',
   'twin-sample-studio',
   'texture-trail',

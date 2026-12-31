@@ -192,6 +192,7 @@ export function LearningProgress({
         <strong data-tomy-avoid="">{label}</strong>
       </label>
       <progress
+        data-tomy-avoid=""
         id={id}
         value={value}
         max={maximum}

@@ -11,6 +11,7 @@ import {
   type BodyState,
   type TravelPlan,
 } from './travel';
+import { nextPresentedTime } from './presented-travel';
 
 /** Every travel animation carries this id, so a grab can pause them. */
 export const TRAVEL_ID = 'tg-travel';
@@ -59,6 +60,7 @@ export function useTomyTravel(
     spot,
     off,
     suspended,
+    instant,
     reduced,
     dir,
   }: {
@@ -68,6 +70,8 @@ export function useTomyTravel(
     off: boolean;
     /** Being dragged: follow the pointer exactly. */
     suspended: boolean;
+    /** Reduced-motion scroll clearance relocates without a visibility fade. */
+    instant?: boolean;
     reduced: boolean;
     dir: -1 | 1;
   },
@@ -78,6 +82,7 @@ export function useTomyTravel(
     view?: string;
     dragged?: boolean;
     running: Animation[];
+    cancelPacing?: () => void;
   }>({ running: [] });
 
   // A layout effect runs before paint, so the first frame at the new spot
@@ -86,6 +91,8 @@ export function useTomyTravel(
     const element = dock.current;
     const state = memory.current;
     const stop = () => {
+      state.cancelPacing?.();
+      state.cancelPacing = undefined;
       if (!state.running.length) return;
       for (const animation of state.running) animation.cancel();
       state.running = [];
@@ -107,13 +114,15 @@ export function useTomyTravel(
     state.at = at;
     state.view = view;
     state.dragged = suspended;
-    if (suspended || !sameView || dropped) return stop();
+    if (suspended || !sameView || dropped || instant) return stop();
     if (!before || Math.hypot(before.x - at.x, before.y - at.y) < 2) return;
     if (typeof element.animate !== 'function') return;
 
     const airborne = state.running.length > 0;
     const caught =
       airborne && body.current ? readBody(body.current) : undefined;
+    state.cancelPacing?.();
+    state.cancelPacing = undefined;
     for (const animation of state.running) animation.cancel();
     state.running = [];
     // Start from where he is drawn now, which mid-journey is not the old spot.
@@ -145,6 +154,51 @@ export function useTomyTravel(
         // Older browsers cannot animate the shadow; he still travels.
       }
     }
+    // Keep all four clocks (dock, body, shadow and feet) in step on slow
+    // devices. A busy main thread can miss hundreds of milliseconds; blindly
+    // seeking wall time then makes the character appear to teleport. Drive
+    // native keyframed effects only while a journey is visible. A targetless
+    // timing animation preserves the browser's animation-speed controls.
+    if (
+      plan.kind !== 'fade' &&
+      typeof Animation === 'function' &&
+      typeof KeyframeEffect === 'function'
+    ) {
+      const pace = new Animation(
+        new KeyframeEffect(null, [], { duration: Infinity }),
+        document.timeline,
+      );
+      pace.play();
+      const effects = [...state.running];
+      for (const effect of effects) {
+        effect.playbackRate = 0;
+        effect.currentTime = 0;
+      }
+      let at = 0;
+      let last: number | null = null;
+      let frame = 0;
+      const tick = () => {
+        if (state.running[0] !== lead) return;
+        const now = Number(pace.currentTime ?? 0);
+        if (last !== null && lead.playState !== 'paused' && !document.hidden)
+          at = nextPresentedTime(at, now - last, plan.duration);
+        last = now;
+        for (const effect of effects) effect.currentTime = at;
+        if (at >= plan.duration) {
+          pace.cancel();
+          state.cancelPacing = undefined;
+          for (const effect of effects) {
+            effect.playbackRate = 1;
+            effect.finish();
+          }
+        } else frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+      state.cancelPacing = () => {
+        cancelAnimationFrame(frame);
+        pace.cancel();
+      };
+    }
     const clock: TravelClock = {
       plan,
       time: () => {
@@ -160,10 +214,11 @@ export function useTomyTravel(
       setTravel(null);
     };
     setTravel(clock);
-  }, [spot, off, suspended, reduced, dir, dock, body, shadow]);
+  }, [spot, off, suspended, instant, reduced, dir, dock, body, shadow]);
 
   useEffect(
     () => () => {
+      memory.current.cancelPacing?.();
       for (const animation of memory.current.running) animation.cancel();
     },
     [],

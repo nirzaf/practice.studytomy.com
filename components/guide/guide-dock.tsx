@@ -182,6 +182,7 @@ function GuideDock({
     spot: `${spot}@${position.view?.width}x${position.view?.height}`,
     off: prefs.hidden,
     suspended: position.dragging,
+    instant: reduced && !pinned && !!shift.scrollAdjusted,
     reduced,
     dir: restingDir,
   });

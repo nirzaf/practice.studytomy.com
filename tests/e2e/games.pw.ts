@@ -91,6 +91,11 @@ const lessons: readonly (readonly [GameId, string, number])[] = [
   ['lightkeepers', 'year-5/science/seeing-reflecting/y5-lightkeepers', 360],
   ['pulse-courier', 'year-6/science/circulation/y6-pulse-courier', 390],
   ['microbe-commons', 'year-6/science/microorganisms/y6-microbe-commons', 390],
+  [
+    'aurora-switchworks',
+    'year-6/science/changing-circuits/y6-aurora-switchworks',
+    390,
+  ],
   ['garden-of-discovery', 'year-1/science/plants/y1-garden-of-discovery', 390],
   [
     'travelling-workshop',

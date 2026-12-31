@@ -63,7 +63,6 @@
 /* A screen full of controls leaves only the page margin.
    Keep Tomy tappable there without changing the measured layout box. */
 .tg-dock[data-compact='true'] .tg-avatar {
-  transform-origin: right center;
   scale: 0.32;
   translate: 9px 0;
   background: white;
@@ -78,6 +77,12 @@
 
 .tg-avatar {
   position: relative;
+  /* Compact clearance is a size change, not a teleport. Keep the outer
+     avatar anchored to the same edge; the inner body owns tricks/travel. */
+  transform-origin: right center;
+  transition:
+    scale 640ms linear,
+    translate 640ms linear;
   inline-size: var(--tg-size);
   block-size: var(--tg-size);
   padding: 0;
@@ -603,6 +608,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .tg-avatar {
+    transition: none;
+  }
   .tg-bubble,
   .tg-sparks i,
   .tg-avatar::before,

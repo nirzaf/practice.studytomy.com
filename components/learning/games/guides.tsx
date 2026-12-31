@@ -1373,6 +1373,29 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
       <ellipse cx="40" cy="64" rx="15" ry="10" fill="#e8d3ae" />
     </g>
   ),
+  'aurora-switchworks': (
+    <g>
+      <rect
+        x="17"
+        y="12"
+        width="46"
+        height="55"
+        rx="14"
+        fill="#e99c45"
+        stroke="#183847"
+        strokeWidth="3"
+      />
+      <rect x="22" y="21" width="36" height="20" rx="9" fill="#143747" />
+      <circle cx="32" cy="31" r="3" fill="#99f3d3" />
+      <circle cx="48" cy="31" r="3" fill="#99f3d3" />
+      <path
+        d="M35 36q5 3 10 0M41 47l-10 10h9l-2 9 12-13h-10z"
+        fill="#f9edcb"
+        stroke="#183847"
+        strokeWidth="2"
+      />
+    </g>
+  ),
   'microbe-commons': (
     <g>
       <circle

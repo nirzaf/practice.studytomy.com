@@ -7,7 +7,7 @@ The open-access Maths, Science and English practice project serves Pearson Years
 | Area                         | Content                                                                                                                                                                                                |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Year 5 Maths Learning Studio | 8 strands, 16 units and 48 animated lessons, with 147 objectives, a question generator for each objective and 21 assessments                                                                           |
-| Learning games               | 111 [learning games](docs/games/README.md) in this checkout at `/games`, each with a short lesson, eight levels, adaptive reviews and a bonus mission; published counts depend on the deployed release |
+| Learning games               | 112 [learning games](docs/games/README.md) in this checkout at `/games`, each with a short lesson, eight levels, adaptive reviews and a bonus mission; published counts depend on the deployed release |
 
 See the [Grade 11 release notes](docs/grade-11-release.md), [curriculum gap register](docs/curriculum-gap-audit.md) and [public-source board scope](docs/board-scope.md) for the authored-objective inventory, precise assessment-subset denominator and remaining gaps. Board filters are not evidence of full curricular alignment.
 
