@@ -1,3 +1,4 @@
+import { mid, start } from './words';
 import { levelsFor } from './level';
 import {
   choice,
@@ -826,16 +827,16 @@ export const moonlitPuppetPost: GameDefinition = {
         Number(level.goal.g1Count) === 1
           ? NOUN_PAIRS[String(level.goal.g1Noun)][0]
           : NOUN_PAIRS[String(level.goal.g1Noun)][1]
-      } placed ${m1.label.toLowerCase()} (${m1.relation}).`;
+      } placed ${mid(m1.label)} (${m1.relation}).`;
       if (!('g2' in setup))
-        return `Stage with Shell (A), Bell (B) and Drum (C). ${part1}`;
+        return `Stage with Shell (A), Bell (B) and Drum (C). ${start(part1)}`;
       const m2 = MARKS[String(setup.g2) as MarkId];
       const part2 = `${countWord(Number(level.goal.g2Count))} ${
         Number(level.goal.g2Count) === 1
           ? NOUN_PAIRS[String(level.goal.g2Noun)][0]
           : NOUN_PAIRS[String(level.goal.g2Noun)][1]
-      } placed ${m2.label.toLowerCase()} (${m2.relation}).`;
-      return `Stage with cases A, B and C and gaps AB and BC. ${part1} ${part2}`;
+      } placed ${mid(m2.label)} (${m2.relation}).`;
+      return `Stage with cases A, B and C and gaps AB and BC. ${start(part1)} ${start(part2)}`;
     }
     if (level.mode === 'cast') {
       const m1 = MARKS[String(level.goal.m1) as MarkId];
@@ -858,11 +859,11 @@ export const moonlitPuppetPost: GameDefinition = {
         Number(level.goal.c1) === 1
           ? NOUN_PAIRS[String(level.goal.n1Key)][0]
           : NOUN_PAIRS[String(level.goal.n1Key)][1]
-      } (${m1.label.toLowerCase()}) and ${level.goal.c2} ${
+      } (${mid(m1.label)}) and ${level.goal.c2} ${
         Number(level.goal.c2) === 1
           ? NOUN_PAIRS[String(level.goal.n2Key)][0]
           : NOUN_PAIRS[String(level.goal.n2Key)][1]
-      } (${m2.label.toLowerCase()}). Letters: “${s1}” and “${s2}”.`;
+      } (${mid(m2.label)}). Letters: “${s1}” and “${s2}”.`;
     }
     const refMark = MARKS[String(level.goal.mark) as MarkId];
     const [sing, plur] = NOUN_PAIRS[String(level.goal.nounKey)];

@@ -321,7 +321,7 @@ const record = levelsFor('record', 'record');
 const plan = levelsFor('plan', 'plan');
 
 const wheelWords = (wheel: Counts) =>
-  `${spoken(wheel.P)} petal, ${spoken(wheel.S)} spiral and ${spoken(wheel.H)} shell places`;
+  `${spoken(wheel.P)} petal, ${spoken(wheel.S)} spiral and ${spoken(wheel.H)} shell ${wheel.H === 1 ? 'place' : 'places'}`;
 
 export const windseedPark: GameDefinition = {
   id: 'windseed-park',
@@ -715,14 +715,14 @@ export const windseedPark: GameDefinition = {
             `${data.strips.length > 1 ? `Strip ${spoken(i + 1)}: ` : 'The recording: '}${spokenList(strip.map((symbol) => SYMBOL_NAMES[symbol]))}`,
         )
         .join('. ');
-      return `A wheel of ${spoken(places)} equal places: ${wheelWords(data.wheel)}, so the ${SYMBOL_NAMES[data.target]} chance is ${spoken(data.wheel[data.target])} out of ${spoken(places)}. ${strips}. You have marked ${spoken(Number(setup.hits))} ${SYMBOL_NAMES[data.target]} hits in ${spoken(Number(setup.turns))} turns, ${String(setup.compare)} the wheel’s chance.`;
+      return `A wheel of ${spoken(places)} equal places: ${wheelWords(data.wheel)}, so the ${SYMBOL_NAMES[data.target]} chance is ${spoken(data.wheel[data.target])} out of ${spoken(places)}. ${strips}. You have marked ${spoken(Number(setup.hits))} ${SYMBOL_NAMES[data.target]} ${Number(setup.hits) === 1 ? 'hit' : 'hits'} in ${spoken(Number(setup.turns))} turns, ${setup.compare === 'equal' ? 'equal to' : String(setup.compare)} the wheel’s chance.`;
     }
     const wheel = planCounts(data, setup);
     const brief = spokenList(data.brief.map((item) => item.label));
     const shells =
       wheel.H < 0
-        ? `That is ${spoken(-wheel.H)} places too many, so surplus tiles wait on the shelf`
-        : `leaving ${spoken(wheel.H)} shell places`;
-    return `A ring of ${spoken(data.sectors)} places to build. The brief asks for ${brief}. You have fitted ${spoken(wheel.P)} petal and ${spoken(wheel.S)} spiral places, ${shells}.`;
+        ? `. That is ${spoken(-wheel.H)} places too many, so surplus tiles wait on the shelf`
+        : `, leaving ${spoken(wheel.H)} shell ${wheel.H === 1 ? 'place' : 'places'}`;
+    return `A ring of ${spoken(data.sectors)} places to build. The brief asks for ${brief}. You have fitted ${spoken(wheel.P)} petal and ${spoken(wheel.S)} spiral places${shells}.`;
   },
 };

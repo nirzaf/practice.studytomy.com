@@ -594,7 +594,7 @@ export const healthyHabits: GameDefinition = {
   },
   describe: (level, setup) => {
     if (level.mode === 'move')
-      return `Hana is ${mid(ACTIVITY_SHORT[String(setup.activity)] ?? 'moving')} for ${setup.minutes} active minutes, then choosing ${mid(REST_SHORT[String(setup.rest)] ?? 'rest')}.`;
+      return `Hana is ${mid(ACTIVITY_SHORT[String(setup.activity)] ?? 'moving')} for ${setup.minutes} minutes. Then: ${mid(REST_SHORT[String(setup.rest)] ?? 'rest')}.`;
     if (level.mode === 'clean') {
       if (level.goal.kind === 'order')
         return `At the sink, the steps are: ${[setup.first, setup.second, setup.third].map((step) => mid(STEP_SHORT[String(step)] ?? 'a step')).join(', then ')}.`;
@@ -604,7 +604,7 @@ export const healthyHabits: GameDefinition = {
           ['a', 'b', 'c']
             .map(
               (key, i) =>
-                `${mid(MOMENTS[moments[i]] ?? 'A moment')}: ${mid(WASH_SHORT[String(setup[key])] ?? 'wash')}`,
+                `${MOMENTS[moments[i]] ?? 'A moment'}: ${mid(WASH_SHORT[String(setup[key])] ?? 'wash')}`,
             )
             .join('. ') + '.'
         );

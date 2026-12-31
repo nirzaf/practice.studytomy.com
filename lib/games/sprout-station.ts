@@ -14,7 +14,7 @@ export const WATER: Readonly<Record<string, string>> = {
   dry: 'Dry — no water at all',
   damp: 'Damp — moist, not soaking',
   flooded: 'Flooded — under water',
-  frozen: 'Frozen solid',
+  drops: 'Barely wet — too dry',
 };
 export const WARMTH: Readonly<Record<string, string>> = {
   cold: 'Cold — 5 °C',
@@ -67,7 +67,7 @@ export function sproutCm(level: Level, setup: Setup): number {
   if (level.mode !== 'grow') return 0;
   const water = Number(setup.water);
   if (water === 0) return 1;
-  if (setup.light === 'dark') return 9; // pale and leggy: tall but weak
+  if (setup.light !== 'bright') return 9; // pale and leggy: tall but weak
   let height = 8;
   if (
     water < Number(level.goal.waterMin) ||
@@ -360,7 +360,7 @@ export const sproutStation: GameDefinition = {
         thirdLabel: 'Air',
         thirds: 'open-lid,sealed,wrapped',
       },
-      { water: 'frozen', warmth: 'hot', third: 'wrapped' },
+      { water: 'drops', warmth: 'hot', third: 'wrapped' },
       { water: 'damp', warmth: 'warm', third: 'open-lid' },
     ),
     grow(
@@ -595,7 +595,7 @@ export const sproutStation: GameDefinition = {
   },
   describe: (level, setup) => {
     if (level.mode === 'germinate')
-      return `The ${String(level.goal.seed)} tray is ${mid(WATER[String(setup.water)] ?? 'set')}, ${mid(WARMTH[String(setup.warmth)] ?? 'set')}, with ${mid(THIRD[String(setup.third)] ?? 'the third setting chosen')}.`;
+      return `The ${String(level.goal.seed)} tray is ${mid(WATER[String(setup.water)] ?? 'set')}, ${mid(WARMTH[String(setup.warmth)] ?? 'set')}, ${setup.third === 'open-lid' ? 'with its ' : ''}${mid(THIRD[String(setup.third)] ?? 'with the third setting chosen')}.`;
     if (level.mode === 'sequence')
       return `The order you set is: ${[setup.first, setup.second, setup.third].map((s) => mid(STAGES[String(s)] ?? 'a stage')).join(', then ')}.`;
     if (level.mode === 'fair')

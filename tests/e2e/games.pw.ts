@@ -639,6 +639,67 @@ test('the lighthouse beam can be dragged', async ({ page }) => {
   ).toHaveValue('40');
 });
 
+test('the picture can be made bigger on a phone, and still be dragged', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const viewer = await open(page, lessons[2][1]);
+  const scene = viewer.locator('svg.ls-game-scene');
+  const whole = await scene.boundingBox();
+  await viewer.getByRole('button', { name: 'Bigger picture' }).click();
+  const frame = viewer.getByRole('region', { name: /^Bigger picture/ });
+  await expect(frame).toBeVisible();
+  const big = await scene.boundingBox();
+  if (!whole || !big) throw new Error('The scene is not visible');
+  expect(big.width).toBeGreaterThanOrEqual(whole.width * 1.9);
+  // The page itself must not scroll sideways, only the picture.
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  // Both edges of the picture can be reached.
+  const edges = await frame.evaluate((box) => {
+    const picture = box.querySelector('svg')!;
+    const at = (left: number) => {
+      box.scrollLeft = left;
+      const outer = box.getBoundingClientRect();
+      const inner = picture.getBoundingClientRect();
+      return [inner.left - outer.left, inner.right - outer.right];
+    };
+    const end = at(box.scrollWidth)[1];
+    return [at(0)[0], end];
+  });
+  for (const gap of edges) expect(Math.abs(gap)).toBeLessThan(2);
+  await viewer.getByRole('button', { name: 'Move the picture right' }).click();
+  await expect
+    .poll(() => frame.evaluate((box) => box.scrollLeft))
+    .toBeGreaterThan(100);
+
+  await scene.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500);
+  const box = await scene.boundingBox();
+  if (!box) throw new Error('The scene is not visible');
+  const at = (degrees: number) => {
+    const a = (degrees * Math.PI) / 180;
+    return [
+      box.x + ((240 + 60 * Math.cos(a)) / 480) * box.width,
+      box.y + ((232 - 60 * Math.sin(a)) / 260) * box.height,
+    ] as const;
+  };
+  await page.mouse.move(...at(10));
+  await page.mouse.down();
+  await page.mouse.move(...at(40), { steps: 5 });
+  await page.mouse.up();
+  await expect(
+    viewer.getByRole('slider', { name: 'Turn the beam' }),
+  ).toHaveValue('40');
+
+  await viewer.getByRole('button', { name: 'Whole picture' }).click();
+  await expect(frame).toHaveCount(0);
+  expect((await scene.boundingBox())?.width).toBeCloseTo(whole.width, 0);
+});
+
 test('a game with a 3D model can switch views and falls back to the flat picture', async ({
   page,
 }) => {

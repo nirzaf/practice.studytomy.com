@@ -421,7 +421,7 @@ export const growingUpHollow: GameDefinition = {
     'wrong-parent':
       'That baby belongs to a different kind of animal. Look at its body, legs and face.',
     'babies-look-different':
-      'This baby does not look exactly like its parent yet. Fluffy yellow chicks and ducklings grow feathers and new colours.',
+      'A chick and a duckling are both fluffy and yellow, so look closely. A duckling has a wide, flat beak and webbed feet.',
     'babies-need-care':
       'Babies are not tiny adults. They need a parent or trusted carer to feed, warm and protect them.',
     'right-food':
@@ -484,7 +484,9 @@ export const growingUpHollow: GameDefinition = {
       const keys = ['a', 'b', 'c'];
       for (let i = 0; i < keys.length; i++) {
         if (setup[keys[i]] !== level.solution[keys[i]]) {
-          return babies[i] === 'chick' || babies[i] === 'duckling'
+          const chosen = String(setup[keys[i]]);
+          return ['chick', 'duckling'].includes(babies[i]) &&
+            ['hen', 'duck'].includes(chosen)
             ? no('babies-look-different')
             : no('wrong-parent');
         }

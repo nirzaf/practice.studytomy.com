@@ -318,7 +318,7 @@ export const parcelPostOffice: GameDefinition = {
         support:
           'Start at the ones column and exchange whenever the top digit is too small.',
       },
-      { a: 731, b: 486, answer: 245, exchange: 'both' },
+      { a: 731, b: 486, answer: 245, exchange: 'both', unit: 'QAR' },
       { exchange: 'none', hundreds: 3, tens: 5, ones: 5 },
       { exchange: 'both', hundreds: 2, tens: 4, ones: 5 },
     ),

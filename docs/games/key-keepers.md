@@ -126,7 +126,7 @@ Challenge (stage 4). Skill: Group by features. ID: `kk-net-2`.
 
 **A correct setup:** Backbone inside: Yes; Number of legs: Any number; Wings: Has wings
 
-**When it works:** You used two features together. Wings alone would have caught the bee as well.
+**When it works:** You used features together. Wings alone would have caught the bee as well.
 
 **Hints, one at a time:**
 

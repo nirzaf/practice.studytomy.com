@@ -6,6 +6,8 @@ import {
   wasTested,
   type ModelProps,
   type SceneProps,
+  fitSize,
+  textWidth,
 } from '../scene-kit';
 import { Room as Backdrop } from './backdrops';
 import { bench, clamp } from './physics-kit';
@@ -94,6 +96,9 @@ function Parcel({
   label: string;
   color?: string;
 }) {
+  const size = fitSize([label], w < 60 ? 13 : 16, w - 16);
+  // The tag grows with its words, but never past the parcel.
+  const tag = Math.min(Math.max(68, textWidth(label, size) + 12), w - 6);
   return (
     <g transform={`translate(${x} ${y})`}>
       <rect
@@ -112,21 +117,25 @@ function Parcel({
         strokeWidth="2.5"
       />
       <rect
-        x={-Math.min(34, w / 2 - 3)}
+        x={-tag / 2}
         y="-14"
-        width={Math.min(68, w - 6)}
+        width={tag}
         height="28"
         rx="4"
         fill="#fff"
         stroke={ink}
         strokeWidth="2"
       />
-      <Label x={0} y={6} size={w < 60 ? 13 : 16}>
+      <Label x={0} y={6} size={size}>
         {label}
       </Label>
     </g>
   );
 }
+
+/** Some stories weigh parcels and some count money. */
+const amountLabel = (goal: SceneProps['level']['goal'], value: unknown) =>
+  goal.unit === 'QAR' || goal.kind === 'change' ? `QAR ${value}` : `${value} g`;
 
 function ColumnBoard({
   top,
@@ -172,7 +181,7 @@ function ColumnBoard({
           {h}
         </Label>
       ))}
-      <Label x={165} y={108} size={22}>
+      <Label x={165} y={138} size={22}>
         {sign}
       </Label>
       {[top, bottom].map((row, r) =>
@@ -307,12 +316,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     return (
       <>
         <Room />
-        <Parcel
-          x={82}
-          y={104}
-          w={92}
-          label={change ? `QAR ${g.known}` : `${g.known} g`}
-        />
+        <Parcel x={82} y={104} w={92} label={amountLabel(g, g.known)} />
         <Label x={82} y={172} size={15}>
           {change ? 'Parcel price' : 'Known parcel'}
         </Label>
@@ -328,7 +332,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           }
         />
         <Mole x={428} y={206} />
-        <Label x={120} y={238} size={15}>
+        <Label x={255} y={238} size={15}>
           {!tested
             ? 'Whole − known = ?'
             : setup.method === 'add-back'
@@ -341,11 +345,12 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     );
   }
   const isAdd = level.mode === 'add';
+  const amount = (value: unknown) => amountLabel(g, value);
   return (
     <>
       <Room />
-      <Parcel x={78} y={86} w={84} label={`${g.a} g`} />
-      <Parcel x={78} y={168} w={72} label={`${g.b} g`} color="#8fb573" />
+      <Parcel x={78} y={86} w={84} label={amount(g.a)} />
+      <Parcel x={78} y={168} w={72} label={amount(g.b)} color="#8fb573" />
       <ColumnBoard
         top={String(g.a)}
         bottom={String(g.b)}
@@ -377,7 +382,6 @@ export function model({ level, setup }: ModelProps): Model3D {
     box(-1.84 + i * 0.92, 0.42, 0.48, 0.78, 0.6, 0.03, '#bd8650');
   box(0, 0.88, 0, 4.9, 0.1, 1.15, '#6b4423', { rough: 0.35 });
   const top = 0.93;
-  const unit = g.kind === 'change' ? 'QAR' : 'g';
   /** A tied parcel whose label says what it weighs or costs. */
   const parcel = (
     x: number,
@@ -466,14 +470,14 @@ export function model({ level, setup }: ModelProps): Model3D {
         print: { text: String(digit), letters: 0.3 },
       }),
     );
-    parcel(-1.55, top, 0, 0.72, '#d29a55', `${whole} ${unit}`);
+    parcel(-1.55, top, 0, 0.72, '#d29a55', amountLabel(g, whole));
     parcel(
       -0.55,
       top,
       0,
       clamp((0.72 * other) / Math.max(whole, 1), 0.44, 0.72),
       '#96bd78',
-      `${other} ${unit}`,
+      amountLabel(g, other),
     );
     // The answer again as place-value stamps: count each pile.
     digits.forEach((digit, col) => {

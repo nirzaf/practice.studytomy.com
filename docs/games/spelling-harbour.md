@@ -395,7 +395,7 @@ Unscored design challenge. Skill: Add suffixes with spelling rules. ID: `spellin
 
 ## Feedback for each misconception
 
-- `suffix-double`: “That word needs a double consonant,” says Sam. “A short vowel before one consonant means double the letter: hopping, stopped.”
+- `suffix-double`: “Check the doubled letter,” says Sam. “After a short vowel, write the last consonant twice, then add the ending: hopping, stopped.”
 - `suffix-drop-e`: “Drop the final e before -ing,” says Sam. “Making and hoping have no e in the middle.”
 - `suffix-y`: “Change the y to i first,” says Sam. “Carried, happier and cried all swap y for i.”
 - `suffix-spelling`: “Check the suffix rule for that crate,” says Sam. “Swim doubles its m, and smile drops its e.”

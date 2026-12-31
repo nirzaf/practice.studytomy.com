@@ -1,7 +1,13 @@
 import { useId } from 'react';
 import type { Model3D } from '@/lib/three-d/model';
 import { paintingText } from '@/lib/games/simile-studio';
-import { Label, ink, type ModelProps, type SceneProps } from '../scene-kit';
+import {
+  Label,
+  fitSize,
+  ink,
+  type ModelProps,
+  type SceneProps,
+} from '../scene-kit';
 import { Room } from './backdrops';
 import { cleo, place } from './cast-3d';
 import { bench } from './physics-kit';
@@ -497,7 +503,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
       <text
         x="226"
         textAnchor="middle"
-        fontSize="14"
+        fontSize={fitSize(lines, 14, 256)}
         fontWeight="700"
         fill={ink}
       >

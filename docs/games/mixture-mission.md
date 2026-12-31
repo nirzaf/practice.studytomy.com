@@ -363,9 +363,9 @@ Bonus mission (stage 8). Skill: Filter and evaporate. ID: `mm-bonus`.
 - `holes-too-big`: Everything fell through. The holes are too large to hold back the bigger pieces.
 - `sieve-predict`: Check your prediction. Pieces bigger than the holes stay in the sieve; smaller ones fall through.
 - `not-size`: A sieve does not notice colour or weight. It works because of the size of the pieces compared with its holes.
-- `no-paper`: There is nothing in the funnel to trap the sand. Fit filter paper first.
-- `sieve-fine`: The sand grains are smaller than the sieve’s holes, so they slipped through with the water.
-- `water-lost`: The sand is left, but all the water went into the air. Filtering would keep the water as well.
+- `no-paper`: There is nothing in the funnel to trap the solid bits. Fit filter paper first.
+- `sieve-fine`: The solid bits are smaller than the sieve’s holes, so they slipped through with the water.
+- `water-lost`: The solid is left, but all the water went into the air. Filtering would keep the water as well.
 - `residue`: Look at the filter paper. The undissolved grains were too big for its tiny holes, so they stayed there.
 - `filtrate`: The water passed through the paper into the flask below. Nothing was heated, so it did not evaporate.
 - `filter-dissolved`: No salt was caught. The salt is dissolved, so it went through the filter with the water.

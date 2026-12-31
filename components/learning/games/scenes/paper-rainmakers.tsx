@@ -1491,6 +1491,10 @@ function Props({
                 fontSize={11}
                 fontWeight={800}
                 fill="#fffaf0"
+                stroke="#5d452b"
+                strokeWidth={3}
+                strokeLinejoin="round"
+                paintOrder="stroke"
               >
                 west
               </text>
@@ -1500,6 +1504,10 @@ function Props({
                 fontSize={11}
                 fontWeight={800}
                 fill="#fffaf0"
+                stroke="#5d452b"
+                strokeWidth={3}
+                strokeLinejoin="round"
+                paintOrder="stroke"
                 textAnchor="end"
               >
                 east

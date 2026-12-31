@@ -201,11 +201,17 @@ export function Scene({ level, setup, onSet }: SceneProps) {
         <Label x={234} y={50} size={17}>
           {isBar ? 'Bar chart — books lent' : 'Pictogram — books lent'}
         </Label>
+        {/* The numbers count squares. The key says how many books they mean. */}
+        {isBar && (
+          <Label x={374} y={70} size={13} anchor="end">
+            Squares
+          </Label>
+        )}
         {rows.map((row, index) => {
           const y = 92 + index * 52;
           return (
             <g key={row.key}>
-              <Label x={176} y={y + 6} size={15} anchor="end">
+              <Label x={178} y={y + 6} size={14} anchor="end">
                 {row.label}
               </Label>
               {isBar ? (
@@ -302,10 +308,11 @@ export function Scene({ level, setup, onSet }: SceneProps) {
             </Label>
             {values && (
               <rect
-                x="232"
-                y={100 + index * 44}
-                width={values[index] * 2.4}
-                height="6"
+                x="217"
+                y={87 + index * 44}
+                // Forty books must still end before the words "40 books".
+                width={values[index] * 1.25}
+                height="8"
                 fill={ROW_COLOURS[index]}
               />
             )}
@@ -349,7 +356,7 @@ export function Scene({ level, setup, onSet }: SceneProps) {
         const y = 92 + index * 52;
         return (
           <g key={label}>
-            <Label x={176} y={y + 6} size={15} anchor="end">
+            <Label x={178} y={y + 6} size={14} anchor="end">
               {label}
             </Label>
             {g.kind === 'bar' ? (

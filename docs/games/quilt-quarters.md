@@ -359,7 +359,7 @@ Bonus mission (stage 8). Skill: Share an amount fairly. ID: `y2fr-bonus`.
 - `shade-count`: “Count the coloured patches,” says Rosa. “The top number tells us how many patches to colour.”
 - `wrong-label`: “Look at the quilt again,” says Rosa. “The bottom number counts all the equal patches, and the top number counts the coloured ones.”
 - `share-groups`: “How many piles do we need?” asks Rosa. “Half means 2 piles and a quarter means 4 piles.”
-- `subtract-not-share`: “Do not take away,” says Rosa gently. “A quarter of an amount means sharing it into four equal piles, not taking 4 away.”
+- `subtract-not-share`: “Do not take away,” says Rosa gently. “Finding a half or a quarter means sharing into equal piles: 2 piles for a half, 4 piles for a quarter.”
 - `share-each`: “The piles must use every button and be equal,” says Rosa. “Deal them out one at a time and count one pile.”
 - `left-count`: “Count the piles left in the tin,” says Rosa. “Three of the four piles stay behind.”
 

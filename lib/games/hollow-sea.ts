@@ -9,7 +9,7 @@ import {
   type Setup,
   type Verdict,
 } from './types';
-import { spoken } from './words';
+import { spoken, start } from './words';
 
 /**
  * Grade 11 Mathematics (Sri Lanka), Part I, Chapter 5: volume of solids.
@@ -609,7 +609,7 @@ export const hollowSea: GameDefinition = {
     }
     const radius = num(setup, 'radius');
     const receivers = num(setup, 'receivers');
-    return `${spoken(data.cones)} source cones, each of radius ${spoken(data.coneRadius)} decimetres and height ${spoken(data.coneHeight)} decimetres, feed a distributor holding ${piVolume(bankIncomingTriple(data)).replace('π', ' pi')} cubic decimetres. ${spoken(receivers)} identical spherical ${receivers === 1 ? 'receiver' : 'receivers'} of radius ${spoken(radius)} decimetres ${receivers === 1 ? 'is' : 'are'} connected, with total capacity ${piVolume(bankCapacityTriple(setup)).replace('π', ' pi')} cubic decimetres.`;
+    return `${start(spoken(data.cones))} source cones, each of radius ${spoken(data.coneRadius)} decimetres and height ${spoken(data.coneHeight)} decimetres, feed a distributor holding ${piVolume(bankIncomingTriple(data)).replace('π', ' pi')} cubic decimetres. ${start(spoken(receivers))} identical spherical ${receivers === 1 ? 'receiver' : 'receivers'} of radius ${spoken(radius)} decimetres ${receivers === 1 ? 'is' : 'are'} connected, with total capacity ${piVolume(bankCapacityTriple(setup)).replace('π', ' pi')} cubic decimetres.`;
   },
   ending: {
     label: 'Investigate the other map',

@@ -6,7 +6,12 @@ import type { Session } from '@/lib/games/engine';
 import { allLevels } from '@/lib/games/engine';
 import { landing } from '@/lib/games/enthalpy-hotel';
 import { everySetup } from '@/tests/game-settings';
+import { textWidth } from '../scene-kit';
+import { CREATURES } from '@/lib/games/key-keepers';
+import { doorCondition } from '@/lib/games/tomorrow-has-two-doors';
 import { loadGame } from '../load';
+import { CreaturePicture } from './creatures';
+import { DOOR_SKETCHES } from './door-sketches';
 
 /** Draws one level of a game with some of its settings changed. */
 async function draw(
@@ -499,4 +504,389 @@ test('a glass coat is refused for being stiff, not for soaking', async () => {
   const verdict = game.evaluate(level, { ...level.solution, part1: 'glass' });
   expect(verdict).toEqual({ ok: false, misconception: 'too-stiff' });
   expect(game.misconceptions['too-stiff']).toContain('cannot bend');
+});
+
+test('an uncoloured quilt patch is plain', async () => {
+  const patches = async (shaded: number) =>
+    count(
+      await draw('quilt-quarters', 'y2fr-shape-review', { shaded }),
+      'fill="#c0392b"',
+    );
+  for (const shaded of [0, 1, 3]) expect(await patches(shaded)).toBe(shaded);
+  const none = await draw('quilt-quarters', 'y2fr-shape-review', { shaded: 0 });
+  expect(count(none, 'fill="#fffdf6"')).toBe(4);
+});
+
+test('Alba’s December picture has no summer flowers', async () => {
+  const petal = 'fill="#ffd86b"';
+  expect(await draw('season-wheel', 'sw-guided')).toContain(petal);
+  expect(await draw('season-wheel', 'sw-winter-days')).not.toContain(petal);
+  expect(await draw('season-wheel', 'sw-daylight-review')).not.toContain(petal);
+});
+
+test('a camp sum that does not balance says so', async () => {
+  const words = 'The two sides are not equal yet';
+  const sum = (changes: Setup) =>
+    draw('expedition-supplies', 'es-tent-change', changes, 'try-again');
+  expect(await sum({ op: 'multiply' })).toContain(words);
+  expect(await sum({})).not.toContain(words);
+  const missing = (box: number) =>
+    draw(
+      'expedition-supplies',
+      'es-missing-bottles',
+      { missing: box },
+      'try-again',
+    );
+  expect(await missing(18)).toContain(words);
+  expect(await missing(48)).not.toContain(words);
+});
+
+describe('museum animals', () => {
+  for (const [id, animal] of Object.entries(CREATURES))
+    test(`the ${id} has the legs and wings the rules give it`, () => {
+      const svg = renderToStaticMarkup(<CreaturePicture id={id} />);
+      expect(count(svg, 'data-part="leg"')).toBe(animal.legs);
+      expect(svg.includes('data-part="wing"')).toBe(animal.wings);
+    });
+});
+
+test('the stretch bench hangs its strips, and only the elastic grows', async () => {
+  const ends = (picture: string) =>
+    [
+      ...picture.matchAll(
+        /data-part="hanging-strip" d="M\d+ 64V(\d+(?:\.\d+)?)"/g,
+      ),
+    ].map((match) => Number(match[1]));
+  const before = ends(await draw('texture-trail', 'tt-test-review'));
+  const after = ends(
+    await draw('texture-trail', 'tt-test-review', {}, 'solved'),
+  );
+  expect(before).toHaveLength(2);
+  expect(after[0] - before[0]).toBeGreaterThan(20);
+  expect(after[1] - before[1]).toBeLessThan(5);
+  // A bend test holds the strips sideways instead.
+  expect(ends(await draw('texture-trail', 'tt-bend-bench'))).toEqual([]);
+});
+
+test('one day of weather does not change the coat of the fox', async () => {
+  for (const id of ['sw-rainy-diary', 'sw-snowy-spring']) {
+    const coats = new Set<string>();
+    for (const symbol of ['snowy', 'sunny', 'rainy', 'cloudy']) {
+      const picture = await draw('season-wheel', id, { symbol });
+      coats.add(/data-coat="([^"]+)"/.exec(picture)?.[1] ?? 'none');
+    }
+    expect([...coats]).toEqual(['patchy']);
+  }
+});
+
+test('spines grow from the stem, whatever stem the learner builds', async () => {
+  const gap = async (stem: string) => {
+    const picture = await draw('greenhouse-rescue', 'gr-tutorial', { stem });
+    const spines = /data-part="spines">(.*?)<\/g>/.exec(picture)?.[1] ?? '';
+    return [...spines.matchAll(/d="M(-?[\d.]+) .*?M(-?[\d.]+) /g)].map(
+      (match) => Number(match[2]) - Number(match[1]),
+    );
+  };
+  for (const width of await gap('thick')) expect(width).toBe(42);
+  for (const stem of ['thin', 'long']) {
+    const widths = await gap(stem);
+    expect(widths).toHaveLength(5);
+    for (const width of widths) expect(width).toBeCloseTo(4, 5);
+  }
+});
+
+test('the market balance is level only when the equation is true', async () => {
+  const tilt = async (level: string, missing: number) =>
+    Number(
+      /data-tilt="(-?\d+)"/.exec(
+        await draw('market-change', level, { missing }, 'try-again'),
+      )?.[1],
+    );
+  for (const [level, answer, grows] of [
+    ['mc-missing-box', 32, true],
+    ['mc-spent-unknown', 47, false],
+    ['mc-inverse-review', 63, true],
+  ] as const) {
+    expect(await tilt(level, answer)).toBe(0);
+    // The heavier side goes down: a negative turn lowers the left.
+    expect(Math.sign(await tilt(level, answer + 5))).toBe(grows ? -1 : 1);
+    expect(Math.sign(await tilt(level, answer - 5))).toBe(grows ? 1 : -1);
+  }
+});
+
+test('a door shows the condition its sentence is about', async () => {
+  const { game } = await loadGame('tomorrow-has-two-doors');
+  const shown = new Set<string>();
+  for (const level of allLevels(game))
+    for (const setup of everySetup(game, level)) {
+      const picked =
+        level.mode === 'bridge' ? [setup.sRoute, setup.cRoute] : [setup.plaque];
+      const about = picked.map((id) => doorCondition(level, String(id)));
+      const picture = await draw('tomorrow-has-two-doors', level.id, setup);
+      expect(
+        [...picture.matchAll(/data-sketch="([^"]+)"/g)].map(
+          (match) => match[1],
+        ),
+      ).toEqual(about);
+      for (const name of about) shown.add(name);
+    }
+  expect([...shown].sort()).toEqual(Object.keys(DOOR_SKETCHES).sort());
+});
+
+test('a negative power is drawn with a full minus sign', async () => {
+  const picture = await draw('city-in-a-drop', 'city-in-a-drop-l3');
+  expect(picture).toContain('>−2</tspan>');
+  expect(picture).not.toContain('⁻');
+});
+
+test('the test bench hangs the weights the learner chose', async () => {
+  const cases: [string, number][] = [
+    ['none', 0],
+    ['same', 2],
+    ['morefirst', 3],
+    ['moresecond', 3],
+  ];
+  for (const [weights, shown] of cases)
+    expect(
+      count(
+        await draw('texture-trail', 'tt-bend-bench', { weights }, 'try-again'),
+        'data-part="weight"',
+      ),
+    ).toBe(shown);
+});
+
+test('characters show the choice that the caption names', async () => {
+  const alba = await draw('season-wheel', 'sw-rainy-diary', {
+    third: 'hat-shorts',
+  });
+  expect(alba).toContain('data-wears="hat-shorts"');
+  expect(alba).toContain('Sun hat and shorts');
+  expect(
+    await draw('healthy-habits', 'hh-move-review', { activity: 'lie' }),
+  ).toContain('data-pose="lie"');
+  expect(
+    await draw('rainbow-lunchbox', 'rl-filling-bottle', { meal: 'sweets' }),
+  ).toContain('data-part="meal-sweets"');
+});
+
+test('a plank that cannot hold Waddles sags', async () => {
+  const plank = (material: string) =>
+    draw('raincoat-workshop', 'rw-bridge', { material }, 'try-again');
+  expect(await plank('wool')).toContain('data-part="sagging-plank"');
+  expect(await plank('wood')).not.toContain('data-part="sagging-plank"');
+});
+
+test('the bowling lane has ten pins, standing or knocked down', async () => {
+  for (const push of ['small', 'big'])
+    expect(
+      count(
+        await draw('toy-parade', 'tp-bowl', { push }, 'try-again'),
+        'data-part="pin"',
+      ),
+    ).toBe(10);
+});
+
+test('seedlings grown in the dark are pale, never green', async () => {
+  const dish = (light: string) =>
+    draw(
+      'bloom-valley',
+      'bv-final',
+      { water: 'damp', warmth: '20', air: 'open', light },
+      'solved',
+    );
+  expect(await dish('dark')).toContain('data-part="pale-seedling"');
+  expect(await dish('dark')).not.toContain('data-part="green-seedling"');
+  expect(await dish('sun')).toContain('data-part="green-seedling"');
+  // The green of a leaf in the light must not appear in the cupboard.
+  expect(await draw('sprout-station', 'ss-dark-seeds', {})).not.toContain(
+    '#4b9a4f',
+  );
+});
+
+test('a shady corner has no Sun in its window and grows a paler plant', async () => {
+  const tray = (light: string) =>
+    draw('sprout-station', 'ss-guided', { light }, 'try-again');
+  expect(await tray('bright')).toContain('#ffc933');
+  expect(await tray('shady')).toContain('data-light="shady"');
+  expect(await tray('shady')).not.toContain('#ffc933');
+  expect(await tray('shady')).not.toContain('#4b9a4f');
+  expect(await tray('shady')).toContain('Pale and leggy');
+});
+
+test('an equal comparison is written as a sentence', async () => {
+  const picture = await draw(
+    'potion-measures',
+    'potion-measures-fifth-third',
+    { verdict: 'same' },
+    'try-again',
+  );
+  expect(picture).toContain('is the same size as 1/3');
+  expect(picture).not.toContain('same than');
+});
+
+test('a quilt is coloured with the cloth its story asks for', async () => {
+  const quilt = (id: string) => draw('quilt-quarters', id);
+  expect(await quilt('y2fr-two-quarters')).toContain('fill="#2f6fb2"');
+  expect(await quilt('y2fr-two-quarters')).not.toContain('fill="#c0392b"');
+  expect(await quilt('y2fr-third-ribbon')).toContain('fill="#f2b01e"');
+  expect(await quilt('y2fr-third-ribbon')).not.toContain('fill="#c0392b"');
+});
+
+test('halving 18 apples always shows 18 apples in the two baskets', async () => {
+  for (const mirror of [0, 4, 9, 16, 18]) {
+    const picture = await draw('array-orchard', 'ao-half-eighteen', { mirror });
+    expect(picture).toContain(`My basket: ${18 - mirror}`);
+    expect(picture).toContain(`Your basket: ${mirror}`);
+    expect(count(picture, 'fill="#d8403a"')).toBe(18);
+  }
+});
+
+test('a story about money is not labelled in grams', async () => {
+  const money = await draw('parcel-post-office', 'parcel-post-office-r2');
+  expect(money).toContain('QAR 731');
+  expect(money).toContain('QAR 486');
+  expect(money).not.toMatch(/\d g</);
+  expect(await draw('parcel-post-office', 'parcel-post-office-l2')).toContain(
+    '542 g',
+  );
+  const { game, model } = await loadGame('parcel-post-office');
+  const level = allLevels(game).find((l) => l.id === 'parcel-post-office-r2')!;
+  const words = JSON.stringify(
+    model!({ level, setup: level.solution, outcome: 'none' } as never),
+  );
+  expect(words).toContain('QAR 731');
+  expect(words).not.toContain('731 g');
+});
+
+test('the numbers beside a bar chart say that they count squares', async () => {
+  const chart = await draw('library-data-desk', 'library-data-desk-l4');
+  expect(chart).toContain('>Squares<');
+  expect(chart).toContain('Key: 1 square = 5 books');
+});
+
+test('no line on the relay map runs through a marker’s letter', async () => {
+  const { game } = await loadGame('meridian-relay');
+  for (const level of [...allLevels(game), game.design!]) {
+    const picture = await draw('meridian-relay', level.id);
+    const paths = [
+      ...picture.matchAll(
+        /<path d="M([-\d.]+) ([-\d.]+)L([-\d.]+) ([-\d.]+)"/g,
+      ),
+    ].map((match) => match.slice(1).map(Number));
+    const letters = [
+      ...picture.matchAll(
+        /<g transform="translate\(([-\d.]+) ([-\d.]+)\)"><circle r="14".*?<text x="([-\d.]+)" y="([-\d.]+)"/g,
+      ),
+    ].map((match) => match.slice(1).map(Number));
+    expect(paths.length).toBeGreaterThan(0);
+    expect(letters.length).toBeGreaterThan(0);
+    for (const [mx, my, dx, dy] of letters)
+      for (const [ax, ay, bx, by] of paths) {
+        const [x, y] = [mx + dx, my + dy - 5.5];
+        const gap =
+          Math.abs((by - ay) * (x - ax) - (bx - ax) * (y - ay)) /
+          Math.hypot(bx - ax, by - ay);
+        expect(gap, `${level.id}`).toBeGreaterThan(8);
+      }
+  }
+});
+
+test('the Tandem Drift banner stays clear of the waiting rider', async () => {
+  const picture = await draw('tandem-drift', 'tandem-drift-l2', {}, 'solved');
+  const centre = Number(
+    /translate\(([\d.]+) 17\)" class="td-stamp"/.exec(picture)?.[1],
+  );
+  // Ren waits at 150 with a name tag, and the lower-floor tab starts at 345.
+  expect(centre - 85).toBeGreaterThan(166);
+  expect(centre + 85).toBeLessThan(345);
+});
+
+test('the longest lending bar ends before its number', async () => {
+  const picture = await draw('library-data-desk', 'library-data-desk-l8', {
+    monday: 40,
+  });
+  const bar = /<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)" height="8"/.exec(
+    picture,
+  )!;
+  // “40 books” is written up to x = 344.
+  expect(Number(bar[1]) + Number(bar[2])).toBeLessThan(
+    344 - textWidth('40 books', 16),
+  );
+});
+
+test('two lamp prices are not shown as money paid', async () => {
+  const lamps = await draw('market-change', 'mc-price-difference');
+  expect(lamps).toContain('Lamps: 38 QAR and 72 QAR');
+  expect(lamps).not.toContain('Paid');
+  const change = await draw('market-change', 'mc-change-from-20');
+  expect(change).toContain('Price 13 QAR · Paid 20 QAR');
+});
+
+test('Earth and Moon keep their capitals under the side lens', async () => {
+  const words = async (levelId: string, receiver: string) =>
+    (await draw('moon-dial', levelId, { receiver })).replace(/<[^>]*>/g, '');
+  expect(await words('moon-dial-l5', 'moon')).toContain('screen: Moon');
+  expect(await words('moon-dial-l8', 'earth')).toContain('lands on: Earth');
+  expect(await words('moon-dial-l5', 'neither')).toContain('screen: neither');
+});
+
+test('the harbour sign is read aloud as it is painted', async () => {
+  for (const id of ['spelling-harbour-l1', 'spelling-harbour-l8']) {
+    const { game } = await loadGame('spelling-harbour');
+    const level = allLevels(game).find((l) => l.id === id)!;
+    const sign = /“([^”]+)”/.exec(game.describe(level, level.solution))![1];
+    expect(await draw('spelling-harbour', id)).toContain(sign);
+  }
+});
+
+test('the butterfly label says when no fold line is chosen', async () => {
+  const none = await draw('turning-tile-yard', 'y2sh-butterfly-fold', {
+    fold: 'none',
+  });
+  expect(none).toContain('No fold line · 3 pairs');
+  const down = await draw('turning-tile-yard', 'y2sh-butterfly-fold');
+  expect(down).toContain('>Fold line · 3 pairs');
+});
+
+test('a wrong parent name is not shown with the drawing’s formula', async () => {
+  const wrong = await draw(
+    'carbon-tailor',
+    'carbon-tailor-l7',
+    { stem: 'hexane' },
+    'try-again',
+  );
+  expect(wrong).toContain('-methylhexane');
+  expect(wrong).not.toContain('methylhexane · C');
+  const wrongTag = await draw(
+    'carbon-tailor',
+    'carbon-tailor-l7',
+    { locant: 5 },
+    'try-again',
+  );
+  expect(wrongTag).toContain('5-methylheptane · C');
+});
+
+test('the largest cake stall leaves its label below the flags', async () => {
+  const picture = await draw('festival-grounds', 'festival-grounds-l-stall', {
+    width: 11,
+    height: 11,
+  });
+  const y = /<text[^>]* y="([\d.]+)"[^>]*>Whole width 11 m/.exec(picture)![1];
+  expect(Number(y)).toBeGreaterThan(44);
+});
+
+test('the telescope stays below the star line, clear of every flag', async () => {
+  for (const flag of [400, 410, 420]) {
+    const picture = await draw(
+      'hundreds-observatory',
+      'hundreds-observatory-r3',
+      { flag },
+    );
+    const [, top, scale] =
+      /data-telescope="[^"]*" transform="translate\([\d.]+ ([\d.]+)\) scale\(([\d.]+)\)"/.exec(
+        picture,
+      )!;
+    // The eyepiece is the highest point of the drawing, 50 units down.
+    expect(Number(top) + 50 * Number(scale)).toBeGreaterThan(188);
+  }
 });

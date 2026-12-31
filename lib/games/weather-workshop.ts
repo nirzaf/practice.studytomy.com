@@ -450,7 +450,7 @@ export const weatherWorkshop: GameDefinition = {
       case 'scan':
         return `In the scanner: ${MATERIALS[level.goal.material].name.toLowerCase()} in a sealed container.`;
       case 'syringe':
-        return `A sealed syringe holds 20 ml of ${CONTENTS[setup.contents].toLowerCase()}. You will push the plunger towards ${setup.plunger} ml.`;
+        return `A sealed syringe holds ${setup.contents === 'wood' ? 'a 20 ml wooden block' : `20 ml of ${CONTENTS[setup.contents].toLowerCase()}`}. You will push the plunger towards ${setup.plunger} ml.`;
       case 'mirror':
         return `${AIR[setup.air]} is next to glass at ${setup.glass} °C.`;
       case 'loop':

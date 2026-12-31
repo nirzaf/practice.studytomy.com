@@ -1,7 +1,26 @@
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
 import type { GameId } from '../../lib/games/ids';
+
+// The site's own fonts are wider than a computer's plain ones.
+const FONTS = [
+  ['Outfit Variable', 'outfit/files/outfit-latin-wght-normal.woff2'],
+  [
+    'Plus Jakarta Sans Variable',
+    'plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2',
+  ],
+]
+  .map(([name, file]) => {
+    const path = new URL(
+      '../../node_modules/@fontsource-variable/' + file,
+      import.meta.url,
+    );
+    return `@font-face{font-family:'${name}';font-weight:100 900;src:url(data:font/woff2;base64,${readFileSync(path).toString('base64')})}`;
+  })
+  .join('');
+
 // Compare glyph bounds after SVG transforms, including tilted scales and
 // supported views. DOM overflow on the surrounding page misses clipped text.
 export async function svgBounds(page: Page, id: GameId): Promise<string[]> {
@@ -52,8 +71,8 @@ const crowded = (page: Page): Promise<string[]> =>
 
 /**
  * Words and counted pictures must not lie behind a later part of the drawing.
- * A label fails when a quarter of its letters are covered, when it is too pale
- * to read, or when it is wider than the card it stands on. Labels of up to
+ * A label fails when more than one of its letters is covered, when it is too pale
+ * to read, or when it touches the edge of the card it stands on. Labels of up to
  * three characters may be covered, because a pointer, pin or clock hand rests
  * on the number it shows. Confetti and sparks fall past and do not count.
  */
@@ -145,10 +164,8 @@ const covered = (page: Page): Promise<string[]> =>
       }
       return false;
     };
-    /** Whether words stick out on both sides of the card they stand on. */
+    /** Whether words touch or cross the edge of the card they stand on. */
     const spills = (label: Element) => {
-      // Words with a halo are made to stand across a patterned background.
-      if (getComputedStyle(label).stroke !== 'none') return false;
       const words = label.getBoundingClientRect();
       const y = words.top + words.height / 2;
       const x = words.left + words.width / 2;
@@ -158,10 +175,14 @@ const covered = (page: Page): Promise<string[]> =>
         if (alpha(getComputedStyle(el).fill) * opacity(el) < 0.9) continue;
         if (el.nodeName !== 'rect') return false;
         const card = el.getBoundingClientRect();
+        // Words in the middle of a card belong to it. Others only pass over it.
+        const centred =
+          Math.abs(card.left + card.width / 2 - x) < card.width * 0.04;
         return (
+          centred &&
           card.height > words.height * 0.8 &&
-          words.left < card.left - 1 &&
-          words.right > card.right + 1
+          card.width > words.width * 0.7 &&
+          (words.left < card.left + 2 || words.right > card.right - 2)
         );
       }
       return false;
@@ -176,7 +197,7 @@ const covered = (page: Page): Promise<string[]> =>
           if (!letter.trim() || i >= label.getNumberOfChars()) return [];
           const { x, y, width, height } = label.getExtentOfChar(i);
           return [
-            [0.4, 0.66].map((part) =>
+            [0.34, 0.5, 0.66].map((part) =>
               new DOMPoint(x + width / 2, y + height * part).matrixTransform(
                 matrix,
               ),
@@ -186,13 +207,15 @@ const covered = (page: Page): Promise<string[]> =>
         const hidden = letters.filter((halves) =>
           halves.some(({ x, y }) => above(label, x, y)),
         ).length;
-        if (letters.length > 3 && hidden >= letters.length / 4)
+        if (letters.length > 3 && hidden > 1)
           issues.add(svg.id + ' covers ' + label.textContent);
         if (spills(label))
           issues.add(
             svg.id + ' is too wide for its card: ' + label.textContent,
           );
-        const faint = letters.filter(([{ x, y }]) => pale(label, x, y)).length;
+        const faint = letters.filter(([, { x, y }]) =>
+          pale(label, x, y),
+        ).length;
         if (faint > letters.length / 2)
           issues.add(svg.id + ' is hard to read: ' + label.textContent);
       }
@@ -230,15 +253,19 @@ async function measure(
 ): Promise<string[]> {
   if (!frames.includes('<svg')) throw new Error('Missing frames for ' + id);
   await page.setContent(
-    '<style>*{animation:none!important;transition:none!important}svg,svg *{pointer-events:auto!important}body{font-family:Arial}</style>' +
+    '<style>' +
+      FONTS +
+      '*{animation:none!important;transition:none!important}svg,svg *{pointer-events:auto!important}body{font-family:"Plus Jakarta Sans Variable",Arial}</style>' +
       frames,
   );
+  await page.evaluate(() => document.fonts.ready);
   return page.evaluate(() => {
     const issues: string[] = [];
     for (const svg of document.querySelectorAll('body>svg')) {
       const frame = svg.getBoundingClientRect();
       const labels = [...svg.querySelectorAll('text')]
         .filter((label) => {
+          if (!label.textContent.trim()) return false;
           for (let el: Element | null = label; el; el = el.parentElement)
             if (getComputedStyle(el).opacity === '0') return false;
           return true;
@@ -249,8 +276,8 @@ async function measure(
         }));
       for (const [i, { text, rect: b }] of labels.entries()) {
         if (
-          b.left < frame.left - 2 ||
-          b.right > frame.right + 2 ||
+          b.left < frame.left + 3 ||
+          b.right > frame.right - 3 ||
           b.top < frame.top - 3 ||
           b.bottom > frame.bottom + 2
         )

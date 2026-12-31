@@ -160,17 +160,17 @@ function Stage({
         >
           N
         </text>
-        <text x="22" y="3" fontSize="7" fill="#9aa0d0">
+        <text x="22" y="3" fontSize="9" fill="#9aa0d0">
           E
         </text>
-        <text x="-26" y="3" fontSize="7" fill="#9aa0d0">
+        <text x="-27" y="3" fontSize="9" fill="#9aa0d0">
           W
         </text>
-        <text y="27" textAnchor="middle" fontSize="7" fill="#9aa0d0">
+        <text y="28" textAnchor="middle" fontSize="9" fill="#9aa0d0">
           S
         </text>
       </g>
-      <text x="408" y="78" textAnchor="middle" fontSize="7.5" fill="#9aa0d0">
+      <text x="408" y="78" textAnchor="middle" fontSize="9" fill="#9aa0d0">
         1 square = 1 m
       </text>
       {children}
@@ -306,6 +306,12 @@ function Route({
           const mx = (ax + bx) / 2;
           const my = (ay + by) / 2;
           const angle = (Math.atan2(by - ay, bx - ax) * 180) / Math.PI;
+          const next = moves[i + 1]?.dir;
+          const [endX] = scr(view, points[points.length - 1]);
+          const crewOnLabel =
+            Math.abs(endX - mx) < 24 &&
+            ((move.dir === 'east' && next === 'west') ||
+              (move.dir === 'west' && next === 'east'));
           return (
             <g key={`guide-${i}`}>
               <line
@@ -328,8 +334,14 @@ function Route({
                   x={
                     mx +
                     (move.dir === 'north' || move.dir === 'south'
-                      ? -14 - lane * 10
-                      : 0)
+                      ? // On a small floor the lamp stands just inside the turn.
+                        view.cell < 14
+                        ? 14
+                        : -14 - lane * 10
+                      : // A route that doubles back can end on this label.
+                        crewOnLabel
+                        ? (bx - ax) * 0.3
+                        : 0)
                   }
                   y={
                     my +
@@ -489,15 +501,18 @@ function Beam({
           opacity="0.16"
         />
       )}
-      <Tab
-        x={(sx + ex) / 2}
-        y={(sy + ey) / 2 + (beyond && sy === ey ? 44 : -10)}
-        text={`${length} m ${bearing}${beyond ? ', off the stage' : ''}`}
-        fill="#6b5310"
-        color="#fff8e1"
-        size={8}
-        padding={3}
-      />
+      {/* The Spotlight card gives the length and direction. */}
+      {beyond && (
+        <Tab
+          x={(sx + ex) / 2 + (sy === ey ? 0 : 72)}
+          y={(sy + ey) / 2 + (sy === ey ? 44 : 0)}
+          text={`${length} m ${bearing}, off the stage`}
+          fill="#6b5310"
+          color="#fff8e1"
+          size={8}
+          padding={3}
+        />
+      )}
     </g>
   );
 }

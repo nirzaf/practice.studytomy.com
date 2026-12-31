@@ -284,7 +284,7 @@ export const arrayOrchard: GameDefinition = {
   ),
   misconceptions: {
     'mirror-unequal':
-      'The two sides are not equal yet. A double needs two lots of the same number.',
+      'The two sides are not equal yet. Doubles and halves both need two equal lots.',
     'half-take-two':
       'Half does not mean take away 2. Half means split into two equal parts.',
     'added-instead':
@@ -319,7 +319,7 @@ export const arrayOrchard: GameDefinition = {
         'mirror',
         level.goal.kind === 'half' ? 'Apples in each basket' : 'Mirror trees',
         0,
-        20,
+        level.goal.kind === 'half' ? Number(level.goal.given) : 20,
         1,
         '',
       ),
@@ -368,8 +368,12 @@ export const arrayOrchard: GameDefinition = {
     return no('array-size');
   },
   describe: (level, setup) => {
+    if (level.goal.kind === 'half') {
+      const yours = Math.min(Number(level.goal.given), Number(setup.mirror));
+      return `There are ${level.goal.given} apples to share. Wren’s basket has ${Number(level.goal.given) - yours} and your basket has ${yours}. Your total is ${setup.total}.`;
+    }
     if (level.mode === 'doubles')
-      return `By the mirror pond there are ${level.goal.given} trees or apples. Your mirror shows ${setup.mirror} and your total is ${setup.total}.`;
+      return `By the mirror pond there are ${level.goal.given} trees. Your mirror shows ${setup.mirror} and your total is ${setup.total}.`;
     return `The orchard has ${setup.rows} rows with ${setup.perRow} trees in each row. Your total is ${setup.total} trees.`;
   },
 };

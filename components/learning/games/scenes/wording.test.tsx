@@ -16,6 +16,13 @@ test('one of something is never written as many', () => {
   expect(agree('a isosceles triangle on a 80 cm board')).toBe(
     'an isosceles triangle on an 80 cm board',
   );
+  expect(agree('one metres west, one links and one square metres')).toBe(
+    'one metre west, one link and one square metre',
+  );
+  expect(agree('A eleven metre strip')).toBe('An eleven metre strip');
+  expect(agree('It reads: “Fold the sheet.”.')).toBe(
+    'It reads: “Fold the sheet.”',
+  );
   // Screen readers often skip a hyphen, so descriptions get a minus sign.
   expect(agree('Required points: (-2, -3)')).toBe('Required points: (−2, −3)');
   // These numbers are not one, or the word is right as it is.
@@ -27,6 +34,11 @@ test('one of something is never written as many', () => {
     'Put 1 kg weights on the pan',
     '1 laid across',
     'a 180 g parcel',
+    'one hundred and one beads',
+    'twenty-one metres',
+    'Sockets: A open, B open',
+    // The learner's own sentence keeps its mistake, so it can be found.
+    '“There is one foxes in the case.”',
   ])
     expect(agree(text)).toBe(text);
 });
@@ -73,6 +85,10 @@ for (const id of GAME_IDS)
         const spoken = agree(game.describe(level, setup));
         expect(spoken).not.toMatch(
           /°c|\.\.|[!?]\.|undefined|NaN|\b(?!capital|small)(\w+ \w+) \1\b/,
+        );
+        // One of something, a missing full stop, and “a eleven”.
+        expect(spoken).not.toMatch(
+          /\b(?:one|1) of them are\b|(?<![\w.,/−-])(?:one|1) (?:beads|centimetres|frames|links|metres|portions|ribs|seconds|squares|ticks|turns)\b|[a-z)] You [a-z]|[.?!]”\.|\b[Aa] (?:eight|eleven|equilateral|isosceles)\b/,
         );
         const svg = renderToStaticMarkup(
           <svg>

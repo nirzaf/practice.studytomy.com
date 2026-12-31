@@ -10,7 +10,7 @@ import {
   type Setup,
   type Verdict,
 } from './types';
-import { spoken, spokenList, spokenPoint } from './words';
+import { mid, spoken, spokenList, spokenPoint } from './words';
 
 /**
  * Grade 7 Mathematics (Sri Lanka), Part I, Chapter 1: symmetry.
@@ -835,7 +835,7 @@ export const kitesOfWindPoint: GameDefinition = {
             choice(
               guideKey(frame, guide),
               data.frames.length > 1
-                ? `${frame.name}: ${GUIDE_LABELS[guide].toLowerCase()}`
+                ? `${frame.name}: ${mid(GUIDE_LABELS[guide])}`
                 : GUIDE_LABELS[guide],
               { lay: 'Lay', lift: 'Lift' },
             ),
@@ -889,7 +889,7 @@ export const kitesOfWindPoint: GameDefinition = {
           );
           return `${frame.name}: an outline with corners at ${spokenList(frame.outline.map(pointWords))}. Guides laid: ${
             laid.length
-              ? spokenList(laid.map((g) => GUIDE_LABELS[g].toLowerCase()))
+              ? spokenList(laid.map((g) => mid(GUIDE_LABELS[g])))
               : 'none'
           }.`;
         })

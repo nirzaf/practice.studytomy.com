@@ -1,4 +1,5 @@
 import {
+  comparedWith,
   INGREDIENTS,
   LABELS,
   ingredientTwentieths,
@@ -241,7 +242,7 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
           caption="1/3 spoon"
         />
         <Label x={185} y={252} size={16}>
-          {`1/${parts} is ${String(setup.verdict)} than 1/3`}
+          {`1/${parts} is ${comparedWith(setup.verdict)} 1/3`}
         </Label>
         <rect
           className="ls-game-touch"
@@ -321,7 +322,7 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
           strokeWidth="2.5"
         />
         <Label x={210} y={228} size={17}>
-          {`Marker at ${tenths}/10 — ${String(setup.verdict)} than 1/2`}
+          {`Marker at ${tenths}/10 — ${comparedWith(setup.verdict)} 1/2`}
         </Label>
         <rect
           className="ls-game-touch"
@@ -417,14 +418,15 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
         const cols = Math.min(groups, 5);
         const row = Math.floor(pile / cols);
         const col = pile % cols;
-        const cx = 70 + col * 72 + (groups > 5 && row === 1 ? 20 : 0);
+        const small = groups > 5;
+        const cx = small ? 64 + col * 66 + row * 18 : 70 + col * 72;
         const cy = groups > 5 ? 94 + row * 78 : 150;
         return (
           <g key={pile}>
             <ellipse
               cx={cx}
               cy={cy + 34}
-              rx="34"
+              rx={small ? 30 : 34}
               ry="11"
               fill="#e8dcc3"
               stroke="#b9770e"
@@ -434,7 +436,7 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
               <ellipse
                 cx={cx}
                 cy={cy + 17}
-                rx="36"
+                rx={small ? 31 : 36}
                 ry="31"
                 fill="none"
                 stroke="#2e7d32"
@@ -582,7 +584,7 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
       b,
       [-1.1, 2.4, -1.55],
       [2.4, 0.42],
-      `You say 1/${parts} is ${String(setup.verdict)} than 1/3`,
+      `You say 1/${parts} is ${comparedWith(setup.verdict)} 1/3`,
       { letters: 0.18 },
     );
   } else if (level.mode === 'mix' || level.mode === 'design') {
@@ -674,7 +676,7 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
       b,
       [-1.1, 2.25, -1.55],
       [2.5, 0.5],
-      `You say ${tenths}/10 is ${String(setup.verdict)} than 1/2`,
+      `You say ${tenths}/10 is ${comparedWith(setup.verdict)} 1/2`,
       { letters: 0.19 },
     );
   }

@@ -245,6 +245,12 @@ function condPhrase(route: RouteSpec, form: string): string {
   return route.present;
 }
 
+/** The condition a route puts after "if", in its present form. */
+export function doorCondition(level: Level, routeId: string): string {
+  const routes = LEVEL_ROUTES[level.id];
+  return (routes.find((r) => r.id === routeId) ?? routes[0]).present;
+}
+
 export function buildDoorSentence(
   level: Level,
   routeId: string,

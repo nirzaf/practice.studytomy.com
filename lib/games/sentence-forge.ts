@@ -1,3 +1,4 @@
+import { fullStop } from './words';
 import {
   choice,
   no,
@@ -1044,9 +1045,9 @@ export const sentenceForge: GameDefinition = {
   },
   describe: (level, setup) => {
     const choices = sentenceForgeChoices(level, setup)
-      .map((c) => `${c.label}: ${c.chosen}`)
+      .map((c) => `${c.label}: ${c.chosen.replace(/,$/, '')}`)
       .join('; ');
-    return `The forge board shows: ${sentenceForgePrompt(level)} You chose ${choices}. ${sentenceForgeBuilt(level, setup)} Mabel the mole is watching the anvil.`;
+    return `The forge board shows: ${sentenceForgePrompt(level)} You chose ${choices}. ${fullStop(sentenceForgeBuilt(level, setup))} Mabel the mole is watching the anvil.`;
   },
   misconceptions: {
     'word-class':

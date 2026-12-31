@@ -10,6 +10,7 @@ import {
   type MoonData,
   type Pass,
 } from '@/lib/games/moon-dial';
+import { start } from '@/lib/games/words';
 import type { Model3D, Solid } from '@/lib/three-d/model';
 import { wasTested, type ModelProps, type SceneProps } from '../scene-kit';
 import { Tab, ball3, bar, box3, disc3, useSvgId } from './grade7-kit';
@@ -24,6 +25,9 @@ import { stick } from './grade7-props';
  * bright fraction (1 − cos 45°n) ÷ 2, lit on the right while waxing and
  * on the left while waning.
  */
+
+/** Earth and Moon are names, so they keep their capitals. */
+const receiverName = (key: string) => (key === 'neither' ? key : start(key));
 
 const brass = '#d9a441';
 const brassLight = '#f2cd7e';
@@ -670,6 +674,18 @@ function Dial({
           SUN
         </text>
       </g>
+      {tested && !solved && (
+        <circle
+          cx={cx}
+          cy={cy}
+          r={plate + 2}
+          fill="none"
+          stroke={miss}
+          strokeWidth="2"
+          strokeDasharray="5 6"
+          opacity="0.7"
+        />
+      )}
       {/* Line of sight from Earth, for the sight scenes. */}
       {data.mode === 'sight' && (
         <line
@@ -750,6 +766,16 @@ function Dial({
             const lift = same ? (key === 'earlier' ? -13 : 13) : 0;
             const [x, y] = pinAt(pin, lift);
             const [sx, sy] = stopPoint(pin, cx, cy, orbit);
+            // Names of pins on neighbouring stops move away from each other.
+            const [nx, ny] = pinAt(key === 'earlier' ? later : earlier, 0);
+            const close =
+              !same &&
+              y < cy === ny < cy &&
+              Math.abs(y - ny) < 20 &&
+              Math.abs(x - nx) < 68;
+            const aside = close
+              ? ((68 - Math.abs(x - nx)) / 2) * Math.sign(x - nx || 1)
+              : 0;
             return (
               <g key={key}>
                 <line
@@ -787,7 +813,7 @@ function Dial({
                     x={Math.min(
                       // The solved banner takes the middle of the bottom edge.
                       solved && y > cy + 60 && x < 200 ? 118 : same ? 206 : 234,
-                      Math.max(50, x),
+                      Math.max(50, x + aside),
                     )}
                     y={Math.min(244, y < cy ? y - 34 : y + 31)}
                     text={same ? `Both ${pin}` : `${label} ${pin}`}
@@ -823,18 +849,6 @@ function Dial({
             shadow mask
           </text>
         </g>
-      )}
-      {tested && !solved && (
-        <circle
-          cx={cx}
-          cy={cy}
-          r={plate + 2}
-          fill="none"
-          stroke={miss}
-          strokeWidth="2"
-          strokeDasharray="5 6"
-          opacity="0.7"
-        />
       )}
     </g>
   );
@@ -1081,10 +1095,10 @@ function SightPanel({
           <circle cx="392" cy="234" r="7" fill="#2f6fb4" stroke={brass} />
           <circle cx="344" cy="222" r="6" fill="#f7ead0" stroke={brass} />
           <text
-            x="408"
+            x="404"
             y="222"
             textAnchor="middle"
-            fontSize="10.5"
+            fontSize="10"
             fill="#c6cdf5"
           >
             clear pass, no eclipse
@@ -1554,7 +1568,7 @@ function AlignPanel({
           fontSize="10.5"
           fill="#c6cdf5"
         >
-          receiver for the second shadow: {receiver}
+          second shadow lands on: {receiverName(receiver)}
         </text>
       </>
     );
@@ -1601,7 +1615,7 @@ function AlignPanel({
         {caption}
       </text>
       <text x="370" y="228" textAnchor="middle" fontSize="10.5" fill="#aab4e8">
-        receiving screen: {receiver}
+        receiving screen: {receiverName(receiver)}
       </text>
     </>
   );

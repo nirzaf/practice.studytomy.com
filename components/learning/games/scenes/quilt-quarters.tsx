@@ -2,14 +2,8 @@ import { LABELS, NAMES } from '@/lib/games/quilt-quarters';
 import { Label, ink, list, wasTested, type SceneProps } from '../scene-kit';
 import { Room } from './backdrops';
 
-const FABRIC = [
-  '#f6c453',
-  '#7fb5b5',
-  '#e88ca0',
-  '#a3c585',
-  '#c3a6d9',
-  '#f2e3c6',
-];
+// Uncoloured patches stay plain, so only the coloured ones can be counted.
+const PLAIN = '#fffdf6';
 
 /** Rosa the tailor bird, watching from her sewing table. */
 function Rosa({ x, y }: { x: number; y: number }) {
@@ -38,16 +32,27 @@ function Rosa({ x, y }: { x: number; y: number }) {
   );
 }
 
+/** Each cloth, with a number colour that can be read on it. */
+const CLOTH: Readonly<Record<string, readonly [string, string]>> = {
+  red: ['#c0392b', '#fff'],
+  blue: ['#2f6fb2', '#fff'],
+  gold: ['#f2b01e', ink],
+};
+
 /** A quilt split into pieces; one wide piece shows unequal sharing. */
 function Quilt({
   pieces,
   even,
   shaded,
+  cloth = 'red',
 }: {
   pieces: number;
   even: boolean;
   shaded: number;
+  /** The colour the story asks for. */
+  cloth?: string;
 }) {
+  const [fabric, thread] = CLOTH[cloth] ?? CLOTH.red;
   const x = 70;
   const y = 45;
   const w = 280;
@@ -85,7 +90,7 @@ function Quilt({
               y={y}
               width={width}
               height={h}
-              fill={coloured ? '#c0392b' : FABRIC[i % FABRIC.length]}
+              fill={coloured ? fabric : PLAIN}
               stroke={ink}
               strokeWidth="3"
               strokeDasharray="7 5"
@@ -95,7 +100,7 @@ function Quilt({
                 <circle
                   key={row}
                   cx={pieceX + width / 2}
-                  cy={y + 32 + row * 50}
+                  cy={y + 24 + row * 46}
                   r="8"
                   fill="#fff"
                   opacity="0.85"
@@ -105,7 +110,7 @@ function Quilt({
               x={pieceX + width / 2}
               y={y + h - 12}
               size={15}
-              fill={coloured ? '#fff' : ink}
+              fill={coloured ? thread : ink}
             >
               {`${i + 1}`}
             </Label>
@@ -161,7 +166,12 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
     return (
       <>
         {background}
-        <Quilt pieces={parts} even shaded={shaded} />
+        <Quilt
+          pieces={parts}
+          even
+          shaded={shaded}
+          cloth={String(level.goal.cloth ?? 'red')}
+        />
         <Label x={210} y={30} size={17}>
           {`${shaded} coloured of ${parts} equal patches`}
         </Label>

@@ -2,7 +2,7 @@ import { logBase, minus, power } from '@/lib/games/words';
 import { useState } from 'react';
 import { formatScale, routeStartExp } from '@/lib/games/city-in-a-drop';
 import type { Model3D, Solid } from '@/lib/three-d/model';
-import type { ModelProps, SceneProps } from '../scene-kit';
+import { Powers, type ModelProps, type SceneProps } from '../scene-kit';
 import { Shadow, Tab, ball3, bar, box3, disc3, useSvgId } from './grade7-kit';
 import { stick, table } from './grade7-props';
 
@@ -217,13 +217,17 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
         fontWeight="700"
         fill="#0c2d42"
       >
-        {level.mode === 'focus'
-          ? `Base ${base} · ${power(base, pin)}`
-          : level.id === 'city-in-a-drop-l8'
-            ? setup.route === 'pipe'
-              ? 'Pipe · etched ladder'
-              : 'Gutter · paper boat'
-            : `Step ${startExp >= 0 ? `+${startExp}` : minus(startExp)} → ${shownExp >= 0 ? `+${shownExp}` : minus(shownExp)}`}
+        {level.mode === 'focus' ? (
+          <Powers text={`Base ${base} · ${power(base, pin)}`} />
+        ) : level.id === 'city-in-a-drop-l8' ? (
+          setup.route === 'pipe' ? (
+            'Pipe · ladder'
+          ) : (
+            'Gutter · boat'
+          )
+        ) : (
+          `Step ${startExp >= 0 ? `+${startExp}` : minus(startExp)} → ${shownExp >= 0 ? `+${shownExp}` : minus(shownExp)}`
+        )}
       </text>
 
       {/* Right destination & lens strip card */}
@@ -291,7 +295,7 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
             );
           })}
           <text x="222" y="130" fontSize="11" fontWeight="700" fill="#1b3447">
-            {eqIndex} · {eqLog}
+            <Powers text={`${eqIndex} · ${eqLog}`} />
           </text>
           {Number(level.goal.cal ?? 0) > 0 && (
             <Tab
@@ -312,14 +316,14 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
             <tspan fontWeight="800" fill="#0f2536">
               {formatScale(base, startExp)}
             </tspan>{' '}
-            ({power(base, startExp)})
+            <Powers text={`(${power(base, startExp)})`} />
           </text>
           <text x="222" y="98" fontSize="11" fill="#324c61">
             {level.mode === 'splice' ? 'Multiply by lens:' : 'Divide by lens:'}{' '}
             <tspan fontWeight="800" fill="#0f2536">
               {formatScale(base, d)}
             </tspan>{' '}
-            ({power(base, d)})
+            <Powers text={`(${power(base, d)})`} />
           </text>
           <rect
             x="222"

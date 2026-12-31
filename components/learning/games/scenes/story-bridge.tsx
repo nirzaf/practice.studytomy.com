@@ -350,7 +350,7 @@ export function Scene(props: SceneProps) {
             <text
               x={x}
               textAnchor="middle"
-              fontSize="12.5"
+              fontSize="11.6"
               fontWeight="700"
               fill={ink}
             >

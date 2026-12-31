@@ -351,7 +351,7 @@ test('walking-grove: descriptions read the crew, the calls and the groups', () =
   const l3 = level('l3');
   const text = game.describe(l3, l3.solution);
   assert.match(text, /Plum \(seven\)/);
-  assert.match(text, /five perches grown/);
+  assert.match(text, /Five perches grown/);
   assert.match(
     text,
     /Fern \(two\), Curl \(four\), Pepper \(five\), Moss \(six\) and Fig \(eight\)/,

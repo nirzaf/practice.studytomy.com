@@ -571,7 +571,7 @@ export function Scene({ level, setup, outcome, supported }: SceneProps) {
       <YardBackdrop flower={String(goal.flower)} solved={solved}>
         <PoleFace pole={leftBuf} x={68} y={156} w={36} h={34} />
         <Label x={68} y={128} size={11} fill="#ffd166">
-          Run 1 buf
+          Run 1 buffer
         </Label>
         <BarMagnet left={left} x={240} y={156} w={88} h={30} />
         <Label x={240} y={128} size={11} fill="#e2e8f0">
@@ -579,7 +579,7 @@ export function Scene({ level, setup, outcome, supported }: SceneProps) {
         </Label>
         <PoleFace pole={rightBuf} x={412} y={156} w={36} h={34} />
         <Label x={412} y={128} size={11} fill="#ffd166">
-          Run 2 buf
+          Run 2 buffer
         </Label>
         {/* Predictions & results */}
         <g transform="translate(52, 56)">

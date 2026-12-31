@@ -337,11 +337,12 @@ test('subject, year and search narrow the games, and the address keeps them', as
   await expect(page).toHaveURL(/\/games\?subject=maths$/);
   await form.getByRole('button', { name: /^Year 3, \d+ games$/ }).click();
   await expect(page).toHaveURL(/\/games\?subject=maths&year=3$/);
+  // The address changes a moment before the list, so wait for the summary.
+  const summary = page.getByRole('main').getByRole('status');
+  await expect(summary).toHaveText(/^\d+ Year 3 maths games$/);
   const count = await plays(page).count();
   expect(count).toBeGreaterThan(0);
-  await expect(page.getByRole('main').getByRole('status')).toHaveText(
-    `${count} Year 3 maths games`,
-  );
+  await expect(summary).toHaveText(`${count} Year 3 maths games`);
   await expect(
     page.getByRole('main').getByRole('heading', { level: 2 }),
   ).toHaveText([/^Year 3/]);

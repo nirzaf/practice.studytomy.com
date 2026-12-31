@@ -95,6 +95,53 @@
     0 18px 38px -18px rgb(12 22 44 / 0.45),
     0 4px 14px -6px rgb(12 22 44 / 0.35);
 }
+/* A bigger picture for narrow screens, where a whole one makes small words. */
+.ls-game-picture,
+.ls-game-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+}
+.ls-game-picture {
+  gap: var(--ls-space-2);
+}
+.ls-game-size {
+  display: none;
+  justify-content: center;
+  gap: var(--ls-space-2);
+}
+.ls-game-size .ls-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ls-space-2);
+}
+@media (max-width: 47.99rem) {
+  .ls-game-size {
+    display: flex;
+  }
+  .ls-game-picture[data-big] .ls-game-frame {
+    display: block;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border-radius: var(--ls-radius-control);
+  }
+  .ls-game-picture[data-big] .ls-game-frame:focus-visible {
+    outline: 3px solid var(--ls-ink);
+    outline-offset: 2px;
+  }
+  .ls-game-picture[data-big] .ls-game-scene {
+    inline-size: max(200%, 42rem);
+    /* Centring would push the left edge out of reach of the scrolling. */
+    justify-self: start;
+    max-inline-size: none;
+    max-block-size: none;
+  }
+}
+@media print {
+  .ls-game-size {
+    display: none;
+  }
+}
 .ls-game figcaption {
   color: var(--ls-muted);
   font-size: 1rem;

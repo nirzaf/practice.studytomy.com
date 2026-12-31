@@ -1550,7 +1550,8 @@ function ShelterScene({
           return (
             <Note
               key={n}
-              x={x}
+              // The note stays on the board when the flit sits in a corner.
+              x={Math.max(52, x)}
               y={y - 30}
               text={r === 'extra' ? 'not this one' : 'needs shelter'}
               color={r === 'extra' ? miss : amber}

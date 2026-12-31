@@ -1,4 +1,5 @@
 import { deepen } from '../contrast';
+import { Powers, textWidth } from '../scene-kit';
 import { useId, type ReactNode } from 'react';
 import type { Solid } from '@/lib/three-d/model';
 
@@ -54,7 +55,9 @@ export function Tab({
   size?: number;
   padding?: number;
 }) {
-  const width = Math.max(size * 1.2, text.length * size * 0.62) + padding * 2;
+  const width =
+    Math.max(size * 1.2, text.length * size * 0.62, textWidth(text, size)) +
+    padding * 2;
   const height = size + padding * 1.4;
   return (
     <g>
@@ -74,7 +77,7 @@ export function Tab({
         fontWeight="700"
         fill={color}
       >
-        {text}
+        {text.includes('⁻') ? <Powers text={text} /> : text}
       </text>
     </g>
   );

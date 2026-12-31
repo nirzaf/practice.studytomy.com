@@ -1,12 +1,13 @@
 import { useId } from 'react';
 import type { Model3D } from '@/lib/three-d/model';
-import { cratesFor, loadedText } from '@/lib/games/spelling-harbour';
+import { cratesFor, dockSign, loadedText } from '@/lib/games/spelling-harbour';
 import {
   Label,
   ink,
   list,
   type ModelProps,
   type SceneProps,
+  fitSize,
 } from '../scene-kit';
 import { Sea } from './backdrops';
 import { place, sam } from './cast-3d';
@@ -169,11 +170,7 @@ function Crate({
         fill="#fff8ec"
         stroke="#a87b50"
       />
-      <Label
-        x={0}
-        y={5.5}
-        size={word.length > 9 ? 13 : word.length > 7 ? 14.5 : 16}
-      >
+      <Label x={0} y={5.5} size={fitSize([word], 16, width - 14)}>
         {word}
       </Label>
     </g>
@@ -182,19 +179,10 @@ function Crate({
 
 export function Scene({ level, setup, outcome }: SceneProps) {
   const crates = cratesFor(level, setup);
-  const card =
-    level.mode === 'finale-cargo'
-      ? String(setup.card) === 'moonlight'
-        ? 'Moonlight load'
-        : String(setup.card) === 'sunrise'
-          ? 'Sunrise load'
-          : 'Choose an order card'
-      : level.mode === 'design-cargo'
-        ? 'Your pattern load'
-        : String(level.goal.sceneLabel ?? 'Word-crates');
-  const spacing = crates.length > 3 ? 85 : 104;
+  const card = dockSign(level, setup);
+  const spacing = crates.length > 3 ? 82 : 104;
   const startX = 210 - ((crates.length - 1) * spacing) / 2;
-  const width = crates.length > 3 ? 80 : 92;
+  const width = crates.length > 3 ? 78 : 92;
   return (
     <>
       <Sea surface={184} sun={[442, 34]}>
@@ -236,7 +224,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           key={i}
           x={startX + i * spacing}
           y={196}
-          size={12.5}
+          size={crates.length > 3 ? 11.5 : 12.5}
           fill="#ffffff"
         >
           {crate.label}

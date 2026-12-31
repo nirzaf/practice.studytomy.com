@@ -624,15 +624,16 @@ function CmGauge({
             <line
               x1="18"
               y1={y}
-              x2={cm % 2 ? 27 : 33}
+              x2={cm % 2 ? 26 : 32}
               y2={y}
               stroke={cyan}
               strokeWidth="1.4"
               opacity="0.8"
             />
             <text
-              x="39"
+              x="38.5"
               y={y + 3}
+              textAnchor="middle"
               fontSize="8.5"
               fontWeight="700"
               fill="#bdf3f5"
@@ -645,7 +646,7 @@ function CmGauge({
       <rect
         x="17"
         y={PLOT.midY - value * PLOT.cm - 3}
-        width="24"
+        width="17"
         height="6"
         rx="3"
         fill={amber}
@@ -1129,9 +1130,9 @@ function LoopScene({
             />
           ))}
           <Tab
-            x={312}
-            y={30}
-            text="one full return, same direction"
+            x={330}
+            y={43}
+            text="full return, same way"
             fill="#4a3577"
             size={10}
           />
@@ -1282,11 +1283,12 @@ function LaunchScene({
               </g>
             ))}
             <Tab
-              x={ri === 0 ? 134 : 316}
+              x={ri === 0 ? 134 : 320}
               y={48}
               text={`${row.name} · ${row.lift} cm · every ${row.spacing} m`}
               fill={ri === 0 ? '#8a5a1d' : '#4a3577'}
-              size={9.5}
+              size={9}
+              padding={3.5}
             />
             <rect
               className="ls-game-touch"

@@ -17,7 +17,12 @@ import {
 } from '@/lib/games/clayback-parade';
 import type { Level, Setup } from '@/lib/games/types';
 import type { Model3D, Solid } from '@/lib/three-d/model';
-import { wasTested, type ModelProps, type SceneProps } from '../scene-kit';
+import {
+  fitSize,
+  wasTested,
+  type ModelProps,
+  type SceneProps,
+} from '../scene-kit';
 import { Shadow, Tab, ball3, box3, disc3, useSvgId } from './grade7-kit';
 import { place, stick, type V3 } from './grade7-props';
 
@@ -1649,8 +1654,7 @@ function RubbingScene({ id, props }: { id: string; props: SceneProps }) {
                       x={cx + cell / 2}
                       y={cy + cell / 2 + 4}
                       textAnchor="middle"
-                      fontSize="11"
-                      letterSpacing="-0.4"
+                      fontSize={fitSize([data.gap], 10, cell - 11)}
                       fontWeight="800"
                       fill="#5a4632"
                     >

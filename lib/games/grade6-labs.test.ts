@@ -60,10 +60,7 @@ test('Every archive record retains the HH:MM and temperature printed on the card
   assert.equal(cards.length, 9);
   for (const c of cards) {
     assert.match(c.hour, /^(08|14):00$/);
-    assert.equal(
-      c.label,
-      c.month + ' ' + c.hour.replace(':', '·') + ' (' + c.temp + ' °C)',
-    );
+    assert.equal(c.label, c.month + ' ' + c.hour + ' (' + c.temp + ' °C)');
   }
 });
 

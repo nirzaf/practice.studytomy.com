@@ -648,7 +648,7 @@ export const skykeepers: GameDefinition = {
   describe: (level, setup) => {
     const { mode, goal } = level;
     if (mode === 'roles')
-      return `The observatory dome shows the Sun, Earth and the Moon. You chose ${mid(BODIES[String(setup.star)])} as the star.`;
+      return `The observatory dome shows the Sun, Earth and the Moon. You chose ${setup.star === 'earth' ? BODIES.earth : mid(BODIES[String(setup.star)])} as the star.`;
     if (mode === 'gates')
       return `Eight orbit gates around the Sun, not to scale. Gates ${items(goal.gaps).join(' and ')} hold ${PLANET_NAMES[String(setup.g1)]} and ${PLANET_NAMES[String(setup.g2)]}.`;
     if (mode === 'clocks')

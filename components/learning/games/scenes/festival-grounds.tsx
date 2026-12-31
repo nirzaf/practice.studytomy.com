@@ -343,7 +343,7 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
           {clockLabel(setup)}
         </Label>
         {tested && outcome === 'solved' && (
-          <Label x={424} y={216} size={16} fill="#2e7d32">
+          <Label x={422} y={216} size={14.5} fill="#2e7d32">
             Right on time!
           </Label>
         )}
@@ -391,11 +391,12 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
   if (level.mode === 'lshape') {
     const width = clamp(Number(setup.width) || 5, 5, 11);
     const height = clamp(Number(setup.height) || 5, 5, 11);
-    const scale = 17;
+    // At this scale the widest stall still leaves its label clear of the flags.
+    const scale = 15;
     const w = width * scale;
     const h = height * scale;
     const x = 185 - w / 2;
-    const y = 140 - h / 2;
+    const y = 144 - h / 2;
     const points = plan(true, width, height)
       .corners.map(([px, py]) => `${x + px * scale},${y + py * scale}`)
       .join(' ');

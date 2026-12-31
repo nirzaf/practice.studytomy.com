@@ -1067,7 +1067,7 @@ export const wordGarden: GameDefinition = {
     const choices = wordGardenChoices(level, setup)
       .map((c) => `${c.label}: ${c.chosen}`)
       .join('; ');
-    return `The garden sign says: ${wordGardenPrompt(level)} You planted ${choices}. ${wordGardenBuilt(level, setup)}. Hazel the hedgehog is watching the bed.`;
+    return `The garden sign says: ${wordGardenPrompt(level).replace(/[^.?!]$/, '$&.')} You planted ${choices}. ${wordGardenBuilt(level, setup)}. Hazel the hedgehog is watching the bed.`;
   },
   misconceptions: {
     'clue-missed':

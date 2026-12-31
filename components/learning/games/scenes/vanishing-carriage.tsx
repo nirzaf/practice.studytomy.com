@@ -21,7 +21,12 @@ import {
 } from '@/lib/games/vanishing-carriage';
 import type { Setup } from '@/lib/games/types';
 import type { Lamp, Model3D, Solid } from '@/lib/three-d/model';
-import { wasTested, type ModelProps, type SceneProps } from '../scene-kit';
+import {
+  fitSize,
+  wasTested,
+  type ModelProps,
+  type SceneProps,
+} from '../scene-kit';
 import { Shadow, ball3, box3, disc3, useSvgId } from './grade7-kit';
 import {
   lamp,
@@ -310,7 +315,7 @@ function Chip({
         x={tx}
         y={y + h / 2 + size * 0.36}
         textAnchor={anchor}
-        fontSize={size}
+        fontSize={fitSize([text], size, w - (icon ? 26 : 12))}
         fontWeight="800"
         fill={color}
       >
@@ -599,6 +604,7 @@ function Quote({
   speaker,
   listener,
   mark,
+  width,
   size = 12.5,
 }: {
   x: number;
@@ -607,6 +613,8 @@ function Quote({
   speaker: Person;
   listener: Person;
   mark: boolean;
+  /** The space on the card. A long line is made smaller to stay inside it. */
+  width: number;
   size?: number;
 }) {
   const words = `“${quote}”`.split(' ');
@@ -614,7 +622,7 @@ function Quote({
     <text
       x={x}
       y={y}
-      fontSize={size}
+      fontSize={fitSize([`“${quote}”`], size, width)}
       fontFamily="Georgia, 'Times New Roman', serif"
       fontStyle="italic"
       fill={ink}
@@ -756,6 +764,7 @@ function RecordingCard({
             speaker={speaker}
             listener={listener}
             mark={mark}
+            width={w - 22}
             size={12}
           />
         </g>
@@ -823,6 +832,7 @@ function RecordingCard({
             speaker={speaker}
             listener={listener}
             mark={mark}
+            width={w - 32}
           />
         </g>
       )}
@@ -2218,7 +2228,7 @@ function Finale({
         x="396"
         y="50"
         textAnchor="middle"
-        fontSize="11"
+        fontSize="10"
         fontWeight="700"
         fill={soft}
       >

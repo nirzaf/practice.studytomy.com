@@ -499,7 +499,7 @@ export const boneWorkshop: GameDefinition = {
       return `The ${String(level.goal.limb)} model has a ${joint} joint. Front muscle: ${setup.front}. Back muscle: ${setup.back}.`;
     }
     if (level.mode === 'plan')
-      return `Today’s plan: ${FOOD[setup.bone]}, ${FOOD[setup.muscle]} and ${MOVES[setup.activity].toLowerCase()}.`;
+      return `Today’s plan: ${FOOD[setup.bone].toLowerCase()}, ${FOOD[setup.muscle].toLowerCase()} and ${MOVES[setup.activity].toLowerCase()}.`;
     return `Clank’s parts: ${Object.entries(setup)
       .map(
         ([slot, part]) =>

@@ -139,14 +139,14 @@ Problem-solving mission (stage 5). Skill: Separate weather from a climate compar
 
 **Player instruction:** Connect the matching archive card. Set Today and Typical on the two bars. Set how many degrees apart they are.
 
-- **Archive card:** June 14·00 (28 °C) / June 08·00 (24 °C) / July 14·00 (29 °C)
+- **Archive card:** June 14:00 (28 °C) / June 08:00 (24 °C) / July 14:00 (29 °C)
 - **Today reading:** 20 to 32 °C in steps of 1
 - **Typical average:** 20 to 32 °C in steps of 1
 - **Temperature gap:** 0 to 12 °C in steps of 1
 
-**Starting setup:** Archive card: June 08·00 (24 °C); Today reading: 20 °C; Typical average: 20 °C; Temperature gap: 0 °C
+**Starting setup:** Archive card: June 08:00 (24 °C); Today reading: 20 °C; Typical average: 20 °C; Temperature gap: 0 °C
 
-**A correct setup:** Archive card: June 14·00 (28 °C); Today reading: 31 °C; Typical average: 28 °C; Temperature gap: 3 °C
+**A correct setup:** Archive card: June 14:00 (28 °C); Today reading: 31 °C; Typical average: 28 °C; Temperature gap: 3 °C
 
 **When it works:** At two today it was three degrees warmer than the June average for that hour.
 
@@ -217,14 +217,14 @@ Final challenge (stage 7). Skill: Separate weather from a climate comparison. ID
 
 **Player instruction:** Build the eight o’clock morning comparison. Connect the archive card, set both bars and measure the gap.
 
-- **Archive card:** Sept 14·00 (30 °C) / Aug 08·00 (24 °C) / Sept 08·00 (25 °C)
+- **Archive card:** Sept 14:00 (30 °C) / Aug 08:00 (24 °C) / Sept 08:00 (25 °C)
 - **Today reading:** 20 to 32 °C in steps of 1
 - **Typical average:** 20 to 32 °C in steps of 1
 - **Temperature gap:** 0 to 12 °C in steps of 1
 
-**Starting setup:** Archive card: Sept 14·00 (30 °C); Today reading: 20 °C; Typical average: 20 °C; Temperature gap: 0 °C
+**Starting setup:** Archive card: Sept 14:00 (30 °C); Today reading: 20 °C; Typical average: 20 °C; Temperature gap: 0 °C
 
-**A correct setup:** Archive card: Sept 08·00 (25 °C); Today reading: 22 °C; Typical average: 25 °C; Temperature gap: 3 °C
+**A correct setup:** Archive card: Sept 08:00 (25 °C); Today reading: 22 °C; Typical average: 25 °C; Temperature gap: 3 °C
 
 **When it works:** This morning was three degrees cooler than usual at eight. One morning cannot tell us that the climate has changed.
 
@@ -298,14 +298,14 @@ Problem-solving mission (stage 5). Skill: Separate weather from a climate compar
 
 **Player instruction:** Connect the matching March 14:00 archive card. Set both bars and the gap.
 
-- **Archive card:** Mar 08·00 (25 °C) / Mar 14·00 (30 °C) / Apr 14·00 (31 °C)
+- **Archive card:** Mar 08:00 (25 °C) / Mar 14:00 (30 °C) / Apr 14:00 (31 °C)
 - **Today reading:** 20 to 32 °C in steps of 1
 - **Typical average:** 20 to 32 °C in steps of 1
 - **Temperature gap:** 0 to 12 °C in steps of 1
 
-**Starting setup:** Archive card: Mar 08·00 (25 °C); Today reading: 20 °C; Typical average: 20 °C; Temperature gap: 0 °C
+**Starting setup:** Archive card: Mar 08:00 (25 °C); Today reading: 20 °C; Typical average: 20 °C; Temperature gap: 0 °C
 
-**A correct setup:** Archive card: Mar 14·00 (30 °C); Today reading: 32 °C; Typical average: 30 °C; Temperature gap: 2 °C
+**A correct setup:** Archive card: Mar 14:00 (30 °C); Today reading: 32 °C; Typical average: 30 °C; Temperature gap: 2 °C
 
 **When it works:** Two degrees warmer this afternoon.
 

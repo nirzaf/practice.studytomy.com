@@ -4,6 +4,8 @@ import { tricks } from '../../lib/guide/reaction';
 async function drag(page: Page, x: number, y: number) {
   const avatar = page.locator('.tg-avatar');
   await expect(avatar).toBeVisible();
+  // Tomy first glides clear of the page. Wait until he rests, or the press misses him.
+  await avatar.click({ trial: true });
   const rect = await avatar.boundingBox();
   if (!rect) throw new Error('No avatar');
   await page.mouse.move(rect.x + rect.width / 2, rect.y + rect.height / 2);
@@ -150,6 +152,7 @@ test('the pinned companion stays mounted across navigation during speech', async
   await page.goto('/');
   const dock = page.locator('.tg-dock');
   await drag(page, 250, 290);
+  await expect(dock).toHaveAttribute('data-pinned', 'true');
   const before = await dock.boundingBox();
   const avatar = await page.locator('.tg-avatar').elementHandle();
   await page.locator('.tg-avatar').click();

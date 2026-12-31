@@ -723,7 +723,7 @@ export const lanternArcade: GameDefinition = {
       const beads = Number(setup.beads);
       if (data.combined)
         return `A Square panel and a Steps panel share one crank and one tray of ${beadWords(data.stock)} beads. The common position is set to ${beadWords(position)}, with ${beadWords(beads)} beads allocated to the Square and the rest left for Steps.`;
-      return `A sealed ${DRUM_NAMES[data.source]} panel holds exactly ${beadWords(data.stock)} beads, but its position label is missing. The position is set to ${beadWords(position)} and ${beadWords(beads)} beads are loaded for the empty ${DRUM_NAMES[data.dest]} panel at the same position.`;
+      return `A sealed ${DRUM_NAMES[data.source]} panel holds exactly ${beadWords(data.stock)} beads, but its position label is missing. The position is set to ${beadWords(position)} and ${beadWords(beads)} ${beads === 1 ? 'bead is' : 'beads are'} loaded for the empty ${DRUM_NAMES[data.dest]} panel at the same position.`;
     }
     const left = Number(setup.left);
     const right = Number(setup.right);

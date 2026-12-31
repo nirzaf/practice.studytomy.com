@@ -66,6 +66,9 @@ const studio = levelsFor('earth', 'studio');
 const harbours = levelsFor('earth', 'harbours');
 const letter = levelsFor('earth', 'letter');
 
+/** "on high", "on low" or simply "off" */
+const lamp = (level: unknown) => (level === 'off' ? 'off' : `on ${level}`);
+
 export const lighthouseLetter: GameDefinition = {
   id: 'lighthouse-letter',
   title: 'The Lighthouse Letter',
@@ -416,6 +419,8 @@ export const lighthouseLetter: GameDefinition = {
     'lamp-off': 'Trace the path back to its start. The lamp must be on.',
     'shutter-closed': 'The shutter is blocking the light. Open it.',
     'mirror-way': 'Where did the light land? Tilt the mirror the other way.',
+    'no-light':
+      'With no light, the cave is black. We need light to see the book.',
     'dim-colours': 'In dim light, colours are hard to tell. Use bright light.',
     'dark-see':
       'With no light at all, we cannot see anything, however long we wait.',
@@ -599,6 +604,7 @@ export const lighthouseLetter: GameDefinition = {
       return yes;
     }
     if (mode === 'cave') {
+      if (setup.colours === 'none') return no('no-light');
       if (setup.colours !== 'bright') return no('dim-colours');
       if (setup.dark !== 'nothing') return no('dark-see');
       if (setup.little !== 'shapes') return no('little-light');
@@ -630,7 +636,7 @@ export const lighthouseLetter: GameDefinition = {
         .map((key) => mid(OBJECTS[key]))
         .join('; ')}.`;
     if (mode === 'jobs')
-      return `A football pitch with the lamp on ${setup.pitch}, and a plane cabin with the lamp on ${setup.cabin}.`;
+      return `A football pitch with the lamp ${lamp(setup.pitch)}, and a plane cabin with the lamp ${lamp(setup.cabin)}.`;
     if (mode === 'candle')
       return 'A shelf with one lit candle in front of a mirror, and a kitten looking into the mirror.';
     if (mode === 'bright')

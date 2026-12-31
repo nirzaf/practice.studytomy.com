@@ -688,7 +688,7 @@ export function Scene({
       Math.floor(126 / rowList.length),
     );
     const bx = 64;
-    const by = 114 - (rowList.length * cell) / 2;
+    const by = Math.max(57, 114 - (rowList.length * cell) / 2);
 
     return (
       <WorkshopBackdrop>
@@ -989,7 +989,7 @@ export function Scene({
     const target = Number(goal.total);
     const used = rVals[0] + rVals[1] + rVals[2];
     const cell = 30;
-    const bx = 66;
+    const bx = 74;
     const by = 68;
     const labels = ['Top', 'Middle', 'Base'];
 
@@ -1111,8 +1111,8 @@ export function Scene({
         />
       </g>
       {/* Old sign preview */}
-      <g transform="translate(46, 56)">
-        <Label x={(oldW * 16) / 2} y={-8} size={11} fill={COLORS.parchment}>
+      <g transform="translate(60, 58)">
+        <Label x={0} y={-8} anchor="start" size={11} fill={COLORS.parchment}>
           {`Old sign: ${oldW} × ${oldH} (16 cm rim)`}
         </Label>
         {list(oldH).map((r) =>
@@ -1129,7 +1129,7 @@ export function Scene({
       </g>
       {/* New editable plaque */}
       <g transform="translate(48, 118)">
-        <Label x={(w * cell) / 2} y={-10} size={12} fill={COLORS.parchment}>
+        <Label x={-6} y={-10} anchor="start" size={12} fill={COLORS.parchment}>
           {`New plaque: ${w} × ${h} (${w * h} tiles)`}
         </Label>
         <g filter="url(#mf-shadow)">

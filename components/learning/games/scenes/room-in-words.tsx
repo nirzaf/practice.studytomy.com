@@ -1169,7 +1169,7 @@ export function Scene({
         const index = options.findIndex((o) => o.value === text);
         const changed =
           solved && comparison && setup[c.key] !== comparison[c.key];
-        const size = text.length > 11 ? 12 : 13;
+        const size = text.length > 11 ? (drums.length === 5 ? 11 : 12) : 13;
         return (
           <g key={c.key} transform={`translate(${11 + i * span} 194)`}>
             <rect
@@ -1209,7 +1209,7 @@ export function Scene({
               x={span / 2 - 3}
               y={text.length > 11 ? 17 : 22}
               size={size}
-              width={drums.length === 5 ? 10 : 22}
+              width={drums.length === 5 ? 12 : 22}
               text={text}
               fill={ink}
             />

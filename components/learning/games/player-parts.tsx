@@ -24,6 +24,7 @@ import type { Session } from '@/lib/games/engine';
 import type { Model3D } from '@/lib/three-d/model';
 import { LearningButton } from '../primitives';
 import { canShow3D } from './can-show-3d';
+import { PictureFrame } from './picture-frame';
 import type { ModelProps, SceneProps } from './scene-kit';
 
 const Stage3D = lazy(() =>
@@ -319,16 +320,17 @@ export function SceneFigure({
           <Stage3D model={shape} label={description} onFail={view.fail} />
         </Suspense>
       )}
-      <svg
-        key={level.id}
-        viewBox={game.sceneViewBox ?? '0 0 480 260'}
-        className="ls-game-scene"
-        data-tomy-avoid=""
-        aria-hidden="true"
-        style={view.on && shape ? { display: 'none' } : undefined}
-      >
-        <Scene {...props} />
-      </svg>
+      <PictureFrame hidden={Boolean(view.on && shape)}>
+        <svg
+          key={level.id}
+          viewBox={game.sceneViewBox ?? '0 0 480 260'}
+          className="ls-game-scene"
+          data-tomy-avoid=""
+          aria-hidden="true"
+        >
+          <Scene {...props} />
+        </svg>
+      </PictureFrame>
       {Tools && (
         <div className="ls-game-tools">
           <Tools {...props} />

@@ -253,7 +253,8 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
     return (
       <>
         <Sky />
-        <g transform="translate(-34 0)">
+        {/* On the grass beside the owl, clear of every flag on the line. */}
+        <g data-telescope transform="translate(68 169) scale(.52)">
           <path
             d="M70 120L150 60l14 10-70 62z"
             fill="#5b7180"

@@ -1195,12 +1195,12 @@ function FanScene({
               strokeWidth="5"
             />
             <Text
-              x={fanAt(-source / 2, 74)[0] + 6}
-              y={fanAt(-source / 2, 74)[1] + 10}
+              x={fanAt(-source / 2, 76)[0]}
+              y={fanAt(-source / 2, 76)[1] + 4}
               size={11}
               fill="#ffffff"
             >
-              {`${data.at}° copy`}
+              {`${data.at}°`}
             </Text>
           </g>
         )}
@@ -1364,7 +1364,7 @@ const GRID = { x0: 62, y0: 212, c: 17 };
 const gx = (x: number) => GRID.x0 + GRID.c * x;
 const gy = (y: number) => GRID.y0 - GRID.c * y;
 const gp = ([x, y]: readonly [number, number]): P => [gx(x), gy(y)];
-const BOX = { minX: -0.7, maxX: 10.7, minY: -1, maxY: 11 };
+const BOX = { minX: -0.7, maxX: 10.7, minY: -1, maxY: 10.4 };
 
 /** Where a ray from a grid point leaves the extended grid box. */
 function toBox(
@@ -1550,6 +1550,8 @@ function ApparitionScene({
   const pin: [number, number] = [Number(setup.x), Number(setup.y)];
   const object = realObject(data, setup);
   const restore = data.kind === 'restore';
+  // Labels go below the top rows, and below row 3, where “script mark” begins.
+  const labelDrop = (row: number) => (row > 8 || row === 3 ? 21 : -20);
   const shines = inFront(data, object);
   const image = partner(data, object);
   const rays = shines ? raysFor(data, object) : [];
@@ -1893,13 +1895,6 @@ function ApparitionScene({
       {restore && (
         <g>
           <Prop id={id} kind="lantern" at={gp(data.point)} ghosted />
-          <Tab
-            x={gp(data.point)[0] + 4}
-            y={gp(data.point)[1] + 24}
-            text="script mark"
-            fill="#7a4b00"
-            size={11}
-          />
         </g>
       )}
       {/* Where the real light seems to come from, once tested. */}
@@ -1919,8 +1914,9 @@ function ApparitionScene({
             />
             {!solved && (
               <Tab
-                x={gx(image[0])}
-                y={gy(image[1]) + (image[1] > 8 ? 22 : -20)}
+                // Clear of the bead’s own label when both are near the mirror.
+                x={gx(image[0]) + 16}
+                y={gy(image[1]) + labelDrop(image[1])}
                 text={`picture ${coord(image)}`}
                 fill="#0f5a73"
                 size={11}
@@ -1935,7 +1931,7 @@ function ApparitionScene({
             />
             <Tab
               x={gx(9)}
-              y={gy(image[1]) - 20}
+              y={gy(image[1]) + labelDrop(image[1])}
               text={`picture ${coord(image)} →`}
               fill="#0f5a73"
               size={11}
@@ -1945,6 +1941,13 @@ function ApparitionScene({
       {/* The object or bead, and the pin. */}
       {restore ? (
         <g>
+          <Tab
+            x={gp(data.point)[0] + 52}
+            y={gp(data.point)[1]}
+            text="script mark"
+            fill="#7a4b00"
+            size={11}
+          />
           <Prop id={id} kind="bead" at={gp(object)} dim={!shines} />
           <Tab
             x={
@@ -1952,7 +1955,7 @@ function ApparitionScene({
             }
             y={
               gp(object)[1] +
-              (shines ? (object[1] > 1 ? 20 : -20) : object[1] < 9 ? -20 : 20)
+              (shines ? (object[1] > 1 ? 20 : -20) : labelDrop(object[1]))
             }
             text={`bead ${coord(object)}`}
             fill={shines ? '#7a4b00' : '#a8401c'}
@@ -1978,7 +1981,7 @@ function ApparitionScene({
               bad={tested}
               right={
                 vertical
-                  ? pin[0] === 0 || (pin[0] >= m && pin[0] < 9)
+                  ? pin[0] < 2 || (pin[0] >= m && pin[0] < 9)
                   : pin[0] < 8
               }
               below={vertical ? pin[1] > 1 : pin[1] < m}

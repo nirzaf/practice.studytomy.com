@@ -19,12 +19,19 @@ const point = (g: Setup, key: string): Point => [
   Number(g[key + 'x']),
   Number(g[key + 'y']),
 ];
+/** "3x", "−x" or "−x/3": a slope of a third is never written as 0.333. */
+const slopeTerm = (m: number) => {
+  const sign = m < 0 ? '−' : '';
+  const size = Math.abs(m);
+  if (Number.isInteger(size) || Number.isInteger(size * 2))
+    return `${sign}${size === 1 ? '' : size}x`;
+  return `${sign}x/${Math.round(1 / size)}`;
+};
 export const equation = (l: Line) =>
   'y = ' +
   (l[0] === 0
     ? String(l[1]).replace('-', '−')
-    : (l[0] === 1 ? '' : l[0] === -1 ? '−' : String(l[0]).replace('-', '−')) +
-      'x' +
+    : slopeTerm(l[0]) +
       (l[1] === 0 ? '' : l[1] > 0 ? ' + ' + l[1] : ' − ' + -l[1]));
 export const appliedLine = (s: Setup): Line => [Number(s.m), Number(s.b)];
 export const valueAt = ([m, b]: Line, x: number) => m * x + b;

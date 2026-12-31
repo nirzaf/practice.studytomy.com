@@ -715,7 +715,7 @@ function Phrase({
   text: string;
   state: 'plain' | 'stop' | 'ok';
 }) {
-  const width = Math.max(26, text.length * 6.3 + 14);
+  const width = Math.max(26, text.length * 5.7 + 12);
   const fill =
     state === 'stop' ? '#5a2a1c' : state === 'ok' ? '#1f4a33' : '#2f3445';
   const stroke = state === 'stop' ? miss : state === 'ok' ? good : '#5a6075';
@@ -744,7 +744,7 @@ function Phrase({
     </g>
   );
 }
-const phraseWidth = (text: string) => Math.max(26, text.length * 6.3 + 14);
+const phraseWidth = (text: string) => Math.max(26, text.length * 5.7 + 12);
 
 /** Lays phrases out in rows inside a box, wrapping when a row is full. */
 function Roller({
@@ -766,7 +766,7 @@ function Roller({
         const w = phraseWidth(phrase.text);
         if (cx + w > x + width && cx > x) {
           cx = x;
-          cy += 28;
+          cy += 26;
         }
         const node = (
           <Phrase
@@ -906,7 +906,7 @@ function FocusScene({
         </text>
         <Roller
           x={12}
-          y={32}
+          y={28}
           width={200}
           phrases={[
             { text: data.subject, state: 'plain' },
@@ -1147,9 +1147,14 @@ function AskScene({
             { text: `${String(setup.ending)}.`, state: state('ending') },
           ]}
         />
+        {solved && (
+          <text x="12" y="183" fontSize="9" fill="#9aa1b5">
+            {`“${question}”`}
+          </text>
+        )}
         <text x="12" y="196" fontSize="9" fill="#9aa1b5">
           {solved
-            ? `“${question}” “${reply}”`
+            ? `“${reply}”`
             : tested
               ? 'The roller stopped at the highlighted phrase.'
               : 'Press Restore the frame to test it.'}

@@ -5,6 +5,35 @@ import { Outdoor, Room } from './backdrops';
 function StagePicture({ stage, animal }: { stage: string; animal: string }) {
   switch (stage) {
     case 'egg':
+      // A locust lays its eggs together, in soil. The others lay on a leaf.
+      if (animal === 'locust')
+        return (
+          <g>
+            <path
+              d="M-36-10q18-6 36-2t36-2V12Q22 32 0 34-22 32-36 12z"
+              fill="#a9794a"
+            />
+            <path
+              d="M-36-10q18-6 36-2t36-2"
+              stroke="#6b4a22"
+              strokeWidth="3"
+              fill="none"
+            />
+            {list(7).map((i) => (
+              <ellipse
+                key={i}
+                cx={-9 + (i % 3) * 9}
+                cy={2 + Math.floor(i / 3) * 9}
+                rx="3"
+                ry="6"
+                fill="#fff6d8"
+                stroke="#6b4a22"
+                strokeWidth="1.4"
+                transform={`rotate(14 ${-9 + (i % 3) * 9} ${2 + Math.floor(i / 3) * 9})`}
+              />
+            ))}
+          </g>
+        );
       return (
         <g>
           <path d="M-30 12q30-30 60 0-30 22-60 0z" fill="#6fae55" />
@@ -33,6 +62,20 @@ function StagePicture({ stage, animal }: { stage: string; animal: string }) {
               strokeWidth="1.5"
             />
           ))}
+          <path
+            d="M-24 12v5M-12 7v5M0 12v5M12 7v5M22 12v5"
+            stroke={ink}
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+          {stage === 'larva' && (
+            <path
+              d="M24-6l3-9M30-5l6-7"
+              stroke={ink}
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          )}
           <circle cx="28" cy="0" r="2" fill={ink} />
         </g>
       );
@@ -98,9 +141,70 @@ function StagePicture({ stage, animal }: { stage: string; animal: string }) {
       const size = { baby: 0.46, child: 0.64, teen: 0.79, grown: 0.9 }[stage];
       return (
         <g transform={`translate(0 ${32 - 32 * size}) scale(${size})`}>
-          <circle cy="-26" r={stage === 'baby' ? 15 : 11} fill="#b97e54" />
+          <g stroke={ink} strokeLinecap="round" strokeLinejoin="round">
+            {[-1, 1].map((k) => (
+              <g key={k} fill="none">
+                <path d={`M${k * 11}-8L${k * 19} 8`} strokeWidth="9" />
+                <path
+                  d={`M${k * 11}-8L${k * 19} 8`}
+                  stroke="#b97e54"
+                  strokeWidth="5.5"
+                />
+                <path d={`M${k * 5} 10V30`} strokeWidth="10" />
+                <path
+                  d={`M${k * 5} 10V28`}
+                  stroke={stage === 'baby' ? '#fff3d6' : '#33475a'}
+                  strokeWidth="6.5"
+                />
+                <path
+                  d={`M${k * 5} 32h${k * 5}`}
+                  stroke={stage === 'baby' ? '#b97e54' : '#7b3f22'}
+                  strokeWidth="6"
+                />
+              </g>
+            ))}
+          </g>
+          <circle
+            cy="-26"
+            r={stage === 'baby' ? 15 : 11}
+            fill="#b97e54"
+            stroke={ink}
+            strokeWidth="2"
+          />
+          {stage === 'baby' ? (
+            <path
+              d="M0-41q-5-6 2-8"
+              stroke="#3a2418"
+              strokeWidth="3"
+              strokeLinecap="round"
+              fill="none"
+            />
+          ) : (
+            <path
+              d="M-11-25Q-13-40 0-39T11-25Q6-33-2-32-8-31-11-25z"
+              fill="#3a2418"
+              stroke={ink}
+              strokeWidth="1.5"
+            />
+          )}
           <path
-            d="M-13-12H13L10 12H-10z"
+            d="M-4-26v.1M4-26v.1"
+            stroke={ink}
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+          <path
+            d="M-4-20Q0-17 4-20"
+            stroke={ink}
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            fill="none"
+          />
+          <path
+            d="M-9-15H9L13-9 10 13H-10L-13-9z"
+            stroke={ink}
+            strokeWidth="2"
+            strokeLinejoin="round"
             fill={
               {
                 baby: '#f2b01e',
@@ -109,12 +213,6 @@ function StagePicture({ stage, animal }: { stage: string; animal: string }) {
                 grown: '#3d8a5a',
               }[stage]
             }
-          />
-          <path
-            d="M-6 12V32M6 12V32M-13-10L-20 8M13-10L20 8"
-            stroke={ink}
-            strokeWidth="5"
-            strokeLinecap="round"
           />
         </g>
       );
@@ -184,6 +282,12 @@ function StagePicture({ stage, animal }: { stage: string; animal: string }) {
       if (animal === 'ladybird' || animal === 'beetle')
         return (
           <g>
+            <path
+              d="M-14-8L-29-15M-18 5H-33M-14 17L-28 26M14-8L29-15M18 5H33M14 17L28 26M-5-24L-11-33M5-24L11-33"
+              stroke={ink}
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
             <circle cx="0" cy="-16" r="10" fill={ink} />
             <circle
               r="21"
@@ -274,6 +378,166 @@ const plate: Readonly<Record<string, string>> = {
   fibre: '#6fae55',
 };
 
+function Sheep({
+  x,
+  y,
+  scale,
+  grown,
+}: {
+  x: number;
+  y: number;
+  scale: number;
+  grown?: boolean;
+}) {
+  return (
+    <g
+      transform={`translate(${x} ${y}) scale(${grown ? -scale : scale} ${scale})`}
+      strokeLinejoin="round"
+    >
+      <path
+        d="M-24 10v28M-12 12v26M14 12v26M26 10v28"
+        stroke={ink}
+        strokeWidth="8"
+      />
+      <path
+        d="M-24 10v24M-12 12v22M14 12v22M26 10v24"
+        stroke="#4a4038"
+        strokeWidth="4.5"
+      />
+      <path
+        d="M-40 2a12 12 0 0 1 6-20 14 14 0 0 1 22-8 14 14 0 0 1 22 0 14 14 0 0 1 22 6 13 13 0 0 1 6 20 13 13 0 0 1-10 20 14 14 0 0 1-22 4 14 14 0 0 1-22 0 14 14 0 0 1-18-6 12 12 0 0 1-6-16z"
+        fill="#fffdf6"
+        stroke="#8f99a0"
+        strokeWidth="2.5"
+      />
+      <path
+        d="M-24-8q6-6 12 0M-4 4q6-6 12 0M8-12q6-6 12 0M-20 10q6-6 12 0"
+        stroke="#c6d3db"
+        strokeWidth="2"
+        fill="none"
+      />
+      <path
+        d="M34-26q16-8 24 4 10 12 4 20-8 8-16 2-14-4-14-14z"
+        fill="#4a4038"
+        stroke={ink}
+        strokeWidth="2"
+      />
+      <path d="M36-24l-14 4 6 8 10-4z" fill="#4a4038" />
+      <path
+        d="M34-24q-2-14 10-12 8-4 10 6-8 8-20 6z"
+        fill="#fffdf6"
+        stroke="#8f99a0"
+        strokeWidth="2"
+      />
+      <circle cx="49" cy="-14" r="3.2" fill="#fff" />
+      <circle cx="50" cy="-14" r="1.6" fill={ink} />
+    </g>
+  );
+}
+
+/** What is on each plate: pasta, beans, or a mix of vegetables. */
+function Food({ id }: { id: string }) {
+  if (id === 'carbohydrate')
+    return (
+      <g strokeLinejoin="round">
+        {(
+          [
+            [-20, -18, 20],
+            [14, -24, -35],
+            [-26, 6, -20],
+            [4, -2, 60],
+            [26, 2, 15],
+            [-8, 22, 5],
+            [20, 24, -30],
+          ] as const
+        ).map(([x, y, turn]) => (
+          <g
+            key={`${x},${y}`}
+            transform={`translate(${x} ${y}) rotate(${turn})`}
+          >
+            <path
+              d="M-15-6H11L16 6H-10z"
+              fill="#f2c65a"
+              stroke="#a8741c"
+              strokeWidth="2"
+            />
+            <path
+              d="M-10-2H9M-8 2H11"
+              stroke="#cf9a34"
+              strokeWidth="1.5"
+              fill="none"
+            />
+            <ellipse cx="13" rx="2.6" ry="5" fill="#8a5a16" />
+          </g>
+        ))}
+      </g>
+    );
+  if (id === 'protein')
+    return (
+      <g stroke="#6d2618" strokeWidth="1.8">
+        {list(12).map((n) => (
+          <g
+            key={n}
+            transform={`translate(${-27 + (n % 4) * 18} ${-20 + Math.floor(n / 4) * 20}) rotate(${((n * 53) % 90) - 45})`}
+          >
+            <path
+              d="M-9-2Q-8-8 0-8T9-2Q10 6 4 6 0 1-4 6-10 6-9-2z"
+              fill={plate.protein}
+            />
+            <path
+              d="M-4-5Q0-6 4-5"
+              stroke="#e9a48f"
+              strokeLinecap="round"
+              fill="none"
+            />
+          </g>
+        ))}
+      </g>
+    );
+  return (
+    <g strokeLinejoin="round">
+      <g stroke="#2f6b34" strokeWidth="2">
+        <path d="M-24 6h12l4 22h-20z" fill="#b9d98b" />
+        <path
+          d="M-38 4a10 10 0 0 1 2-18 12 12 0 0 1 20-8 12 12 0 0 1 16 10 10 10 0 0 1-2 16q-18 8-36 0z"
+          fill="#4f9a4a"
+        />
+      </g>
+      <path
+        d="M12-8L40-20Q44-8 38-2L14 2Q8-2 12-8z"
+        fill="#ef8a34"
+        stroke="#a9561a"
+        strokeWidth="2"
+      />
+      <path
+        d="M12-8Q8-2 14 2M22-12l2 6M30-15l2 7"
+        stroke="#a9561a"
+        strokeWidth="1.6"
+        fill="none"
+      />
+      {(
+        [
+          [4, 16],
+          [16, 14],
+          [28, 16],
+          [10, 27],
+          [22, 28],
+        ] as const
+      ).map(([x, y]) => (
+        <circle
+          key={x}
+          cx={x}
+          cy={y}
+          r="6"
+          fill="#8fc75a"
+          stroke="#4f8a2c"
+          strokeWidth="1.8"
+        />
+      ))}
+    </g>
+  );
+}
+
 export function Scene({ level, setup, outcome }: SceneProps) {
   const solved = outcome === 'solved';
   if (level.mode === 'cycle')
@@ -334,28 +598,8 @@ export function Scene({ level, setup, outcome }: SceneProps) {
               stroke={solved ? '#1d6b3a' : '#8fa3b0'}
               strokeWidth="5"
             />
-            {food === 'carbohydrate'
-              ? list(6).map((n) => (
-                  <path
-                    key={n}
-                    d={`M-34 ${-22 + n * 9}q17-14 34 0t34 0`}
-                    fill="none"
-                    stroke="#dba93a"
-                    strokeWidth="6"
-                  />
-                ))
-              : list(11).map((n) => (
-                  <ellipse
-                    key={n}
-                    cx={-28 + (n % 4) * 19}
-                    cy={-20 + Math.floor(n / 4) * 20}
-                    rx="10"
-                    ry={food === 'fibre' ? 13 : 8}
-                    fill={plate[food]}
-                    stroke={ink}
-                    strokeWidth="1"
-                  />
-                ))}
+            <circle r="50" fill="#f4f7f8" />
+            <Food id={String(food)} />
             <Label x={0} y={92} size={15}>
               {needs[need]}
             </Label>
@@ -375,38 +619,88 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   const place = String(setup.place);
   return (
     <>
-      <rect
-        width="480"
-        height="260"
-        fill={
-          place === 'pond'
-            ? '#7cc0e2'
-            : place === 'nest'
-              ? '#dcebf5'
-              : '#cfe6f5'
-        }
-      />
       {place === 'pond' && (
-        <path
-          d="M60 260q-14-40 4-70t0-60M410 260q14-40-4-70t0-60"
-          fill="none"
-          stroke="#2f8a72"
-          strokeWidth="9"
-        />
+        <g>
+          <rect width="480" height="260" fill="#8fd0ea" />
+          <path d="M0 96H480V260H0z" fill="#74bcdf" />
+          <path d="M0 176H480V260H0z" fill="#5da9cf" />
+          <path
+            d="M0 232q70-22 150-8t160-4 170-2V260H0z"
+            fill="#c9ad78"
+            stroke="#a98c58"
+            strokeWidth="2"
+          />
+          {[40, 132, 300, 372, 452].map((x, i) => (
+            <ellipse
+              key={x}
+              cx={x}
+              cy={246 - (i % 2) * 6}
+              rx={12 + (i % 3) * 4}
+              ry="7"
+              fill={i % 2 ? '#9aa3a8' : '#838d93'}
+            />
+          ))}
+          {[52, 66, 408, 424, 440].map((x, i) => (
+            <g key={x} fill="none" stroke="#2f8a72" strokeLinecap="round">
+              <path
+                d={`M${x} 238q${i % 2 ? 14 : -14}-32 0-62t0-${40 + i * 6}`}
+                strokeWidth="6"
+              />
+              <path
+                d={`M${x} 196l${i % 2 ? 16 : -16}-12M${x} 172l${i % 2 ? -14 : 14}-12`}
+                strokeWidth="4"
+              />
+            </g>
+          ))}
+          {[
+            [96, 66],
+            [344, 72],
+            [412, 60],
+          ].map(([x, y]) => (
+            <path
+              key={x}
+              d={`M${x} ${y}l28-5a30 8 0 1 0 0 8z`}
+              fill="#4f9a4a"
+              stroke="#2f6b34"
+              strokeWidth="2"
+            />
+          ))}
+          {[
+            [276, 118, 5],
+            [286, 100, 3.5],
+            [280, 86, 2.5],
+          ].map(([x, y, size]) => (
+            <circle key={y} cx={x} cy={y} r={size} fill="#e6f6fc" />
+          ))}
+        </g>
       )}
       {place === 'field' && (
         <>
-          <rect y="180" width="480" height="80" fill="#8fbf6a" />
+          <Outdoor look="meadow" horizon={184} />
           <path
-            d="M360 180V120M400 180V120M440 180V120M340 140H460"
-            stroke="#7b5b36"
+            d="M8 190V138M48 190V138M88 190V138M0 150H100M0 170H100"
+            stroke="#9a744a"
             strokeWidth="6"
           />
+          {/* The lamb's mother. */}
+          {young === 'lamb' && <Sheep x={366} y={150} scale={1.45} grown />}
         </>
       )}
       {place === 'nest' && (
         <>
-          <path d="M0 214H480" stroke="#7b5b36" strokeWidth="18" />
+          <Outdoor look="woodland" horizon={236} />
+          <path
+            d="M-6 226Q120 204 240 214T486 196"
+            stroke="#7b5b36"
+            strokeWidth="18"
+            fill="none"
+          />
+          <path
+            d="M356 206q26-30 58-34-6 34-50 36zM60 212q-20-30-46-32 4 32 40 36z"
+            fill="#5fae58"
+            stroke="#3b7d40"
+            strokeWidth="2"
+          />
           <path
             d="M120 156q100 90 200 0-10 60-100 60t-100-60z"
             fill="#a97b4b"
@@ -421,25 +715,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
             <StagePicture stage="tadpole" animal="frog" />
           </g>
         ) : young === 'lamb' ? (
-          <g>
-            <path
-              d="M-26 20v28M-12 20v28M16 20v28M28 20v28"
-              stroke={ink}
-              strokeWidth="6"
-            />
-            {list(8).map((i) => (
-              <circle
-                key={i}
-                cx={-30 + (i % 4) * 20}
-                cy={i < 4 ? -4 : 14}
-                r="16"
-                fill="#fff"
-                stroke="#c6d3db"
-              />
-            ))}
-            <ellipse cx="48" cy="-14" rx="14" ry="18" fill="#4a4038" />
-            <circle cx="52" cy="-18" r="3" fill="#fff" />
-          </g>
+          <Sheep x={0} y={14} scale={1} />
         ) : (
           <g>
             {/* A bare blue tit chick begging: beak wide open, a little down. */}

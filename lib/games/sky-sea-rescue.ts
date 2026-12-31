@@ -479,7 +479,7 @@ export const skySeaRescue: GameDefinition = {
   describe: (level, setup) => {
     switch (level.mode) {
       case 'drop':
-        return `A ${setup.canopy} parachute of ${setup.area} cm² on a drop tower. Target: ${Number(level.goal.max) > 90 ? `${seconds(Number(level.goal.min))} seconds or longer` : `${seconds(Number(level.goal.min))} to ${seconds(Number(level.goal.max))} seconds`}.`;
+        return `${setup.canopy === 'open' ? 'An' : 'A'} ${setup.canopy} parachute of ${setup.area} cm² on a drop tower. Target: ${Number(level.goal.max) > 90 ? `${seconds(Number(level.goal.min))} seconds or longer` : `${seconds(Number(level.goal.min))} to ${seconds(Number(level.goal.max))} seconds`}.`;
       case 'hull':
         return `A boat with a ${hullNames[setup.hull].toLowerCase()} at power ${setup.power}. Target speed: ${level.goal.speed}.`;
       case 'balance':

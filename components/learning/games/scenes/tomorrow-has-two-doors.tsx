@@ -1,8 +1,71 @@
-import { doorSentences } from '@/lib/games/tomorrow-has-two-doors';
+import {
+  doorCondition,
+  doorSentences,
+} from '@/lib/games/tomorrow-has-two-doors';
 import type { Model3D, Solid } from '@/lib/three-d/model';
-import type { ModelProps, SceneProps } from '../scene-kit';
+import { fitSize, type ModelProps, type SceneProps } from '../scene-kit';
 import { Shadow, Tab, ball3, box3, useSvgId } from './grade7-kit';
 import { stick, table } from './grade7-props';
+import { DOOR_SKETCHES } from './door-sketches';
+
+/** The condition the learner chose, drawn as a picture or a chalk sketch. */
+function Sketch({
+  about,
+  x,
+  y,
+  size,
+  chalk = false,
+}: {
+  about: string;
+  x: number;
+  y: number;
+  size: number;
+  chalk?: boolean;
+}) {
+  return (
+    <path
+      data-sketch={about}
+      d={DOOR_SKETCHES[about]}
+      transform={`translate(${x} ${y}) scale(${size / 48})`}
+      fill="none"
+      stroke={chalk ? '#eef4fa' : '#3a2210'}
+      strokeWidth={chalk ? 2 : 2.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  );
+}
+
+/** Panelled wall, skirting and runner, so the doors stand in a real hall. */
+function Hall({ runner }: { runner: readonly [number, number] }) {
+  return (
+    <g>
+      <g fill="none" stroke="#b08e63" strokeWidth="1.5" opacity=".55">
+        {[14, 74, 134, 194, 254, 314, 374, 434].map((x) => (
+          <rect key={x} x={x} y="146" width="42" height="38" rx="2" />
+        ))}
+      </g>
+      <g fill="#c9ad82" opacity=".35">
+        {Array.from({ length: 21 }, (_, i) => (
+          <path
+            key={i}
+            d={`M${12 + (i % 7) * 76 + (Math.floor(i / 7) % 2) * 38} ${22 + Math.floor(i / 7) * 42}l5 8-5 8-5-8z`}
+          />
+        ))}
+      </g>
+      <path
+        d={`M${runner[0]} 195H${runner[1]}l26 65H${runner[0] - 26}z`}
+        fill="#8f3b3a"
+      />
+      <path
+        d={`M${runner[0] + 8} 195H${runner[1] - 8}l24 65H${runner[0] - 16}z`}
+        fill="none"
+        stroke="#e4b95c"
+        strokeWidth="2"
+      />
+    </g>
+  );
+}
 
 function SplitLine(text: string, max = 32): [string, string] {
   if (text.length <= max) return [text, ''];
@@ -19,6 +82,12 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
   const isBridge = level.mode === 'bridge';
   const isImagineSingle = !isBridge && level.goal.aux === 'would';
   const isReversed = level.goal.reversed === 1;
+
+  const condition = doorCondition(
+    level,
+    String(isBridge ? setup.sRoute : setup.plaque),
+  );
+  const imagined = isBridge ? doorCondition(level, String(setup.cRoute)) : '';
 
   const [s0a, s0b] = SplitLine(sentences[0]);
   const [s1a, s1b] = isBridge ? SplitLine(sentences[1]) : ['', ''];
@@ -71,6 +140,8 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
         stroke="#56351a"
         strokeWidth="2.5"
       />
+
+      <Hall runner={isBridge ? [214, 266] : [186, 294]} />
 
       {/* Warm brass wall sconce between doors */}
       <circle cx="240" cy="64" r="34" fill={`url(#${id}-sconce)`} />
@@ -127,25 +198,7 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
                 >
                   Imagined (past + would)
                 </text>
-                <circle
-                  cx="68"
-                  cy="122"
-                  r="22"
-                  fill="none"
-                  stroke="#dbeafe"
-                  strokeWidth="1.8"
-                  strokeDasharray="4 4"
-                />
-                <text
-                  x="68"
-                  y="130"
-                  textAnchor="middle"
-                  fontSize="22"
-                  fontWeight="800"
-                  fill="#dbeafe"
-                >
-                  ?
-                </text>
+                <Sketch about={condition} x={38} y={94} size={60} chalk />
               </g>
             ) : (
               <g>
@@ -190,6 +243,22 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
               </g>
             )}
           </g>
+
+          {/* What the guest can see hangs beside a solid door. */}
+          {!isImagineSingle && (
+            <g transform="translate(52 40)">
+              <path d="M41 0v-12" stroke="#7a5a34" strokeWidth="2" />
+              <rect
+                width="82"
+                height="82"
+                rx="4"
+                fill="#fff8e6"
+                stroke="#a9773a"
+                strokeWidth="6"
+              />
+              <Sketch about={condition} x={14} y={14} size={54} />
+            </g>
+          )}
 
           {/* Footprints vs chalk dashed outline */}
           {isImagineSingle ? (
@@ -237,7 +306,7 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
             x="240"
             y="232"
             textAnchor="middle"
-            fontSize="13.5"
+            fontSize={fitSize([`“${sentences[0]}”`], 13.5, 408)}
             fontWeight="800"
             fill={solved ? '#1d6b3a' : '#2a1d13'}
           >
@@ -286,7 +355,18 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
               fill="#6f4627"
               stroke="#3a2210"
             />
-            <circle cx="132" cy="92" r="5" fill="#f5c04e" stroke="#3a2210" />
+            <circle cx="146" cy="94" r="5" fill="#f5c04e" stroke="#3a2210" />
+            <rect
+              x="46"
+              y="50"
+              width="68"
+              height="60"
+              rx="4"
+              fill="#fff8e6"
+              stroke="#c89b46"
+              strokeWidth="3"
+            />
+            <Sketch about={condition} x={56} y={56} size={48} />
             <Tab
               x={80}
               y={32}
@@ -299,7 +379,7 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
             {solved && level.id === 'tomorrow-has-two-doors-l8' && (
               <Tab
                 x={80}
-                y={114}
+                y={124}
                 text={setup.sRoute === 'a' ? 'Bell swings!' : 'String shivers!'}
                 fill="#ffe9a8"
                 color="#3a2210"
@@ -330,25 +410,7 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
               size={9.5}
               padding={4}
             />
-            <circle
-              cx="80"
-              cy="96"
-              r="24"
-              fill="none"
-              stroke="#dbeafe"
-              strokeWidth="2"
-              strokeDasharray="4 4"
-            />
-            <text
-              x="80"
-              y="103"
-              textAnchor="middle"
-              fontSize="22"
-              fontWeight="800"
-              fill="#dbeafe"
-            >
-              ?
-            </text>
+            <Sketch about={imagined} x={52} y={62} size={56} chalk />
           </g>
 
           {/* Paired conditional cards */}

@@ -356,7 +356,7 @@ Bonus mission (stage 8). Skill: Order and measure growth. ID: `gu-bonus`.
 ## Feedback for each misconception
 
 - `wrong-parent`: That baby belongs to a different kind of animal. Look at its body, legs and face.
-- `babies-look-different`: This baby does not look exactly like its parent yet. Fluffy yellow chicks and ducklings grow feathers and new colours.
+- `babies-look-different`: A chick and a duckling are both fluffy and yellow, so look closely. A duckling has a wide, flat beak and webbed feet.
 - `babies-need-care`: Babies are not tiny adults. They need a parent or trusted carer to feed, warm and protect them.
 - `right-food`: That is not the right food for this baby at this age. Needs change as offspring grow.
 - `warm-safe`: Babies need a warm, safe place to sleep, away from cold, rain and danger.

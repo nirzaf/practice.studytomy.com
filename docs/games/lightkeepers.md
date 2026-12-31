@@ -363,8 +363,8 @@ Bonus mission (stage 8). Skill: Mirrors and reflection. ID: `lk-bonus`.
 - `bends`: In this tunnel the beam travels straight through air. Trace one line from the torch through all three holes.
 - `eye-emits`: Follow the arrow from the lamp first. Eyes receive light; they do not send it out.
 - `unlit-visible`: The book needs light shining on it before light can travel from it to your eye.
-- `shadow-too-small`: The shadow is too small. Move the puppet closer to the lamp to make it bigger.
-- `shadow-too-big`: The shadow is too big. Move the puppet further from the lamp, closer to the screen.
+- `shadow-too-small`: The shadow is too small. Move the object closer to the lamp to make it bigger.
+- `shadow-too-big`: The shadow is too big. Move the object further from the lamp, closer to the screen.
 - `transparent`: Clear plastic lets the light straight through, so it makes almost no shadow. Choose an opaque material.
 - `translucent`: Tracing paper lets some light through, so its shadow is faint. Choose an opaque material for a dark shadow.
 - `from-surface`: You measured from the shiny surface. Measure from the dashed normal instead.

@@ -447,7 +447,7 @@ export const mosaicFerry: GameDefinition = {
   ),
   misconceptions: {
     'stamp-turn':
-      'Turn the block to fit whole groups. The count would cover enough space, or leaves bare wood along one side.',
+      'Turn the block so that whole prints fit. This way round leaves bare wood along one side.',
     'stamp-one-row':
       'You covered one row. There’s another below it waiting for stamps.',
     'stamp-count': 'Look for bare patches or unused blocks on the board.',

@@ -370,7 +370,7 @@ function Atrium({
             key={'dust' + i}
             className="hotel-dust"
             style={{ animationDelay: i * 470 + 'ms' }}
-            cx={24 + ((i * 67) % 200)}
+            cx={88 + ((i * 67) % 130)}
             cy={36 + ((i * 53) % 190)}
             r={i % 4 ? 1.2 : 1.9}
             fill={i % 3 ? paper : mint}
@@ -792,7 +792,7 @@ export function Scene(p: SceneProps) {
             list(9).map((i) => (
               <g
                 key={'confetti' + i}
-                transform={'translate(' + (262 + i * 23) + ' 14)'}
+                transform={'translate(' + (262 + i * 23) + ' 9) scale(.7)'}
               >
                 <path
                   className="hotel-burst"

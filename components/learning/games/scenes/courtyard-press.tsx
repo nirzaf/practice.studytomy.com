@@ -9,7 +9,12 @@ import {
   type PressNote,
 } from '@/lib/games/courtyard-press';
 import type { Model3D, Solid } from '@/lib/three-d/model';
-import { wasTested, type ModelProps, type SceneProps } from '../scene-kit';
+import {
+  fitSize,
+  wasTested,
+  type ModelProps,
+  type SceneProps,
+} from '../scene-kit';
 import { Tab, ball3, box3, disc3, ring3, useSvgId } from './grade7-kit';
 import {
   chair,
@@ -743,7 +748,7 @@ function StatusPill({
         x="240"
         y="252"
         textAnchor="middle"
-        fontSize="10.5"
+        fontSize={fitSize([text], 10.5, 286)}
         fontWeight="700"
         fill="#fff"
       >
@@ -1095,7 +1100,12 @@ function JobCard({
         )}
         <text
           fontSize={
-            slim && job.short.length > 12 ? '8.6' : narrow ? '9.6' : '10'
+            slim
+              ? fitSize(lines, 10, width - 8)
+              : narrow
+                ? 9.6
+                : // A long word such as “photograph” shrinks to stay on its card.
+                  fitSize(lines, 10, width - 38)
           }
           fontWeight="700"
           fill={ink}
@@ -1540,16 +1550,16 @@ function ReplyScene({
           strokeWidth="2"
         />
         <rect
-          x="132"
-          y="60"
-          width="22"
-          height="26"
+          x="133"
+          y="57"
+          width="21"
+          height="21"
           rx="2"
           fill="#fbe0d8"
           stroke={coral}
           strokeDasharray="3 2"
         />
-        <Icon kind="share" cx={143} cy={73} s={0.72} color={coral} />
+        <Icon kind="share" cx={143.5} cy={67.5} s={0.64} color={coral} />
         <Tab
           x={52}
           y={66}
@@ -1559,7 +1569,11 @@ function ReplyScene({
           padding={6}
         />
         <text
-          fontSize={data.invitation.length > 80 ? 9.6 : 10.8}
+          fontSize={fitSize(
+            wrap(data.invitation, data.invitation.length > 80 ? 28 : 23),
+            data.invitation.length > 80 ? 9.6 : 10.8,
+            134,
+          )}
           fontWeight="600"
           fill={ink}
         >
@@ -1662,8 +1676,12 @@ function ReplyScene({
                         s={0.66}
                         color="#7c6440"
                       />
-                      <text fontSize="9" fontWeight="700" fill="#5d4a2a">
-                        {wrap(job.short, 11)
+                      <text
+                        fontSize={fitSize(wrap(job.short, 10), 9, cell.w - 40)}
+                        fontWeight="700"
+                        fill="#5d4a2a"
+                      >
+                        {wrap(job.short, 10)
                           .slice(0, 2)
                           .map((line, i) => (
                             <tspan
@@ -1787,7 +1805,11 @@ function ReplyScene({
         <rect x="180" y="194" width="284" height="36" rx="6" fill={paper} />
         <path d="M196 190 l6 -9 l7 9z" fill={tealDark} />
         <text
-          fontSize={lines.length > 2 ? 10.5 : 11.5}
+          fontSize={fitSize(
+            lines.map((line) => line.map(({ word }) => word).join(' ')),
+            lines.length > 2 ? 10.5 : 11.5,
+            264,
+          )}
           fontWeight="600"
           xmlSpace="preserve"
         >

@@ -355,7 +355,7 @@ Bonus mission (stage 8). Skill: Build a specified area. ID: `mosaic-ferry-bonus`
 
 ## Feedback for each misconception
 
-- `stamp-turn`: Turn the block to fit whole groups. The count would cover enough space, or leaves bare wood along one side.
+- `stamp-turn`: Turn the block so that whole prints fit. This way round leaves bare wood along one side.
 - `stamp-one-row`: You covered one row. There’s another below it waiting for stamps.
 - `stamp-count`: Look for bare patches or unused blocks on the board.
 - `stamp-counted-presses`: Your press count is right. How many little squares did each press cover?

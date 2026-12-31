@@ -504,7 +504,7 @@ export function Scene(props: SceneProps) {
         @keyframes tdFlow { to { stroke-dashoffset: -13; } }
         @keyframes tdPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
         @keyframes tdAlarm { from { opacity: .2; } to { opacity: 1; } }
-        @keyframes tdStamp { from { transform: scale(2) rotate(-14deg); opacity: 0; } to { transform: scale(1) rotate(-6deg); opacity: 1; } }
+        @keyframes tdStamp { from { transform: scale(2) rotate(-14deg); opacity: 0; } to { transform: scale(1); opacity: 1; } }
         @keyframes tdWave { from { transform: skewY(-4deg); } to { transform: skewY(5deg); } }
         @keyframes tdSwing { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
         @keyframes tdRise { from { transform: translateY(16px); opacity: .3; } to { transform: translateY(0); opacity: 1; } }
@@ -1138,7 +1138,7 @@ export function Scene(props: SceneProps) {
         />
         {wrap(
           lines.join(' '),
-          data.mode === 'score' || data.mode === 'fork' ? 46 : 40,
+          data.mode === 'score' || data.mode === 'fork' ? 46 : 47,
         ).map((line, i, all) => (
           <text
             key={i}
@@ -1150,7 +1150,7 @@ export function Scene(props: SceneProps) {
                   ? 236 + i * 12
                   : 231 + i * 11
             }
-            fontSize={data.mode === 'score' || data.mode === 'fork' ? 11 : 10.5}
+            fontSize={data.mode === 'score' || data.mode === 'fork' ? 11 : 9.8}
             fontWeight="700"
             fill={ink}
           >
@@ -1199,12 +1199,16 @@ export function Scene(props: SceneProps) {
       </g>
 
       {solved && (
-        <g transform="translate(240 132)" className="td-stamp">
+        // The riders wait on the left of a lane, and further right on a lap.
+        <g
+          transform={`translate(${data.mode === 'fork' ? 256 : 217} 17)`}
+          className="td-stamp"
+        >
           <rect
-            x="-104"
-            y="-15"
-            width="208"
-            height="30"
+            x="-85"
+            y="-12"
+            width="170"
+            height="24"
             rx="7"
             fill="rgba(13,42,58,0.88)"
             stroke={good}
@@ -1212,11 +1216,11 @@ export function Scene(props: SceneProps) {
           />
           <text
             textAnchor="middle"
-            y="5"
-            fontSize="12.5"
+            y="4"
+            fontSize="10"
             fontWeight="900"
             fill={good}
-            letterSpacing="1.2"
+            letterSpacing=".3"
           >
             {level.id.endsWith('l8')
               ? start === 6

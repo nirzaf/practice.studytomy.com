@@ -638,7 +638,9 @@ export const gardenOfDiscovery: GameDefinition = {
     if (mode === 'seeds')
       return 'An apple cut in half, with small brown seeds in the middle, next to a pot of soil.';
     if (mode === 'tree')
-      return `A fallen log with a tape measure across it. The tape reads ${goal.width} cm at the far edge. You read ${setup.width} cm.`;
+      return setup.tool === 'tape'
+        ? `A fallen log with a tape measure across it. The tape reads ${goal.width} cm at the far edge. You read ${setup.width} cm.`
+        : `The cut end of a fallen log. You chose ${setup.tool === 'scales' ? 'scales, which measure mass' : 'a thermometer, which measures temperature'}. You say the trunk is ${setup.width} cm wide.`;
     if (mode === 'survey')
       return `A bar chart of flower colours: blue 2, orange 9, white 5, red 4. Your pink bar: ${setup.pink}. Your total: ${setup.total}.`;
     if (mode === 'fair')

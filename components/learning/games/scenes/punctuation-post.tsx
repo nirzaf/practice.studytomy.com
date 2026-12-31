@@ -1,7 +1,13 @@
 import { useId } from 'react';
 import type { Model3D } from '@/lib/three-d/model';
 import { postMarks, renderPostText } from '@/lib/games/punctuation-post';
-import { Label, ink, type ModelProps, type SceneProps } from '../scene-kit';
+import {
+  Label,
+  fitSize,
+  ink,
+  type ModelProps,
+  type SceneProps,
+} from '../scene-kit';
 import { Room } from './backdrops';
 import { pippa, place } from './cast-3d';
 import { bench } from './physics-kit';
@@ -146,7 +152,7 @@ function Postbox({ x, y }: { x: number; y: number }) {
 }
 
 export function Scene({ level, setup, outcome }: SceneProps) {
-  const lines = wrap(renderPostText(level, setup), 31);
+  const lines = wrap(renderPostText(level, setup), 29);
   // The meaning choice is written on the letter, so only gaps get a stamp.
   const gaps = level.mode === 'finale-owners' ? 3 : undefined;
   const marks = postMarks(level, setup).slice(0, gaps);
@@ -247,7 +253,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           <Label
             x={0}
             y={7}
-            size={mark.length > 6 ? 11 : mark.length > 3 ? 13 : 19}
+            size={fitSize([mark], mark.length > 3 ? 13 : 19, 52)}
             fill="#ffffff"
           >
             {mark}

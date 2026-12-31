@@ -503,9 +503,9 @@ export const turningTileYard: GameDefinition = {
       return `You have chosen a ${mid(SOLIDS[String(setup.solid)] ?? 'solid')} with ${setup.faces} flat faces${edges}.`;
     }
     if (level.mode === 'sort')
-      return `The ${level.goal.labelA} hoop holds ${setup.groupA} tiles and the ${level.goal.labelB} hoop holds ${setup.groupB} tiles. Your sorting rule is: ${mid(RULES[String(setup.rule)] ?? 'not chosen')}.`;
+      return `The hoop marked “${level.goal.labelA}” holds ${setup.groupA} tiles and the hoop marked “${level.goal.labelB}” holds ${setup.groupB} tiles. Your sorting rule is: ${mid(RULES[String(setup.rule)] ?? 'not chosen')}.`;
     if (level.mode === 'fold')
-      return `The butterfly fold line goes ${mid(FOLDS[String(setup.fold)] ?? 'somewhere')}. You count ${setup.pairs} pairs of spots.`;
+      return `${setup.fold === 'none' ? 'You say the butterfly has no fold line' : `The butterfly fold line goes ${mid(FOLDS[String(setup.fold)] ?? 'somewhere')}`}. You count ${setup.pairs} pairs of spots.`;
     if (level.mode === 'place')
       return `The star tile goes ${mid(PLACES[String(setup.place)] ?? 'somewhere')}, in column ${setup.column} and row ${setup.row} of the grid. Tilly faces you.`;
     return `Tilly starts facing ${mid(FACING[String(level.goal.startFacing)] ?? 'north')}. You turn her ${mid(DIRECTIONS[String(setup.direction)] ?? '')} by a ${mid(AMOUNTS[String(setup.amount)] ?? 'turn')}, and you say she faces ${mid(FACING[String(setup.facing)] ?? 'somewhere')}.`;

@@ -24,6 +24,39 @@ export interface SceneProps {
 export type ModelProps = Pick<SceneProps, 'level' | 'setup' | 'outcome'>;
 
 export const ink = '#172b3a';
+/** How wide each bold letter of the site font is, as a part of its size. */
+const LETTERS: readonly (readonly [number, string])[] = [
+  [0.24, 'ijl'],
+  [0.17, ' '],
+  [0.28, 'I'],
+  [0.36, 'r.,’!·():'],
+  [0.4, 'ftJ1'],
+  [0.5, 'sz°/'],
+  [0.57, 'kvxLTZ7“”'],
+  [0.68, 'bdpqBKRVX+−=×÷'],
+  [0.72, 'ADHU0'],
+  [0.78, 'CNG'],
+  [0.9, 'wMOQm'],
+  [1.05, 'W%'],
+];
+
+/** About how wide a bold label is, so a card can be made to fit its words. */
+export const textWidth = (text: string, size: number) =>
+  size *
+  [...text].reduce(
+    (sum, letter) =>
+      sum + (LETTERS.find(([, set]) => set.includes(letter))?.[0] ?? 0.62),
+    0,
+  );
+
+/** The largest size, up to the given one, at which every line fits the width. */
+export const fitSize = (
+  lines: readonly string[],
+  size: number,
+  width: number,
+) =>
+  Math.min(size, width / Math.max(...lines.map((line) => textWidth(line, 1))));
+
 export const list = (count: number) =>
   Array.from({ length: count }, (_, i) => i);
 
@@ -35,6 +68,34 @@ const halo = {
   strokeLinejoin: 'round',
   paintOrder: 'stroke',
 } as const;
+
+const LEVELS = '⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉';
+const PLAIN = '−+01234567890123456789';
+
+/**
+ * Text for an SVG label whose powers and bases are drawn at a readable size.
+ * The font's own raised minus is so short that "5⁻²" reads as "5²".
+ */
+export function Powers({ text }: { text: string }) {
+  const runs = text.match(/[⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]+|[₀-₉]+|[^⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹₀-₉]+/g) ?? [];
+  let shift = 0;
+  return runs.map((run, i) => {
+    const at = LEVELS.indexOf(run[0]);
+    const level = at < 0 ? 0 : at < 12 ? -0.36 : 0.2;
+    const size = level ? 0.72 : 1;
+    const dy = (level - shift) / size;
+    shift = level;
+    return (
+      <tspan
+        key={i}
+        dy={dy ? `${dy.toFixed(3)}em` : undefined}
+        fontSize={level ? '0.72em' : undefined}
+      >
+        {level ? [...run].map((c) => PLAIN[LEVELS.indexOf(c)]).join('') : run}
+      </tspan>
+    );
+  });
+}
 
 export function Label({
   x,
@@ -122,8 +183,9 @@ export function Lines({
   x,
   y,
   text,
-  size = 15,
+  size: largest = 15,
   width = 18,
+  fit = Infinity,
   fill = ink,
 }: {
   x: number;
@@ -132,6 +194,8 @@ export function Lines({
   size?: number;
   /** The most characters to put on one line. */
   width?: number;
+  /** The widest a line may be drawn. Longer words are made smaller. */
+  fit?: number;
   fill?: string;
 }) {
   const lines: string[] = [''];
@@ -140,6 +204,7 @@ export function Lines({
     if (last && last.length + word.length + 1 > width) lines.push(word);
     else lines[lines.length - 1] = last ? `${last} ${word}` : word;
   }
+  const size = fitSize(lines, largest, fit);
   return (
     <text
       x={x}

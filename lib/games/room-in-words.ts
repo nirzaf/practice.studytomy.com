@@ -1,4 +1,5 @@
 import { levelsFor, items } from './level';
+import { mid } from './words';
 import {
   choice,
   no,
@@ -662,7 +663,7 @@ export const roomInWords: GameDefinition = {
     const { line } = cue(l, s);
     const script =
       l.mode === 'design'
-        ? `Today, ${line} Tomorrow, ${cue(l, s, 'next').line}`
+        ? `Today ${mid(line)} Tomorrow ${mid(cue(l, s, 'next').line)}`
         : line + (l.mode === 'cast' ? '.' : '');
     return `${script} Front view. ${l.goal.front} Backstage. ${l.goal.back}`;
   },

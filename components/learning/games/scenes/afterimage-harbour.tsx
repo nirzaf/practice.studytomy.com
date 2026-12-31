@@ -444,11 +444,21 @@ function curvePath(fn: (x: number) => number): string {
     .join(' ');
 }
 
-function Offscreen({ x, y }: { x: number; y: number }) {
+function Offscreen({
+  x,
+  y,
+  lower = false,
+}: {
+  x: number;
+  y: number;
+  /** Set when another off-screen reading stands beside this one. */
+  lower?: boolean;
+}) {
   return (
     <Tab
-      x={px(x)}
-      y={py(y > 0 ? 3 : Math.abs(x) > 3.5 ? -3 : -1.4)}
+      // Left of the frame, off the numbers that stand along its edge.
+      x={x < -3.5 ? FX - 27 : px(x)}
+      y={py(y > 0 ? 3 : Math.abs(x) > 3.5 ? -3 : -1.4) + (lower ? 19 : 0)}
       text={`${y > 0 ? '↑' : '↓'} y=${num(y)}`}
       fill="#14555a"
       size={10}
@@ -523,12 +533,6 @@ function Trail({
     </g>
   );
 }
-
-/** Beside the point, or clear of the “↓ y=” tab when the point is off screen. */
-const missY = (y: number) =>
-  Math.abs(y) > 5
-    ? py(y > 0 ? 3 : -3) + (y > 0 ? 26 : -26)
-    : Math.max(26, py(clamp(y, -4, 4)) - 16);
 
 function MissMark({ x, y }: { x: number; y: number }) {
   return (
@@ -693,7 +697,7 @@ function PinScene({
       </g>
       <Tab
         // Beside the turn, on the wider side, where the curve has moved away.
-        x={px(h) + (h >= 0 ? -76 : 76)}
+        x={px(h) + (h > 0 ? -76 : 76)}
         y={py(k) + (k === 0 ? -12 : k === -1 ? 4 : 0)}
         text={`turn (${num(h)}, ${num(k)}) ${down ? 'Down' : 'Up'}`}
         fill="#1c2f4d"
@@ -795,7 +799,9 @@ function PairScene({
         // Below the row when an off-the-chart reading needs the space above.
         y={
           py(data.target) +
-          (frame.tested && data.target < 0 && leftY < -5 ? 11 : -10)
+          (frame.tested && data.target < 0 && Math.min(leftY, rightY) < -5
+            ? 11
+            : -10)
         }
         text={`height ${num(data.target)}`}
         fill="#14555a"
@@ -827,7 +833,7 @@ function PairScene({
           {/* Beside the curve, or inside it for the lowest reading. */}
           <text
             x={px(x) + (x === 0 ? -24 : x === 1 ? 0 : 24)}
-            y={py(y) + (x === 1 ? -22 : -10)}
+            y={py(y) + (x === 1 ? -42 : -10)}
             textAnchor="middle"
             fontSize="9.5"
             fontWeight="800"
@@ -864,7 +870,8 @@ function PairScene({
             x1={px(shutter.x)}
             y1={FY + 8}
             x2={px(shutter.x)}
-            y2={FY + CELL * 10 - 8}
+            // Stops at the arrow: through the label it turned “−3” into “+3”.
+            y2={FY + CELL * 10 - 31}
             stroke={trail}
             strokeWidth="1.6"
             strokeDasharray="4 5"
@@ -873,7 +880,16 @@ function PairScene({
           {frame.tested &&
             Math.abs(shutter.y) > 5 &&
             (shutter.key === 'left' || left !== right) && (
-              <Offscreen x={shutter.x} y={shutter.y} />
+              <Offscreen
+                x={shutter.x}
+                y={shutter.y}
+                lower={
+                  shutter.key === 'right' &&
+                  Math.abs(left - right) < 3 &&
+                  Math.abs(leftY) > 5 &&
+                  Math.sign(leftY) === Math.sign(rightY)
+                }
+              />
             )}
           {frame.tested && Math.abs(shutter.y) <= 5 && (
             <g transform={`translate(${px(shutter.x)} ${py(shutter.y)})`}>
@@ -887,7 +903,18 @@ function PairScene({
             </g>
           )}
           <g transform={`translate(${px(shutter.x)} ${FY + CELL * 10 - 18})`}>
-            <path d="M-9 0 L0 -13 L9 0z" fill={brass} />
+            {/* After a wrong test, the shutter to move grows a pale rim. */}
+            <path
+              d="M-9 0 L0 -13 L9 0z"
+              fill={brass}
+              {...(frame.tested &&
+                !frame.solved &&
+                shutter.key === (leftY !== data.target ? 'left' : 'right') && {
+                  stroke: '#fff6df',
+                  strokeWidth: 3,
+                  strokeLinejoin: 'round' as const,
+                })}
+            />
             <text
               x={
                 // Labels at the rim move inwards, and a neighbour moves too.
@@ -921,12 +948,6 @@ function PairScene({
           stroke={cyan}
           strokeWidth="2.4"
           strokeDasharray="6 4"
-        />
-      )}
-      {frame.tested && !frame.solved && (
-        <MissMark
-          x={px(leftY !== data.target ? left : right) + 22}
-          y={missY(leftY !== data.target ? leftY : rightY)}
         />
       )}
       {!frame.solved && (
@@ -1219,8 +1240,8 @@ function WheelsScene({
         y={232}
         text={down ? 'Down' : 'Up'}
         fill="#1c2f4d"
-        size={11}
-        padding={4}
+        size={9.5}
+        padding={3}
       />
       {!frame.solved && (
         <Pad

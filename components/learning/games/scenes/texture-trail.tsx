@@ -14,7 +14,7 @@ import {
   wasTested,
   type SceneProps,
 } from '../scene-kit';
-import { Outdoor, Room } from './backdrops';
+import { Crown, Outdoor, Room } from './backdrops';
 
 function Skye({ x, y }: { x: number; y: number }) {
   return (
@@ -58,7 +58,13 @@ function Trail() {
       {list(5).map((i) => (
         <g key={i} transform={`translate(${36 + i * 112} 0)`}>
           <rect x="-6" y="70" width="12" height="80" fill="#8a5a33" />
-          <circle cy="52" r="34" fill="#5da85f" />
+          <path
+            d="M-2 86v58M2 94v44"
+            stroke="#6f4627"
+            strokeWidth="1.6"
+            opacity=".6"
+          />
+          <Crown x={0} y={52} r={34} />
         </g>
       ))}
     </>
@@ -228,6 +234,8 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     );
   }
   const strips = [setup.first, setup.second];
+  // Stretching pulls along a strip, so it hangs. Bending pushes across it.
+  const stretch = String(level.goal.pair).includes('elastic');
   return (
     <>
       <Room look="lab" floor={204} />
@@ -236,14 +244,17 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         Test bench
       </Label>
       {strips.map((strip, i) => {
-        const bendy =
-          strip === 'rubber' || strip === 'elastic' || strip === 'card';
-        const sag =
-          tested && setup.weights === 'same' && bendy
-            ? strip === 'card'
-              ? 16
-              : 34
-            : 6;
+        const springy = strip === 'rubber' || strip === 'elastic';
+        const limp = !stretch && strip === 'string';
+        const give = springy ? 28 : !stretch && strip === 'card' ? 16 : 2;
+        const weights =
+          setup.weights === 'none'
+            ? 0
+            : setup.weights === ['morefirst', 'moresecond'][i]
+              ? 2
+              : 1;
+        // The free end drops when the strip bends under what hangs from it.
+        const drop = !tested ? 0 : limp ? 40 : Math.min(40, give * weights);
         return (
           <g key={i}>
             <rect
@@ -253,40 +264,85 @@ export function Scene({ level, setup, outcome }: SceneProps) {
               height="138"
               fill="#8a5a33"
             />
-            <path
-              d={`M${150 + i * 176} 78q58 ${sag} 104 0`}
-              stroke={['#e2574c', '#2f86bd'][i]}
-              strokeWidth="12"
-              fill="none"
-              strokeLinecap="round"
-            />
-            <path d={`M${254 + i * 176} 78v34`} stroke={ink} strokeWidth="4" />
-            <rect
-              x={236 + i * 176}
-              y="112"
-              width="36"
-              height="34"
-              rx="6"
-              fill="#5b6b76"
-              stroke={ink}
-              strokeWidth="3"
-            />
-            <Label x={254 + i * 176} y={134} size={15} fill="#fff">
-              kg
+            {stretch ? (
+              <>
+                <path
+                  d={`M${134 + i * 176} 61H${262 + i * 176}`}
+                  stroke="#8a5a33"
+                  strokeWidth="12"
+                  strokeLinecap="round"
+                />
+                <path
+                  data-part="hanging-strip"
+                  d={`M${220 + i * 176} 64V${100 + drop}`}
+                  stroke={['#e2574c', '#2f86bd'][i]}
+                  strokeWidth={strip === 'string' ? 4 : 12}
+                />
+                <path
+                  d={`M${166 + i * 176} 100h38`}
+                  stroke={ink}
+                  strokeWidth="2.5"
+                  strokeDasharray="5 4"
+                />
+                <Label x={180 + i * 176} y={93} size={13}>
+                  Start
+                </Label>
+              </>
+            ) : (
+              <path
+                d={`M${150 + i * 176} 78q58 0 104 ${drop}`}
+                stroke={['#e2574c', '#2f86bd'][i]}
+                strokeWidth={strip === 'string' ? 4 : 12}
+                fill="none"
+                strokeLinecap="round"
+              />
+            )}
+            <g
+              transform={
+                stretch
+                  ? `translate(${220 + i * 176} ${drop + 20})`
+                  : `translate(${254 + i * 176} ${drop})`
+              }
+            >
+              {weights > 0 && (
+                <path
+                  d={weights === 2 ? 'M0 78v20M-17 112V98H17V112' : 'M0 78v34'}
+                  stroke={ink}
+                  strokeWidth="4"
+                  fill="none"
+                />
+              )}
+              {list(weights).map((n) => (
+                <g
+                  key={n}
+                  data-part="weight"
+                  transform={`translate(${weights === 2 ? n * 34 - 17 : 0} 0)`}
+                >
+                  <rect
+                    x="-15"
+                    y="112"
+                    width="30"
+                    height="32"
+                    rx="6"
+                    fill="#5b6b76"
+                    stroke={ink}
+                    strokeWidth="3"
+                  />
+                  <Label x={0} y={133} size={14} fill="#fff">
+                    kg
+                  </Label>
+                </g>
+              ))}
+            </g>
+            <Label x={202 + i * 176} y={220} size={16}>
+              {STRIP_LABELS[String(strip)] ?? 'Strip'}
             </Label>
-            <Lines
-              x={202 + i * 176}
-              y={176}
-              text={STRIP_LABELS[String(strip)] ?? 'Strip'}
-              size={16}
-              width={14}
-            />
           </g>
         );
       })}
       <Label
         x={272}
-        y={238}
+        y={246}
         size={16}
       >{`Weights: ${FAIR_SHORT[String(setup.weights)] ?? 'same'}`}</Label>
     </>

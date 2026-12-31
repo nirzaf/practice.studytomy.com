@@ -72,6 +72,73 @@ const LANDS = {
   },
 } satisfies Record<string, Land>;
 
+/** The leafy top of a tree: rounded clumps, lit from the upper left. */
+export function Crown({
+  x,
+  y,
+  r,
+  leaf = '#4f9a55',
+}: {
+  x: number;
+  y: number;
+  r: number;
+  leaf?: string;
+}) {
+  const clump = (
+    clumps: readonly (readonly [number, number, number])[],
+    fill: string,
+    opacity: number,
+  ) => (
+    <g fill={fill} opacity={opacity}>
+      {clumps.map(([cx, cy, size], i) => (
+        <circle key={i} cx={cx} cy={cy} r={size} />
+      ))}
+    </g>
+  );
+  return (
+    <g transform={`translate(${x} ${y}) scale(${r / 30})`}>
+      {clump(
+        [
+          [-17, 6, 13],
+          [17, 6, 13],
+          [-11, -10, 14],
+          [11, -10, 14],
+          [0, 12, 15],
+          [0, -4, 18],
+        ],
+        leaf,
+        1,
+      )}
+      {clump(
+        [
+          [-15, 13, 7],
+          [2, 19, 8],
+          [18, 12, 7],
+        ],
+        '#173f2a',
+        0.22,
+      )}
+      {clump(
+        [
+          [-12, -13, 9],
+          [6, -15, 8],
+          [-18, 1, 6],
+        ],
+        '#dff3a6',
+        0.3,
+      )}
+      <path
+        d="M-6 2q3-5 7-3M7 7q4-4 8-1M-17 10q3-4 7-2M12 -7q3-4 7-2M-2 -13q3-4 7-2"
+        fill="none"
+        stroke="#173f2a"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        opacity=".35"
+      />
+    </g>
+  );
+}
+
 /** Grass blades and small flowers, kept to the edges of the ground. */
 function Tufts({
   top,
@@ -103,7 +170,7 @@ function Tufts({
                 cx="6"
                 cy="-1"
                 r="2.4"
-                fill={flowers[i % flowers.length]}
+                fill={flowers[(i / 3) % flowers.length]}
                 opacity=".9"
               />
             )}

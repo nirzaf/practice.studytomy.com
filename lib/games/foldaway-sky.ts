@@ -727,7 +727,7 @@ export const foldawaySky: GameDefinition = {
       const board = data.board
         .map(
           (entries, r) =>
-            `row ${spoken(r + 1)}, ${data.rowLabels[r]}: ${entries
+            `Row ${spoken(r + 1)}, ${data.rowLabels[r]}: ${entries
               .map(
                 (value, c) =>
                   `column ${spoken(c + 1)}, ${data.colLabels[c]}, ${spoken(value)}`,
@@ -746,7 +746,7 @@ export const foldawaySky: GameDefinition = {
           )
           .join('; ');
       const result = trayResult(data, setup);
-      return `A stock board, ${read(data.stock)}. Each tray holds ${read(data.tray)}. The plan is to ${setup.operation === 'remove' ? 'remove' : 'add'} ${spoken(num(setup, 'trays'))} identical ${num(setup, 'trays') === 1 ? 'tray' : 'trays'}, giving ${read(result)}. North must end with ${spoken(data.north.value)} ${data.north.column === 0 ? 'ribs' : 'links'}. The counters predict South will have ${spoken(num(setup, 'southRibs'))} ribs and ${spoken(num(setup, 'southLinks'))} links.`;
+      return `A stock board, ${read(data.stock)}. Each tray holds ${read(data.tray)}. The plan is to ${setup.operation === 'remove' ? 'remove' : 'add'} ${num(setup, 'trays') === 1 ? 'one tray' : `${spoken(num(setup, 'trays'))} identical trays`}, giving ${read(result)}. North must end with ${spoken(data.north.value)} ${data.north.column === 0 ? 'ribs' : 'links'}. The counters predict South will have ${spoken(num(setup, 'southRibs'))} ribs and ${spoken(num(setup, 'southLinks'))} links.`;
     }
     const lengths = railLengths(data, setup);
     const [north, south] = railReaches(data, setup);

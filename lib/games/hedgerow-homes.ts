@@ -23,6 +23,17 @@ export const CREATURES: Readonly<Record<string, string>> = {
   newt: 'Newts',
 };
 
+/** The same names for a group: every level is about more than one. */
+const GROUPS: Readonly<Record<string, string>> = {
+  ...CREATURES,
+  frog: 'Frogs',
+  dormouse: 'Dormice',
+  woodlouse: 'Woodlice',
+  crab: 'Crabs',
+  hedgehog: 'Hedgehogs',
+  robin: 'Robins',
+};
+
 const PROVIDES: Readonly<Record<string, string>> = {
   'swim-eggs': 'Water to swim in and lay eggs in',
   'salty-pools': 'Salty rock pools to hide and feed in',
@@ -583,11 +594,11 @@ export const hedgerowHomes: GameDefinition = {
     return Number(setup.qty) > Number(solution.qty) ? no('too-many') : yes;
   },
   describe: (level, setup) => {
-    const creature = creatureLabel(level.goal.creature);
+    const creature = GROUPS[String(level.goal.creature)] ?? 'The living things';
     if (level.mode === 'home')
-      return `${creature} is placed in the ${habitatLabel(setup.habitat).toLowerCase()}, which you say provides: ${PROVIDES[String(setup.provides)]?.toLowerCase() ?? 'something'}. ${level.goal.qtyLabel}: ${setup.qty}.`;
+      return `${creature} are placed ${/^(woodland|seashore)$/.test(String(setup.habitat)) ? 'on' : 'in'} the ${habitatLabel(setup.habitat).toLowerCase()}, which you say provides: ${PROVIDES[String(setup.provides)]?.toLowerCase() ?? 'something'}. ${level.goal.qtyLabel}: ${setup.qty}.`;
     if (level.mode === 'needs')
       return `The ${habitatLabel(level.goal.habitat).toLowerCase()} is stocked with ${FOODS[String(setup.food)]?.toLowerCase() ?? 'food'} and shelter: ${SHELTERS[String(setup.shelter)]?.toLowerCase() ?? 'shelter'}. ${level.goal.qtyLabel}: ${setup.qty}.`;
-    return `${creature} is in this microhabitat: ${SPOTS[String(setup.spot)]?.toLowerCase() ?? 'a tiny spot'}, where it is ${CONDITIONS[String(setup.condition)]?.toLowerCase() ?? 'just right'}. ${level.goal.qtyLabel}: ${setup.qty}.`;
+    return `${creature} are in this microhabitat: ${SPOTS[String(setup.spot)]?.toLowerCase() ?? 'a tiny spot'}, where it is ${CONDITIONS[String(setup.condition)]?.toLowerCase() ?? 'just right'}. ${level.goal.qtyLabel}: ${setup.qty}.`;
   },
 };

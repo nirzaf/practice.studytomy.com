@@ -173,18 +173,18 @@ Problem-solving mission (stage 5). Skill: Find every axis of symmetry. ID: `kite
 
 **Player instruction:** Set every working fold on each frame. You may lift all four guides from either frame.
 
-- **Sun: upright fold (v):** Lay / Lift
-- **Sun: sideways fold (h):** Lay / Lift
-- **Sun: falling diagonal (d):** Lay / Lift
-- **Sun: rising diagonal (u):** Lay / Lift
-- **Drift: upright fold (v):** Lay / Lift
-- **Drift: sideways fold (h):** Lay / Lift
-- **Drift: falling diagonal (d):** Lay / Lift
-- **Drift: rising diagonal (u):** Lay / Lift
+- **Sun: upright fold (V):** Lay / Lift
+- **Sun: sideways fold (H):** Lay / Lift
+- **Sun: falling diagonal (D):** Lay / Lift
+- **Sun: rising diagonal (U):** Lay / Lift
+- **Drift: upright fold (V):** Lay / Lift
+- **Drift: sideways fold (H):** Lay / Lift
+- **Drift: falling diagonal (D):** Lay / Lift
+- **Drift: rising diagonal (U):** Lay / Lift
 
-**Starting setup:** Sun: upright fold (v): Lay; Sun: sideways fold (h): Lay; Sun: falling diagonal (d): Lift; Sun: rising diagonal (u): Lift; Drift: upright fold (v): Lay; Drift: sideways fold (h): Lay; Drift: falling diagonal (d): Lift; Drift: rising diagonal (u): Lift
+**Starting setup:** Sun: upright fold (V): Lay; Sun: sideways fold (H): Lay; Sun: falling diagonal (D): Lift; Sun: rising diagonal (U): Lift; Drift: upright fold (V): Lay; Drift: sideways fold (H): Lay; Drift: falling diagonal (D): Lift; Drift: rising diagonal (U): Lift
 
-**A correct setup:** Sun: upright fold (v): Lay; Sun: sideways fold (h): Lay; Sun: falling diagonal (d): Lay; Sun: rising diagonal (u): Lay; Drift: upright fold (v): Lift; Drift: sideways fold (h): Lift; Drift: falling diagonal (d): Lift; Drift: rising diagonal (u): Lift
+**A correct setup:** Sun: upright fold (V): Lay; Sun: sideways fold (H): Lay; Sun: falling diagonal (D): Lay; Sun: rising diagonal (U): Lay; Drift: upright fold (V): Lift; Drift: sideways fold (H): Lift; Drift: falling diagonal (D): Lift; Drift: rising diagonal (U): Lift
 
 **When it works:** Four folds on Sun, none on Drift.
 

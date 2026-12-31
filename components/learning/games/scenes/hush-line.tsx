@@ -873,17 +873,19 @@ function CarriagesScene({
   return (
     <g>
       <CalibrationPlate x={172} y={30} />
-      <Tab
-        x={330}
-        y={30}
-        text={`${pole === 'north' ? 'NORTH' : 'SOUTH'} POLE FACING`}
-        fill={pole === 'north' ? northRed : southBlue}
-        size={10.5}
-      />
+      {data.pole !== 'choose' && (
+        <Tab
+          x={330}
+          y={30}
+          text={`${pole === 'north' ? 'NORTH' : 'SOUTH'} POLE FACING`}
+          fill={pole === 'north' ? northRed : southBlue}
+          size={10.5}
+        />
+      )}
       {data.pole === 'choose' && (
         <g>
           {(['north', 'south'] as Pole[]).map((p, i) => (
-            <g key={p} transform={`translate(${292 + i * 76} 56)`}>
+            <g key={p} transform={`translate(${292 + i * 76} 30)`}>
               <rect
                 x="-34"
                 y="-12"
@@ -903,7 +905,7 @@ function CarriagesScene({
                 fontWeight="800"
                 fill={pole === p ? '#fff' : ink}
               >
-                {p === 'north' ? 'North' : 'South'}
+                {p === 'north' ? 'N · North' : 'S · South'}
               </text>
               <rect
                 className="ls-game-touch"
@@ -1447,7 +1449,7 @@ function StripScene({
       </g>
       {/* The tray that opens, or the shutter that closes */}
       {solved && isFinale && pole === 'north' && (
-        <g transform="translate(434 168)">
+        <g transform="translate(430 72)">
           <rect
             x="-34"
             y="-30"
@@ -1475,7 +1477,7 @@ function StripScene({
         </g>
       )}
       {solved && isFinale && pole === 'south' && (
-        <g transform="translate(46 168)">
+        <g transform="translate(52 100)">
           <rect
             x="-34"
             y="-30"

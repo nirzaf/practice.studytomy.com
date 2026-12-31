@@ -1,3 +1,4 @@
+import { mid } from './words';
 import { levelsFor, type LevelText } from './level';
 import {
   choice,
@@ -503,7 +504,7 @@ export const simileStudio: GameDefinition = {
       {
         sentence:
           'Paint the sea with a {mood} mood: the waves were like {simile}, the wind {verb} over the water, and the light was {light}.',
-        sceneLabel: 'The sea, painted two ways',
+        sceneLabel: 'The sea in two moods',
         palette: 'sea',
         motif: 'wave',
       },
@@ -828,7 +829,7 @@ export const simileStudio: GameDefinition = {
     return no('design-mixed-scene');
   },
   describe: (level, setup) =>
-    `On Cleo's easel, ${String(level.goal.sceneLabel ?? 'a scene').toLowerCase()} is painted in words: “${paintingText(level, setup)}”`,
+    `On Cleo's easel, ${String(level.goal.sceneLabel ?? 'a scene').replace(/^(A|The) /, mid)} is painted in words: “${paintingText(level, setup)}”`,
   misconceptions: {
     'simile-fit':
       '“That comparison does not fit the picture,” says Cleo. “Picture both things. Do they match in how they look, sound or feel?”',

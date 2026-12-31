@@ -41,7 +41,7 @@ Tutorial (stage 2). Skill: Wake seeds up. ID: `ss-tutorial`.
 
 **Player instruction:** Set the water, warmth and air so the bean seed germinates.
 
-- **Water:** Dry — no water at all / Damp — moist, not soaking / Flooded — under water / Frozen solid
+- **Water:** Dry — no water at all / Damp — moist, not soaking / Flooded — under water / Barely wet — too dry
 - **Warmth:** Cold — 5 °C / Warm — 20 °C / Very hot — 40 °C
 - **Air:** Lid open — air can get in / Sealed tight — no air can get in / Wrapped in plastic — no air can get in
 
@@ -119,7 +119,7 @@ Challenge (stage 4). Skill: Wake seeds up. ID: `ss-dark-seeds`.
 
 **Player instruction:** Set the water and warmth for germination, and put the tray in the dark cupboard to test the idea.
 
-- **Water:** Dry — no water at all / Damp — moist, not soaking / Flooded — under water / Frozen solid
+- **Water:** Dry — no water at all / Damp — moist, not soaking / Flooded — under water / Barely wet — too dry
 - **Warmth:** Cold — 5 °C / Warm — 20 °C / Very hot — 40 °C
 - **Place:** Dark cupboard / Bright window / Hot, sunny windowsill
 
@@ -171,7 +171,7 @@ Problem-solving mission (stage 5). Skill: Wake seeds up. ID: `ss-seed-food`.
 
 **Player instruction:** Set the water and warmth for germination, and choose where the seed’s first food comes from.
 
-- **Water:** Dry — no water at all / Damp — moist, not soaking / Flooded — under water / Frozen solid
+- **Water:** Dry — no water at all / Damp — moist, not soaking / Flooded — under water / Barely wet — too dry
 - **Warmth:** Cold — 5 °C / Warm — 20 °C / Very hot — 40 °C
 - **First food:** Food stored inside the seed / Ready-made food from the soil / Food made by leaves already / No food at all
 
@@ -253,11 +253,11 @@ Challenge (stage 4). Skill: Wake seeds up. ID: `ss-germinate-review`.
 
 **Player instruction:** Set the water, warmth and air so the pea seeds germinate.
 
-- **Water:** Dry — no water at all / Damp — moist, not soaking / Flooded — under water / Frozen solid
+- **Water:** Dry — no water at all / Damp — moist, not soaking / Flooded — under water / Barely wet — too dry
 - **Warmth:** Cold — 5 °C / Warm — 20 °C / Very hot — 40 °C
 - **Air:** Lid open — air can get in / Sealed tight — no air can get in / Wrapped in plastic — no air can get in
 
-**Starting setup:** Water: Frozen solid; Warmth: Very hot — 40 °C; Air: Wrapped in plastic — no air can get in
+**Starting setup:** Water: Barely wet — too dry; Warmth: Very hot — 40 °C; Air: Wrapped in plastic — no air can get in
 
 **A correct setup:** Water: Damp — moist, not soaking; Warmth: Warm — 20 °C; Air: Lid open — air can get in
 

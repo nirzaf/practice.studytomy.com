@@ -533,11 +533,11 @@ export const mixtureMission: GameDefinition = {
     'not-size':
       'A sieve does not notice colour or weight. It works because of the size of the pieces compared with its holes.',
     'no-paper':
-      'There is nothing in the funnel to trap the sand. Fit filter paper first.',
+      'There is nothing in the funnel to trap the solid bits. Fit filter paper first.',
     'sieve-fine':
-      'The sand grains are smaller than the sieve’s holes, so they slipped through with the water.',
+      'The solid bits are smaller than the sieve’s holes, so they slipped through with the water.',
     'water-lost':
-      'The sand is left, but all the water went into the air. Filtering would keep the water as well.',
+      'The solid is left, but all the water went into the air. Filtering would keep the water as well.',
     residue:
       'Look at the filter paper. The undissolved grains were too big for its tiny holes, so they stayed there.',
     filtrate:

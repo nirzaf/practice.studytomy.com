@@ -1699,10 +1699,13 @@ function SweepScene({
       <Bell active={hook === 'bell'} />
       {data.window && (
         <Tab
-          x={data.window.axis === 'x' ? px(data.window.value) : px(5)}
-          y={
-            data.window.axis === 'x' ? py(10) - 15 : py(data.window.value) - 13
+          // On the band, at the end the pin is not using.
+          x={
+            data.window.axis === 'x'
+              ? px(data.window.value)
+              : px(pin[0] > 5 ? 1.2 : 8.8)
           }
+          y={data.window.axis === 'x' ? py(10) - 15 : py(data.window.value)}
           text="window"
           fill="#9a6b12"
           size={11}

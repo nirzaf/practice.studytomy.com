@@ -543,7 +543,7 @@ export function Scene({ level, setup, outcome, onSet, readOnly }: SceneProps) {
         <Rays x1={200} />
         <World x={0} y={130} r={40} body="sun" />
         <Earth x={300} y={130} r={70} turn={angle} />
-        <Label x={300} y={236} size={16} fill="#fff">
+        <Label x={300} y={250} size={16} fill="#fff">
           {!isFullDay(angle) && !isFullNight(angle)
             ? 'Home pin: DAY–NIGHT LINE'
             : 'Home pin: ' + lightAtPin(angle).toUpperCase()}

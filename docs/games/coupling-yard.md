@@ -388,9 +388,9 @@ Unscored design challenge. Skill: Change velocity. ID: `coupling-yard-design`.
 - `cut`: The switch cuts out after two seconds. Shorten your pulse.
 - `slow`: Keep the same target area over a longer interval of at least three seconds.
 - `closing`: Check the two approach speeds together.
-- `reverse`: Reverse the arrow.
-- `longer`: Increase its length.
-- `shorter`: Shorten it.
+- `reverse`: The momentum arrow points the wrong way. Reverse the velocity.
+- `longer`: The momentum arrow is too short. Increase the mass or the speed.
+- `shorter`: The momentum arrow is too long. Reduce the mass or the speed.
 - `movingStart`: That adds the full final momentum again. The module was moving already.
 - `stop`: The load has stopped. It still needs westward momentum.
 - `final`: That is the desired final momentum. The case still carries momentum to the west.

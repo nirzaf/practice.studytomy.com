@@ -584,7 +584,14 @@ function DrawerScene({
             />
           </g>
         ))}
-        <text x="172" y="5" fontSize="14" fontWeight="900" fill="#ffe9a8">
+        <text
+          x="169"
+          y="5"
+          textAnchor="middle"
+          fontSize="14"
+          fontWeight="900"
+          fill="#ffe9a8"
+        >
           {clips}
         </text>
       </g>

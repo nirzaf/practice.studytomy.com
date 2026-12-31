@@ -80,6 +80,12 @@ const VERDICTS: Readonly<Record<string, string>> = {
   same: 'The same size',
 };
 
+/** The learner’s comparison, as it reads before the second fraction. */
+export const comparedWith = (verdict: Setup[string]): string =>
+  verdict === 'same'
+    ? 'the same size as'
+    : `${VERDICTS[String(verdict)]?.toLowerCase() ?? 'not compared'} than`;
+
 const TOTALS: Readonly<Record<string, string>> = {
   '10/10': '10/10 — one whole bottle',
   '8/10': '8/10 of a bottle',
@@ -577,9 +583,9 @@ export const potionMeasures: GameDefinition = {
     if (level.mode === 'pour')
       return `The bottle is marked in tenths and filled to ${setup.tenths} ${Number(setup.tenths) === 1 ? 'tenth' : 'tenths'}. You have written the fraction ${LABELS[String(setup.label)] ?? 'not written'}.`;
     if (level.mode === 'line')
-      return `A number line runs from 0 to 1 in tenths. Your marker sits at ${setup.tenths} ${Number(setup.tenths) === 1 ? 'tenth' : 'tenths'}, which you say is ${VERDICTS[String(setup.verdict)]?.toLowerCase() ?? 'not compared'} than ${level.goal.compare ?? '1/2'}. You have written ${LABELS[String(setup.label)] ?? 'no fraction'}.`;
+      return `A number line runs from 0 to 1 in tenths. Your marker sits at ${setup.tenths} ${Number(setup.tenths) === 1 ? 'tenth' : 'tenths'}, which you say is ${comparedWith(setup.verdict)} ${level.goal.compare ?? '1/2'}. You have written ${LABELS[String(setup.label)] ?? 'no fraction'}.`;
     if (level.mode === 'unit')
-      return `One bottle is split into ${setup.parts} equal parts with ${setup.shaded} filled. Beside it, a bottle split into thirds has one part filled. You say your fraction is ${VERDICTS[String(setup.verdict)]?.toLowerCase() ?? 'not compared'} than 1/3.`;
+      return `One bottle is split into ${setup.parts} equal parts with ${setup.shaded} filled. Beside it, a bottle split into thirds has one part filled. You say your fraction is ${comparedWith(setup.verdict)} 1/3.`;
     if (level.mode === 'bar')
       return `The bottle is split into ${setup.parts} equal parts. ${setup.shaded} ${Number(setup.shaded) === 1 ? 'is' : 'are'} filled. You have written the fraction ${LABELS[String(setup.label)] ?? 'not written'}.`;
     if (level.mode === 'mix' || level.mode === 'design')

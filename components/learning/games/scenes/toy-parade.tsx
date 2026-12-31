@@ -35,6 +35,14 @@ function Stage({ children }: { children?: ReactNode }) {
   return (
     <>
       <rect width="480" height="260" fill={stage} />
+      {/* A painted backdrop: the parade town behind the stage. */}
+      <circle cx="396" cy="92" r="54" fill="#fbe3b0" />
+      <path d="M0 176q56-46 128-18t118-14 116 8 118-16v64H0z" fill="#dcebc9" />
+      <path
+        d="M22 200v-34l14-14 14 14v34M58 200v-48h30v48M96 200v-28l16-16 16 16v28M352 200v-42h28v42M388 200v-28l15-15 15 15v28M426 200v-52l13-18 13 18v52"
+        fill="#f0dcb6"
+      />
+      <path d="M0 194H480V200H0z" fill="#c99a5b" />
       <rect y="200" width="480" height="60" fill={floor} />
       <path d="M0 0h480v18q-60 14-120 0t-120 0t-120 0t-120 0z" fill="#b5374a" />
       {list(12).map((i) => (
@@ -186,96 +194,118 @@ function Toy({ id, x, y }: { id: string; x: number; y: number }) {
   return (
     <g transform={`translate(${x} ${y})`}>
       {id === 'top' && (
-        <path
-          d="M-16 -10h32l-16 26z"
-          fill="#e63946"
-          stroke={ink}
-          strokeWidth="2"
-        />
+        <g stroke={ink} strokeWidth="2" strokeLinejoin="round">
+          <path d="M-3-22h6v9h-6z" fill="#8a5a2b" />
+          <path d="M-18-9Q0-18 18-9L14 0H-14z" fill="#ffd166" />
+          <path d="M-14 0H14L2 17h-4z" fill="#e63946" />
+          <path d="M-9 7H9" stroke="#fff" />
+        </g>
       )}
       {id === 'car' && (
-        <>
-          <rect
-            x="-20"
-            y="-12"
-            width="40"
-            height="16"
-            rx="5"
+        <g stroke={ink} strokeWidth="2" strokeLinejoin="round">
+          <path
+            d="M-22 4V-5Q-21-9-14-9L-8-18H8L15-9Q22-8 22-2V4z"
             fill="#3a7bd5"
-            stroke={ink}
-            strokeWidth="2"
           />
-          <circle cx="-11" cy="6" r="5" fill={ink} />
-          <circle cx="11" cy="6" r="5" fill={ink} />
-        </>
+          <path d="M-9-9l4-6h4v6zM3-9v-6h4l4 6z" fill="#dff1fb" />
+          {[-12, 12].map((cx) => (
+            <g key={cx}>
+              <circle cx={cx} cy="6" r="6" fill={ink} />
+              <circle cx={cx} cy="6" r="2" fill="#fff" stroke="none" />
+            </g>
+          ))}
+        </g>
       )}
       {id === 'parachute' && (
-        <>
+        <g strokeLinejoin="round">
           <path
-            d="M-20 -6a20 16 0 0 1 40 0z"
+            d="M-22-6L-3 10M-7-6L-1 10M7-6L1 10M22-6L3 10"
+            stroke={ink}
+            strokeWidth="1.4"
+          />
+          <path
+            d="M-22-6a22 19 0 0 1 44 0q-7-5-15 0-7-5-14 0-8-5-15 0z"
             fill="#2a9d8f"
             stroke={ink}
             strokeWidth="2"
           />
-          <path d="M-20 -6L0 14L20 -6" stroke={ink} fill="none" />
-          <circle cy="16" r="4" fill="#f4a261" />
-        </>
+          <path d="M-7-6Q-7-18 0-25Q7-18 7-6Q0-10-7-6z" fill="#fff0d6" />
+          <rect
+            x="-6"
+            y="10"
+            width="12"
+            height="10"
+            rx="2"
+            fill="#f4a261"
+            stroke={ink}
+            strokeWidth="1.6"
+          />
+        </g>
       )}
       {id === 'horse' && (
-        <>
+        <g stroke={ink} strokeWidth="2" strokeLinejoin="round">
           <path
-            d="M-22 10q22 12 44 0"
-            stroke="#8a5a2b"
+            d="M-23 9Q0 23 23 9"
+            stroke="#c23b45"
+            strokeWidth="4.5"
+            strokeLinecap="round"
+            fill="none"
+          />
+          <path d="M-13-2l-3 15M10-2l4 15" stroke="#8a5a2b" strokeWidth="5" />
+          <path
+            d="M-16-7Q-15-13-6-12H4L7-22L10-27 13-23Q22-19 21-14L15-14Q14-2 8 0H-10Q-17 0-16-7z"
+            fill="#d59a63"
+          />
+          <path
+            d="M4-12L6-22L10-27M-16-8Q-23-6-22 2"
+            stroke="#6b4124"
             strokeWidth="4"
             fill="none"
           />
-          <rect
-            x="-14"
-            y="-12"
-            width="26"
-            height="14"
-            rx="6"
-            fill="#c98b5e"
-            stroke={ink}
-            strokeWidth="2"
-          />
-          <rect
-            x="10"
-            y="-22"
-            width="8"
-            height="14"
-            rx="3"
-            fill="#c98b5e"
-            stroke={ink}
-            strokeWidth="2"
-          />
-        </>
+          <path d="M-7-12H3V-5Q-2-2-7-5z" fill="#3a7bd5" />
+          <circle cx="14" cy="-18" r="1.4" fill={ink} stroke="none" />
+        </g>
       )}
       {id === 'boat' && (
-        <>
-          <line x1="0" y1="-24" x2="0" y2="-4" stroke={ink} strokeWidth="2" />
+        <g strokeLinejoin="round">
+          {/* A fairground boat hangs from a frame and swings under it. */}
           <path
-            d="M-18 -4h36l-8 12h-20z"
+            d="M0-26L-16-4M0-26L16-4"
+            stroke={ink}
+            strokeWidth="2"
+            fill="none"
+          />
+          <circle cy="-26" r="3" fill={ink} />
+          <path
+            d="M-23-9Q-19-4-16-4H16Q19-4 23-9Q21 10 8 11H-8Q-21 10-23-9z"
             fill="#e8772e"
             stroke={ink}
             strokeWidth="2"
           />
-        </>
+          <path d="M-18 2H18" stroke="#ffe0a8" strokeWidth="2.5" />
+        </g>
       )}
       {id === 'spring' && (
         <>
           <path
-            d="M-22 -14h14v10h14v10h14v10"
+            d="M-24-10H-8V2H8V14H24V20H-24z"
+            fill="#d9b27c"
             stroke="#8a5a2b"
-            strokeWidth="3"
-            fill="none"
+            strokeWidth="2"
+            strokeLinejoin="round"
           />
-          <path
-            d="M-16 -22q4 -8 8 0q4 -8 8 0"
-            stroke="#9aa5b1"
-            strokeWidth="3"
-            fill="none"
-          />
+          <g fill="none" stroke="#6f7f8d" strokeWidth="2">
+            {list(6).map((i) => (
+              <ellipse
+                key={i}
+                cx={-16 + i * 3.4}
+                cy={-14 - Math.sin((i / 5) * Math.PI) * 9}
+                rx="7"
+                ry="3"
+                transform={`rotate(${i * 26} ${-16 + i * 3.4} ${-14 - Math.sin((i / 5) * Math.PI) * 9})`}
+              />
+            ))}
+          </g>
         </>
       )}
     </g>
@@ -496,51 +526,76 @@ export function Scene({
     return (
       <Stage>
         <rect
-          x="30"
-          y="150"
-          width="420"
-          height="40"
+          x="8"
+          y="148"
+          width="464"
+          height="56"
           fill="#f3e2bf"
           stroke="#b08d57"
+          strokeWidth="2"
+        />
+        <path
+          d="M8 162H472M8 176H472M8 190H472"
+          stroke="#dcc391"
+          strokeWidth="1.5"
         />
         {list(PINS_AT + 1).map((i) => (
           <line
             key={i}
             x1={50 + i * space}
-            y1="190"
+            y1="204"
             x2={50 + i * space}
-            y2="198"
+            y2="212"
             stroke={ink}
             strokeWidth="2"
           />
         ))}
-        {list(10).map((i) => {
-          const fallen = tested && stopAt >= PINS_AT && i % 3 !== 1;
-          const x = 50 + PINS_AT * space + 10 + (i % 4) * 12;
-          return (
-            <g key={i} transform={`rotate(${fallen ? 70 : 0} ${x} 170)`}>
-              <rect
-                x={x - 4}
-                y={150 - (i % 3) * 4}
-                width="8"
-                height="22"
-                rx="4"
-                fill="#fff"
+        {/* Ten pins in a triangle, one in front and four at the back. */}
+        {list(4)
+          .flatMap((row) =>
+            list(row + 1).map((n) => ({
+              row,
+              x: 55 + PINS_AT * space + 12 + row * 22,
+              y: 178 + (n - row / 2) * 15,
+            })),
+          )
+          .sort((a, b) => a.y - b.y)
+          .map(({ x, y }, i) => {
+            const fallen = tested && stopAt >= PINS_AT && i % 3 !== 1;
+            return (
+              <g
+                key={`${x},${y}`}
+                data-part="pin"
+                transform={`translate(${x} ${y})${fallen ? ' rotate(72)' : ''}`}
                 stroke={ink}
                 strokeWidth="1.5"
-              />
-            </g>
-          );
-        })}
-        <circle
-          cx={50 + stopAt * space}
-          cy="170"
-          r="14"
-          fill="#3a7bd5"
-          stroke={ink}
-          strokeWidth="2"
-        />
-        <Person x={40} y={190} color="#2a9d8f" scale={0.8} />
+              >
+                <path
+                  d="M-3 0Q-8-10-3-18Q-6-28 0-28T3-18Q8-10 3 0z"
+                  fill="#fff"
+                />
+                <path d="M-3-19H3" stroke="#d13b45" strokeWidth="2.5" />
+              </g>
+            );
+          })}
+        <Person x={24} y={190} color="#2a9d8f" scale={0.8} />
+        <g transform={`translate(${50 + stopAt * space} 170)`}>
+          <ellipse cy="15" rx="12" ry="3" fill="#8d6e42" opacity=".35" />
+          <circle r="14" fill="#3a7bd5" stroke={ink} strokeWidth="2" />
+          <path
+            d="M-9-5Q-5-11 1-11"
+            stroke="#a9cbf5"
+            strokeWidth="3"
+            strokeLinecap="round"
+            fill="none"
+          />
+          <path
+            d="M3-5v.1M8-3v.1M4 1v.1"
+            stroke={ink}
+            strokeWidth="3.5"
+            strokeLinecap="round"
+          />
+        </g>
         {!tested && (
           <Arrow
             from={[60, 170]}
@@ -753,11 +808,11 @@ export function Scene({
         )}
         {tested && (
           <Arrow
-            from={[cx, 120]}
+            from={[cx, 88]}
             to={[
               cx +
                 (setup.dir === 'right' ? 50 : setup.dir === 'left' ? -50 : 0),
-              setup.dir === 'up' ? 80 : setup.dir === 'down' ? 140 : 120,
+              setup.dir === 'up' ? 48 : setup.dir === 'down' ? 112 : 88,
             ]}
             color="#e8772e"
           />
@@ -793,15 +848,29 @@ export function Scene({
     const bLeft = setup.b === 'left';
     return (
       <Stage>
-        <ellipse
-          cx={x}
-          cy="170"
-          rx="44"
-          ry="30"
-          fill="#8d8d8d"
-          stroke={ink}
-          strokeWidth="3"
-        />
+        <g transform={`translate(${x} 200)`} strokeLinejoin="round">
+          <ellipse cy="2" rx="48" ry="5" fill="#8d6e42" opacity=".35" />
+          <path
+            d="M-44-2L-45-24L-33-46L-9-59L18-57L37-42L45-20L42-2z"
+            fill="#9b9ba3"
+            stroke={ink}
+            strokeWidth="3"
+          />
+          <path d="M-43-24L-33-45L-9-58L18-56L4-40L-18-36z" fill="#c0c0c8" />
+          <path d="M43-20L36-41L18-56L4-40L16-20L40-4z" fill="#7f7f89" />
+          <path
+            d="M-18-36L-24-4M4-40L16-20L12-3M-30-20l6 4M24-30l7 6"
+            stroke="#64646e"
+            strokeWidth="2"
+            fill="none"
+          />
+          <path
+            d="M-44-3q8-10 16-4t14 0z"
+            fill="#86b26a"
+            stroke="#5d8a44"
+            strokeWidth="1.5"
+          />
+        </g>
         {helper(setup.a, 0, '#3a7bd5', '1')}
         {helper(setup.b, aLeft === bLeft ? 1 : 0, '#e8772e', '2')}
         <Label x={240} y={60}>
@@ -832,6 +901,12 @@ export function Scene({
           stroke={ink}
           strokeWidth="3"
         />
+        <path
+          d="M140 126v44M160 126v44M180 126v44M200 126v44M220 126v44M240 126v44M126 148H254"
+          stroke="#6d7a87"
+          strokeWidth="2.5"
+        />
+        <path d="M118 120H262" stroke="#2a9d8f" strokeWidth="6" />
         <line x1="120" y1="130" x2="94" y2="161" stroke={ink} strokeWidth="4" />
         <Person x={76} y={196} color="#e57399" label="Mia" />
         <g transform={tested ? `rotate(${turn} 150 190)` : undefined}>
@@ -840,15 +915,35 @@ export function Scene({
         </g>
         <circle cx="230" cy="190" r="14" fill={ink} />
         <Arrow from={[190, 90]} to={[right ? 250 : 130, 90]} color="#e8772e" />
+        <path
+          d="M380 130L350 204H410z"
+          fill="none"
+          stroke="#b08d57"
+          strokeWidth="6"
+          strokeLinejoin="round"
+        />
         <circle
           cx="380"
           cy="130"
           r="56"
-          fill="none"
+          fill="#fff"
+          fillOpacity=".55"
           stroke="#8a5a2b"
           strokeWidth="6"
         />
         <g transform={tested ? `rotate(${hamster * 45} 380 130)` : undefined}>
+          <path
+            d={list(12)
+              .map((i) => {
+                const a = (i * Math.PI) / 6;
+                const at = (r: number) =>
+                  `${(380 + r * Math.sin(a)).toFixed(1)} ${(130 - r * Math.cos(a)).toFixed(1)}`;
+                return `M${at(47)}L${at(54)}`;
+              })
+              .join('')}
+            stroke="#b08d57"
+            strokeWidth="3"
+          />
           <circle cx="380" cy="74" r="6" fill="#ffd166" />
         </g>
         <g stroke="#6c4728" strokeWidth="1.5" fill="#d6a061">

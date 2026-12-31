@@ -67,12 +67,20 @@ export function spokenList(words: readonly string[]): string {
 }
 
 const COUNTED =
-  'angles|bags|berries|birds|books|bundles|buttons|centimetres|coins|corners|degrees|edges|faces|grams|groups|hours|hundreds|lines|litres|marks|metres|millilitres|millimetres|minutes|neutrons|notes|ones|packs|pairs|panels|parcels|pictures|pieces|plates|rolls|rows|sides|spaces|squares|stones|tens|ticks|tiles|trees|turns|vertices|weights';
+  'angles|bags|beads|berries|birds|blocks|books|bundles|buttons|centimetres|coins|corners|decimetres|degrees|electrons|edges|faces|frames|grams|groups|hours|hundreds|kilograms|kilojoules|lines|links|litres|marks|metres|millilitres|millimetres|minutes|neutrons|notes|ones|packs|pairs|panels|parcels|pictures|pieces|places|plates|portions|ribs|rolls|rows|seconds|sides|spaces|squares|stones|tens|ticks|tiles|trees|turns|vertices|weights';
 const MANY = new RegExp(
   // A minus sign, a decimal point or another digit before the 1 is a different
   // number, and "1 kg weights" are many weights of one size.
-  String.raw`(^|[^\d.,/^−-])1 ((?:active|blackbird|cubic|date|equal|flat|large|medium|oat|right|robin|single|small|sparrow|symmetry) )?(${COUNTED})\b`,
+  String.raw`(^|[^\d.,/^−-])1 ((?:active|blackbird|cubic|date|equal|flat|fruit and vegetable|large|medium|oat|right|robin|single|small|sparrow|symmetry) )?(${COUNTED})\b`,
   'g',
+);
+/**
+ * The same with the number as a word: "one metres". "A hundred and one beads"
+ * and "twenty-one beads" stay as they are.
+ */
+const MANY_SPOKEN = new RegExp(
+  String.raw`(?<!-|(?:hundred|thousand) and )\b(one) ((?:cubic|equal|small|square) )?(${COUNTED})\b`,
+  'gi',
 );
 const single = (word: string) =>
   word === 'vertices'
@@ -91,7 +99,14 @@ export const agree = (text: string): string =>
         `${before}1 ${kind ?? ''}${single(word)}`,
     )
     .replace(
-      /\ba (?=(?:isosceles|equilateral|octagon|8|11|18|8\d|8\d\d)\b)/gi,
+      MANY_SPOKEN,
+      (_, one: string, kind: string | undefined, word: string) =>
+        `${one} ${kind ?? ''}${single(word)}`,
+    )
+    // "“Fold the sheet.”." has two full stops.
+    .replace(/([.?!]”)\./g, '$1')
+    .replace(
+      /\ba (?=(?:isosceles|equilateral|octagon|eight|eleven|eighteen|8|11|18|8\d|8\d\d)\b)/gi,
       (article) => (article[0] === 'A' ? 'An ' : 'an '),
     );
 
@@ -109,6 +124,14 @@ export const power = (base: number, exponent: number): string =>
 /** "log₂" */
 export const logBase = (base: number): string =>
   `log${String(base).replace(/\d/g, (c) => '₀₁₂₃₄₅₆₇₈₉'[Number(c)])}`;
+
+/** Ends a sentence that has no mark of its own, so a reader pauses there. */
+export const fullStop = (text: string): string =>
+  /[.!?:…][”’)]?$/.test(text.trim()) ? text.trim() : `${text.trim()}.`;
+
+/** "three owls" becomes "Three owls", ready to start a sentence. */
+export const start = (text: string): string =>
+  text.charAt(0).toUpperCase() + text.slice(1);
 
 /** A label such as "Half turn", ready to use in the middle of a sentence. */
 export const mid = (label: string): string =>

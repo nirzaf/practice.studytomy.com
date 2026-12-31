@@ -492,7 +492,7 @@ function PinsScene({
       />
       <Tab
         x={data.axis === 'col' ? c1[0] : c2[0] + 18}
-        y={data.axis === 'col' ? frame.y + frame.cell * 8 + 12 : c2[1]}
+        y={data.axis === 'col' ? frame.y + frame.cell * 8 + 26 : c2[1]}
         text="fold"
         fill={brass}
         size={9}
@@ -613,7 +613,8 @@ function PinsScene({
       {/* The ring picker and the live addresses. */}
       <g transform="translate(358 70)">
         <rect
-          width="108"
+          x="-5"
+          width="118"
           height={44 + data.pins.length * 40}
           rx="12"
           fill="#ffffff"

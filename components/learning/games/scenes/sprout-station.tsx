@@ -14,17 +14,19 @@ function Sprout({
   x,
   baseY,
   cm,
-  pale,
+  light = 'bright',
   root,
 }: {
   x: number;
   baseY: number;
   cm: number;
-  pale?: boolean;
+  /** Leaves are green in bright light and paler the darker it is. */
+  light?: string;
   root?: boolean;
 }) {
   const h = Math.max(8, cm * 11);
-  const green = pale ? '#c3cf8a' : '#4b9a4f';
+  const green =
+    light === 'dark' ? '#c3cf8a' : light === 'shady' ? '#9dbd68' : '#4b9a4f';
   return (
     <g>
       {root && (
@@ -51,15 +53,13 @@ function Tray({
   title,
   waterLabel,
   cm,
-  pale,
-  dark,
+  light = 'bright',
 }: {
   x: number;
   title: string;
   waterLabel: string;
   cm: number | null;
-  pale?: boolean;
-  dark?: boolean;
+  light?: string;
 }) {
   return (
     <g>
@@ -69,11 +69,28 @@ function Tray({
         width="184"
         height="168"
         rx="10"
-        fill={dark ? '#4b5661' : '#d5ecf8'}
+        data-light={light}
+        fill={
+          light === 'dark'
+            ? '#4b5661'
+            : light === 'shady'
+              ? '#a9bac4'
+              : '#d5ecf8'
+        }
         stroke="#7b5b36"
         strokeWidth="5"
       />
-      {!dark && <circle cx={x + 62} cy="56" r="18" fill="#ffc933" />}
+      {/* Only a bright window has the Sun in it. */}
+      {light === 'bright' && (
+        <circle cx={x + 62} cy="56" r="18" fill="#ffc933" />
+      )}
+      {light === 'shady' && (
+        <path
+          d={`M${x + 89} 29v162h-34q22-74-12-162z`}
+          fill="#5f7480"
+          opacity=".45"
+        />
+      )}
       {cm === null ? (
         <ellipse
           cx={x}
@@ -85,7 +102,7 @@ function Tray({
           strokeWidth="3"
         />
       ) : (
-        <Sprout x={x} baseY={176} cm={cm} pale={pale} />
+        <Sprout x={x} baseY={176} cm={cm} light={light} />
       )}
       <path
         d={`M${x - 64} 176 H${x + 64} L${x + 50} 204 H${x - 50}Z`}
@@ -139,7 +156,13 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         {!dark && <circle cx="348" cy="64" r="22" fill="#ffc933" />}
         <rect x="116" y="150" width="248" height="42" rx="8" fill="#7b5233" />
         {germinated ? (
-          <Sprout x={240} baseY={152} cm={3} root />
+          <Sprout
+            x={240}
+            baseY={152}
+            cm={3}
+            light={dark ? 'dark' : 'bright'}
+            root
+          />
         ) : (
           <ellipse
             cx="240"
@@ -291,7 +314,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
       warmth: String(level.goal.aWarmth),
     };
     const heightFor = (s: Setup) =>
-      !tested ? null : s.light === 'dark' ? 9 : Number(s.water) === 0 ? 2 : 7;
+      !tested ? null : Number(s.water) === 0 ? 2 : s.light === 'bright' ? 7 : 9;
     return (
       <>
         {bg}
@@ -300,16 +323,14 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           title="Tray A"
           waterLabel={`${a.water} ml · ${LIGHT[String(a.light)]}`}
           cm={heightFor(a)}
-          pale={a.light === 'dark'}
-          dark={a.light === 'dark'}
+          light={String(a.light)}
         />
         <Tray
           x={352}
           title="Tray B"
           waterLabel={`${setup.water} ml · ${LIGHT[String(setup.light)]}`}
           cm={heightFor(setup)}
-          pale={setup.light === 'dark'}
-          dark={setup.light === 'dark'}
+          light={String(setup.light)}
         />
       </>
     );
@@ -376,8 +397,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         title={String(level.goal.seedling)}
         waterLabel={`${setup.water} ml a day`}
         cm={cm ?? 2}
-        pale={setup.light === 'dark'}
-        dark={setup.light === 'dark'}
+        light={String(setup.light)}
       />
       <rect
         x="306"
@@ -406,7 +426,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           fill={i < Number(setup.water) / 10 ? '#2f86bd' : '#d4dde3'}
         />
       ))}
-      {tested && setup.light === 'dark' && (
+      {tested && setup.light !== 'bright' && Number(setup.water) > 0 && (
         <Label x={176} y={44} size={16}>
           Pale and leggy
         </Label>

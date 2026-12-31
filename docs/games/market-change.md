@@ -359,6 +359,8 @@ Bonus mission (stage 8). Skill: Add within 100. ID: `mc-bonus-banquet`.
 - `tens-as-ones`: Careful: each note is worth 10 QAR, not 1. Count the notes in tens.
 - `too-small`: That total is too small. Add the tens, then the ones, and check again.
 - `too-big`: That total is too big. Check each part of the sum again.
+- `missing-small`: Your missing number is too small. Try it in the number sentence: do both sides match?
+- `missing-big`: Your missing number is too big. Try it in the number sentence: do both sides match?
 - `change-added`: Change is not price plus paid. Count up from the price to the money paid.
 - `digitwise-subtract`: You swapped the digits to subtract. Instead, count up from the smaller number to the bigger one.
 - `inverse-wrong-way`: That uses the wrong inverse. Think about which operation undoes the one in the equation.

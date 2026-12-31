@@ -1,3 +1,4 @@
+import { fullStop } from './words';
 import { levelsFor } from './level';
 import {
   choice,
@@ -1018,7 +1019,7 @@ export const noticeboardStudio: GameDefinition = {
     return yes;
   },
   describe: (level, setup) =>
-    `Your ${String(level.goal.form ?? 'notice')} reads: ${renderNoticeText(level, setup).replace(/\n/g, ' ')} Polly checks it suits its readers.`,
+    `Your ${String(level.goal.form ?? 'notice')} reads: ${renderNoticeText(level, setup).split('\n').filter(Boolean).map(fullStop).join(' ')} Polly checks it suits its readers.`,
   misconceptions: {
     'purpose-fit':
       '“Check the job of this text,” squawks Polly. “Inform gives facts, persuade makes people want to come, instruct tells them how.”',

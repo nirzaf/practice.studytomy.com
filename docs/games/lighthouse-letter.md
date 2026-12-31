@@ -374,6 +374,7 @@ Bonus mission (stage 8). Skill: Day and night. ID: `ll-bonus`.
 - `lamp-off`: Trace the path back to its start. The lamp must be on.
 - `shutter-closed`: The shutter is blocking the light. Open it.
 - `mirror-way`: Where did the light land? Tilt the mirror the other way.
+- `no-light`: With no light, the cave is black. We need light to see the book.
 - `dim-colours`: In dim light, colours are hard to tell. Use bright light.
 - `dark-see`: With no light at all, we cannot see anything, however long we wait.
 - `little-light`: With a little light, our eyes can make out shapes.

@@ -469,7 +469,7 @@ export function Scene({ level, setup, onSet }: SceneProps) {
         {fold === 'vertical' && (
           <line
             x1="228"
-            y1="36"
+            y1="49"
             x2="228"
             y2="198"
             stroke="#c0392b"
@@ -505,7 +505,7 @@ export function Scene({ level, setup, onSet }: SceneProps) {
         <Label x={228} y={248} size={16}>
           {level.mode === 'shape-2d'
             ? `${setup.sides} sides · ${setup.vertices} vertices · ${setup.rightAngles} right angles`
-            : `${setup.symmetryLines} symmetry lines · fold: ${FOLDS[fold]?.split(' (')[0] ?? fold}`}
+            : `${setup.symmetryLines} symmetry lines · ${fold === 'none' ? 'no fold line' : `fold: ${FOLDS[fold]?.split(' (')[0] ?? fold}`}`}
         </Label>
         <rect
           className="ls-game-touch"

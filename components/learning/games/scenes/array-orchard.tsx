@@ -38,8 +38,69 @@ function Robin({ x, y }: { x: number; y: number }) {
   );
 }
 
+/** A basket with its apples in rows of five, so they can be counted. */
+function Basket({
+  x,
+  name,
+  apples,
+}: {
+  x: number;
+  name: string;
+  apples: number;
+}) {
+  return (
+    <g>
+      <Label x={x} y={62} size={16}>
+        {`${name}: ${apples}`}
+      </Label>
+      <path
+        d={`M${x - 88} 90h176l-16 100h-144z`}
+        fill="#e7c48d"
+        stroke="#7a4a16"
+        strokeWidth="3"
+      />
+      <path
+        d={`M${x - 80} 182h160M${x - 82} 172h164`}
+        stroke="#7a4a16"
+        strokeWidth="2"
+        opacity=".5"
+      />
+      <g data-count="apple">
+        {list(apples).map((i) => (
+          <g
+            key={i}
+            transform={`translate(${x + ((i % 5) - 2) * 28} ${106 + Math.floor(i / 5) * 20})`}
+          >
+            <path d="M0-7q1-3 4-4" stroke="#7a4a16" strokeWidth="2" />
+            <circle r="8" fill="#d8403a" stroke="#7a1f1b" strokeWidth="1.5" />
+          </g>
+        ))}
+      </g>
+    </g>
+  );
+}
+
 export function Scene({ level, setup, outcome }: SceneProps) {
   const tested = wasTested(outcome);
+  if (level.goal.kind === 'half') {
+    // The apples in one basket are taken from the same 18 as the other.
+    const picked = Number(level.goal.given);
+    const yours = Math.min(picked, Math.max(0, Number(setup.mirror)));
+    return (
+      <>
+        <Outdoor look="orchard" horizon={54} clouds={false} sun={[438, 34]} />
+        <Label x={240} y={28} size={17}>
+          {`${picked} apples to share`}
+        </Label>
+        <Basket x={118} name="My basket" apples={picked - yours} />
+        <Basket x={332} name="Your basket" apples={yours} />
+        <Robin x={226} y={226} />
+        <Label x={392} y={238} size={16}>
+          {tested ? `Your total: ${setup.total}` : 'Set the total'}
+        </Label>
+      </>
+    );
+  }
   if (level.mode === 'doubles') {
     const given = Number(level.goal.given);
     const mirror = Number(setup.mirror);
@@ -61,7 +122,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         <ellipse
           cx="240"
           cy="226"
-          rx="150"
+          rx="96"
           ry="26"
           fill="#9fd4e8"
           stroke="#3d8fb5"
@@ -85,7 +146,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           strokeDasharray="8 7"
         />
         <Robin x={240} y={196} />
-        <Label x={400} y={238} size={16}>
+        <Label x={408} y={238} size={16}>
           {tested ? `Your total: ${setup.total}` : 'Set the total'}
         </Label>
       </>

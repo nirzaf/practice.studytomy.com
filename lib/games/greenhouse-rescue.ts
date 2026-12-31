@@ -91,6 +91,12 @@ const benefits = {
   float: 'helps the leaf float',
   save: 'loses less water',
 };
+/** "Thin spines" and "air spaces" are more than one, so the verb changes. */
+const benefitsOfMany = {
+  store: 'store water',
+  float: 'help the leaf float',
+  save: 'lose less water',
+};
 const conditions = {
   dry: 'when rain is rare',
   light: 'so it can reach light at the surface',
@@ -510,9 +516,9 @@ export const greenhouseRescue: GameDefinition = {
     const name = (labels: Readonly<Record<string, string>>, value: unknown) =>
       (labels[String(value)] ?? '').toLowerCase();
     if (level.mode === 'build')
-      return `A model plant in the ${name(HABITATS, level.goal.habitat)} with these parts: ${name(STEMS, setup.stem)}, ${name(LEAVES, setup.leaf)}${'roots' in setup ? `, ${name(ROOTS, setup.roots)}` : ''}.`;
+      return `A model plant in the ${name(HABITATS, level.goal.habitat)} with these parts: ${name(STEMS, setup.stem)}; ${name(LEAVES, setup.leaf)}${'roots' in setup ? `; ${name(ROOTS, setup.roots)}` : ''}.`;
     if (level.mode === 'explain')
-      return `A plant label that reads: ${name(FEATURES, setup.feature)} ${name(benefits, setup.benefit)} ${name(conditions, setup.condition)}.`;
+      return `A plant label that reads: ${name(FEATURES, setup.feature)} ${name(setup.feature === 'thick' ? benefits : benefitsOfMany, setup.benefit)} ${name(conditions, setup.condition)}.`;
     return `A mystery plant with these clues: ${Object.keys(level.goal)
       .filter((key) => key.startsWith('option'))
       .map((key) => name(clueLabels, level.goal[key]))

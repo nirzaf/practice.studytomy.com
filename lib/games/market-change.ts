@@ -188,7 +188,7 @@ export const marketChange: GameDefinition = {
         support:
           'Difference means the gap between two numbers. Count up across the gap.',
       },
-      { price: 38, paid: 72, total: 34, digitwise: 46 },
+      { price: 38, paid: 72, total: 34, digitwise: 46, compare: 'lamps' },
       { method: 'add-together', tens: 0, ones: 0 },
       { method: 'count-up', tens: 3, ones: 4 },
     ),
@@ -301,6 +301,10 @@ export const marketChange: GameDefinition = {
     'too-small':
       'That total is too small. Add the tens, then the ones, and check again.',
     'too-big': 'That total is too big. Check each part of the sum again.',
+    'missing-small':
+      'Your missing number is too small. Try it in the number sentence: do both sides match?',
+    'missing-big':
+      'Your missing number is too big. Try it in the number sentence: do both sides match?',
     'change-added':
       'Change is not price plus paid. Count up from the price to the money paid.',
     'digitwise-subtract':
@@ -373,16 +377,22 @@ export const marketChange: GameDefinition = {
     if (Number(setup.missing) === goal.wrongWay) return no('inverse-wrong-way');
     if (Number(setup.missing) !== goal.total)
       return no(
-        Number(setup.missing) < Number(goal.total) ? 'too-small' : 'too-big',
+        Number(setup.missing) < Number(goal.total)
+          ? 'missing-small'
+          : 'missing-big',
       );
     return built === goal.total ? yes : no('build-mismatch');
   },
+  feedback: (level, _setup, key) =>
+    key === 'change-added' && level.goal.compare
+      ? 'Adding gives the cost of both lamps. To find the difference, count up from the lower price to the higher price.'
+      : marketChange.misconceptions[key],
   describe: (level, setup) => {
     const built = `${setup.tens} notes of 10 QAR and ${setup.ones} coins of 1 QAR`;
     if (level.mode === 'add')
       return `The prices are ${level.goal.a} QAR and ${level.goal.b} QAR. Your tray holds ${built}.`;
     if (level.mode === 'subtract')
-      return `The price is ${level.goal.price} QAR and ${level.goal.paid} QAR was paid or compared. Your change tray holds ${built}.`;
+      return `${level.goal.compare ? `One lamp costs ${level.goal.price} QAR and the other costs ${level.goal.paid} QAR. Your tray` : `The price is ${level.goal.price} QAR and ${level.goal.paid} QAR was paid. Your change tray`} holds ${built}.`;
     return `The equation is ${level.goal.equation}. Your missing number is ${setup.missing}, built with ${built}.`;
   },
 };

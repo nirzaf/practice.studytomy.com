@@ -397,9 +397,9 @@ export const lightkeepers: GameDefinition = {
     'unlit-visible':
       'The book needs light shining on it before light can travel from it to your eye.',
     'shadow-too-small':
-      'The shadow is too small. Move the puppet closer to the lamp to make it bigger.',
+      'The shadow is too small. Move the object closer to the lamp to make it bigger.',
     'shadow-too-big':
-      'The shadow is too big. Move the puppet further from the lamp, closer to the screen.',
+      'The shadow is too big. Move the object further from the lamp, closer to the screen.',
     transparent:
       'Clear plastic lets the light straight through, so it makes almost no shadow. Choose an opaque material.',
     translucent:
@@ -648,7 +648,11 @@ export const lightkeepers: GameDefinition = {
     if (mode === 'seeing')
       return `A lamp, a book and an eye. Your light path: ${String(setup.path).replaceAll('-', ' to ')}.`;
     if (mode === 'puppet')
-      return `A lamp, a ${goal.puppet} cm puppet ${setup.distance} cm from the lamp, and a screen ${SCREEN} cm away. Its shadow is about ${shadowSize(Number(goal.puppet), Number(setup.distance))} cm tall.`;
+      return `A lamp, a ${goal.puppet} cm ${level.id === 'lk-shadows-review' ? 'ball' : 'puppet'} ${setup.distance} cm from the lamp, and a screen ${SCREEN} cm away. ${
+        setup.material === 'clear'
+          ? 'It is clear, so it makes almost no shadow'
+          : `Its ${setup.material === 'opaque' ? '' : 'faint '}shadow is about ${shadowSize(Number(goal.puppet), Number(setup.distance))} cm tall`
+      }.`;
     if (mode === 'mirror')
       return `A flat mirror with a dashed normal. A ray arrives ${goal.incidence}° from the normal. Your reflected ray: ${setup.angle}°, on the ${setup.side} side, arrow pointing ${setup.arrow}.`;
     if (mode === 'surfaces')

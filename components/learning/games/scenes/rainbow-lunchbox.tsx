@@ -236,6 +236,46 @@ function Meadow() {
   );
 }
 
+/** What is on the plate beside the fruit and vegetables. */
+function Meal({ kind }: { kind: string }) {
+  if (kind === 'sweets')
+    return (
+      <g stroke={ink} strokeWidth="2" strokeLinejoin="round">
+        <path d="M-9-2L-18-9V7zM9-2L18-9V7z" fill="#f28bb0" />
+        <circle cy="-1" r="10" fill="#e2574c" />
+        <path d="M-6-7Q2-2-3 7M4-9Q9 0 5 7" fill="none" stroke="#fff" />
+      </g>
+    );
+  if (kind === 'single')
+    return (
+      <g stroke={ink} strokeWidth="2">
+        <path
+          d="M-14 12V-4Q-19-14-8-15H8Q19-14 14-4V12z"
+          fill="#e8b46a"
+          strokeLinejoin="round"
+        />
+        <path d="M-9 7V-4Q-12-10-5-10H5Q12-10 9-4V7z" fill="#fbe7c0" />
+      </g>
+    );
+  if (kind === 'rainbow')
+    return (
+      <g stroke={ink} strokeWidth="2" strokeLinejoin="round">
+        <path d="M0 0V-17A17 17 0 0 1 14.7 8.5z" fill="#f2c94c" />
+        <path d="M0 0L14.7 8.5A17 17 0 0 1-14.7 8.5z" fill="#c9764f" />
+        <path d="M0 0L-14.7 8.5A17 17 0 0 1 0-17z" fill="#dcecf5" />
+      </g>
+    );
+  return (
+    <circle
+      r="16"
+      fill="none"
+      stroke="#8a97a0"
+      strokeWidth="2"
+      strokeDasharray="4 4"
+    />
+  );
+}
+
 export function Scene({ level, setup, outcome, onSet }: SceneProps) {
   const tested = wasTested(outcome);
   if (level.mode === 'groups') {
@@ -350,12 +390,15 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
             )}
           </g>
         ))}
+        <g transform="translate(234 142)" data-part={`meal-${setup.meal}`}>
+          <Meal kind={String(setup.meal)} />
+        </g>
         <Lines
           x={196}
           y={228}
-          text={`${MEAL_SHORT[String(setup.meal)] ?? 'Meal'} · ${veg} ${veg === 1 ? 'portion' : 'portions'}`}
+          text={`${MEAL_SHORT[String(setup.meal)] ?? 'Meal'} · fruit and veg: ${veg}`}
           size={16}
-          width={28}
+          width={40}
         />
         <g>
           <rect

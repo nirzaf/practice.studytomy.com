@@ -53,6 +53,18 @@ function Room({
             opacity=".6"
           />
         ))}
+      {/* The harbour outside: a headland, its quay and ripples. */}
+      <path
+        d="M0 210v-12q38-20 84-8t70 20zM480 210v-20q-46-10-84 6t-62 14z"
+        fill={dark ? '#182443' : '#7fb08c'}
+      />
+      <path
+        d="M20 224h52M118 236h70M214 220h44M300 240h62M392 226h60M60 250h38M240 252h30M420 250h34"
+        stroke={dark ? '#4d6aa3' : '#c9e3d0'}
+        strokeWidth="2"
+        strokeLinecap="round"
+        opacity=".28"
+      />
       {children}
     </>
   );
@@ -388,15 +400,48 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           stroke="white"
           opacity={pitch}
         />
-        <circle cx="70" cy="40" r="16" fill={glow} opacity={pitch} />
-        <circle cx="180" cy="40" r="16" fill={glow} opacity={pitch} />
-        <circle
-          cx="125"
-          cy="140"
-          r="12"
-          fill="#fff"
+        {[70, 180].map((x) => (
+          <g key={x}>
+            <path d={`M${x} 34V64`} stroke="#8d9ab5" strokeWidth="5" />
+            <ellipse
+              cx={x}
+              cy="26"
+              rx="38"
+              ry="22"
+              fill={glow}
+              opacity={pitch * 0.35}
+            />
+            <rect
+              x={x - 26}
+              y="12"
+              width="52"
+              height="26"
+              rx="4"
+              fill="#41506f"
+              stroke="#8d9ab5"
+              strokeWidth="2"
+            />
+            {list(6).map((i) => (
+              <g
+                key={i}
+                transform={`translate(${x - 16 + (i % 3) * 16} ${19 + Math.floor(i / 3) * 12})`}
+              >
+                <circle r="4.5" fill="#66728c" />
+                <circle r="4.5" fill="#fff3bf" opacity={pitch} />
+              </g>
+            ))}
+          </g>
+        ))}
+        <g
+          transform="translate(125 125)"
           opacity={0.3 + pitch * 0.7}
-        />
+          stroke={ink}
+          strokeWidth="1.4"
+        >
+          <circle r="9" fill="#fff" />
+          <path d="M0-4L4-1L2.500 4H-2.500L-4-1z" fill={ink} />
+          <path d="M0-4V-9M4-1L8.500-3M2.500 4L5.300 7.300M-2.500 4L-5.300 7.300M-4-1L-8.500-3" />
+        </g>
         <Label x={125} y={230} fill="#fff">
           Football pitch
         </Label>
@@ -409,18 +454,51 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           fill="#d8dee9"
           opacity={0.25 + cabin * 0.75}
         />
+        <rect x="272" y="73" width="166" height="7" rx="3.5" fill="#66728c" />
+        <rect
+          x="272"
+          y="73"
+          width="166"
+          height="7"
+          rx="3.5"
+          fill="#fff3bf"
+          opacity={Math.min(1, cabin * 1.4)}
+        />
+        <path
+          d="M268 80H442L456 150Q440 178 410 178H300Q270 178 254 150z"
+          fill={glow}
+          opacity={cabin * 0.28}
+        />
+        {/* Four seats, each beside its own window on the night sky. */}
         {list(4).map((i) => (
-          <rect
-            key={i}
-            x={280 + i * 44}
-            y="110"
-            width="26"
-            height="40"
-            rx="6"
-            fill="#5b6b8a"
-          />
+          <g key={i} transform={`translate(${280 + i * 44} 0)`}>
+            <rect
+              x="3"
+              y="86"
+              width="20"
+              height="26"
+              rx="9"
+              fill="#14213d"
+              stroke="#aab6c9"
+              strokeWidth="2.5"
+            />
+            <circle cx="10" cy="96" r="1.2" fill="#fff" />
+            <circle cx="16" cy="103" r="1" fill="#fff" />
+            <path
+              d="M0 126q0-8 7-8t7 8v24h16q4 0 4 5v7H4q-4 0-4-5z"
+              fill="#4a6fae"
+              stroke={ink}
+              strokeWidth="2"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M14 144h18"
+              stroke="#d6dfee"
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
+          </g>
         ))}
-        <circle cx="355" cy="80" r="10" fill={glow} opacity={cabin} />
         <Label x={355} y={230} fill="#fff">
           Plane cabin
         </Label>
@@ -515,16 +593,29 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     const reached = on && open && goes === goal.target;
     return (
       <Room>
-        <rect
-          x="30"
-          y="110"
-          width="50"
-          height="40"
-          rx="8"
-          fill={on ? glow : '#6b7280'}
-          stroke={ink}
-          strokeWidth="2"
-        />
+        {on && <circle cx="55" cy="130" r="42" fill={glow} opacity=".22" />}
+        <g stroke={ink} strokeWidth="2" strokeLinejoin="round">
+          <path
+            d="M42 100a13 13 0 0 1 26 0"
+            fill="none"
+            stroke="#8d9ab5"
+            strokeWidth="4"
+          />
+          <path d="M32 110l8-10h30l8 10z" fill="#d1563f" />
+          <rect
+            x="34"
+            y="110"
+            width="42"
+            height="38"
+            fill={on ? '#fff3bf' : '#6b7280'}
+          />
+          <path d="M48 110v38M62 110v38" stroke="#41506f" />
+          <path
+            d="M55 120q8 9 0 18q-8-9 0-18z"
+            fill={on ? '#f59e0b' : '#41506f'}
+          />
+          <rect x="30" y="148" width="50" height="8" rx="2" fill="#d1563f" />
+        </g>
         <rect
           x="150"
           y="100"
@@ -581,32 +672,72 @@ export function Scene({ level, setup, outcome }: SceneProps) {
       setup.colours === 'bright' ? 1 : setup.colours === 'dim' ? 0.4 : 0;
     return (
       <Room>
-        <path d="M0 260V80Q240 -20 480 80V260z" fill="#0b1020" />
-        <g opacity={light}>
-          <rect x="170" y="110" width="140" height="90" rx="6" fill="#fff" />
+        {/* A rocky mouth, with a shelf of books inside. */}
+        <path
+          d="M0 260V74L52 48 96 52 150 18 214 26 262 10 330 30 372 26 428 56 480 66V260z"
+          fill="#39425f"
+        />
+        <path
+          d="M34 260V120L66 84 118 66 168 46 240 38 316 46 366 68 416 88 446 126V260z"
+          fill="#0b1020"
+        />
+        <path
+          d="M14 110l26-20M70 62l30-4M176 34l40-2M296 28l36 12M424 72l26 14M456 120l12 22M8 170l20-8"
+          stroke="#56618a"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+        <ellipse
+          cx="150"
+          cy="120"
+          rx="112"
+          ry="78"
+          fill={glow}
+          opacity={light * 0.16}
+        />
+        <g transform="translate(120 66)">
+          <path d="M0-24V-8" stroke="#8d9ab5" strokeWidth="3" />
+          <path d="M-12-2L0-10 12-2z" fill="#8d9ab5" />
+          <rect x="-9" y="-2" width="18" height="22" fill="#41506f" />
           <rect
-            x="185"
-            y="125"
-            width="50"
-            height="30"
-            fill={light > 0.5 ? '#e63946' : '#777'}
+            x="-9"
+            y="-2"
+            width="18"
+            height="22"
+            fill={glow}
+            opacity={light}
           />
-          <rect
-            x="245"
-            y="125"
-            width="50"
-            height="30"
-            fill={light > 0.5 ? '#2a9d8f' : '#666'}
-          />
-          <rect
-            x="185"
-            y="165"
-            width="110"
-            height="20"
-            fill={light > 0.5 ? '#f4a261' : '#888'}
-          />
+          <path d="M-12 20h24M0-2v22" stroke="#8d9ab5" strokeWidth="3" />
         </g>
-        <circle cx="120" cy="90" r="12" fill={glow} opacity={light} />
+        <g opacity={light} stroke={ink} strokeWidth="2" strokeLinejoin="round">
+          <path d="M150 196H330V206H150z" fill="#8a5a2b" />
+          {(
+            [
+              ['#e63946', '#777'],
+              ['#2a9d8f', '#666'],
+              ['#f4a261', '#888'],
+              ['#3a7bd5', '#6f6f6f'],
+            ] as const
+          ).map(([colour, grey], i) => (
+            <g
+              key={colour}
+              transform={`translate(${168 + i * 26} ${i % 2 ? 122 : 130})`}
+            >
+              <rect
+                width="24"
+                height={i % 2 ? 74 : 66}
+                rx="2"
+                fill={light > 0.5 ? colour : grey}
+              />
+              <path d="M4 12H20M4 18H20" stroke="#fff" />
+            </g>
+          ))}
+          <path
+            d="M278 190Q292 180 304 190Q316 180 330 190V170Q316 160 304 170Q292 160 278 170z"
+            fill={light > 0.5 ? '#fff6df' : '#bbb'}
+          />
+          <path d="M304 170V190" />
+        </g>
         <Label x={240} y={240} fill="#fff">
           The Reading Cave
         </Label>

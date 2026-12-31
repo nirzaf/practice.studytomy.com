@@ -15,6 +15,18 @@ const levels = game.design
   ? [...allLevels(game), game.design]
   : allLevels(game);
 const frames: string[] = [];
+
+/**
+ * The same mixed-up answers on every run, so a failure can be repeated. For a
+ * longer search, set MIXED to more answers a level or SEED to different ones.
+ */
+let seed = Number(process.env.SEED ?? 7);
+const pick = (below: number) => {
+  seed = (seed * 48271) % 2147483647;
+  return seed % below;
+};
+const MIXED = Number(process.env.MIXED ?? 24);
+
 for (const level of levels) {
   const limits = game
     .controls(level, level.start)
@@ -28,6 +40,23 @@ for (const level of levels) {
     ...level.start,
     ...Object.fromEntries(limits.map(([key, values]) => [key, values.at(at)!])),
   });
+  const mixed = (): Setup => ({
+    ...level.start,
+    ...Object.fromEntries(
+      game
+        .controls(level, level.start)
+        .map((control) => [
+          control.key,
+          control.kind === 'choice'
+            ? control.options[pick(control.options.length)].value
+            : control.min +
+              control.step *
+                pick(
+                  Math.floor((control.max - control.min) / control.step) + 1,
+                ),
+        ]),
+    ),
+  });
   const setups = [
     all(0),
     all(-1),
@@ -37,10 +66,17 @@ for (const level of levels) {
         { ...level.solution, [key]: value },
       ]),
     ),
+    // Learners change several controls before they test.
+    ...Array.from({ length: MIXED }, () => mixed()),
   ].map((setup) => game.settle?.(level, setup) ?? setup);
   const different = new Map(setups.map((s) => [JSON.stringify(s), s]));
+  // A solved level adds stamps, trays and endings that can cover its labels.
+  const solution = JSON.stringify(level.solution);
+  different.set(solution, level.solution);
   for (const [key, setup] of different)
-    for (const outcome of ['none', 'try-again'] as const) {
+    for (const outcome of key === solution
+      ? (['none', 'try-again', 'solved'] as const)
+      : (['none', 'try-again'] as const)) {
       const verdict = game.evaluate(level, setup);
       frames.push(
         renderToStaticMarkup(

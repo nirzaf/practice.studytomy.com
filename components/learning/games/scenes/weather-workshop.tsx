@@ -13,7 +13,7 @@ import {
   wasTested,
   type SceneProps,
 } from '../scene-kit';
-import { Room } from './backdrops';
+import { Outdoor, Room } from './backdrops';
 
 const water = '#4aa3d6';
 
@@ -198,7 +198,25 @@ export function Scene({ level, setup, outcome }: SceneProps) {
                 : '#fdeec5'
           }
         />
+        <path
+          d="M0 188Q90 150 190 186T360 176T480 180V220H0z"
+          fill="#a9c79a"
+          opacity=".55"
+        />
+        <path
+          d="M0 204Q120 182 250 202T480 196V220H0z"
+          fill="#93ba7d"
+          opacity=".8"
+        />
         <rect y="214" width="480" height="46" fill="#9cc07a" />
+        <path
+          d={list(16)
+            .map((i) => `M${14 + i * 30} ${228 + (i % 3) * 9}l3-7 3 7`)
+            .join('')}
+          stroke="#74a055"
+          strokeWidth="2"
+          fill="none"
+        />
         {setup.warmth !== 'cold' && (
           <circle
             cx="66"
@@ -385,8 +403,9 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   ] as const;
   return (
     <>
-      <Room look="lab" floor={260} />
+      <Outdoor horizon={214} clouds={false} />
       <path d="M0 230L90 116 190 230z" fill="#8fae6c" />
+      <path d="M62 152L90 116l28 32-14 8-14-7-12 9z" fill="#c3d6a4" />
       <path d="M150 222q140-14 330 0v38H150z" fill={water} />
       <path
         d="M96 128q-8 40 30 56t50 44"

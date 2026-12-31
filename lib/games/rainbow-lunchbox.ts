@@ -28,6 +28,8 @@ export const FOOD_LABELS: Readonly<Record<string, string>> = {
   beans: 'Beans',
   potato: 'Potato',
 };
+/** Foods whose name is a plural: “Carrot sticks are”. */
+const PLURAL_FOODS = new Set(['carrot', 'sweet', 'beans']);
 export const GROUP_LABELS: Readonly<Record<string, string>> = {
   fruitveg: 'Fruit and vegetables',
   starchy: 'Starchy foods',
@@ -493,7 +495,7 @@ export const rainbowLunchbox: GameDefinition = {
       const foods = String(level.goal.foods ?? '').split(',');
       const parts = ['a', 'b', 'c'].map(
         (key, i) =>
-          `${FOOD_LABELS[foods[i]] ?? 'a food'} is in the ${mid(GROUP_LABELS[String(setup[key])] ?? 'unknown')} group`,
+          `${FOOD_LABELS[foods[i]] ?? 'a food'} ${PLURAL_FOODS.has(foods[i]) ? 'are' : 'is'} in the ${mid(GROUP_LABELS[String(setup[key])] ?? 'unknown')} group`,
       );
       return `The lunchbox has three compartments. ${parts.join('; ')}.`;
     }

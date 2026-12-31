@@ -254,8 +254,8 @@ function Strip({
             opacity="0.85"
           />
           <Tab
-            x={RIGHT - 18}
-            y={y - 8}
+            x={RIGHT - 30}
+            y={y - 13}
             text="past the frame"
             fill={miss}
             size={8}
@@ -296,7 +296,7 @@ function Ruler({ y, px }: { y: number; px: number }) {
               x={LEFT + cm * px}
               y={y + 14}
               textAnchor="middle"
-              fontSize="7"
+              fontSize="8.5"
               fill="#6b4a1c"
             >
               {cm}

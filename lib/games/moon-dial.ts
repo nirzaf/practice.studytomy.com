@@ -350,6 +350,15 @@ const brightWords: Readonly<Record<Brightness, string>> = {
   full: 'a full bright disc',
 };
 
+const passSpoken = (pass: unknown) =>
+  pass === 'centre' ? 'through the centre' : String(pass);
+
+const RECEIVER_SPOKEN: Readonly<Record<string, string>> = {
+  earth: 'on the Earth',
+  moon: 'on the Moon',
+  neither: 'on neither the Earth nor the Moon',
+};
+
 export const moonDial: GameDefinition = {
   id: 'moon-dial',
   title: 'The Moon Dial',
@@ -761,7 +770,7 @@ export const moonDial: GameDefinition = {
     const stop = stopOf(setup, 'stop');
     const receiver = String(setup.receiver);
     if (data.paired)
-      return `Overhead dial: the Moon is at stop ${spoken(stop)}. In the side lenses the ordinary pass goes ${String(setup.firstPass)} and the eclipse pass goes ${String(setup.secondPass)}. The receiving screen is on the ${receiver === 'neither' ? 'neither body' : receiver === 'earth' ? 'Earth' : 'Moon'} for the second shadow.`;
-    return `Overhead dial: the Moon is at stop ${spoken(stop)}. In the side lens the pass goes ${String(setup.pass)}, and the receiving screen is on the ${receiver === 'neither' ? 'neither body' : receiver === 'earth' ? 'Earth' : 'Moon'}.`;
+      return `Overhead dial: the Moon is at stop ${spoken(stop)}. In the side lenses the ordinary pass goes ${passSpoken(setup.firstPass)} and the eclipse pass goes ${passSpoken(setup.secondPass)}. The receiving screen is ${RECEIVER_SPOKEN[receiver] ?? 'not placed'} for the second shadow.`;
+    return `Overhead dial: the Moon is at stop ${spoken(stop)}. In the side lens the pass goes ${passSpoken(setup.pass)}, and the receiving screen is ${RECEIVER_SPOKEN[receiver] ?? 'not placed'}.`;
   },
 };

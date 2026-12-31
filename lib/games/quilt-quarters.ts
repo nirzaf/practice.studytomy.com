@@ -184,7 +184,7 @@ export const quiltQuarters: GameDefinition = {
         support:
           'Count the coloured patches first. Then count all the equal patches.',
       },
-      { ask: '2/4' },
+      { cloth: 'blue', ask: '2/4' },
       { parts: 2, shaded: 1, label: '1/2' },
       { parts: 4, shaded: 2, label: '2/4' },
     ),
@@ -249,7 +249,7 @@ export const quiltQuarters: GameDefinition = {
         support:
           'The more equal pieces you cut, the smaller each piece gets. A third is bigger than a quarter.',
       },
-      { ask: '1/3' },
+      { cloth: 'gold', ask: '1/3' },
       { parts: 4, shaded: 1, label: '1/4' },
       { parts: 3, shaded: 1, label: '1/3' },
     ),
@@ -353,7 +353,7 @@ export const quiltQuarters: GameDefinition = {
     'share-groups':
       '“How many piles do we need?” asks Rosa. “Half means 2 piles and a quarter means 4 piles.”',
     'subtract-not-share':
-      '“Do not take away,” says Rosa gently. “A quarter of an amount means sharing it into four equal piles, not taking 4 away.”',
+      '“Do not take away,” says Rosa gently. “Finding a half or a quarter means sharing into equal piles: 2 piles for a half, 4 piles for a quarter.”',
     'share-each':
       '“The piles must use every button and be equal,” says Rosa. “Deal them out one at a time and count one pile.”',
     'left-count':
@@ -423,8 +423,11 @@ export const quiltQuarters: GameDefinition = {
   describe: (level, setup) => {
     if (level.mode === 'equal')
       return `The quilt is cut into ${setup.pieces} pieces. The pieces are ${setup.sizes === 'even' ? 'all the same size' : 'not the same size'}. You have named one piece: ${NAMES[String(setup.name)] ?? 'not named'}.`;
-    if (level.mode === 'shape')
-      return `The quilt is split into ${setup.parts} equal patches. ${setup.shaded} of them are coloured. You have written the fraction ${LABELS[String(setup.label)] ?? 'not written'}.`;
+    if (level.mode === 'shape') {
+      // The quilt cannot have more coloured patches than it has patches.
+      const shaded = Math.min(Number(setup.shaded), Number(setup.parts));
+      return `The quilt is split into ${setup.parts} equal patches. ${shaded} of them ${shaded === 1 ? 'is' : 'are'} coloured. You have written the fraction ${LABELS[String(setup.label)] ?? 'not written'}.`;
+    }
     const left =
       'left' in setup ? ` You say ${setup.left} buttons stay in the tin.` : '';
     return `There are ${level.goal.total} buttons to share. You have made ${setup.groups} piles with ${setup.each} buttons in one pile.${left}`;

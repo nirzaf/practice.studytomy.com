@@ -566,7 +566,7 @@ export const festivalGrounds: GameDefinition = {
   },
   describe: (level, setup) => {
     if (level.mode === 'clock')
-      return `The festival clock shows ${clockLabel(setup)}. The short hand points at ${setup.hour} and the long hand shows ${setup.minute} minutes past the hour.`;
+      return `The festival clock shows ${clockLabel(setup)}. ${Number(setup.minute) ? `The short hand is between ${setup.hour} and ${(Number(setup.hour) % 12) + 1}` : `The short hand points at ${setup.hour}`} and the long hand shows ${setup.minute} minutes past the hour.`;
     if (level.mode === 'convert')
       return `You have built ${setup.big} ${Number(setup.big) === 1 ? String(level.goal.bigUnit).slice(0, -1) : level.goal.bigUnit} and ${setup.small} ${level.goal.smallUnit}. You say the total is ${setup.total} ${level.goal.smallUnit}.`;
     if (level.mode === 'lshape')

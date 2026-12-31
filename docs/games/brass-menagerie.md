@@ -369,6 +369,8 @@ Bonus mission (stage 8). Skill: Combine two balances. ID: `brass-menagerie-bonus
 - `span-long`: The hooks are too far apart.
 - `tilt-left`: The left side descends. Shorten that arm or increase the opposite turn.
 - `tilt-right`: The right side descends. Shorten that arm or increase the opposite turn.
+- `lower-left`: On the lower bar, the left side descends. Shorten that arm or move the other weight further out.
+- `lower-right`: On the lower bar, the right side descends. Shorten that arm or move the other weight further out.
 - `upper-left`: The upper left side descends. Move the lower branch further right.
 - `upper-right`: The upper right side descends. Move the lower branch closer in.
 

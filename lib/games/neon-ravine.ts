@@ -683,7 +683,7 @@ export const neonRavine: GameDefinition = {
           : data.startKind === 'trough'
             ? 'at its lowest point'
             : 'crossing zero upwards';
-      return `One brass tag followed through time at the ${data.place}. Horizontal axis first: elapsed time in ticks, twelve ticks per simulated second, from zero to ${spoken(data.extent)}. Vertical axis: displacement in centimetres. The cut starts at tick ${spoken(data.startTick)}, with the tag ${kind}. Your loop lasts ${spoken(Number(setup.duration))} ticks, which is ${fractionOfSecond(Number(setup.duration))}, and your drive is ${spoken(Number(setup.drive))} hertz.`;
+      return `${data.place === 'brass tag' ? 'One brass tag followed through time.' : `One brass tag followed through time at the ${data.place}.`} Horizontal axis first: elapsed time in ticks, twelve ticks per simulated second, from zero to ${spoken(data.extent)}. Vertical axis: displacement in centimetres. The cut starts at tick ${spoken(data.startTick)}, with the tag ${kind}. Your loop lasts ${spoken(Number(setup.duration))} ticks, which is ${fractionOfSecond(Number(setup.duration))}, and your drive is ${spoken(Number(setup.drive))} hertz.`;
     }
     const rows = data.rows
       .map(
@@ -691,7 +691,7 @@ export const neonRavine: GameDefinition = {
           `the ${row.name} row, lift ${spoken(row.lift)} centimetres with posts every ${spoken(row.spacing)} metres to ${spoken(row.extent)} metres`,
       )
       .join('; or ');
-    return `A cord at the ${data.place} carrying waves at ${spoken(data.speed)} metres per second. Horizontal axis first: distance in metres. Crest targets: ${rows}. Your lift is ${spoken(Number(setup.lift))} centimetres, your drive is ${spoken(Number(setup.drive))} hertz, giving crests every ${launchSpacing(data.speed, Number(setup.drive)).toFixed(1)} metres, and your prediction peg is at ${spoken(Number(setup.peg))} metres.`;
+    return `A cord at the ${data.place} carrying waves at ${spoken(data.speed)} metres per second. Horizontal axis first: distance in metres. Crest targets: ${rows}. Your lift is ${spoken(Number(setup.lift))} centimetres, your drive is ${spoken(Number(setup.drive))} hertz, giving crests every ${launchSpacing(data.speed, Number(setup.drive)).toFixed(1).replace(/\.0$/, '')} metres, and your prediction peg is at ${spoken(Number(setup.peg))} metres.`;
   },
   ending: {
     label: 'Race the crests',

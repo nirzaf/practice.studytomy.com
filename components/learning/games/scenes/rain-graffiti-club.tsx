@@ -719,7 +719,7 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
                 {minus(v)}
               </text>
               <text
-                x={GRID_L - 8}
+                x={GRID_L - 4}
                 y={py(v) + 3.5}
                 textAnchor="end"
                 fontSize="9.5"
@@ -741,9 +741,9 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
           </text>
           <text
             x={px(0)}
-            y={GRID_T - 6}
+            y={GRID_T - 2.5}
             textAnchor="middle"
-            fontSize="11"
+            fontSize="10.5"
             fontWeight="800"
             fill="#1f3a52"
           >

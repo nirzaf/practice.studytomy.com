@@ -2487,9 +2487,9 @@ function HandoverScene({
         {wrongEvent && (
           <rect
             x="30"
-            y="176"
+            y="169"
             width="420"
-            height="42"
+            height="49"
             rx="12"
             fill="none"
             stroke="#ff9d5c"

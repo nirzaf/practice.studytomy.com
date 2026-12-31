@@ -603,7 +603,7 @@ export const libraryDataDesk: GameDefinition = {
     'data-difference':
       '“Count on from the smaller amount to the bigger amount,” says Bertie. “That gap is how many more.”',
     'data-total':
-      '“Add every row together,” says Bertie. “Use the scale to turn pictures into books first.”',
+      '“Add every row together,” says Bertie. “Read each amount carefully first, using the key or the scale if there is one.”',
     'finale-total':
       '“The three days must add to exactly 60 books,” says Bertie. “Add Monday, Tuesday and Wednesday again.”',
     'finale-difference':

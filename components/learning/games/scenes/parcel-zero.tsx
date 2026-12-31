@@ -162,9 +162,9 @@ const ParcelBox = ({
       opacity="0.75"
     />
     <rect
-      x="-12"
+      x="-13.5"
       y="5"
-      width="24"
+      width="27"
       height="9"
       fill={paper}
       stroke={ink}
@@ -201,7 +201,7 @@ function LogCard({
   compact?: boolean;
 }) {
   const recordLine = line.kind === 'record';
-  const lines = wrap(line.text, compact ? 30 : 27);
+  const lines = wrap(line.text, compact ? 26 : 27);
   const h = (compact ? 23 : 27) + lines.length * (compact ? 10 : 11.5);
   return (
     <g
@@ -584,7 +584,7 @@ export function Scene(props: SceneProps) {
                 (sum, l) =>
                   sum +
                   (logLines.length > 2 ? 28 : 34) +
-                  wrap(l.text, logLines.length > 2 ? 30 : 27).length *
+                  wrap(l.text, logLines.length > 2 ? 26 : 27).length *
                     (logLines.length > 2 ? 10 : 11.5),
                 0,
               );
@@ -831,27 +831,29 @@ export function Scene(props: SceneProps) {
                 fontWeight="750"
                 fill="#cfe3ee"
               >
-                {info.deck} · {info.badge} · {info.carrier}
+                {info.badge} · {info.carrier}
               </text>
               {zeroLit && (
                 <g className="pz-flicker">
                   <rect
-                    x="-30"
-                    y="-52"
-                    width="60"
-                    height="15"
-                    rx="4"
+                    // The locker's own display, clear of the locker above.
+                    x="-38"
+                    y="-32"
+                    width="35"
+                    height="14"
+                    rx="3"
                     fill="#10161f"
                     stroke={amber}
-                    strokeWidth="1.8"
+                    strokeWidth="1.4"
                   />
                   <text
-                    y="-41"
+                    x="-20.5"
+                    y="-22"
                     textAnchor="middle"
-                    fontSize="10"
+                    fontSize="9"
                     fontWeight="900"
                     fill={amber}
-                    letterSpacing="3"
+                    letterSpacing=".4"
                   >
                     ZERO
                   </text>
@@ -897,10 +899,10 @@ export function Scene(props: SceneProps) {
                 />
               )}
               {isSelected && tested && setup.modal === 'cannot' && (
-                <g>
-                  <circle r="34" fill="none" stroke={red} strokeWidth="4" />
+                <g transform="translate(-2 -9)">
+                  <circle r="25" fill="none" stroke={red} strokeWidth="4" />
                   <path
-                    d="M-24 24 L24 -24"
+                    d="M-17.5 17.5 L17.5 -17.5"
                     stroke={red}
                     strokeWidth="4"
                     strokeLinecap="round"

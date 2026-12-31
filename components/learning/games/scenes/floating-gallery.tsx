@@ -1386,9 +1386,7 @@ function StockBar({
         strokeLinejoin="round"
         fill="#2f4046"
       >
-        {cut > volume
-          ? `cut asks ${cut} m³ — not enough stock`
-          : `cut ${cut} m³`}
+        {cut > volume ? `asks ${cut} m³, has ${volume}` : `cut ${cut} m³`}
       </text>
     </g>
   );

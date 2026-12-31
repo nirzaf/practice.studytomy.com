@@ -1,7 +1,9 @@
 import { expect, test } from 'bun:test';
 import { loadGame } from '@/components/learning/games/load';
+import { everySetup } from '@/tests/game-settings';
 import { allLevels } from './engine';
-import type { GameId } from './ids';
+import { GAME_IDS, type GameId } from './ids';
+import { sproutCm, sproutStation } from './sprout-station';
 import type { Setup } from './types';
 
 /** The reply a learner gets after changing part of the right answer. */
@@ -67,4 +69,99 @@ test('a reply answers the choice that was made', async () => {
   expect(await reply('word-garden', hopeless.id, { antonym: 'sad' })).toContain(
     'not the opposite',
   );
+});
+
+test('Coupling Yard names the arrow it talks about', async () => {
+  expect(await reply('coupling-yard', 'coupling-yard-l1', { v: 1 })).toContain(
+    'momentum arrow is too short',
+  );
+  expect(await reply('coupling-yard', 'coupling-yard-l1', { v: 5 })).toContain(
+    'momentum arrow is too long',
+  );
+  expect(await reply('coupling-yard', 'coupling-yard-l1', { v: -3 })).toContain(
+    'points the wrong way',
+  );
+});
+
+test('a reply only names things that are in the learner’s own level', async () => {
+  expect(
+    await reply('salvage-lab', 'sv-guided', { s2: 'water' }),
+  ).not.toContain('salt');
+  for (const kit of ['funnel', 'sieve', 'dish'])
+    expect(
+      await reply('mixture-mission', 'mm-liquids-review', { kit }),
+    ).not.toContain('sand');
+  expect(
+    await reply('library-data-desk', 'library-data-desk-l3', { total: 0 }),
+  ).not.toContain('pictures');
+  expect(
+    await reply('quilt-quarters', 'y2fr-half-buttons', { each: 10 }),
+  ).toContain('2 piles for a half');
+  expect(
+    await reply('growing-up-hollow', 'gu-match-review', { c: 'cow' }),
+  ).toContain('different kind of animal');
+  expect(
+    await reply('growing-up-hollow', 'gu-match-review', { c: 'hen' }),
+  ).toContain('webbed feet');
+});
+
+test('No light and dim light in the cave get different replies', async () => {
+  const none = await reply('lighthouse-letter', 'll-cave', { colours: 'none' });
+  const dim = await reply('lighthouse-letter', 'll-cave', { colours: 'dim' });
+  expect(none).toContain('With no light');
+  expect(dim).toContain('In dim light');
+});
+
+test('Market Change says that the missing number is wrong, not the total', async () => {
+  const { game } = await loadGame('market-change');
+  const levels = allLevels(game).filter((level) => 'missing' in level.solution);
+  expect(levels.length).toBeGreaterThan(0);
+  for (const level of levels) {
+    const verdicts = everySetup(game, level).filter(
+      (setup) =>
+        Number(setup.missing) !== Number(level.goal.total) &&
+        Number(setup.missing) !== Number(level.goal.wrongWay),
+    );
+    for (const setup of verdicts) {
+      const verdict = game.evaluate(level, setup);
+      expect(verdict.ok ? 'right' : verdict.misconception).toBe(
+        Number(setup.missing) < Number(level.goal.total)
+          ? 'missing-small'
+          : 'missing-big',
+      );
+    }
+  }
+});
+
+test('Brass Menagerie says which bar tips when there are two', async () => {
+  expect(
+    await reply('brass-menagerie', 'brass-menagerie-l5', { ll: 2 }),
+  ).toContain('lower bar');
+});
+
+test('Sprout Station gives seedlings in shade the height its reply describes', () => {
+  const level = sproutStation.levels.find((item) => item.mode === 'grow')!;
+  const height = (light: string) =>
+    sproutCm(level, { ...level.solution, light });
+  expect(height('shady')).toBe(height('dark'));
+  expect(height('shady')).toBeGreaterThan(height('bright'));
+});
+
+test('every mistake on a design level has a written reply', async () => {
+  for (const id of GAME_IDS) {
+    const { game } = await loadGame(id);
+    const level = game.design;
+    if (!level) continue;
+    const seen = new Set<string>();
+    for (const setup of everySetup(game, level)) {
+      const verdict = game.evaluate(level, setup);
+      if (verdict.ok || seen.has(verdict.misconception)) continue;
+      seen.add(verdict.misconception);
+      const text =
+        game.designMisconceptions?.[verdict.misconception] ??
+        game.feedback?.(level, setup, verdict.misconception) ??
+        game.misconceptions[verdict.misconception];
+      expect(text, `${id}: ${verdict.misconception}`).toBeTruthy();
+    }
+  }
 });

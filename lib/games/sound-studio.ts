@@ -417,7 +417,7 @@ export const soundStudio: GameDefinition = {
       case 'string':
         return `A ${setup.tightness ? `${setup.tightness} ` : ''}string ${setup.length} cm long, plucked: ${PLUCK[setup.pluck].toLowerCase()}. The target is note ${level.goal.pitch}, plucked: ${PLUCK[level.goal.volume].toLowerCase()}.`;
       case 'travel':
-        return `The bell is ${setup.source === 'struck' ? 'struck, so it vibrates' : 'still'}. Between the bell and the ${level.goal.listener === 'whale' ? 'whale' : 'bat’s ear'}: ${pathNames[setup.path].toLowerCase()}.`;
+        return `The bell is ${setup.source === 'struck' ? 'struck, so it vibrates' : 'still'}. Between the bell and the ${level.goal.listener === 'whale' ? 'whale' : 'ear on the rail'}: ${pathNames[setup.path].toLowerCase()}.`;
       case 'race':
         return `Four equal paths through air, water, a steel rail and empty space. You predict ${pathNames[setup.fast].toLowerCase()} first, ${setup.slow ? pathNames[setup.slow].toLowerCase() + ' last, ' : ''}and silence in ${pathNames[setup.silent].toLowerCase()}.`;
       case 'steps':

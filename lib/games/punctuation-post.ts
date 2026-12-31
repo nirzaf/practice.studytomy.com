@@ -1,3 +1,4 @@
+import { fullStop } from './words';
 import { levelsFor } from './level';
 import {
   choice,
@@ -956,7 +957,7 @@ export const punctuationPost: GameDefinition = {
     return yes;
   },
   describe: (level, setup) =>
-    `Your punctuated ${String(level.goal.form ?? 'letter')} reads: ${renderPostText(level, setup).replace(/\n/g, ' ')} Pippa checks every stamp before it flies.`,
+    `Your punctuated ${String(level.goal.form ?? 'letter')} reads: ${fullStop(renderPostText(level, setup).replace(/\n/g, ' '))} Pippa checks every stamp before it flies.`,
   misconceptions: {
     'end-mark':
       '“That sentence is telling us something,” says Pippa. “A telling sentence ends with a full stop.”',

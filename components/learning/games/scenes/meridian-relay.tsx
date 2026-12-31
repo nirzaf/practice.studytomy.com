@@ -23,6 +23,24 @@ const path = (line: Line) => {
   return 'M' + a.join(' ') + 'L' + b.join(' ');
 };
 
+/** The spot beside a marker that is furthest from every line on the map. */
+function clearSpot([px, py]: Point, lines: readonly Line[]) {
+  let best: readonly [number, number] = [22, -18];
+  let widest = -1;
+  for (let turn = 0; turn < 16; turn++) {
+    const angle = (turn * Math.PI) / 8 - Math.PI / 4;
+    const spot = [Math.cos(angle) * 27, Math.sin(angle) * 27] as const;
+    const [x, y] = [px + spot[0] / 30, py - spot[1] / 30];
+    if (Math.max(Math.abs(x), Math.abs(y)) > 5.6) continue;
+    const gap = Math.min(
+      ...lines.map(([m, b]) => Math.abs(m * x - y + b) / Math.hypot(m, 1)),
+    );
+    // Half a square is clear enough: prefer the usual place, up and right.
+    if (gap > widest + 0.01 && widest < 0.5) [best, widest] = [spot, gap];
+  }
+  return best;
+}
+
 export function Scene({ level, setup, outcome, onSet, readOnly }: SceneProps) {
   const id = useId();
   const solved = outcome === 'solved';
@@ -150,15 +168,16 @@ export function Scene({ level, setup, outcome, onSet, readOnly }: SceneProps) {
         />
         {pts.map((p, i) => {
           const [x, y] = project(p);
+          const [nameX, nameY] = clearSpot(p, [line, ...refs]);
           return (
             <g key={i} transform={'translate(' + x + ' ' + y + ')'}>
               <circle r="14" fill="#102d40" stroke={gold} strokeWidth="2" />
               <circle r="8" fill={solved ? teal : gold} />
               <path d="M0-8V8M-8 0H8" stroke="#102d40" strokeWidth="2" />
               <text
-                x={p[0] === 6 ? -17 : 17}
-                y={p[1] === 6 ? 19 : -12}
-                textAnchor={p[0] === 6 ? 'end' : 'start'}
+                x={nameX}
+                y={nameY + 5.5}
+                textAnchor="middle"
                 fill="#fff4cc"
                 fontSize="16"
                 fontWeight="700"
@@ -184,10 +203,18 @@ export function Scene({ level, setup, outcome, onSet, readOnly }: SceneProps) {
             </text>
           </g>
         ))}
-      <text x="449" y="419" fill="#f7e8c7" fontSize="13" fontWeight="700">
+      {/* Each letter stands at the end of its own axis, away from the numbers. */}
+      <text x="447" y="229" fill="#f7e8c7" fontSize="13" fontWeight="700">
         x
       </text>
-      <text x="80" y="34" fill="#f7e8c7" fontSize="13" fontWeight="700">
+      <text
+        x="264"
+        y="41"
+        textAnchor="middle"
+        fill="#f7e8c7"
+        fontSize="13"
+        fontWeight="700"
+      >
         y
       </text>
       {!readOnly && !solved && (

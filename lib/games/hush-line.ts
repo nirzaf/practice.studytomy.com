@@ -9,7 +9,7 @@ import {
   type Setup,
   type Verdict,
 } from './types';
-import { spoken } from './words';
+import { spoken, start } from './words';
 
 /**
  * Grade 11 Science (Sri Lanka), Part II, Chapter 13: electromagnetic
@@ -720,18 +720,18 @@ export const hushLine: GameDefinition = {
       const actual = markOf(
         pulse(pole, 1, MOTION_VALUE[magnet], MOTION_VALUE[coil]),
       );
-      return `${poleName(pole)} facing the coil. Magnet ${magnet === 'hold' ? 'still' : magnet}, coil ${coil === 'hold' ? 'still' : coil}, gap ${spoken(gap)}. The pen mark is ${actual}. Your forecast is ${String(setup.forecast)}.`;
+      return `${start(poleName(pole))} facing the coil. Magnet ${magnet === 'hold' ? 'still' : magnet}, coil ${coil === 'hold' ? 'still' : coil}, gap ${spoken(gap)}. The pen mark is ${actual}. Your forecast is ${String(setup.forecast)}.`;
     }
     if (data.mode === 'amplifier') {
       const winding = Number(setup.winding);
       const speed = Number(setup.speed);
       const peak = pulse(data.pole, winding, data.stroke * speed, 0);
-      return `${poleName(data.pole)} facing the coil, stroking ${data.stroke > 0 ? 'rightwards towards the coil' : 'leftwards away from the coil'}. Winding ${spoken(winding)} ${winding === 1 ? 'group' : 'groups'}, drive speed ${spoken(speed)}. The pulse peak is ${signedSpoken(peak)}, a mark ${markOf(peak)}. Your predicted peak is ${signedSpoken(Number(setup.peak))}. The target magnitude is ${spoken(data.magnitude)}.`;
+      return `${start(poleName(data.pole))} facing the coil, stroking ${data.stroke > 0 ? 'rightwards towards the coil' : 'leftwards away from the coil'}. Winding ${spoken(winding)} ${winding === 1 ? 'group' : 'groups'}, drive speed ${spoken(speed)}. The pulse peak is ${signedSpoken(peak)}, a mark ${markOf(peak)}. Your predicted peak is ${signedSpoken(Number(setup.peak))}. The target magnitude is ${spoken(data.magnitude)}.`;
     }
     const tiles = [setup.tile1, setup.tile2, setup.tile3] as Motion[];
     const marks = stripMarks(pole, tiles);
     const gaps = stripGaps(tiles);
-    return `${poleName(pole)} facing the coil. Target strip ${data.target.join(', ')}. Your motions are ${tiles.join(', ')}, giving marks ${marks.join(', ')} with gaps ${gaps.map((gap) => spoken(gap)).join(', ')}. Your final separation stop is set to ${spoken(Number(setup.stop))}.`;
+    return `${start(poleName(pole))} facing the coil. Target strip ${data.target.join(', ')}. Your motions are ${tiles.join(', ')}, giving marks ${marks.join(', ')} with gaps ${gaps.map((gap) => spoken(gap)).join(', ')}. Your final separation stop is set to ${spoken(Number(setup.stop))}.`;
   },
   ending: {
     label: 'Open the other tray',

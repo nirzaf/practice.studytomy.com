@@ -127,7 +127,7 @@ const partSpot: Readonly<Record<string, readonly [number, number]>> = {
   ribs: [120, 122],
   spine: [120, 186],
   marrow: [97, 221],
-  joints: [132, 198],
+  joints: [134, 198],
 };
 
 function Body({ used }: { used: readonly string[] }) {
@@ -135,61 +135,101 @@ function Body({ used }: { used: readonly string[] }) {
   return (
     <g>
       <rect x="20" y="10" width="200" height="240" rx="14" fill="#dbe7ee" />
-      <path d="M120 72V196" stroke={on('spine')} strokeWidth="13" />
+      {/* Arms, collar bones and hips are drawn first, behind the parts to choose. */}
+      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+        {[
+          { stroke: '#8b7a5c', width: 13 },
+          { stroke: '#fbf6e9', width: 8 },
+        ].map(({ stroke, width }) => (
+          <g key={stroke} stroke={stroke} strokeWidth={width}>
+            <path d="M84 92L64 140M156 92L176 140" />
+            <path d="M62 146L54 188M178 146L186 188" strokeWidth={width - 2} />
+            <path d="M118 84L88 89M122 84L152 89" strokeWidth={width - 4} />
+          </g>
+        ))}
+        <path
+          d="M54 194l-7 12M54 194l-2 15M54 194l4 14M186 194l7 12M186 194l2 15M186 194l-4 14"
+          stroke="#8b7a5c"
+          strokeWidth="4"
+        />
+      </g>
       <path
-        d="M120 72V196"
+        d="M120 184Q104 172 94 178Q90 192 102 202Q112 206 116 214H124Q128 206 138 202Q150 192 146 178Q136 172 120 184z"
+        fill="#fbf6e9"
         stroke="#8b7a5c"
-        strokeWidth="13"
-        strokeDasharray="2 7"
+        strokeWidth="3"
+        strokeLinejoin="round"
       />
+      {list(4).map((i) => (
+        <path
+          key={i}
+          d={`M120 ${92 + i * 14}C${88 - (i % 3) * 2} ${84 + i * 14} ${82 + (i === 3 ? 4 : 0)} ${104 + i * 14} 113 ${108 + i * 13}M120 ${92 + i * 14}C${152 + (i % 3) * 2} ${84 + i * 14} ${158 - (i === 3 ? 4 : 0)} ${104 + i * 14} 127 ${108 + i * 13}`}
+          fill="none"
+          stroke={used.includes('ribs') ? '#d99a16' : '#8b7a5c'}
+          strokeWidth="5.5"
+          strokeLinecap="round"
+        />
+      ))}
+      {list(12).map((i) => (
+        <rect
+          key={i}
+          x="112"
+          y={70 + i * 9.8}
+          width="16"
+          height="8"
+          rx="3"
+          fill={on('spine')}
+          stroke="#8b7a5c"
+          strokeWidth="1.6"
+        />
+      ))}
       <path
-        d="M92 28a28 26 0 0 1 56 0q0 14-10 20v12h-36V48q-10-6-10-20z"
-        transform="translate(0 6)"
+        d="M90 36Q90 8 120 8Q150 8 150 36Q150 46 143 51L141 62Q138 70 120 70Q102 70 99 62L97 51Q90 46 90 36z"
         fill={on('skull')}
         stroke="#8b7a5c"
         strokeWidth="3"
       />
-      <circle cx="110" cy="36" r="5" fill={ink} />
-      <circle cx="130" cy="36" r="5" fill={ink} />
-      {list(4).map((i) => (
-        <path
-          key={i}
-          d={`M120 ${94 + i * 14}q-40-10-36 14M120 ${94 + i * 14}q40-10 36 14`}
-          fill="none"
-          stroke={used.includes('ribs') ? '#d99a16' : '#8b7a5c'}
-          strokeWidth="6"
-          strokeLinecap="round"
-        />
-      ))}
+      <ellipse cx="108" cy="38" rx="7.5" ry="8.5" fill={ink} />
+      <ellipse cx="132" cy="38" rx="7.5" ry="8.5" fill={ink} />
+      <path d="M120 44l-4 8h8z" fill={ink} />
       <path
-        d="M110 196L84 246M130 196L156 246"
+        d="M104 59H136M110 56v7M116 56v7M124 56v7M130 56v7"
+        fill="none"
+        stroke="#8b7a5c"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M106 199L84 246M134 199L156 246"
         stroke="#8b7a5c"
         strokeWidth="15"
         strokeLinecap="round"
       />
       <path
-        d="M110 196L84 246"
+        d="M106 199L84 246"
         stroke={used.includes('marrow') ? '#c23b32' : '#fbf6e9'}
         strokeWidth="7"
         strokeLinecap="round"
       />
       <path
-        d="M130 196L156 246"
+        d="M134 199L156 246"
         stroke="#fbf6e9"
         strokeWidth="9"
         strokeLinecap="round"
       />
       {[
-        [108, 198],
-        [132, 198],
+        [106, 198],
+        [134, 198],
         [84, 92],
         [156, 92],
+        [63, 143],
+        [177, 143],
       ].map(([x, y]) => (
         <circle
           key={`${x}-${y}`}
           cx={x}
           cy={y}
-          r="8"
+          r="7.5"
           fill={on('joints')}
           stroke="#8b7a5c"
           strokeWidth="3"
@@ -275,40 +315,144 @@ function Food({ id, x, label }: { id: string; x: number; label: string }) {
   );
 }
 
+/** One arm or leg, with an outline round it. */
+const Bend = ({ d, colour }: { d: string; colour: string }) => (
+  <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+    <path d={d} stroke={ink} strokeWidth="11" />
+    <path d={d} stroke={colour} strokeWidth="7" />
+  </g>
+);
+
+const SKIN = '#c98f62';
+const SHIRT = '#2f86bd';
+/** Hands and feet reach a different place in each activity. */
+const POSES: Readonly<Record<string, { arms: string[]; legs: string[] }>> = {
+  skipping: {
+    arms: ['M-9-22L-22-14L-32-20', 'M9-22L22-14L32-20'],
+    legs: ['M-6 10L-10 24L-4 34', 'M6 10L12 23L8 34'],
+  },
+  dancing: {
+    arms: ['M-9-22L-22-32L-26-48', 'M9-22L22-16L33-24'],
+    legs: ['M-6 10L-10 28L-8 44', 'M6 10L20 20L16 34'],
+  },
+  running: {
+    arms: ['M-9-22L-20-12L-28-20', 'M9-22L20-12L30-22'],
+    legs: ['M-6 10L-14 26L-30 28', 'M6 10L20 18L18 38'],
+  },
+};
+
 function Child({ activity }: { activity: string }) {
-  const up = ['skipping', 'dancing', 'running'].includes(activity);
-  return (
-    <g
-      transform="translate(400 120)"
-      stroke={ink}
-      strokeWidth="5"
-      strokeLinecap="round"
-      fill="none"
-    >
-      {up ? (
-        <>
-          <circle cy="-46" r="14" fill="#c98f62" stroke="none" />
-          <path d="M0-30V8M0-20L-22-6M0-20L22-32M0 8L-18 34M0 8L20 26" />
-          {activity === 'skipping' && (
-            <path
-              d="M-22-6Q-60-90 0-86T22-32M-22-6Q-34 52 0 52T22-32"
-              stroke="#c23b32"
-              strokeWidth="2.5"
-            />
-          )}
-        </>
-      ) : (
-        <>
-          <circle cx="-8" cy="-24" r="14" fill="#c98f62" stroke="none" />
-          <path d="M-8-8V28H22V46M-8 4L18 6" />
+  const pose = POSES[activity];
+  const outline = {
+    stroke: ink,
+    strokeWidth: 2.5,
+    strokeLinejoin: 'round',
+  } as const;
+  const head = (
+    <g>
+      <circle cy="-44" r="15" fill={SKIN} {...outline} />
+      <path
+        d="M-15-43Q-18-62 0-62Q18-62 15-43Q8-52-3-52Q-12-51-15-43z"
+        fill="#3a2418"
+        {...outline}
+      />
+      <circle cx="-4" cy="-43" r="2" fill={ink} />
+      <circle cx="7" cy="-43" r="2" fill={ink} />
+      <path
+        d={pose ? 'M-4-37Q2-32 8-37' : 'M-3-36H6'}
+        fill="none"
+        stroke={ink}
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </g>
+  );
+  if (pose)
+    return (
+      <g transform="translate(400 128)" data-pose={activity}>
+        {activity === 'skipping' && (
           <path
-            d="M12-6h26v18H12z"
-            fill={activity === 'film' ? '#33475a' : '#fff'}
+            d="M-32-20Q-66-84 0-86Q66-84 32-20"
+            fill="none"
+            stroke="#c23b32"
             strokeWidth="3"
           />
-          <path d="M-28 30H4" stroke="#8b6a3e" strokeWidth="6" />
-        </>
-      )}
+        )}
+        {pose.legs.map((d) => (
+          <Bend key={d} d={d} colour={SKIN} />
+        ))}
+        {pose.legs.map((d) => {
+          const [x, y] = d.slice(d.lastIndexOf('L') + 1).split(' ');
+          return (
+            <ellipse
+              key={d}
+              cx={Number(x) + 3}
+              cy={Number(y) + 2}
+              rx="8"
+              ry="5"
+              fill="#c4523a"
+              {...outline}
+            />
+          );
+        })}
+        <path
+          d="M-12 2H12L15 18H3L0 12L-3 18H-15z"
+          fill="#33475a"
+          {...outline}
+        />
+        {pose.arms.map((d) => (
+          <Bend key={d} d={d} colour={SKIN} />
+        ))}
+        <path
+          d="M-9-29H9L15-19L11-14V6H-11V-14L-15-19z"
+          fill={SHIRT}
+          {...outline}
+        />
+        {head}
+      </g>
+    );
+  return (
+    <g transform="translate(396 124)" data-pose={activity}>
+      <path
+        d="M-34-14Q-34-24-24-24H-18V22H26V40H-34z"
+        fill="#8fb3a0"
+        {...outline}
+      />
+      <Bend d="M-2 16H20V38" colour="#33475a" />
+      <ellipse cx="24" cy="42" rx="9" ry="5" fill="#c4523a" {...outline} />
+      <path d="M-14-28H4Q10-10 10 22H-14z" fill={SHIRT} {...outline} />
+      <g transform="translate(-4 2)">{head}</g>
+      <g
+        transform={
+          activity === 'film' ? 'translate(30 -10)' : 'translate(26 -4)'
+        }
+      >
+        <rect
+          x="-13"
+          y="-11"
+          width="26"
+          height="20"
+          rx="3"
+          fill={activity === 'film' ? '#33475a' : '#fff6df'}
+          {...outline}
+        />
+        {activity === 'film' ? (
+          <path d="M-4-6L5-1L-4 4z" fill="#f2c94c" />
+        ) : (
+          <path
+            d={
+              activity === 'drawing'
+                ? 'M-9 5L-3-4L2 3L5-1L9 5M4-7h.1M10-14L4-4'
+                : 'M0-10V8M-9-4h5M-9 1h5M4-4h5M4 1h5'
+            }
+            fill="none"
+            stroke={activity === 'drawing' ? '#c4523a' : ink}
+            strokeWidth={activity === 'drawing' ? 2.4 : 1.6}
+            strokeLinecap="round"
+          />
+        )}
+      </g>
+      <Bend d="M0-18L4-4L18-2" colour={SKIN} />
     </g>
   );
 }

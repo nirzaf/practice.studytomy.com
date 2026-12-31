@@ -621,10 +621,7 @@ function SpeciesCard({
   accent: string;
 }) {
   return (
-    <g
-      transform={`translate(${x} ${y}) scale(.88 .73)`}
-      opacity={dimmed ? 0.38 : 1}
-    >
+    <g transform={`translate(${x} ${y}) scale(.88 .73)`}>
       <Shadow dx={3} dy={4} opacity={selected ? 0.3 : 0.16}>
         <rect x="-44" y="-34" width="88" height="72" rx="10" />
       </Shadow>
@@ -634,9 +631,11 @@ function SpeciesCard({
         width="88"
         height="72"
         rx="10"
-        fill={selected ? '#fffdf4' : '#f4ecd8'}
-        stroke={selected ? accent : '#c9b489'}
+        // A closed species keeps a solid card, so its name can still be read.
+        fill={dimmed ? '#e3dfd2' : selected ? '#fffdf4' : '#f4ecd8'}
+        stroke={dimmed ? '#8b8574' : selected ? accent : '#c9b489'}
         strokeWidth={selected ? 3.4 : 1.6}
+        strokeDasharray={dimmed ? '5 4' : undefined}
       />
       {selected && (
         <circle
@@ -657,7 +656,9 @@ function SpeciesCard({
           strokeLinecap="round"
         />
       )}
-      <g transform="translate(0 -4)">{children}</g>
+      <g transform="translate(0 -4)" opacity={dimmed ? 0.35 : 1}>
+        {children}
+      </g>
       <text
         y="32"
         textAnchor="middle"
@@ -1274,6 +1275,10 @@ function RefugeScene({
               fontSize="10"
               fontWeight="800"
               fill={deepLeaf}
+              stroke="#f6fbef"
+              strokeWidth="4"
+              strokeLinejoin="round"
+              paintOrder="stroke"
               transform="rotate(-90 -50 0)"
             >
               new plant
@@ -1323,6 +1328,10 @@ function RefugeScene({
               fontSize="10"
               fontWeight="800"
               fill={deepLeaf}
+              stroke="#f6fbef"
+              strokeWidth="4"
+              strokeLinejoin="round"
+              paintOrder="stroke"
               transform="rotate(-90 -50 0)"
             >
               new bug

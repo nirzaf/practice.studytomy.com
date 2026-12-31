@@ -1107,9 +1107,17 @@ function Results(p: SceneProps) {
               rx="3"
             />
           )}
-          <Label x={0} y={Y(s) - 11} size={14} fill={chosen ? coral : navy}>
-            {s + ' s'}
-          </Label>
+          {/* The halo keeps the line of the graph off the reading. */}
+          <g
+            stroke="#fffef4"
+            strokeWidth="4"
+            strokeLinejoin="round"
+            paintOrder="stroke"
+          >
+            <Label x={0} y={Y(s) - 11} size={14} fill={chosen ? coral : navy}>
+              {s + ' s'}
+            </Label>
+          </g>
           <Label x={0} y={206} size={14} fill={chosen ? coral : navy}>
             {name}
           </Label>

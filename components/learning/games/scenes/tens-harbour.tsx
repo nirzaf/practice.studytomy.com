@@ -33,15 +33,11 @@ function Crates({ tens, ones }: { tens: number; ones: number }) {
               width="38"
               height="44"
               rx="4"
-              fill="#c98a3d"
-              stroke="#7a4a16"
+              fill="#9c6322"
+              stroke="#5f3810"
               strokeWidth="3"
             />
-            <path
-              d="M0 11h38M0 22h38M0 33h38"
-              stroke="#7a4a16"
-              strokeWidth="2"
-            />
+            <path d="M0 11h38M0 33h38" stroke="#5f3810" strokeWidth="2" />
             <Label x={19} y={29} size={16} fill="#fff">
               10
             </Label>
@@ -187,7 +183,8 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
         <g transform={`translate(${px} 104)`}>
           <circle r="17" fill="#f2c14e" stroke={ink} strokeWidth="3" />
           <path d="M-17 0h34" stroke="#e2574c" strokeWidth="6" />
-          <Label x={0} y={-26} size={16}>
+          {/* Beside the flagpole, never across it. */}
+          <Label x={pos < near ? -9 : 12} y={-26} size={16}>
             {String(pos)}
           </Label>
         </g>

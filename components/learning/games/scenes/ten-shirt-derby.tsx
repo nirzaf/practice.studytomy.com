@@ -6,7 +6,7 @@ import {
   sidesFor,
 } from '@/lib/games/ten-shirt-derby';
 import type { Model3D, Solid } from '@/lib/three-d/model';
-import type { ModelProps, SceneProps } from '../scene-kit';
+import { Powers, type ModelProps, type SceneProps } from '../scene-kit';
 import { Shadow, Tab, ball3, box3, useSvgId } from './grade7-kit';
 import { place, stick, table } from './grade7-props';
 
@@ -59,7 +59,7 @@ function ShirtRow({
         fontWeight="800"
         fill={count === 10 ? '#6ee7a8' : '#fde047'}
       >
-        {count} e⁻
+        <Powers text={`${count} e⁻`} />
       </text>
       {Array.from({ length: count }, (_, i) => {
         const col = i % 4;

@@ -579,8 +579,8 @@ function Reference({ data, short }: { data: LanternData; short: string }) {
       return (
         <g>
           <Crate cx={cx} cy={104} colour={DRUM_COLOUR.square} />
-          <DrumSymbol drum="square" x={74} y={166} cell={9} />
-          <DrumSymbol drum="steps" x={174} y={166} cell={9} />
+          <DrumSymbol drum="square" x={74} y={161} cell={7} />
+          <DrumSymbol drum="steps" x={174} y={161} cell={7} />
           <text
             x={cx}
             y="170"
@@ -875,7 +875,7 @@ function SupportArt({
           />
           <text
             x={cx + 62}
-            y="70"
+            y="76"
             textAnchor="middle"
             fontSize="12"
             fontWeight="700"
@@ -1192,17 +1192,6 @@ function Mechanism({ data, props }: { data: LanternData; props: SceneProps }) {
           colour={DRUM_COLOUR[data.drum]}
           glow={solved || data.existing !== undefined}
         />
-        {data.existing !== undefined && tested && position <= data.existing && (
-          <Tab
-            x={cx}
-            y={66}
-            text="frame too small"
-            fill={miss}
-            color="#2a1205"
-            size={12}
-            padding={7}
-          />
-        )}
         <Tab
           x={cx}
           y={182}
@@ -1381,9 +1370,12 @@ function Reel({
   empty,
   tested,
   stripes,
+  unit = 'beads',
 }: {
   stripes: string;
   beads: number;
+  /** What the count is of, where two panels share the tray. */
+  unit?: string;
   surplus: number;
   empty: number;
   tested: boolean;
@@ -1452,7 +1444,7 @@ function Reel({
         {beads}
       </text>
       <text x="442" y="241" textAnchor="middle" fontSize="12" fill="#cfc9f2">
-        beads
+        {unit}
       </text>
       {tested && surplus > 0 && (
         <g>
@@ -1650,6 +1642,9 @@ function Bench({
             <path d="M42 214 l-6 -9 h12 Z" fill={brass} />
           </g>
           <Reel
+            unit={
+              data.mode === 'restore' && data.combined ? 'in square' : 'beads'
+            }
             beads={beads}
             surplus={surplus}
             empty={empty}
@@ -1880,17 +1875,24 @@ export function Scene(props: SceneProps) {
       </Window>
       <Window
         x={250}
-        caption="Your arch"
+        caption={
+          tested &&
+          data.mode === 'wind' &&
+          data.existing !== undefined &&
+          Number(setup.position) <= data.existing
+            ? 'Your arch: too small'
+            : 'Your arch'
+        }
         tone={solved ? 'good' : tested ? 'miss' : 'plain'}
       >
         <Mechanism data={data} props={props} />
         {solved && (
           <g key={runs} className="ls-game-wobble">
-            <Star x={282} y={78} r={9} fill="#ffd166" />
-            <Star x={436} y={70} r={7} fill="#4ecdc4" />
-            <Star x={448} y={128} r={8} fill="#ff9e6b" />
-            <Star x={272} y={140} r={6.4} fill="#c792ea" />
-            <Star x={356} y={58} r={7.6} fill={beadCore} />
+            {/* On the frame, clear of the beads the learner counts. */}
+            <Star x={253} y={62} r={9} fill="#ffd166" />
+            <Star x={461} y={58} r={7} fill="#4ecdc4" />
+            <Star x={464} y={168} r={8} fill="#ff9e6b" />
+            <Star x={250} y={150} r={6.4} fill="#c792ea" />
           </g>
         )}
         {solved && (

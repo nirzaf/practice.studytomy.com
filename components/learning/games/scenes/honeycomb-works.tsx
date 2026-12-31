@@ -156,7 +156,7 @@ function Bee({ x, y }: { x: number; y: number }) {
       <path d="M-6-12v24M4-13v26" stroke={ink} strokeWidth="5" />
       <circle cx="14" cy="-3" r="2.5" fill={ink} />
       <Label x={0} y={32} size={15}>
-        Mira&apos;s bee
+        Mira’s bee
       </Label>
     </g>
   );
@@ -290,7 +290,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
       <Label x={220} y={32} size={17}>
         {`${a} × ${b} — ${aLabel.toLowerCase()}, ${b} in each`}
       </Label>
-      <Bee x={442} y={196} />
+      <Bee x={436} y={196} />
       <Label x={220} y={242} size={16}>
         {tested
           ? `Your total is ${setup.total} (${bLabel.toLowerCase()}: ${b})`

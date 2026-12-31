@@ -8,6 +8,7 @@ import {
   type SceneProps,
 } from '../scene-kit';
 import { Outdoor, Room } from './backdrops';
+import { CreaturePicture } from './creatures';
 
 const spots: Readonly<Record<string, readonly [number, number]>> = {
   petal: [120, 66],
@@ -309,20 +310,27 @@ function Travel({ level, setup, outcome }: SceneProps) {
         </>
       )}
       {place === 'fox' && (
-        <g transform="translate(330 176)">
-          <path d="M-46-4q-34-4-34-30 14 16 36 14z" fill="#c8662b" />
-          <path
-            d="M-30 10v28M-18 10v28M22 10v28M34 10v28"
-            stroke="#7a3b14"
-            strokeWidth="7"
-          />
-          <ellipse rx="48" ry="22" fill="#c8662b" />
-          <path d="M34-14l6-24 12 14 10-12 6 24 14 12-26 8z" fill="#c8662b" />
-          <circle cx="58" cy="-10" r="3" fill={ink} />
+        <g transform="translate(330 172) scale(1.5)">
+          <CreaturePicture id="fox" />
         </g>
       )}
       <path d="M56 214V120" stroke="#4b9a4f" strokeWidth="8" />
-      <circle cx="56" cy="112" r="16" fill="#d8569b" />
+      <path
+        d="M56 186Q28 184 16 162Q46 158 56 186zM56 170Q84 166 94 144Q64 144 56 170z"
+        fill="#5fae58"
+        stroke="#3b7d40"
+        strokeWidth="2"
+      />
+      <path
+        d="M42 106L36 88 46 96 50 82 56 94 62 82 66 96 76 88 70 106z"
+        fill="#d8569b"
+      />
+      <path
+        d="M39 108a17 17 0 0 0 34 0q-17-9-34 0z"
+        fill="#7fae5f"
+        stroke="#3b7d40"
+        strokeWidth="2"
+      />
       <g
         className="ls-game-slide"
         style={{
@@ -419,7 +427,7 @@ export function Scene(props: SceneProps) {
           {entries.map(([job], i) => (
             <Label
               key={job}
-              x={356}
+              x={342}
               y={200 + i * 22}
               size={15}
               anchor="start"
@@ -509,9 +517,11 @@ export function Scene(props: SceneProps) {
               {grown && (
                 <path
                   d="M0-4V-46M0-46q-16-10-18 2 10 8 18-2zq16-10 18 2-10 8-18-2z"
-                  stroke="#4b9a4f"
-                  strokeWidth="4"
-                  fill="#5fb064"
+                  data-part={dark ? 'pale-seedling' : 'green-seedling'}
+                  // Leaves turn green only in light, so these stay pale.
+                  stroke={dark ? '#cfc98a' : '#4b9a4f'}
+                  strokeWidth={dark ? 3 : 4}
+                  fill={dark ? '#e3d977' : '#5fb064'}
                 />
               )}
             </g>

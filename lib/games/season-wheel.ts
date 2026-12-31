@@ -1,5 +1,6 @@
 import { levelsFor, pickOptions } from './level';
 import { choice, no, range, yes, type GameDefinition } from './types';
+import { mid } from './words';
 
 export const SEASONS: Readonly<
   Record<string, { label: string; colour: string }>
@@ -54,7 +55,7 @@ export const SYMBOLS: Readonly<Record<string, string>> = {
   windy: 'Windy',
 };
 
-const CLOTHING: Readonly<Record<string, string>> = {
+export const CLOTHING: Readonly<Record<string, string>> = {
   'waterproof-boots': 'Waterproof coat and boots',
   'hat-shorts': 'Sun hat and shorts',
   'thick-coat': 'Thick coat, hat and gloves',
@@ -517,7 +518,7 @@ export const seasonWheel: GameDefinition = {
     if (level.mode === 'seasons')
       return `The wheel is set to ${seasonLabel(setup.season).toLowerCase()} in ${MONTHS[String(setup.month)] ?? 'a month'}, with this sign: ${SIGNS[String(setup.sign)]?.toLowerCase() ?? 'a seasonal sign'}.`;
     if (level.mode === 'daylight')
-      return `The Sun follows a ${SUN_PATHS[String(setup.sunPath)]?.toLowerCase() ?? 'path'}, daylight lasts about ${setup.dayLength} hours, and Alba wears a ${COATS[String(setup.coat)]?.toLowerCase() ?? 'coat'}.`;
+      return `${setup.sunPath === 'never-rises' ? 'The Sun never rises at all' : `The Sun follows a ${mid(SUN_PATHS[String(setup.sunPath)] ?? 'path').replace(/ — .*/, '')}`}, daylight lasts about ${setup.dayLength} hours, and Alba wears a ${COATS[String(setup.coat)]?.toLowerCase() ?? 'coat'}.`;
     const third =
       level.goal.thirdKind === 'season'
         ? `the season chosen is ${seasonLabel(setup.third).toLowerCase()}`

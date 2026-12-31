@@ -65,6 +65,18 @@ export function loadedText(level: Level, setup: Setup): string {
   return text;
 }
 
+/** What the sign above the boat says, in the picture and when read aloud. */
+export function dockSign(level: Level, setup: Setup): string {
+  if (level.mode === 'finale-cargo')
+    return setup.card === 'moonlight'
+      ? 'Moonlight load'
+      : setup.card === 'sunrise'
+        ? 'Sunrise load'
+        : 'Choose an order card';
+  if (level.mode === 'design-cargo') return 'Your pattern load';
+  return String(level.goal.sceneLabel ?? 'Word crates');
+}
+
 /** The word-crates on the boat: every slot except a load or pattern card. */
 export function cratesFor(
   level: Level,
@@ -817,10 +829,10 @@ export const spellingHarbour: GameDefinition = {
     return no('design-mixed-pattern');
   },
   describe: (level, setup) =>
-    `On Sam's dock, ${String(level.goal.sceneLabel ?? 'word-crates').toLowerCase()} are loaded on the boat: ${loadedText(level, setup)}`,
+    `The sign on Sam's dock reads “${dockSign(level, setup)}”. Loaded on the boat: ${loadedText(level, setup)}`,
   misconceptions: {
     'suffix-double':
-      '“That word needs a double consonant,” says Sam. “A short vowel before one consonant means double the letter: hopping, stopped.”',
+      '“Check the doubled letter,” says Sam. “After a short vowel, write the last consonant twice, then add the ending: hopping, stopped.”',
     'suffix-drop-e':
       '“Drop the final e before -ing,” says Sam. “Making and hoping have no e in the middle.”',
     'suffix-y':

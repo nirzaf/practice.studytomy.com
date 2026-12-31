@@ -5,6 +5,7 @@ import {
   SURVEY_COLOURS,
   keyResult,
 } from '@/lib/games/garden-of-discovery';
+import { Room } from './backdrops';
 import { place, stick, type V3 } from './grade7-props';
 import type { Model3D, Solid } from '@/lib/three-d/model';
 import {
@@ -248,7 +249,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     );
     return (
       <>
-        <rect width="480" height="260" fill="#f2efe6" />
+        <Room look="greenhouse" floor={260} />
         <Leaf kind={String(goal.leaf)} x={80} y={130} />
         <Label x={80} y={220} size={13}>
           Leaf to name
@@ -345,7 +346,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   if (mode === 'petals') {
     return (
       <>
-        <rect width="480" height="260" fill="#f6e7ee" />
+        <Room look="greenhouse" floor={260} />
         <Flower
           x={110}
           y={110}
@@ -477,17 +478,17 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     const width = Number(goal.width);
     return (
       <>
-        <rect width="480" height="260" fill="#e9f1f6" />
+        <Room look="workshop" floor={260} furnished={false} />
         <ellipse
           cx="240"
           cy="120"
           rx={width * 5}
           ry={width * 3}
-          fill="#c58b55"
-          stroke="#6b4a32"
+          fill="#d9a870"
+          stroke="#5b3d28"
           strokeWidth="6"
         />
-        {[0.75, 0.5, 0.25].map((f) => (
+        {[0.93, 0.85, 0.76, 0.66, 0.55, 0.43, 0.3, 0.16].map((f) => (
           <ellipse
             key={f}
             cx="240"
@@ -495,10 +496,15 @@ export function Scene({ level, setup, outcome }: SceneProps) {
             rx={width * 5 * f}
             ry={width * 3 * f}
             fill="none"
-            stroke="#8a5a2b"
-            strokeWidth="2"
+            stroke="#a8703c"
+            strokeWidth={f > 0.8 ? 1.5 : 2.2}
           />
         ))}
+        <path
+          d={`M240 120l${width * 3} ${width * -0.9}M240 120l${width * -2} ${width * 1.3}`}
+          stroke="#8a5a2b"
+          strokeWidth="1.6"
+        />
         {setup.tool === 'tape' && (
           <g>
             <rect
@@ -551,7 +557,25 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     const oy = 220;
     return (
       <>
-        <rect width="480" height="260" fill="#fff" />
+        <Room look="greenhouse" floor={260} />
+        <rect
+          x="30"
+          y="10"
+          width="440"
+          height="242"
+          rx="12"
+          fill="#fff"
+          stroke="#9cc4a4"
+          strokeWidth="3"
+        />
+        {[2, 4, 6, 8, 10].map((n) => (
+          <path
+            key={n}
+            d={`M${ox} ${oy - n * 18}H460`}
+            stroke="#dbe6de"
+            strokeWidth="1.5"
+          />
+        ))}
         <path
           d={`M${ox} 20V${oy}H460`}
           fill="none"
@@ -590,8 +614,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     const second = setup.same === 'same' ? '#f4f1ea' : '#cfe8f3';
     return (
       <>
-        <rect width="480" height="260" fill="#f2efe6" />
-        <rect y="180" width="480" height="20" fill="#b07a43" />
+        <Room look="lab" floor={180} />
         {[0, 1].map((i) => (
           <g key={i} transform={`translate(${130 + i * 220} 160)`}>
             <ellipse
@@ -640,7 +663,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     const watered = tested && setup.missing === 'water';
     return (
       <>
-        <rect width="480" height="260" fill="#e3f2fd" />
+        <Room look="home" floor={219} furnished={false} />
         <rect
           x="360"
           y="20"

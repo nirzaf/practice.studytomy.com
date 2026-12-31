@@ -170,7 +170,7 @@ function Mabel({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
           strokeWidth="1.5"
         />
       </g>
-      <Label x={0} y={68} size={15}>
+      <Label x={0} y={68} size={15} fill="#ffe9c7">
         Mabel
       </Label>
     </g>

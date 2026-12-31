@@ -460,9 +460,9 @@ function MotiveArt({ motive, ending }: { motive: Motive; ending?: boolean }) {
           ) : (
             <>
               <rect
-                x="94"
+                x="92"
                 y="34"
-                width="24"
+                width="28"
                 height="14"
                 fill={paper}
                 stroke={ink}
@@ -744,6 +744,17 @@ function Cast({
   );
 }
 
+/** The bubble's tail, ending beside the head of whoever speaks. */
+const BUBBLE_TAIL: Record<string, string> = {
+  marquee: '66,46 84,46 62,62',
+  stapler: '60,46 78,46 56,64',
+  poet: '74,46 92,46 68,60',
+  vendor: '66,46 84,46 88,62',
+  courier: '68,46 86,46 63,63',
+  apron: '68,46 86,46 63,64',
+};
+const SEATED_TAIL = '78,46 96,46 70,60';
+
 /** The fixed centre illustration for frame and twist levels, 148 × 118. */
 function CentreArt({
   centre,
@@ -759,368 +770,397 @@ function CentreArt({
       <rect width="148" height="118" fill="#fff1d6" />
       <circle cx="128" cy="18" r="30" fill={gold} opacity="0.3" />
       <path d="M0 100 Q40 90 76 98 T148 96 V118 H0z" fill="#f3c98b" />
-      {centre === 'marquee' && (
-        <g>
-          <path
-            d="M62 96 V34 L104 18 L146 34 V96z"
-            fill={violet}
-            stroke={ink}
-            strokeWidth="2.2"
-          />
-          <path
-            d="M62 34 L104 18 L146 34"
-            fill="none"
-            stroke={gold}
-            strokeWidth="5"
-          />
-          <rect
-            x="88"
-            y="58"
-            width="32"
-            height="38"
-            fill="#4a3796"
-            stroke={ink}
-            strokeWidth="2"
-          />
-          <path d="M96 66 h16 M96 76 h16" stroke={gold} strokeWidth="3" />
-          <Figure
-            x={38}
-            y={108}
-            s={1}
-            top={coral}
-            arms={[-55, 40]}
-            skin="#8d5524"
-          />
-          <path d="M52 58 l14 -6 l3 9 l-14 5z" fill={ink} />
-          <circle cx="70" cy="55" r="4" fill={gold} stroke={ink} />
-        </g>
-      )}
-      {centre === 'stapler' && (
-        <g>
-          <path
-            d="M52 108 L60 62 Q74 48 92 62 L100 108z"
-            fill={teal}
-            stroke={ink}
-            strokeWidth="2.2"
-          />
-          <path
-            d="M62 62 Q76 44 90 62"
-            fill="none"
-            stroke={ink}
-            strokeWidth="3.4"
-          />
-          <path
-            d="M56 84 h40"
-            stroke={ink}
-            strokeWidth="2"
-            strokeDasharray="4 3"
-          />
-          <g transform="rotate(-18 76 58)">
+      {/* Drawn low enough that the speech bubble never hides a face. */}
+      <g transform="translate(23.7 38) scale(.68)">
+        {centre === 'marquee' && (
+          <g>
+            <path
+              d="M62 96 V34 L104 18 L146 34 V96z"
+              fill={violet}
+              stroke={ink}
+              strokeWidth="2.2"
+            />
+            <path
+              d="M62 34 L104 18 L146 34"
+              fill="none"
+              stroke={gold}
+              strokeWidth="5"
+            />
             <rect
-              x="58"
-              y="50"
-              width="38"
-              height="10"
-              rx="5"
+              x="88"
+              y="58"
+              width="32"
+              height="38"
+              fill="#4a3796"
+              stroke={ink}
+              strokeWidth="2"
+            />
+            <path d="M96 66 h16 M96 76 h16" stroke={gold} strokeWidth="3" />
+            <Figure
+              x={38}
+              y={108}
+              s={1}
+              top={coral}
+              arms={[-55, 40]}
+              skin="#8d5524"
+            />
+            <path d="M52 58 l14 -6 l3 9 l-14 5z" fill={ink} />
+            <circle cx="70" cy="55" r="4" fill={gold} stroke={ink} />
+          </g>
+        )}
+        {centre === 'stapler' && (
+          <g>
+            <path
+              d="M52 108 L60 62 Q74 48 92 62 L100 108z"
+              fill={teal}
+              stroke={ink}
+              strokeWidth="2.2"
+            />
+            <path
+              d="M62 62 Q76 44 90 62"
+              fill="none"
+              stroke={ink}
+              strokeWidth="3.4"
+            />
+            <path
+              d="M56 84 h40"
+              stroke={ink}
+              strokeWidth="2"
+              strokeDasharray="4 3"
+            />
+            <g transform="rotate(-18 76 58)">
+              <rect
+                x="58"
+                y="50"
+                width="38"
+                height="10"
+                rx="5"
+                fill={coral}
+                stroke={ink}
+                strokeWidth="2"
+              />
+              <rect x="58" y="60" width="38" height="5" fill={ink} />
+            </g>
+            <Figure x={28} y={108} s={0.92} top={violet} arms={[70, 45]} bun />
+            <Sun x={126} y={28} r={13} sleepy />
+          </g>
+        )}
+        {centre === 'poet' && (
+          <g>
+            <rect
+              x="96"
+              y="14"
+              width="44"
+              height="84"
+              fill="#d9f2ee"
+              stroke={ink}
+              strokeWidth="2"
+            />
+            <path
+              d="M102 26 h32 M102 44 h32 M102 62 h32"
+              stroke={violet}
+              strokeWidth="3"
+              opacity="0.6"
+            />
+            <Figure
+              x={118}
+              y={104}
+              s={0.8}
+              top={violet}
+              arms={[-80, -110]}
+              skin="#e0ac69"
+              bun
+            />
+            <rect
+              x="18"
+              y="82"
+              width="66"
+              height="8"
+              rx="3"
+              fill="#8a5a33"
+              stroke={ink}
+              strokeWidth="1.6"
+            />
+            <Figure
+              x={44}
+              y={84}
+              s={0.95}
+              seated
+              top={coral}
+              arms={[55, 30]}
+              skin="#8d5524"
+              cap
+            />
+            <path
+              d="M56 66 q16 10 30 4"
+              stroke={ink}
+              strokeWidth="2.2"
+              fill="none"
+              className={solved ? 'bm-draw' : undefined}
+            />
+            <path d="M84 62 l8 -8 l2 10z" fill={gold} stroke={ink} />
+          </g>
+        )}
+        {centre === 'vendor' && (
+          <g>
+            <path
+              d="M14 34 h72 l-8 14 H22z"
               fill={coral}
               stroke={ink}
               strokeWidth="2"
             />
-            <rect x="58" y="60" width="38" height="5" fill={ink} />
+            <path d="M24 48 v40 M78 48 v40" stroke={ink} strokeWidth="3" />
+            <rect
+              x="16"
+              y="76"
+              width="70"
+              height="8"
+              fill="#8a5a33"
+              stroke={ink}
+            />
+            <Figure
+              x={112}
+              y={104}
+              s={0.92}
+              seated
+              top={teal}
+              arms={[60, 35]}
+              bun
+            />
+            <path
+              d="M96 108 q18 8 38 0 l-6 8 H102z"
+              fill={paper}
+              stroke={ink}
+              strokeWidth="1.8"
+            />
+            <path
+              d="M114 108 V92 l12 12z"
+              fill="#cfeffb"
+              stroke={ink}
+              strokeWidth="1.6"
+            />
+            <ellipse
+              cx="116"
+              cy="116"
+              rx="26"
+              ry="3"
+              fill={teal}
+              opacity="0.45"
+            />
+            <Clock x={36} y={64} r={11} />
           </g>
-          <Figure x={28} y={108} s={0.92} top={violet} arms={[70, 45]} bun />
-          <Sun x={126} y={28} r={13} sleepy />
-        </g>
-      )}
-      {centre === 'poet' && (
-        <g>
-          <rect
-            x="96"
-            y="14"
-            width="44"
-            height="84"
-            fill="#d9f2ee"
-            stroke={ink}
-            strokeWidth="2"
-          />
-          <path
-            d="M102 26 h32 M102 44 h32 M102 62 h32"
-            stroke={violet}
-            strokeWidth="3"
-            opacity="0.6"
-          />
-          <Figure
-            x={118}
-            y={104}
-            s={0.8}
-            top={violet}
-            arms={[-80, -110]}
-            skin="#e0ac69"
-            bun
-          />
-          <rect
-            x="18"
-            y="82"
-            width="66"
-            height="8"
-            rx="3"
-            fill="#8a5a33"
-            stroke={ink}
-            strokeWidth="1.6"
-          />
-          <Figure
-            x={44}
-            y={84}
-            s={0.95}
-            seated
-            top={coral}
-            arms={[55, 30]}
-            skin="#8d5524"
-            cap
-          />
-          <path
-            d="M56 66 q16 10 30 4"
-            stroke={ink}
-            strokeWidth="2.2"
-            fill="none"
-            className={solved ? 'bm-draw' : undefined}
-          />
-          <path d="M84 62 l8 -8 l2 10z" fill={gold} stroke={ink} />
-        </g>
-      )}
-      {centre === 'vendor' && (
-        <g>
-          <path
-            d="M14 34 h72 l-8 14 H22z"
-            fill={coral}
-            stroke={ink}
-            strokeWidth="2"
-          />
-          <path d="M24 48 v40 M78 48 v40" stroke={ink} strokeWidth="3" />
-          <rect
-            x="16"
-            y="76"
-            width="70"
-            height="8"
-            fill="#8a5a33"
-            stroke={ink}
-          />
-          <Figure
-            x={112}
-            y={104}
-            s={0.92}
-            seated
-            top={teal}
-            arms={[60, 35]}
-            bun
-          />
-          <path
-            d="M96 108 q18 8 38 0 l-6 8 H102z"
-            fill={paper}
-            stroke={ink}
-            strokeWidth="1.8"
-          />
-          <path
-            d="M114 108 V92 l12 12z"
-            fill="#cfeffb"
-            stroke={ink}
-            strokeWidth="1.6"
-          />
-          <ellipse
-            cx="116"
-            cy="116"
-            rx="26"
-            ry="3"
-            fill={teal}
-            opacity="0.45"
-          />
-          <Clock x={36} y={64} r={11} />
-        </g>
-      )}
-      {(centre === 'sketch' || centre === 'story') && (
-        <g>
-          {solved && opening === 'queue' && (
-            <g>
-              <rect
-                x="88"
-                y="12"
-                width="52"
-                height="62"
-                rx="9"
-                fill="#cfeffb"
-                stroke={ink}
-                strokeWidth="2.4"
-              />
-              <path d="M88 44 h52 M114 12 v62" stroke={ink} strokeWidth="2" />
-              <circle cx="101" cy="28" r="7" fill={gold} />
-              <path
-                d="M92 66 q10 -10 20 0 q10 -10 24 0"
-                stroke={teal}
-                strokeWidth="3"
-                fill="none"
-              />
-              <Tab
-                x={114}
-                y={84}
-                text="ready all along"
-                size={8}
-                padding={3}
-                fill={teal}
-                color={ink}
-              />
-            </g>
-          )}
-          {solved && opening === 'recover' && (
-            <g>
-              <path
-                d="M92 78 L118 66 L142 78 V30 L118 18 L92 30z"
-                fill={paper}
-                stroke={ink}
-                strokeWidth="2.2"
-              />
-              <path d="M118 66 V18" stroke={ink} strokeWidth="2" />
-              <path
-                d="M98 36 q8 -4 14 0 M98 48 q8 -4 14 0 M124 36 q8 -4 12 0 M124 48 q8 -4 12 0"
-                stroke={ink}
-                strokeWidth="1.8"
-                fill="none"
-                opacity="0.6"
-              />
-              <Tab
-                x={117}
-                y={90}
-                text="last page, finished"
-                size={8}
-                padding={3}
-                fill={gold}
-                color={ink}
-              />
-            </g>
-          )}
-          {solved && opening === 'cover' && (
-            <g>
-              <path
-                d="M90 10 h52 v66 q-13 -8 -26 0 q-13 -8 -26 0z"
-                fill={coral}
-                stroke={ink}
-                strokeWidth="2.2"
-              />
-              <path
-                d="M103 10 v60 M129 10 v60"
-                stroke="#c94f43"
-                strokeWidth="4"
-              />
-              <Tab
-                x={116}
-                y={88}
-                text="curtain lifts"
-                size={8}
-                padding={3}
-                fill={coral}
-              />
-            </g>
-          )}
-          <rect
-            x="18"
-            y="86"
-            width="62"
-            height="7"
-            rx="3"
-            fill="#8a5a33"
-            stroke={ink}
-            strokeWidth="1.6"
-          />
-          <Figure
-            x={48}
-            y={88}
-            s={0.98}
-            seated
-            top={centre === 'story' ? coral : violet}
-            arms={[48, 28]}
-            bun
-            skin="#c68642"
-          />
-          <path
-            d="M58 66 l24 8 l-4 16 l-23 -7z"
-            fill={paper}
-            stroke={ink}
-            strokeWidth="1.8"
-          />
-          <path
-            d="M64 74 q8 -6 14 2 M64 82 q8 -4 12 2"
-            stroke={ink}
-            strokeWidth="1.6"
-            fill="none"
-            opacity="0.65"
-          />
-          <path
-            d="M72 60 l12 -10"
-            stroke={gold}
-            strokeWidth="3.4"
-            strokeLinecap="round"
-          />
-          <path d="M84 50 l4 -3 l-1 6z" fill={ink} />
-          {!solved && <Clock x={122} y={36} r={16} />}
-        </g>
-      )}
-      {centre === 'courier' && (
-        <g>
-          <rect
-            x="70"
-            y="16"
-            width="66"
-            height="58"
-            rx="4"
-            fill={paper}
-            stroke={ink}
-            strokeWidth="2"
-            transform="rotate(3 103 45)"
-          />
-          <path
-            d="M78 58 q14 -26 28 -14 q12 10 24 -16"
-            stroke={teal}
-            strokeWidth="3"
-            fill="none"
-            strokeDasharray="5 4"
-          />
-          <circle cx="78" cy="58" r="4" fill={coral} stroke={ink} />
-          <path
-            d="M124 24 l3 7 l7 1 l-5 5 l1 7 l-6 -4 l-6 4 l1 -7 l-5 -5 l7 -1z"
-            fill={gold}
-            stroke={ink}
-          />
-          <Figure
-            x={40}
-            y={106}
-            s={0.98}
-            top={gold}
-            arms={[35, 60]}
-            cap
-            skin="#8d5524"
-          />
-          <Clock x={30} y={30} r={13} colour={coral} />
-        </g>
-      )}
-      {centre === 'apron' && (
-        <g>
-          <path d="M92 18 v14" stroke={ink} strokeWidth="3.4" />
-          <circle cx="92" cy="16" r="4" fill={gold} stroke={ink} />
-          <path
-            d="M76 34 q16 -8 32 0 l6 58 q-22 8 -44 0z"
-            fill={teal}
-            stroke={ink}
-            strokeWidth="2.2"
-          />
-          <path
-            d="M80 62 h24 v20 H80z"
-            fill="#25a99b"
-            stroke={ink}
-            strokeWidth="1.6"
-          />
-          <Figure x={40} y={108} s={0.96} top={coral} arms={[85, 60]} bun />
-          <Sun x={128} y={30} r={12} sleepy />
-        </g>
-      )}
+        )}
+        {(centre === 'sketch' || centre === 'story') && (
+          <g>
+            {solved && opening === 'queue' && (
+              <g>
+                <rect
+                  x="88"
+                  y="12"
+                  width="52"
+                  height="62"
+                  rx="9"
+                  fill="#cfeffb"
+                  stroke={ink}
+                  strokeWidth="2.4"
+                />
+                <path d="M88 44 h52 M114 12 v62" stroke={ink} strokeWidth="2" />
+                <circle cx="101" cy="28" r="7" fill={gold} />
+                <path
+                  d="M92 66 q10 -10 20 0 q10 -10 24 0"
+                  stroke={teal}
+                  strokeWidth="3"
+                  fill="none"
+                />
+                <Tab
+                  x={122}
+                  y={84}
+                  text="ready"
+                  size={11.5}
+                  padding={3}
+                  fill={teal}
+                  color={ink}
+                />
+                <Tab
+                  x={122}
+                  y={100}
+                  text="all along"
+                  size={11.5}
+                  padding={3}
+                  fill={teal}
+                  color={ink}
+                />
+              </g>
+            )}
+            {solved && opening === 'recover' && (
+              <g>
+                <path
+                  d="M92 78 L118 66 L142 78 V30 L118 18 L92 30z"
+                  fill={paper}
+                  stroke={ink}
+                  strokeWidth="2.2"
+                />
+                <path d="M118 66 V18" stroke={ink} strokeWidth="2" />
+                <path
+                  d="M98 36 q8 -4 14 0 M98 48 q8 -4 14 0 M124 36 q8 -4 12 0 M124 48 q8 -4 12 0"
+                  stroke={ink}
+                  strokeWidth="1.8"
+                  fill="none"
+                  opacity="0.6"
+                />
+                <Tab
+                  x={122}
+                  y={90}
+                  text="last page,"
+                  size={11.5}
+                  padding={3}
+                  fill={gold}
+                  color={ink}
+                />
+                <Tab
+                  x={122}
+                  y={106}
+                  text="finished"
+                  size={11.5}
+                  padding={3}
+                  fill={gold}
+                  color={ink}
+                />
+              </g>
+            )}
+            {solved && opening === 'cover' && (
+              <g>
+                <path
+                  d="M90 10 h52 v66 q-13 -8 -26 0 q-13 -8 -26 0z"
+                  fill={coral}
+                  stroke={ink}
+                  strokeWidth="2.2"
+                />
+                <path
+                  d="M103 10 v60 M129 10 v60"
+                  stroke="#c94f43"
+                  strokeWidth="4"
+                />
+                <Tab
+                  x={122}
+                  y={88}
+                  text="curtain"
+                  size={11.5}
+                  padding={3}
+                  fill={coral}
+                />
+                <Tab
+                  x={122}
+                  y={104}
+                  text="lifts"
+                  size={11.5}
+                  padding={3}
+                  fill={coral}
+                />
+              </g>
+            )}
+            <rect
+              x="18"
+              y="86"
+              width="62"
+              height="7"
+              rx="3"
+              fill="#8a5a33"
+              stroke={ink}
+              strokeWidth="1.6"
+            />
+            <Figure
+              x={48}
+              y={88}
+              s={0.98}
+              seated
+              top={centre === 'story' ? coral : violet}
+              arms={[48, 28]}
+              bun
+              skin="#c68642"
+            />
+            <path
+              d="M58 66 l24 8 l-4 16 l-23 -7z"
+              fill={paper}
+              stroke={ink}
+              strokeWidth="1.8"
+            />
+            <path
+              d="M64 74 q8 -6 14 2 M64 82 q8 -4 12 2"
+              stroke={ink}
+              strokeWidth="1.6"
+              fill="none"
+              opacity="0.65"
+            />
+            <path
+              d="M72 60 l12 -10"
+              stroke={gold}
+              strokeWidth="3.4"
+              strokeLinecap="round"
+            />
+            <path d="M84 50 l4 -3 l-1 6z" fill={ink} />
+            {!solved && <Clock x={122} y={36} r={16} />}
+          </g>
+        )}
+        {centre === 'courier' && (
+          <g>
+            <rect
+              x="70"
+              y="16"
+              width="66"
+              height="58"
+              rx="4"
+              fill={paper}
+              stroke={ink}
+              strokeWidth="2"
+              transform="rotate(3 103 45)"
+            />
+            <path
+              d="M78 58 q14 -26 28 -14 q12 10 24 -16"
+              stroke={teal}
+              strokeWidth="3"
+              fill="none"
+              strokeDasharray="5 4"
+            />
+            <circle cx="78" cy="58" r="4" fill={coral} stroke={ink} />
+            <path
+              d="M124 24 l3 7 l7 1 l-5 5 l1 7 l-6 -4 l-6 4 l1 -7 l-5 -5 l7 -1z"
+              fill={gold}
+              stroke={ink}
+            />
+            <Figure
+              x={40}
+              y={106}
+              s={0.98}
+              top={gold}
+              arms={[35, 60]}
+              cap
+              skin="#8d5524"
+            />
+            <Clock x={30} y={30} r={13} colour={coral} />
+          </g>
+        )}
+        {centre === 'apron' && (
+          <g>
+            <path d="M92 18 v14" stroke={ink} strokeWidth="3.4" />
+            <circle cx="92" cy="16" r="4" fill={gold} stroke={ink} />
+            <path
+              d="M76 34 q16 -8 32 0 l6 58 q-22 8 -44 0z"
+              fill={teal}
+              stroke={ink}
+              strokeWidth="2.2"
+            />
+            <path
+              d="M80 62 h24 v20 H80z"
+              fill="#25a99b"
+              stroke={ink}
+              strokeWidth="1.6"
+            />
+            <Figure x={40} y={108} s={0.96} top={coral} arms={[85, 60]} bun />
+            <Sun x={128} y={30} r={12} sleepy />
+          </g>
+        )}
+      </g>
     </g>
   );
 }
@@ -1501,7 +1541,7 @@ export function Scene(props: SceneProps) {
         <rect y="118" width="148" height="78" fill={paper} />
         <path d="M0 118 h148" stroke={ink} strokeWidth="2.4" />
         <Tab
-          x={38}
+          x={data.mode === 'voice' ? 42 : 41}
           y={132}
           text={data.mode === 'voice' ? 'WHO SPEAKS?' : 'THE DRAWING'}
           size={8.5}
@@ -1540,7 +1580,7 @@ export function Scene(props: SceneProps) {
                       )
                     ]
                   },58`
-                : '58,46 84,46 52,84'
+                : (BUBBLE_TAIL[data.centre] ?? SEATED_TAIL)
             }
             fill="#ffffff"
             stroke={ink}
@@ -1558,7 +1598,7 @@ export function Scene(props: SceneProps) {
                       )
                     ]
                   },58`
-                : '58,46 84,46 52,84'
+                : (BUBBLE_TAIL[data.centre] ?? SEATED_TAIL)
             }
             fill="#ffffff"
           />

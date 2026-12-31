@@ -747,7 +747,7 @@ function DrawersScene({
                   x="20"
                   y="37"
                   textAnchor="middle"
-                  fontSize="6.5"
+                  fontSize="7.5"
                   fontWeight="700"
                   fill={ink}
                 >
@@ -964,8 +964,8 @@ function WalkScene({
           )}
         </CaseBox>
       ))}
-      <g transform="translate(176 232)">
-        <text fontSize="9" fontWeight="700" fill={ink}>
+      <g transform="translate(222 229)">
+        <text fontSize="9.5" textAnchor="middle" fontWeight="700" fill={ink}>
           Tabs: {data.tabs.map((id) => CARDS[id].name).join(' · ')}
         </text>
       </g>

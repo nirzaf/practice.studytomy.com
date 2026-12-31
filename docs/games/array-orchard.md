@@ -221,7 +221,7 @@ Final challenge (stage 7). Skill: Doubles and halves. ID: `ao-half-eighteen`.
 
 **Player instruction:** Set the mirror basket to half of 18. Then set the total in both baskets.
 
-- **Apples in each basket:** 0 to 20 in steps of 1
+- **Apples in each basket:** 0 to 18 in steps of 1
 - **Total:** 0 to 40 in steps of 1
 
 **Starting setup:** Apples in each basket: 0; Total: 0
@@ -350,7 +350,7 @@ Bonus mission (stage 8). Skill: Doubles and halves. ID: `ao-bonus-near`.
 
 ## Feedback for each misconception
 
-- `mirror-unequal`: The two sides are not equal yet. A double needs two lots of the same number.
+- `mirror-unequal`: The two sides are not equal yet. Doubles and halves both need two equal lots.
 - `half-take-two`: Half does not mean take away 2. Half means split into two equal parts.
 - `added-instead`: You added the rows and columns. Multiplication means lots of: count each row.
 - `not-turned`: That is the array before turning. Swap the rows and the trees in each row.

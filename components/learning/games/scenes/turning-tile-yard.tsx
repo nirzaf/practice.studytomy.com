@@ -500,15 +500,15 @@ export function Scene({ level, setup, onSet }: SceneProps) {
           <ellipse cx="205" cy="132" rx="14" ry="62" fill="#4b3566" />
           <circle cx="205" cy="62" r="16" fill="#4b3566" />
           <path
-            d="M196 50q-18 -22 -34 -20M214 50q18 -22 34 -20"
+            d="M196 50q-12 -14 -25 -12M214 50q12 -14 25 -12"
             stroke={ink}
             strokeWidth="3"
             fill="none"
           />
         </g>
         {foldLine}
-        <Label x={205} y={32} size={17}>
-          {`Fold line · ${setup.pairs} pairs of spots`}
+        <Label x={205} y={24} size={17}>
+          {`${setup.fold === 'none' ? 'No fold line' : 'Fold line'} · ${setup.pairs} pairs of spots`}
         </Label>
         <Tilly x={425} y={160} rotate={0} scale={0.55} />
       </>

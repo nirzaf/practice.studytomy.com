@@ -10,6 +10,7 @@ import {
   shadowSize,
 } from '@/lib/games/lightkeepers';
 import type { Model3D, Solid } from '@/lib/three-d/model';
+import { Room } from './backdrops';
 import {
   Label,
   Lines,
@@ -280,6 +281,41 @@ function ShadowStage({ level, setup, outcome }: SceneProps) {
   );
 }
 
+/** A stretch of brick wall, with every other row stepped by half a brick. */
+function Bricks({
+  x,
+  y,
+  w,
+  h,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}) {
+  const rows = list(Math.ceil(h / 8));
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} fill="#a9502f" />
+      <path
+        d={rows
+          .map((r) => {
+            const top = y + r * 8;
+            const joints = list(Math.ceil(w / 20) + 1)
+              .map((i) => x + i * 20 - (r % 2 ? 10 : 0))
+              .filter((at) => at > x && at < x + w)
+              .map((at) => `M${at} ${top}v8`)
+              .join('');
+            return (r ? `M${x} ${top}h${w}` : '') + joints;
+          })
+          .join('')}
+        stroke="#e2c3a6"
+        strokeWidth="1.6"
+      />
+    </g>
+  );
+}
+
 function Lamp({ x, y }: { x: number; y: number }) {
   return (
     <g>
@@ -429,7 +465,7 @@ export function Scene(props: SceneProps) {
     const endX = !tested ? 60 : block < 0 ? 430 : 124 + block * 110;
     return (
       <>
-        <rect width="480" height="260" fill="#f2efe6" />
+        <Room look="library" floor={219} furnished={false} />
         <Label x={232} y={23} size={14}>
           Hole heights above or below the torch
         </Label>
@@ -449,20 +485,22 @@ export function Scene(props: SceneProps) {
               <Label x={130 + i * 110} y={42} size={14}>
                 {minus(hole + cards[i]) + ' mm'}
               </Label>
-              <rect
-                x={124 + i * 110}
-                y="48"
-                width="12"
-                height="171"
-                fill="#b07a43"
-              />
-              <rect
-                x={124 + i * 110}
-                y={y - 8}
-                width="12"
-                height="16"
-                fill="#f2efe6"
-              />
+              {/* The card stands above and below its hole. */}
+              {[
+                [48, y - 8],
+                [y + 8, 219],
+              ].map(([top, end]) => (
+                <rect
+                  key={top}
+                  x={124 + i * 110}
+                  y={top}
+                  width="12"
+                  height={Math.max(0, end - top)}
+                  fill="#c08a52"
+                  stroke="#7a4f27"
+                  strokeWidth="1.5"
+                />
+              ))}
               <Label
                 x={130 + i * 110}
                 y={240}
@@ -613,18 +651,42 @@ export function Scene(props: SceneProps) {
     const panel = (
       x: number,
       label: string,
-      rough: boolean,
+      kind: 'mirror' | 'brick' | 'wood',
       chosen: boolean,
     ) => (
       <g key={label}>
+        {kind === 'brick' && <Bricks x={x} y={190} w={120} h={24} />}
+        {kind === 'wood' && (
+          <g>
+            <rect x={x} y="190" width="120" height="24" fill="#c98f55" />
+            <path
+              d={`M${x} 202h120M${x + 4} 195q30 5 58 0t54 1M${x + 6} 208q26-4 50 0t58-1M${x + 44} 190v12M${x + 80} 202v12`}
+              stroke="#8a5528"
+              strokeWidth="1.5"
+              fill="none"
+            />
+            <ellipse cx={x + 90} cy="196" rx="6" ry="2.6" fill="#8a5528" />
+          </g>
+        )}
+        {kind === 'mirror' && (
+          <g>
+            <rect x={x} y="190" width="120" height="24" fill="#8d9aa6" />
+            <rect x={x} y="190" width="120" height="10" fill="#cdeefb" />
+            <path
+              d={`M${x + 16} 198l8-6M${x + 26} 198l8-6M${x + 92} 198l8-6`}
+              stroke="#fff"
+              strokeWidth="2.5"
+            />
+          </g>
+        )}
         <rect
           x={x}
           y="190"
           width="120"
-          height="16"
-          fill={rough ? '#a14e2f' : '#bfe3f7'}
+          height="24"
+          fill="none"
           stroke={chosen ? '#b54708' : ink}
-          strokeWidth={chosen ? 4 : 1}
+          strokeWidth={chosen ? 4 : 1.5}
         />
         {[0, 1, 2].map((i) => (
           <g key={i}>
@@ -637,7 +699,7 @@ export function Scene(props: SceneProps) {
               <Ray
                 from={[x + 40 + i * 20, 190]}
                 to={
-                  rough
+                  kind !== 'mirror'
                     ? [x + 11 + i * 50, 116 + i * 14]
                     : [x + 70 + i * 20, 70]
                 }
@@ -653,15 +715,15 @@ export function Scene(props: SceneProps) {
     );
     return (
       <>
-        <rect width="480" height="260" fill="#f2efe6" />
+        <Room look="library" floor={260} />
         <Label x={240} y={30} size={15}>
           {tested
             ? 'Parallel rays stay together on the mirror'
             : 'Which surface keeps the rays parallel?'}
         </Label>
-        {panel(20, 'Mirror', false, setup.surface === 'mirror')}
-        {panel(180, 'Brick wall', true, setup.surface === 'brick')}
-        {panel(340, 'Wooden board', true, setup.surface === 'wood')}
+        {panel(20, 'Mirror', 'mirror', setup.surface === 'mirror')}
+        {panel(180, 'Brick wall', 'brick', setup.surface === 'brick')}
+        {panel(340, 'Wooden board', 'wood', setup.surface === 'wood')}
       </>
     );
   }
@@ -814,8 +876,8 @@ export function Scene(props: SceneProps) {
     ];
     return (
       <>
-        <rect width="480" height="260" fill="#f2efe6" />
-        <rect x="150" y="70" width="40" height="190" fill="#8a8f94" />
+        <Room look="library" floor={228} furnished={false} />
+        <Bricks x={150} y={70} w={40} h={190} />
         <Label x={170} y={60} size={12}>
           Wall
         </Label>

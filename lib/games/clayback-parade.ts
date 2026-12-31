@@ -457,7 +457,7 @@ function describe(level: Level, setup: Setup): string {
       used === STOCK
         ? 'All twelve scales are assigned and the rack is empty.'
         : used < STOCK
-          ? `${capital(spoken(used))} of the twelve scales are assigned; ${spoken(STOCK - used)} remain on the rack.`
+          ? `${capital(spoken(used))} of the twelve scales are assigned; ${spoken(STOCK - used)} ${STOCK - used === 1 ? 'remains' : 'remain'} on the rack.`
           : `${capital(spoken(used))} scales are asked for, ${spoken(used - STOCK)} more than the rack holds, so the last foot shows empty sockets.`;
     return `Three hinged feet walk in order. ${parts.join(' ')} ${rack}`;
   }

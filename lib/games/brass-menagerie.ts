@@ -53,6 +53,10 @@ const misconceptions: Readonly<Record<string, string>> = {
     'The left side descends. Shorten that arm or increase the opposite turn.',
   'tilt-right':
     'The right side descends. Shorten that arm or increase the opposite turn.',
+  'lower-left':
+    'On the lower bar, the left side descends. Shorten that arm or move the other weight further out.',
+  'lower-right':
+    'On the lower bar, the right side descends. Shorten that arm or move the other weight further out.',
   'upper-left':
     'The upper left side descends. Move the lower branch further right.',
   'upper-right':
@@ -125,7 +129,7 @@ function evaluate(level: Level, setup: Setup): Verdict {
       return no('l8-equal-lower');
     if (level.id === 'brass-menagerie-bonus' && ll < lr)
       return no('bonus-ratio');
-    return lowerLeft > lowerRight ? no('tilt-left') : no('tilt-right');
+    return lowerLeft > lowerRight ? no('lower-left') : no('lower-right');
   }
 
   const branchW = llw + lrw;

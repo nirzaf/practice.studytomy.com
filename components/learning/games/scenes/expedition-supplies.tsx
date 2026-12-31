@@ -56,7 +56,7 @@ function Pack({ x, y, kind }: { x: number; y: number; kind: 'oat' | 'date' }) {
 function CrateDots({ count, y }: { count: number; y: number }) {
   const shown = Math.min(Math.max(count, 0), 100);
   const perRow = shown > 60 ? 20 : 10;
-  const step = shown > 60 ? 13 : shown > 30 ? 13 : 17;
+  const step = shown > 60 ? 11 : shown > 30 ? 12 : 17;
   const width = perRow * step + (perRow / 5 - 1) * 5;
   return (
     <g>
@@ -145,6 +145,27 @@ export function Scene({ level, setup, outcome }: SceneProps) {
       : level.mode === 'missing'
         ? Number(setup.missing)
         : Number(setup.final);
+  const x = Number(g.x);
+  const y = Number(g.y);
+  const sums: Record<string, number> = {
+    '+': x + y,
+    '−': x - y,
+    '×': x * y,
+    '÷': x / y,
+  };
+  const known = Number(g.known);
+  const whole = Number(g.check);
+  const unequal =
+    level.mode === 'choose'
+      ? sums[OP_SYMBOL[String(setup.op)]] !== amount
+      : level.mode === 'missing' &&
+        (g.position === 'first'
+          ? { add: amount + known, multiply: amount * known }[
+              String(g.equationOp)
+            ] !== whole
+          : g.position === 'second-subtract'
+            ? whole - amount !== known
+            : amount * known !== whole);
   const heading =
     level.mode === 'choose'
       ? `${g.x} ${OP_SYMBOL[String(setup.op)] ?? '?'} ${g.y}`
@@ -178,7 +199,9 @@ export function Scene({ level, setup, outcome }: SceneProps) {
       <CrateDots count={amount} y={148} />
       <Label x={240} y={242} size={16}>
         {tested
-          ? 'Noor checks the board against the story'
+          ? unequal
+            ? 'The two sides are not equal yet'
+            : 'Noor checks the board against the story'
           : 'Choose carefully, then check the supplies'}
       </Label>
     </>

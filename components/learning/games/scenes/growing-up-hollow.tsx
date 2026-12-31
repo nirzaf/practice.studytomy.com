@@ -8,7 +8,7 @@ import {
   STAGE_SHORT,
 } from '@/lib/games/growing-up-hollow';
 import { Label, Lines, ink, list, type SceneProps } from '../scene-kit';
-import { Outdoor, Room } from './backdrops';
+import { Crown, Outdoor, Room } from './backdrops';
 
 function Uma({ x, y }: { x: number; y: number }) {
   return (
@@ -58,8 +58,16 @@ function Hollow() {
         fill="none"
         strokeLinecap="round"
       />
-      <circle cx="92" cy="42" r="30" fill="#5da85f" />
-      <circle cx="388" cy="42" r="30" fill="#5da85f" />
+      <path
+        d="M208 258V108M222 258v-52M262 258v-64M273 258V96M204 176q8-8 6-22M276 190q-8-8-5-24"
+        stroke="#6f4627"
+        strokeWidth="3"
+        fill="none"
+        strokeLinecap="round"
+        opacity=".55"
+      />
+      <Crown x={88} y={42} r={32} />
+      <Crown x={392} y={42} r={32} />
       <rect y="232" width="480" height="28" fill="#8fce6e" />
     </>
   );
@@ -473,6 +481,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
             text={STAGE_SHORT[String(stage)] ?? 'Stage'}
             size={15}
             width={16}
+            fit={98}
           />
           {i < 2 && (
             <path

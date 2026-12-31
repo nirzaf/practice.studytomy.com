@@ -16,46 +16,93 @@ import {
   wasTested,
   type SceneProps,
 } from '../scene-kit';
-import { Outdoor, Room } from './backdrops';
+import { Crown, Outdoor, Room } from './backdrops';
 
 function Hana({
   x,
   y,
-  active = false,
+  pose = 'stand',
 }: {
   x: number;
   y: number;
-  active?: boolean;
+  /** A learner’s activity: run, dance, sit or lie. */
+  pose?: string;
 }) {
+  const active = pose === 'run' || pose === 'dance';
+  const line = { stroke: ink, strokeWidth: 6, strokeLinecap: 'round' } as const;
+  const lying = pose === 'lie';
   return (
-    <g transform={`translate(${x} ${y})`}>
-      {list(9).map((i) => (
+    <g transform={`translate(${x} ${y})`} data-pose={pose}>
+      {lying && (
         <path
-          key={i}
-          d={`M${-34 + i * 8} ${-18 - Math.sin((i / 8) * Math.PI) * 22}l${i < 4 ? -8 : 8} -16`}
-          stroke="#6b4a2b"
-          strokeWidth="7"
-          strokeLinecap="round"
+          d="M-74 40Q-74 26-60 26H66Q82 26 82 40Q82 52 66 52H-60Q-74 52-74 40z"
+          fill="#7fb5d6"
+          stroke={ink}
+          strokeWidth="3"
         />
-      ))}
-      <ellipse rx="44" ry="32" fill="#a9744f" stroke={ink} strokeWidth="3" />
-      <ellipse
-        cx="34"
-        cy="4"
-        rx="24"
-        ry="19"
-        fill="#f3ddc2"
-        stroke={ink}
-        strokeWidth="3"
-      />
-      <circle cx="42" cy="-3" r="4" fill={ink} />
-      <circle cx="57" cy="7" r="5" fill={ink} />
-      <path
-        d={active ? 'M-18 30l-12 16M18 30l14 14' : 'M-18 30v14M18 30v14'}
-        stroke={ink}
-        strokeWidth="6"
-        strokeLinecap="round"
-      />
+      )}
+      <g transform={lying ? 'translate(0 10)' : undefined}>
+        {!lying && pose !== 'sit' && (
+          <path
+            d={
+              pose === 'run'
+                ? 'M-26 26l-18 12M8 28l-10 16'
+                : pose === 'dance'
+                  ? 'M-8 28v16M30 22l16-10'
+                  : 'M-28 26v18M8 28v16'
+            }
+            stroke="#5d4030"
+            strokeWidth="6"
+            strokeLinecap="round"
+          />
+        )}
+        {list(9).map((i) => (
+          <path
+            key={i}
+            d={`M${-34 + i * 8} ${-18 - Math.sin((i / 8) * Math.PI) * 22}l${i < 4 ? -8 : 8} -16`}
+            stroke="#6b4a2b"
+            strokeWidth="7"
+            strokeLinecap="round"
+          />
+        ))}
+        <ellipse rx="44" ry="32" fill="#a9744f" stroke={ink} strokeWidth="3" />
+        <ellipse
+          cx="34"
+          cy="4"
+          rx="24"
+          ry="19"
+          fill="#f3ddc2"
+          stroke={ink}
+          strokeWidth="3"
+        />
+        {lying ? (
+          <path
+            d="M37-3q5 5 10 0"
+            fill="none"
+            stroke={ink}
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+        ) : (
+          <circle cx="42" cy="-3" r="4" fill={ink} />
+        )}
+        <circle cx="57" cy="7" r="5" fill={ink} />
+        {!lying && (
+          <path
+            d={
+              pose === 'run'
+                ? 'M-14 30l-8 16M22 28l18 10'
+                : pose === 'dance'
+                  ? 'M-26 26l-16-8M12 30l6 15'
+                  : pose === 'sit'
+                    ? 'M-26 30h20M6 30h22'
+                    : 'M-16 30v16M20 28v18'
+            }
+            fill="none"
+            {...line}
+          />
+        )}
+      </g>
       {active && (
         <path
           d="M-58-6q-16 6-24 0M-56 12q-14 8-24 4"
@@ -97,8 +144,22 @@ function Cards({
             stroke="#7b5b36"
             strokeWidth="4"
           />
-          <Lines x={102 + i * 146} y={153} text={title} size={15} width={16} />
-          <Lines x={102 + i * 146} y={191} text={value} size={15} width={16} />
+          <Lines
+            x={102 + i * 146}
+            y={153}
+            text={title}
+            size={15}
+            width={16}
+            fit={116}
+          />
+          <Lines
+            x={102 + i * 146}
+            y={191}
+            text={value}
+            size={15}
+            width={16}
+            fit={116}
+          />
         </g>
       ))}
     </>
@@ -114,7 +175,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
       <>
         <Home />
         <circle cx="434" cy="38" r="22" fill="#ffc933" />
-        <Hana x={150} y={104} active={active} />
+        <Hana x={150} y={147} pose={String(setup.activity)} />
         {tested && active && minutes > 0 && (
           <g transform="translate(290 44)">
             <path
@@ -247,8 +308,8 @@ export function Scene({ level, setup, outcome }: SceneProps) {
       return (
         <>
           <Room look="clinic" floor={260} />
-          <Hana x={240} y={66} />
-          <Label x={240} y={126} size={17}>
+          <Hana x={86} y={66} />
+          <Label x={292} y={104} size={17}>
             When should Hana wash?
           </Label>
           <Cards
@@ -329,7 +390,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         <circle cx="46" cy="40" r="24" fill="#ffc933" />
         <rect y="196" width="480" height="64" fill="#8fce6e" />
         <path d="M394 196V92" stroke="#7b5b36" strokeWidth="14" />
-        <circle cx="394" cy="70" r="46" fill="#37793b" />
+        <Crown x={394} y={70} r={46} leaf="#2f6b36" />
         <Label x={394} y={76} size={15} fill="#fff">
           shade
         </Label>

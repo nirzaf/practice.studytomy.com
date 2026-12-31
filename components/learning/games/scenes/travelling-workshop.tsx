@@ -1,3 +1,4 @@
+import { Room } from './backdrops';
 import { place, stick, type V3 } from './grade7-props';
 import type { ReactNode } from 'react';
 import {
@@ -77,6 +78,83 @@ function Cart({ children }: { children?: ReactNode }) {
 }
 
 /** A small swatch that shows a material by its look, not only its colour. */
+/** What makes each box on the shelf look like its own material. */
+function BoxFace({ id, x, y }: { id: string; x: number; y: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`} fill="none">
+      {id === 'carton' && (
+        <>
+          <path d="M34 2h12v24l-3-3-3 3-3-3-3 3z" fill="#e8d3b0" />
+          <path d="M2 14H78" stroke="#9c7a4c" strokeWidth="1.5" />
+          <path
+            d="M60 48V38M56 42l4-5 4 5M70 48V38M66 42l4-5 4 5"
+            stroke="#8a6a3f"
+            strokeWidth="2"
+          />
+        </>
+      )}
+      {id === 'plastic' && (
+        <>
+          <path
+            d="M-3 0H83V9H-3z"
+            fill="#7fb0ee"
+            stroke={ink}
+            strokeWidth="1.5"
+          />
+          <rect x="28" y="20" width="24" height="8" rx="4" fill="#214f96" />
+          <path
+            d="M9 18V48"
+            stroke="#a9cbf5"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+        </>
+      )}
+      {id === 'grey' && (
+        <>
+          <path d="M2 14H78" stroke="#66727e" strokeWidth="2" />
+          <rect
+            x="33"
+            y="10"
+            width="14"
+            height="12"
+            rx="2"
+            fill="#dfe5ea"
+            stroke="#66727e"
+          />
+          <path
+            d="M10 48L26 24M20 48L36 30"
+            stroke="#c9d1d8"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+        </>
+      )}
+      {id === 'crate' && (
+        <>
+          <path
+            d="M2 15H78M2 29H78M2 43H78"
+            stroke="#6b4a32"
+            strokeWidth="2.5"
+          />
+          <path
+            d="M2 2h9v52H2zM69 2h9v52h-9z"
+            fill="#c89256"
+            stroke="#6b4a32"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M6.500 9v.1M6.500 47v.1M73.500 9v.1M73.500 47v.1"
+            stroke={ink}
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+        </>
+      )}
+    </g>
+  );
+}
+
 function Swatch({
   material,
   x,
@@ -293,18 +371,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
               stroke={setup.box === id ? '#b54708' : ink}
               strokeWidth={setup.box === id ? 4 : 1.5}
             />
-            {id === 'crate' &&
-              list(3).map((n) => (
-                <line
-                  key={n}
-                  x1={40 + i * 104}
-                  y1={74 + n * 14}
-                  x2={120 + i * 104}
-                  y2={74 + n * 14}
-                  stroke="#6b4a32"
-                  strokeWidth="2"
-                />
-              ))}
+            <BoxFace id={id} x={40 + i * 104} y={60} />
             <Label x={80 + i * 104} y={134} size={12}>
               {name}
             </Label>
@@ -316,11 +383,24 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           <Swatch material="wood" x={60} y={169} w={356} h={16} />
         )}
         {setup.piece === 'log' && (
-          <ellipse cx="238" cy="160" rx="60" ry="16" fill="#8a5a2b" />
+          <g transform="translate(0 29)" stroke="#4f3319" strokeWidth="2">
+            <path
+              d="M186 144H290a9 16 0 0 1 0 32H186z"
+              fill="#8a5a2b"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M206 152h36M222 166h44M256 154h24"
+              stroke="#5b3a1c"
+              fill="none"
+            />
+            <ellipse cx="186" cy="160" rx="9" ry="16" fill="#e2b981" />
+            <ellipse cx="186" cy="160" rx="4.5" ry="8" fill="none" />
+          </g>
         )}
         {setup.piece === 'bark' && (
           <path
-            d="M190 160q40 -14 90 0"
+            d="M190 200q40 -14 90 0"
             stroke="#5a3a20"
             strokeWidth="8"
             fill="none"
@@ -523,11 +603,27 @@ export function Scene({ level, setup, outcome }: SceneProps) {
               fill="#2a5ea5"
             />
           ))}
-        <path
-          d={`M${100 + slide * 70} 142h60q10 0 10 -10v-20h-30l-40 20z`}
-          fill="#e8772e"
+        {/* The toe of the sole is the point read against the marks. */}
+        <g
+          transform={`translate(${100 + slide * 70} 142)`}
           stroke={ink}
-        />
+          strokeWidth="2"
+          strokeLinejoin="round"
+        >
+          <path
+            d="M2-8Q4-19 20-22L36-30Q40-43 44-45L68-47Q72-46 71-38V-8z"
+            fill="#e8772e"
+          />
+          <path d="M2-8Q3-17 16-20Q20-14 19-8z" fill="#fff0d6" />
+          <path d="M59-46Q56-26 71-24" fill="none" stroke="#fff0d6" />
+          <path
+            d="M26-24l7 7M32-28l7 7M37-34l8 6"
+            stroke="#fff"
+            strokeWidth="2.5"
+            fill="none"
+          />
+          <path d="M0-8H72V-3Q72 0 69 0H4Q0 0 0-4z" fill="#fff" />
+        </g>
         {[1, 2, 3].map((n) => (
           <g key={n}>
             <line
@@ -560,24 +656,68 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     const spanner = setup.pick === 'spanner';
     return (
       <Cart>
-        <circle cx="140" cy="120" r="30" fill="#9aa5b1" stroke={ink} />
-        <polygon
-          points="128,108 152,108 160,120 152,132 128,132 120,120"
-          fill="#6b7680"
+        {/* A nut on a wooden block, held by the jaws of the tool. */}
+        <rect
+          x="82"
+          y="92"
+          width="116"
+          height="82"
+          rx="6"
+          fill="#d3a06a"
+          stroke="#8a5a2b"
+          strokeWidth="2"
         />
-        {spanner ? (
-          <path
-            d={`M170 ${tested ? 110 : 120}h150l20 -10v20l-20 -10`}
-            stroke="#6b7680"
-            strokeWidth="14"
-            fill="none"
+        <path
+          d="M90 108q30 6 60 0t42 2M88 160q34-6 62 0t42-2"
+          stroke="#a8743f"
+          strokeWidth="1.6"
+          fill="none"
+        />
+        <g
+          transform={spanner && tested ? 'rotate(-8 140 126)' : undefined}
+          stroke={ink}
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+        >
+          <polygon
+            points="126,112 154,112 164,126 154,140 126,140 116,126"
+            fill="#f0b63a"
           />
-        ) : (
+          <circle cx="140" cy="126" r="8" fill="#8d9aa6" />
+          {spanner ? (
+            <>
+              <path
+                d="M126 108H154L166 126 154 144H126Q134 158 154 158Q170 156 178 136H330a17 17 0 1 0 0-20H178Q170 96 154 94Q134 94 126 108z"
+                fill="#9fb1bf"
+              />
+              <circle cx="344" cy="126" r="8" fill="#f6d7a7" />
+              <path
+                d="M186 122H318"
+                stroke="#dbe5ec"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+            </>
+          ) : (
+            <path
+              d={
+                tested
+                  ? 'M126 106H154L168 122Q196 152 224 132T282 122T344 146L338 158Q300 134 276 140T214 152Q180 154 166 138L154 146H126L118 134L132 138H152L160 126L152 114H132L118 118z'
+                  : 'M126 106H154L168 118H344V134H168L154 146H126L118 134L132 138H152L160 126L152 114H132L118 118z'
+              }
+              fill="#e4eaee"
+            />
+          )}
+        </g>
+        {!spanner && (
           <path
-            d={tested ? 'M170 120q60 30 90 -10t70 20' : 'M170 120h160'}
-            stroke="#d6dde2"
-            strokeWidth="10"
-            fill="none"
+            d={
+              tested
+                ? 'M186 142l12-6M214 146l8-10M246 130l6 8M284 128l-4 9M314 134l-6 9'
+                : 'M184 121l8 10M214 121l-6 10M244 121l8 10M278 121l-6 10M310 121l8 10'
+            }
+            stroke="#a9b6bf"
+            strokeWidth="2"
           />
         )}
         <Label x={240} y={60} size={14}>
@@ -596,7 +736,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     const objects = pairsOf(goal.items).map(([object]) => object);
     return (
       <>
-        <rect width="480" height="260" fill={wall} />
+        <Room look="workshop" floor={260} furnished={false} />
         {[137, 343].map((x, i) => (
           <Label key={x} x={x} y={24} size={15}>
             {String(i ? goal.b : goal.a)}
@@ -654,7 +794,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     const end = keyEnd(setup);
     return (
       <>
-        <rect width="480" height="260" fill={wall} />
+        <Room look="workshop" floor={260} furnished={false} />
         <g transform="translate(60 106) scale(1.38)">
           <Exhibit object="spoon" material="metal" />
         </g>

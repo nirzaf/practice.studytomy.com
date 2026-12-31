@@ -367,7 +367,7 @@ Bonus mission (stage 8). Skill: Coordinate both. ID: `verb-foundry-bonus`.
 - `r2-er`: A reader is a person.
 - `r3-er`: Painter names the worker.
 - `bonus-able`: Readable describes the story.
-- `wrong-base`: Trace the tool to its material.
+- `wrong-base`: Check the main word first. Which action, or which job, does the request ask for?
 - `wrong-prefix`: Check what happened before.
 - `wrong-suffix`: Does the sentence need an action, a person or a quality?
 

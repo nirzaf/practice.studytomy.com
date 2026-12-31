@@ -483,6 +483,9 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
   const chosen = Number(setup.size ?? setup.qty);
   const fit = chosen / Number(level.solution.size ?? level.solution.qty);
   const bends = mainMaterial !== 'wood' && mainMaterial !== 'metal';
+  // The bridge plank, 3 units for each centimetre.
+  const half = Number(setup.size) * 1.5;
+  const sags = tested && bends && Number(setup.size) >= 80;
 
   // What the shower shows: the first thing that would go wrong in real rain.
   const weak = level.goal.part2Job === 'strong' && setup.part2 !== 'wood';
@@ -574,26 +577,34 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
             Stream, 80 cm wide
           </Label>
           <g
-            transform={
-              Number(setup.size) < 80
-                ? 'translate(0 18)'
-                : tested && bends
-                  ? 'rotate(3 180 166)'
-                  : undefined
-            }
+            transform={Number(setup.size) < 80 ? 'translate(0 18)' : undefined}
           >
-            <rect
-              data-part="plank"
-              x={180 - Number(setup.size) * 1.5}
-              y="158"
-              width={Number(setup.size) * 3}
-              height="18"
-              rx="6"
-              fill={colour(mainMaterial)}
-              stroke={ink}
-              strokeWidth="3"
-            />
-            <g transform="translate(176 92) scale(0.8)">
+            {sags ? (
+              <g data-part="sagging-plank" fill="none">
+                {[ink, colour(mainMaterial)].map((stroke, layer) => (
+                  <path
+                    key={stroke}
+                    d={`M${180 - half} 166Q180 230 ${180 + half} 166`}
+                    stroke={stroke}
+                    strokeWidth={layer ? 14 : 20}
+                    strokeLinecap="round"
+                  />
+                ))}
+              </g>
+            ) : (
+              <rect
+                data-part="plank"
+                x={180 - half}
+                y="158"
+                width={half * 2}
+                height="18"
+                rx="6"
+                fill={colour(mainMaterial)}
+                stroke={ink}
+                strokeWidth="3"
+              />
+            )}
+            <g transform={`translate(176 ${sags ? 122 : 92}) scale(0.8)`}>
               <Duck
                 x={0}
                 y={0}

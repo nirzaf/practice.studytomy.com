@@ -484,7 +484,7 @@ export const meadowWeb: GameDefinition = {
       )
       .join('; ');
     if (level.mode === 'role') return `Arrows in this web: ${web}.`;
-    const words = { up: 'goes up', same: 'stays the same', down: 'goes down' };
+    const words = { up: 'up', same: 'the same', down: 'down' };
     return `Arrows: ${web}. ${names[level.goal.gone]}: gone. Your prediction: ${Object.entries(
       setup,
     )

@@ -97,7 +97,8 @@ test('Ten-Shirt Derby counts the full nucleus, isotope and both electron teams e
   assert.equal(left(pass.start), 16);
   assert.equal(left(pass.solution), 10);
   const svg = supported(Shirts, tenShirtDerby, pass);
-  assert.match(svg, /16 e⁻/);
+  // The raised minus is drawn as its own piece of text.
+  assert.match(svg.replace(/<[^>]+>/g, ''), /16 e−/);
   assert.equal(svg.match(/>−<\/text>/g)?.length, 20);
 });
 
@@ -160,6 +161,10 @@ test('Echo Shells preserves the learner’s forecast and distinguishes mixed and
 test('Support annotations keep space for labels and explain the affixes on two lines', () => {
   const rain = supported(Rain, paperRainmakers, paperRainmakers.levels[3]);
   const atlas = supported(Atlas, rainwhaleAtlas, rainwhaleAtlas.reviews[0]);
+  const nearPin = supported(Atlas, rainwhaleAtlas, rainwhaleAtlas.reviews[0], {
+    ...rainwhaleAtlas.reviews[0].start,
+    x: 2,
+  });
   const reef = supported(Reef, glassReef, glassReef.levels[5]);
   const foundry = supported(Foundry, verbFoundry, verbFoundry.levels[0]);
   const label = (svg: string, text: string, axis: 'x' | 'y') => {
@@ -167,7 +172,9 @@ test('Support annotations keep space for labels and explain the affixes on two l
     return Number(tag.match(new RegExp(axis + '="([^"]+)"'))?.[1]);
   };
   assert.ok(label(rain, '3 days', 'y') - label(rain, 'Day 3', 'y') > 13);
-  assert.ok(label(atlas, 'window', 'x') > 210);
+  // The label stands at the end of the band that the pin at x = 7 leaves free.
+  assert.ok(label(atlas, 'window', 'x') < 210);
+  assert.ok(label(nearPin, 'window', 'x') > 270);
   assert.ok(label(reef, 'normal', 'y') < 130);
   assert.equal(foundry.match(/<tspan /g)?.length, 2);
   assert.match(foundry, /-able means it can be done/);

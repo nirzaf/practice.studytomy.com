@@ -406,7 +406,7 @@ Unscored design challenge. Skill: Build scaled pictograms and bar charts. ID: `l
 - `least-count`: “Least means the smallest amount,” says Bertie. “Look for the shortest bar or the smallest number.”
 - `adding-instead`: “You added the two amounts,” says Bertie. “How many more means take the smaller amount away from the bigger amount.”
 - `data-difference`: “Count on from the smaller amount to the bigger amount,” says Bertie. “That gap is how many more.”
-- `data-total`: “Add every row together,” says Bertie. “Use the scale to turn pictures into books first.”
+- `data-total`: “Add every row together,” says Bertie. “Read each amount carefully first, using the key or the scale if there is one.”
 - `finale-total`: “The three days must add to exactly 60 books,” says Bertie. “Add Monday, Tuesday and Wednesday again.”
 - `finale-difference`: “Monday must lend exactly 20 more books than Wednesday,” says Bertie. “Check those two rows.”
 - `finale-each-day`: “Every day must lend at least 10 books,” says Bertie. “No quiet day below ten in this week.”

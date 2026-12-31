@@ -275,7 +275,8 @@ export function Scene({ level, setup, outcome, onSet, supported }: SceneProps) {
               />
               <text
                 x={px + (bent ? -80 : side * ((gauge * unit) / 2 + 22))}
-                y={py - 30}
+                // Above the dashed line of pull, which would cross the words.
+                y={py - (bent ? 30 : 38)}
                 textAnchor="middle"
                 fontSize="10"
                 fontWeight="800"

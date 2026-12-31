@@ -281,6 +281,34 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         )}
         {level.goal.listener === 'whale' ? (
           <g transform="translate(412 128)">
+            {/* Her end of the path is under water. */}
+            <rect
+              x="-66"
+              y="-76"
+              width="130"
+              height="152"
+              rx="16"
+              fill="#3f93bd"
+              stroke="#fff"
+              strokeWidth="4"
+            />
+            <path
+              d="M-64-52q16-10 32 0t32 0 32 0 30 0V-60Q62-74 48-74H-50Q-64-74-64-60z"
+              fill="#8fd0ec"
+            />
+            <path
+              d="M-64 58q30-14 62-4t64-4V60Q62 74 48 74H-50Q-64 74-64 60z"
+              fill="#e2cd97"
+            />
+            <path
+              d="M46 58q-8-14 0-26t0-24M36 60q6-10 0-20"
+              stroke="#2f7d5a"
+              strokeWidth="4"
+              fill="none"
+              strokeLinecap="round"
+            />
+            <circle cx="-44" cy="-34" r="4" fill="#d8f1fb" />
+            <circle cx="-36" cy="-44" r="2.5" fill="#d8f1fb" />
             <path
               d="M-54 4q6-36 48-34 44 4 50 40-4 24-50 24-44 0-48-30z"
               fill="#4d7f9e"
@@ -302,7 +330,11 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         <Label x={237} y={74} size={16}>
           {PATHS[setup.path].name}
         </Label>
-        <Label x={400} y={204} size={16}>
+        <Label
+          x={level.goal.listener === 'whale' ? 411 : 400}
+          y={level.goal.listener === 'whale' ? 228 : 204}
+          size={16}
+        >
           {level.goal.listener === 'whale'
             ? 'Under the sea'
             : 'Ear on a solid rail'}
@@ -416,7 +448,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           return (
             <g
               key={i}
-              transform={`translate(${spots[String(step) as keyof typeof spots] + same * 36} 196)`}
+              transform={`translate(${spots[String(step) as keyof typeof spots] + same * 36 - (step === 'ear' ? 18 * (all.filter((item) => item === step).length - 1) : 0)} 196)`}
             >
               <circle
                 r="16"

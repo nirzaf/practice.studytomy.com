@@ -714,7 +714,7 @@ export const angleArchitects: GameDefinition = {
       return `Your block is a ${mid(SHAPES[String(setup.shape)]?.label ?? 'solid')} with ${setup.faces} faces, ${setup.vertices} vertices and ${setup.edges} edges.`;
     if (level.mode === 'lines')
       return `The ladder rails: ${mid(RELATIONSHIPS[String(setup.railPair)] ?? 'lined up')}. Where a rung meets a rail: ${mid(RELATIONSHIPS[String(setup.rungJoin)] ?? 'a join')}. Between the rails: ${mid(GAPS[String(setup.gap)] ?? 'the gap is set')}. One rung makes ${setup.rightAngles} right angles with the rails.`;
-    return `Your panel is a ${mid(SHAPES[String(setup.shape)]?.label ?? 'shape')} with ${setup.symmetryLines} lines of symmetry. Its fold line goes ${mid(FOLDS[String(setup.fold)] ?? 'somewhere')}${'rightAngles' in setup ? `, and it has ${setup.rightAngles} right angles` : ''}.`;
+    return `Your panel is a ${mid(SHAPES[String(setup.shape)]?.label ?? 'shape')} with ${setup.symmetryLines} lines of symmetry. ${setup.fold === 'none' ? 'You say it has no fold line' : `Its fold line goes ${mid(FOLDS[String(setup.fold)] ?? 'somewhere')}`}${'rightAngles' in setup ? `, and it has ${setup.rightAngles} right angles` : ''}.`;
   },
   misconceptions: {
     'turn-direction':

@@ -160,9 +160,6 @@ function BridgeScene({ level, setup, outcome, onSet }: SceneProps) {
       <Room look="workshop" floor={260} furnished={false} />
       {(['short', 'long'] as const).map((board, i) => (
         <g key={board}>
-          <Label x={40} y={42 + i * 76} anchor="start">
-            {`${goal[board]} cm board${setup.board === board ? ' (chosen)' : ''}`}
-          </Label>
           <Board
             x={40}
             y={50 + i * 76}
@@ -189,6 +186,11 @@ function BridgeScene({ level, setup, outcome, onSet }: SceneProps) {
         strokeWidth="3"
         strokeDasharray="7 6"
       />
+      {(['short', 'long'] as const).map((board, i) => (
+        <Label key={board} x={40} y={42 + i * 76} anchor="start">
+          {`${goal[board]} cm board${setup.board === board ? ' (chosen)' : ''}`}
+        </Label>
+      ))}
     </>
   );
 }
@@ -411,7 +413,30 @@ function Plant({
             stroke="#22592c"
             strokeWidth="3"
           />
-          <rect x="-12" y="-52" width="24" height="44" rx="10" fill="#7cc7e8" />
+          <path
+            d="M-15-74q-5 36 0 72M15-74q5 36 0 72M0-85v30"
+            fill="none"
+            stroke="#2f7a3c"
+            strokeWidth="2.5"
+          />
+          <path
+            d="M-17-66q3-12 12-15"
+            fill="none"
+            stroke="#a9dba6"
+            strokeWidth="3"
+          />
+          {/* A window shows the water kept inside the stem. */}
+          <rect
+            x="-11"
+            y="-54"
+            width="22"
+            height="46"
+            rx="10"
+            fill="#e3f5fc"
+            stroke="#22592c"
+            strokeWidth="2"
+          />
+          <path d="M-9-42q4.5-4 9 0t9 0v24q0 8-9 8t-9-8z" fill="#5bb4e0" />
         </g>
       ) : (
         <path
@@ -422,13 +447,20 @@ function Plant({
         />
       )}
       {leaf === 'spines' ? (
-        <g stroke="#22592c" strokeWidth="3">
-          {list(4).map((i) => (
-            <path
-              key={i}
-              d={`M-20 ${top + 8 + i * 16}l-14-6M20 ${top + 8 + i * 16}l14-6`}
-            />
-          ))}
+        <g stroke="#22592c" strokeWidth="2.5" data-part="spines">
+          {list(5).map((i) => {
+            const y = top + 8 + i * 14;
+            // Spines grow from the stem, so they follow its edge.
+            const edge = stem === 'thick' ? 21 : 2;
+            const t = -y / 118;
+            const bend = stem === 'long' ? 60 * t * (1 - t) * (2 * t - 1) : 0;
+            return (
+              <path
+                key={i}
+                d={`M${bend - edge} ${y}l-13-6m13 6l-14 2M${bend + edge} ${y}l13-6m-13 6l14 2`}
+              />
+            );
+          })}
         </g>
       ) : (
         <g transform={`translate(0 ${stem === 'thick' ? -88 : top})`}>
@@ -438,6 +470,12 @@ function Plant({
             fill="#5cb06a"
             stroke="#22592c"
             strokeWidth="3"
+          />
+          <path
+            d="M-40-2q18-6 38-5M-30 3h22M10 2l26-3"
+            fill="none"
+            stroke="#b5e3b4"
+            strokeWidth="2.5"
           />
           {leaf === 'air' &&
             list(5).map((i) => (

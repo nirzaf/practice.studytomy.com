@@ -362,7 +362,7 @@ Bonus mission (stage 8). Skill: Choose ways to separate. ID: `sv-bonus`.
 - `needs-water`: One step needs a liquid, but the jar was dry. Filtering and evaporating only work when there is water.
 - `filter-dissolved`: The salt went straight through. Filter paper traps solid grains, not salt that has dissolved.
 - `together`: Two materials ended up in the same pile. What is different about them that a tool could use?
-- `still-wet`: The jar still has water in it, so the salt is still dissolved. How could you take the water away?
+- `still-wet`: There is still water in the jar, and anything dissolved is still in it. How could you take the water away?
 - `no-effect`: One of your steps did nothing to this mixture. Swap it for a step that matches what is in the jar.
 
 ## Rewards and recap

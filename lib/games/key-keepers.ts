@@ -257,7 +257,7 @@ export const keyKeepers: GameDefinition = {
           'You need two rules at once: one for the backbone and one for the wings.',
         ],
         success:
-          'You used two features together. Wings alone would have caught the bee as well.',
+          'You used features together. Wings alone would have caught the bee as well.',
         support:
           'Use two sieves, one after the other. The first keeps backbones. The second keeps wings.',
       },

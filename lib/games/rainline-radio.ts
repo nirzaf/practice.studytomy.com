@@ -26,13 +26,21 @@ export interface ArchiveCard {
   readonly temp: number;
 }
 
+/** The lists use colons as separators, so a time is stored as 14·00. */
+const clock = (label: string) => label.replace(/(\d\d)·(\d\d)/, '$1:$2');
+
 export function parseFrames(level: Level): RainFrame[] {
   return String(level.goal.frames ?? '')
     .split('|')
     .filter(Boolean)
     .map((entry) => {
       const [id, label, short, mm] = entry.split(':');
-      return { id: id as 'A' | 'B' | 'C', label, short, mm: Number(mm) };
+      return {
+        id: id as 'A' | 'B' | 'C',
+        label: clock(label),
+        short,
+        mm: Number(mm),
+      };
     });
 }
 
@@ -45,7 +53,7 @@ export function parseCards(level: Level): ArchiveCard[] {
       const [id, label, month, hour, minute, temp] = entry.split(':');
       return {
         id: id as 'c1' | 'c2' | 'c3',
-        label,
+        label: clock(label),
         month,
         hour: hour + ':' + minute,
         temp: Number(temp),

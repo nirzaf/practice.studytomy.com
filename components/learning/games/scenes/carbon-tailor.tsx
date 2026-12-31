@@ -534,7 +534,7 @@ function Cloth({
           fill={indigo}
         />
       )}
-      <Label x={240} y={240} size={16} fill={indigo}>
+      <Label x={240} y={trace ? 247 : 240} size={16} fill={indigo}>
         {trace
           ? supported
             ? pairs.map((pair, i) => pair + ' ' + seams(l)[i]).join('   ·   ')
@@ -548,8 +548,10 @@ function Cloth({
                   String(f?.locant) +
                   '-methyl' +
                   (s.stem ?? names[f!.parent])) +
-              ' · ' +
-              graph.formula}
+              // A wrong parent name does not have the drawing's formula.
+              (s.stem && s.stem !== names[f!.parent]
+                ? ''
+                : ' · ' + graph.formula)}
       </Label>
     </>
   );
@@ -739,7 +741,7 @@ export function Scene(p: SceneProps) {
               <rect x="-7" y="1" width="14" height="4" rx="2" fill="#8a5a33" />
             </g>
           ))}
-          <g transform="translate(240 255) scale(.8)">
+          <g transform="translate(380 254) scale(.8)">
             <ellipse rx="17" ry="7" fill={rust} />
             <path
               d="M-17 0Q0-9 17 0"
@@ -837,8 +839,8 @@ export function Scene(p: SceneProps) {
                 'translate(' +
                 (side ? 480 : 0) +
                 ' 24) scale(' +
-                (side ? -1 : 1) +
-                ' 1)'
+                (side ? -0.48 : 0.48) +
+                ' .8)'
               }
             >
               <path

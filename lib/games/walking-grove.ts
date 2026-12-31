@@ -10,7 +10,7 @@ import {
   type Setup,
   type Verdict,
 } from './types';
-import { spoken, spokenList } from './words';
+import { spoken, spokenList, start } from './words';
 
 /**
  * Grade 9 Mathematics (Sri Lanka), Part III, Chapter 22: sets.
@@ -855,7 +855,7 @@ export const walkingGrove: GameDefinition = {
       const left = group.length - perches;
       return `${roll} Leaf calls: ${TRAIT_NAMES[setup.first as Trait]?.toLowerCase()} and ${TRAIT_NAMES[
         setup.second as Trait
-      ]?.toLowerCase()}, joined by ${join}. ${spoken(perches)} perch${perches === 1 ? '' : 'es'} grown. The call brings ${names(group)}${
+      ]?.toLowerCase()}, joined by ${join}. ${start(spoken(perches))} perch${perches === 1 ? '' : 'es'} grown. The call brings ${names(group)}${
         left > 0
           ? `; ${spoken(left)} would hover without a perch`
           : left < 0
@@ -874,7 +874,7 @@ export const walkingGrove: GameDefinition = {
         lowered.length
           ? spokenList(lowered.map((r) => REGION_NAMES[r].toLowerCase()))
           : 'none'
-      }. Sheltered: ${names(covered)}. ${spoken(Number(setup.cups))} seed cup${
+      }. Sheltered: ${names(covered)}. ${start(spoken(Number(setup.cups)))} seed cup${
         Number(setup.cups) === 1 ? '' : 's'
       } set out.`;
     }

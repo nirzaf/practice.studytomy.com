@@ -35,17 +35,17 @@ function Money({ tens, ones }: { tens: number; ones: number }) {
         {list(tens).map((i) => (
           <g
             key={i}
-            transform={`translate(${94 + (i % 4) * 46} ${127 + Math.floor(i / 4) * 28})`}
+            transform={`translate(${94 + (i % 5) * 40} ${127 + Math.floor(i / 5) * 28})`}
           >
             <rect
-              width="42"
+              width="36"
               height="24"
               rx="4"
               fill="#4d7d3e"
               stroke="#2f5a38"
               strokeWidth="2"
             />
-            <Label x={21} y={17.5} size={14} fill="#fff">
+            <Label x={18} y={17.5} size={14} fill="#fff">
               10
             </Label>
           </g>
@@ -71,6 +71,53 @@ function Money({ tens, ones }: { tens: number; ones: number }) {
   );
 }
 
+/** The equation as a balance: it is level only when both sides are equal. */
+function Balance({
+  equation,
+  missing,
+  tested,
+}: {
+  equation: string;
+  missing: number;
+  tested: boolean;
+}) {
+  const sides = equation.replace('□', String(missing)).split(' = ');
+  const [left, right] = sides.map((side) => {
+    const [first, sign, second] = side.split(' ');
+    return Number(first) + (sign === '+' ? 1 : -1) * Number(second ?? 0);
+  });
+  const tilt = tested ? Math.sign(right - left) * 5 : 0;
+  return (
+    <g transform="translate(188 222)" data-tilt={tilt}>
+      <path d="M0 0l15 18h-30z" fill="#6b4423" />
+      <g className="ls-game-ease" style={{ transform: `rotate(${tilt}deg)` }}>
+        <path
+          d="M-98 0H98"
+          stroke={ink}
+          strokeWidth="5"
+          strokeLinecap="round"
+        />
+        {sides.map((side, i) => (
+          <g key={i} transform={`translate(${i ? 62 : -62} -28)`}>
+            <rect
+              x="-36"
+              width="72"
+              height="26"
+              rx="5"
+              fill="#fff6e2"
+              stroke="#b54708"
+              strokeWidth="2"
+            />
+            <Label x={0} y={18.5} size={16}>
+              {side}
+            </Label>
+          </g>
+        ))}
+      </g>
+    </g>
+  );
+}
+
 export function Scene({ level, setup, outcome }: SceneProps) {
   const tested = wasTested(outcome);
   const built = Number(setup.tens) * 10 + Number(setup.ones);
@@ -78,7 +125,9 @@ export function Scene({ level, setup, outcome }: SceneProps) {
     level.mode === 'add'
       ? `${level.goal.a} QAR + ${level.goal.b} QAR`
       : level.mode === 'subtract'
-        ? `Price ${level.goal.price} QAR · Paid ${level.goal.paid} QAR`
+        ? level.goal.compare
+          ? `Lamps: ${level.goal.price} QAR and ${level.goal.paid} QAR`
+          : `Price ${level.goal.price} QAR · Paid ${level.goal.paid} QAR`
         : String(level.goal.equation);
   return (
     <>
@@ -122,18 +171,11 @@ export function Scene({ level, setup, outcome }: SceneProps) {
         {tested ? `Tray: ${built} QAR` : 'Your money tray'}
       </Label>
       {level.mode === 'inverse' && (
-        <g transform="translate(240 214)">
-          <path d="M0-16v30M-52 14h104" stroke={ink} strokeWidth="5" />
-          <path
-            d="M-52 14l-16 18h32zM52 14l-16 18h32z"
-            fill="#c98a3d"
-            stroke={ink}
-            strokeWidth="2"
-          />
-          <Label x={-52} y={-2} size={15}>
-            {String(setup.missing)}
-          </Label>
-        </g>
+        <Balance
+          equation={String(level.goal.equation)}
+          missing={Number(setup.missing)}
+          tested={tested}
+        />
       )}
     </>
   );

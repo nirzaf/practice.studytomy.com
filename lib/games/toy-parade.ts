@@ -1,3 +1,4 @@
+import { spokenList } from './words';
 import { controlsFor, items, levelsFor } from './level';
 import { choice, no, range, yes, type GameDefinition } from './types';
 
@@ -622,9 +623,7 @@ export const toyParade: GameDefinition = {
     if (mode === 'tally')
       return `A meadow with ${goal.walk} walking cats, ${goal.fly} flying birds and ${goal.jump} jumping kangaroos, and a tally chart.`;
     if (mode === 'arrows')
-      return `A spinning top that goes round and round, and ${items(goal.toys)
-        .map((key) => TOYS[key].toLowerCase())
-        .join(', ')}.`;
+      return `A spinning top that goes round and round, beside ${spokenList(items(goal.toys).map((key) => `a ${TOYS[key].toLowerCase()}`))}.`;
     if (mode === 'yard')
       return goal.dir === 'left'
         ? 'A crate on wheels. Worker A on the left holds a tight rope tied to it. Worker B on the right has flat hands on it.'

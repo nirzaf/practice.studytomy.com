@@ -11,6 +11,7 @@ import {
   list,
   type ModelProps,
   type SceneProps,
+  fitSize,
 } from '../scene-kit';
 import { Night } from './backdrops';
 import { flicker, place } from './cast-3d';
@@ -251,7 +252,7 @@ function Card({ x, text }: { x: number; text: string }) {
       <text
         x={x}
         textAnchor="middle"
-        fontSize="12.5"
+        fontSize={fitSize(lines, lines.length > 4 ? 11.5 : 12.2, 106)}
         fontWeight="700"
         fill={ink}
       >
@@ -259,7 +260,10 @@ function Card({ x, text }: { x: number; text: string }) {
           <tspan
             key={index}
             x={x}
-            y={178.5 + (index - (lines.length - 1) / 2) * 15.5}
+            y={
+              178.5 +
+              (index - (lines.length - 1) / 2) * (lines.length > 4 ? 14 : 15.5)
+            }
           >
             {line}
           </tspan>

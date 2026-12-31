@@ -244,7 +244,7 @@ function Scale({
       {list(17).map((i) => (
         <path
           key={i}
-          d={`M${i === 7 ? -33 : -6} ${43 + 10 * i}h${i === 7 ? 63 : 12}`}
+          d={`M${i === 7 ? -10 : -6} ${43 + 10 * i}h${i === 7 ? 40 : 12}`}
           stroke={i === 7 ? '#ffffff' : '#719eb3'}
           strokeDasharray={i === 7 ? '4 3' : undefined}
         />
@@ -635,9 +635,9 @@ export function Scene(props: SceneProps) {
       ) : design ? (
         <>
           <rect
-            x="90"
+            x="76"
             y="7"
-            width="300"
+            width="328"
             height="26"
             rx="13"
             fill="#0b2530"
