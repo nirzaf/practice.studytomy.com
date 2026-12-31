@@ -62,7 +62,7 @@ export function LearningButton({
 export function LearningCard({
   className,
   ...props
-}: ComponentPropsWithoutRef<'div'>) {
+}: ComponentPropsWithRef<'div'>) {
   return <div className={classNames('ls-card', className)} {...props} />;
 }
 

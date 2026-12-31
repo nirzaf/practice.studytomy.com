@@ -1,7 +1,7 @@
 import { agree } from '@/lib/games/words';
 import { use, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { Link } from '@tanstack/react-router';
-import { Award, Lightbulb, Volume2, VolumeX } from 'lucide-react';
+import { Award, Lightbulb, Play, Volume2, VolumeX } from 'lucide-react';
 import type { GameId } from '@/lib/games/ids';
 import {
   SUPPORT_AFTER,
@@ -21,6 +21,7 @@ import { finishGame, loadSave, storeSave } from '@/lib/games/save';
 import { STAGE_NAMES, type Setup } from '@/lib/games/types';
 import { LearningButton, LearningCallout, LearningCard } from '../primitives';
 import { useLocalSpeech } from '../local-speech';
+import { GameCover } from './game-cover';
 import { GuidePicture } from './guides';
 import { loadGame, type LoadedGame } from './load';
 import { playTrial } from './sound';
@@ -42,6 +43,12 @@ const statusLabels: Record<SkillStatus, string> = {
   growing: 'Growing: we will practise this again next time',
   secure: 'Secure: you did this by yourself more than once',
 };
+
+/** Scrolls to part of the game, without movement if the learner prefers. */
+function reveal(part: HTMLElement, block: 'start' | 'nearest') {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  part.scrollIntoView({ block, behavior: still ? 'instant' : 'smooth' });
+}
 
 interface PlayerProps {
   /** False while another learning mode is on screen. */
@@ -84,6 +91,8 @@ function LoadedPlayer({
   const [workshop, setWorkshop] = useState<'compare' | 'design' | null>(null);
   const profile = useProfile();
   const heading = useRef<HTMLHeadingElement>(null);
+  const card = useRef<HTMLDivElement>(null);
+  const feedback = useRef<HTMLDivElement>(null);
   const speech = useLocalSpeech();
   const { stop } = speech;
   const level = currentLevel(game, session);
@@ -149,8 +158,16 @@ function LoadedPlayer({
     if (lastPlace.current === place) return;
     lastPlace.current = place;
     stop();
-    heading.current?.focus();
+    // Each level opens at its top, with the picture and controls in reach.
+    if (card.current) reveal(card.current, 'start');
+    heading.current?.focus({ preventScroll: Boolean(card.current) });
   }, [place, stop]);
+
+  // A reply can appear below the screen on a phone, so bring it into view.
+  useEffect(() => {
+    if (session.runs > 0 && feedback.current)
+      reveal(feedback.current, 'nearest');
+  }, [session.runs, session.outcome, session.hints]);
 
   useEffect(() => {
     if (!active) stop();
@@ -219,23 +236,33 @@ function LoadedPlayer({
     const revise = game.skills.filter(({ id }) => save.revise.includes(id));
     return (
       <LearningCard className="ls-game">
-        <h3>{game.title}</h3>
-        <div className={Opening ? 'ls-game-prologue' : 'ls-game-flow'}>
-          {Opening && (
-            <svg
-              key={replay}
-              className="ls-game-scene"
-              data-tomy-avoid=""
-              aria-hidden="true"
-              viewBox="0 0 480 180"
-            >
-              <Opening />
-            </svg>
-          )}
-          <div className={Opening ? 'ls-game-workspace' : 'ls-game-flow'}>
+        <h3 className="sr-only">{game.title}</h3>
+        <div className="ls-game-welcome">
+          <div className="ls-game-welcome-art">
+            {Opening ? (
+              <svg
+                key={replay}
+                className="ls-game-scene"
+                aria-hidden="true"
+                viewBox="0 0 480 180"
+              >
+                <Opening />
+              </svg>
+            ) : (
+              <GameCover
+                game={game.id}
+                featured
+                sizes="(max-width: 1023px) 94vw, 640px"
+              />
+            )}
+          </div>
+          <div className="ls-game-welcome-text">
+            <p className="ls-game-task" data-tomy-avoid="">
+              Your mission: {game.mission}
+            </p>
             <div className="ls-game-says">
               <GuidePicture game={game.id} />
-              <div className="ls-game-speech">
+              <div className="ls-game-speech" data-tomy-avoid="">
                 <strong>{game.guide.name}</strong>
                 {(Opening ? game.intro.slice(0, 1) : game.intro).map((line) => (
                   <p key={line}>{line}</p>
@@ -243,36 +270,51 @@ function LoadedPlayer({
               </div>
             </div>
             {Opening &&
-              game.intro.slice(1).map((line) => <p key={line}>{line}</p>)}
-            <p className="ls-game-task">Your mission: {game.mission}</p>
+              game.intro.slice(1).map((line) => (
+                <p key={line} data-tomy-avoid="">
+                  {line}
+                </p>
+              ))}
+            {game.invitation && (
+              <p className="ls-game-invite">{game.invitation}</p>
+            )}
+            <ul className="ls-game-facts" aria-label="About this game">
+              <li>{game.levels.length} levels</li>
+              <li>A bonus mission</li>
+              <li>No timer</li>
+              <li>Test as many ideas as you like</li>
+            </ul>
+            {save.finishes > 0 && (
+              <p>
+                Your personal best is {save.bestXp} XP.
+                {revise.length > 0 &&
+                  ` This time we will practise again: ${revise
+                    .map(({ label }) => label.toLowerCase())
+                    .join('; ')}.`}
+              </p>
+            )}
+            <div className="ls-viewer-controls">
+              {Opening && (
+                <LearningButton
+                  variant="secondary"
+                  onClick={() => setReplay((n) => n + 1)}
+                >
+                  Replay scene
+                </LearningButton>
+              )}
+              {game.design ? (
+                <Reading game={game} active={active} />
+              ) : (
+                listen([...game.intro, game.mission].join(' '))
+              )}
+            </div>
           </div>
-        </div>
-        <p>There is no timer. You can test as many ideas as you like.</p>
-        {save.finishes > 0 && (
-          <p>
-            Your personal best is {save.bestXp} XP.
-            {revise.length > 0 &&
-              ` This time we will practise again: ${revise
-                .map(({ label }) => label.toLowerCase())
-                .join('; ')}.`}
-          </p>
-        )}
-        {game.invitation && <p className="ls-game-invite">{game.invitation}</p>}
-        <div className="ls-viewer-controls">
-          <LearningButton onClick={start}>Start the game</LearningButton>
-          {Opening && (
-            <LearningButton
-              variant="secondary"
-              onClick={() => setReplay((n) => n + 1)}
-            >
-              Replay scene
+          <div className="ls-game-actions" data-tomy-avoid="">
+            <LearningButton className="ls-game-go" onClick={start}>
+              <Play size={20} aria-hidden="true" />
+              Start the game
             </LearningButton>
-          )}
-          {game.design ? (
-            <Reading game={game} active={active} />
-          ) : (
-            listen([...game.intro, game.mission].join(' '))
-          )}
+          </div>
         </div>
       </LearningCard>
     );
@@ -313,27 +355,37 @@ function LoadedPlayer({
     const assessed = game.levels.filter((l) => l.stage >= 4);
     return (
       <LearningCard className="ls-game">
-        <h3>{game.title}</h3>
-        <h4 ref={heading} tabIndex={-1}>
-          Mission complete!
-        </h4>
-        <p>
-          You earned {sessionXp(session)} XP and collected{' '}
-          {Object.keys(session.results).length} {game.collectible}s (
-          {independentCore} of {game.levels.length} core challenges solved on
-          the first try without hints). Your personal best is {save.bestXp} XP.
-        </p>
-        <div
-          className="ls-viewer-controls"
-          role="group"
-          aria-label="Badges earned"
-        >
-          {badges.map((badge) => (
-            <span key={badge} className="ls-subject">
-              <Award aria-hidden="true" />
-              {badge}
-            </span>
-          ))}
+        <h3 className="sr-only">{game.title}</h3>
+        <div className="ls-game-finish">
+          <GameCover
+            game={game.id}
+            featured
+            sizes="(max-width: 767px) 90vw, 320px"
+          />
+          <div className="ls-game-finish-words" data-tomy-avoid="">
+            <h4 ref={heading} tabIndex={-1}>
+              Mission complete!
+            </h4>
+            <p>
+              You earned {sessionXp(session)} XP and collected{' '}
+              {Object.keys(session.results).length} {game.collectible}s (
+              {independentCore} of {game.levels.length} core challenges solved
+              on the first try without hints). Your personal best is{' '}
+              {save.bestXp} XP.
+            </p>
+            <div
+              className="ls-viewer-controls"
+              role="group"
+              aria-label="Badges earned"
+            >
+              {badges.map((badge) => (
+                <span key={badge} className="ls-subject">
+                  <Award aria-hidden="true" />
+                  {badge}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
         {ending && game.ending && comparing === 'offer' && (
           <EndingOffer
@@ -378,21 +430,27 @@ function LoadedPlayer({
             )}
           </>
         )}
-        <strong>Your skills</strong>
-        <ul className="ls-game-list">
-          {game.skills.map((skill) => (
-            <li key={skill.id}>
-              {skill.label}.{' '}
-              {statusLabels[skillStatus(game, session, skill.id)]}.
-            </li>
-          ))}
-        </ul>
-        <strong>What we found out</strong>
-        <ul className="ls-game-list">
-          {game.recap.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
+        <div className="ls-game-learned">
+          <section data-tomy-avoid="">
+            <strong>Your skills</strong>
+            <ul className="ls-game-list">
+              {game.skills.map((skill) => (
+                <li key={skill.id}>
+                  {skill.label}.{' '}
+                  {statusLabels[skillStatus(game, session, skill.id)]}.
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section data-tomy-avoid="">
+            <strong>What we found out</strong>
+            <ul className="ls-game-list">
+              {game.recap.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </section>
+        </div>
         {profile.error && <p role="status">{profile.error}</p>}
         {!stored && (
           <p role="status">
@@ -433,10 +491,19 @@ function LoadedPlayer({
   const solved = session.outcome === 'solved';
   const supported = !solved && session.unsuccessful >= SUPPORT_AFTER;
   return (
-    <LearningCard className="ls-game">
+    <LearningCard className="ls-game" ref={card}>
+      <h3 className="sr-only">{game.title}</h3>
       <div className="ls-game-bar">
-        <h3>{game.title}</h3>
-        <div className="ls-viewer-controls">
+        <div className="ls-game-place" data-tomy-avoid="">
+          <p>
+            Level {session.index + 1} of {session.queue.length} ·{' '}
+            {STAGE_NAMES[level.stage]}
+          </p>
+          <h4 ref={heading} tabIndex={-1}>
+            {level.name}
+          </h4>
+        </div>
+        <div className="ls-game-score">
           <strong>{sessionXp(session)} XP</strong>
           <LearningButton
             variant="secondary"
@@ -448,7 +515,7 @@ function LoadedPlayer({
             ) : (
               <VolumeX size={20} aria-hidden="true" />
             )}
-            Sound
+            <span>Sound</span>
           </LearningButton>
         </div>
       </div>
@@ -475,24 +542,32 @@ function LoadedPlayer({
           );
         })}
       </ol>
-      <div>
-        <p>{STAGE_NAMES[level.stage]}</p>
-        <h4 ref={heading} tabIndex={-1}>
-          {level.name}
-        </h4>
-      </div>
-      <div className="ls-game-says">
-        <GuidePicture game={game.id} />
-        <div className="ls-game-speech" data-tomy-avoid="">
-          <strong>{game.guide.name}</strong>
-          <p>{level.story}</p>
+      <div className="ls-game-lab">
+        <div className="ls-game-brief">
+          <div className="ls-game-says">
+            <GuidePicture game={game.id} />
+            <div className="ls-game-speech" data-tomy-avoid="">
+              <div className="ls-game-name">
+                <strong>{game.guide.name}</strong>
+                {game.design ? (
+                  <Reading
+                    key={level.id}
+                    game={game}
+                    level={level}
+                    active={active}
+                  />
+                ) : (
+                  listen(`${level.story} ${level.task}`)
+                )}
+              </div>
+              <p>{level.story}</p>
+            </div>
+          </div>
+          <p className="ls-game-task" data-tomy-avoid="">
+            {level.task}
+          </p>
         </div>
-      </div>
-      <p className="ls-game-task" data-tomy-avoid="">
-        {level.task}
-      </p>
-      <div className={game.design ? 'ls-game-lab' : 'ls-game-flow'}>
-        <div className="ls-game-workspace">
+        <div className="ls-game-workspace ls-game-view-side">
           <SceneFigure
             key={level.id}
             Tools={Tools}
@@ -529,7 +604,7 @@ function LoadedPlayer({
             </details>
           )}
         </div>
-        <div className="ls-game-workspace">
+        <div className="ls-game-workspace ls-game-play-side">
           <div className="ls-game-controls" ref={controlsRef}>
             {game.controls(level, session.setup).map((control) => (
               <ControlInput
@@ -544,7 +619,12 @@ function LoadedPlayer({
               />
             ))}
           </div>
-          <div role="status" className="ls-viewer-stack" data-tomy-avoid="">
+          <div
+            role="status"
+            ref={feedback}
+            className="ls-viewer-stack"
+            data-tomy-avoid=""
+          >
             {solved && (
               <LearningCallout tone="success" title="It works!">
                 {successLine(game, level, session.setup)}
@@ -585,16 +665,18 @@ function LoadedPlayer({
               </div>
             )}
           </div>
-          <div className="ls-viewer-controls">
+          <div className="ls-game-actions" data-tomy-avoid="">
             {solved ? (
-              <LearningButton onClick={next}>
+              <LearningButton className="ls-game-go" onClick={next}>
                 {session.index + 1 < session.queue.length
                   ? 'Next level'
                   : 'Finish the mission'}
               </LearningButton>
             ) : (
               <>
-                <LearningButton onClick={test}>{game.testLabel}</LearningButton>
+                <LearningButton className="ls-game-go" onClick={test}>
+                  {game.testLabel}
+                </LearningButton>
                 <LearningButton
                   variant="secondary"
                   disabled={session.hints >= level.hints.length}
@@ -604,16 +686,6 @@ function LoadedPlayer({
                   Hint
                 </LearningButton>
               </>
-            )}
-            {game.design ? (
-              <Reading
-                key={level.id}
-                game={game}
-                level={level}
-                active={active}
-              />
-            ) : (
-              listen(`${level.story} ${level.task}`)
             )}
           </div>
         </div>

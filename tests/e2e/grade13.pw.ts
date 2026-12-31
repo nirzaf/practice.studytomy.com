@@ -16,6 +16,8 @@ for (const width of [390, 1280]) {
         .getByRole('button', { name: 'Start the game' })
         .press('Enter');
       const figure = viewer.locator('figure').first();
+      // On a phone the figure's parts join the page's own column.
+      const lab = viewer.locator('.ls-game-lab');
       await expect(figure.locator('.meridian-scene')).toBeVisible();
       const gradient = viewer.getByRole('slider', {
         name: 'Gradient m',
@@ -41,7 +43,7 @@ for (const width of [390, 1280]) {
         ),
       ).toBeVisible();
       await testInfo.attach('meridian-flat-' + width, {
-        body: await figure.screenshot(),
+        body: await lab.screenshot(),
         contentType: 'image/png',
       });
       if (
@@ -62,7 +64,7 @@ for (const width of [390, 1280]) {
             .or(figure.getByText(/Showing the flat picture instead/)),
         ).toBeVisible({ timeout: 20_000 });
         await testInfo.attach('meridian-3d-' + width, {
-          body: await figure.screenshot(),
+          body: await lab.screenshot(),
           contentType: 'image/png',
         });
         await viewer

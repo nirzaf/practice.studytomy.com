@@ -4,6 +4,7 @@
  */
 import { agree, minus } from '@/lib/games/words';
 import {
+  Component,
   Suspense,
   lazy,
   useEffect,
@@ -11,6 +12,7 @@ import {
   useMemo,
   useState,
   type ComponentType,
+  type ReactNode,
 } from 'react';
 import { Minus, Plus } from 'lucide-react';
 import type {
@@ -27,9 +29,33 @@ import { canShow3D } from './can-show-3d';
 import { PictureFrame } from './picture-frame';
 import type { ModelProps, SceneProps } from './scene-kit';
 
-const Stage3D = lazy(() =>
-  import('./stage-3d').then(({ Stage3D }) => ({ default: Stage3D })),
-);
+const loadStage = () =>
+  lazy(() =>
+    import('./stage-3d').then(({ Stage3D }) => ({ default: Stage3D })),
+  );
+let Stage3D = loadStage();
+
+/**
+ * Shows the flat picture again if the 3D view cannot be downloaded or drawn.
+ * It stands outside the 3D chunk, because that chunk may be what is missing.
+ */
+class Stage3DBoundary extends Component<
+  { onFail: () => void; children: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch() {
+    // React keeps a failed download, so choosing 3D again needs a new one.
+    Stage3D = loadStage();
+    this.props.onFail();
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
 
 export function ControlInput({
   control,
@@ -223,8 +249,12 @@ export function use3DView(offered: boolean) {
     }
     setState((now) => ({ ...now, on, problem: null }));
   };
-  const fail = (problem: string) =>
-    setState((now) => ({ ...now, on: false, problem }));
+  const fail = () =>
+    setState((now) => ({
+      ...now,
+      on: false,
+      problem: 'The 3D view could not open.',
+    }));
   return { ...state, choose, fail };
 }
 
@@ -314,11 +344,13 @@ export function SceneFigure({
         </p>
       )}
       {view.on && shape && (
-        <Suspense
-          fallback={<p className="ls-game-3d-status">Loading the 3D view…</p>}
-        >
-          <Stage3D model={shape} label={description} onFail={view.fail} />
-        </Suspense>
+        <Stage3DBoundary onFail={view.fail}>
+          <Suspense
+            fallback={<p className="ls-game-3d-status">Loading the 3D view…</p>}
+          >
+            <Stage3D model={shape} label={description} />
+          </Suspense>
+        </Stage3DBoundary>
       )}
       <PictureFrame hidden={Boolean(view.on && shape)}>
         <svg
@@ -332,7 +364,7 @@ export function SceneFigure({
         </svg>
       </PictureFrame>
       {Tools && (
-        <div className="ls-game-tools">
+        <div className="ls-game-tools" data-tomy-avoid="">
           <Tools {...props} />
         </div>
       )}

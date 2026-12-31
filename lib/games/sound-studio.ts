@@ -161,7 +161,7 @@ export const soundStudio: GameDefinition = {
         hints: [
           'Every sound starts with something vibrating.',
           'What is between the drum and my ear?',
-          'The eardrum is the last thing to vibrate.',
+          'Of these three steps, the eardrum comes last.',
         ],
         success:
           'That’s the journey. The drum vibrates, then the air, then the eardrum.',

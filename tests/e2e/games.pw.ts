@@ -370,14 +370,29 @@ test('Tomy stays reachable beside a phone full of answers without covering feedb
   });
   await expect(feedback).toBeInViewport({ ratio: 1 });
   const avatar = page.locator('.tg-avatar');
-  await expect(page.locator('.tg-dock')).toHaveAttribute(
-    'data-compact',
-    'true',
-  );
-  const box = (await avatar.boundingBox())!;
-  const answer = (await feedback.boundingBox())!;
-  expect(box.width).toBeGreaterThanOrEqual(24);
-  expect(box.x).toBeGreaterThanOrEqual(answer.x + answer.width);
+  // Tomy moves to a free place, or shrinks into the margin if there is none.
+  await expect
+    .poll(async () => {
+      const tomy = (await avatar.boundingBox())!;
+      const covered: string[] = [];
+      for (const part of [
+        feedback,
+        ...(await viewer.locator('.ls-game').getByRole('button').all()),
+      ]) {
+        const box = await part.boundingBox();
+        if (
+          box &&
+          box.x < tomy.x + tomy.width &&
+          box.x + box.width > tomy.x &&
+          box.y < tomy.y + tomy.height &&
+          box.y + box.height > tomy.y
+        )
+          covered.push(await part.innerText());
+      }
+      return covered;
+    })
+    .toEqual([]);
+  expect((await avatar.boundingBox())!.width).toBeGreaterThanOrEqual(24);
   await avatar.click();
   await expect(page.locator('.tg-bubble')).toBeInViewport();
   await page.keyboard.press('Escape');
@@ -718,11 +733,117 @@ test('a game with a 3D model can switch views and falls back to the flat picture
   await picture.getByRole('button', { name: '3D model' }).click();
   const model = viewer.getByRole('img', { name: /turn the 3D model/ });
   const fallback = viewer.getByText('Showing the flat picture instead.');
-  await expect(model.or(fallback)).toBeVisible();
+  // The view downloads on demand and draws in software on a CI machine.
+  await expect(model.or(fallback)).toBeVisible({ timeout: 20_000 });
   await picture.getByRole('button', { name: 'Flat picture' }).click();
   await expect(viewer.locator('svg.ls-game-scene')).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('a 3D view that cannot download shows the flat picture, and can be tried again', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  let blocked = 0;
+  await page.route(/stage-3d/, (route) => {
+    blocked += 1;
+    return route.abort();
+  });
+  const viewer = await open(
+    page,
+    'year-5/science/mixing-separating/y5-mixture-mission',
+  );
+  const picture = viewer.getByRole('group', { name: 'Picture' });
+  test.skip((await picture.count()) === 0, 'This browser has no WebGL 2');
+  await picture.getByRole('button', { name: '3D model' }).click();
+  await expect(
+    viewer.getByText(
+      'The 3D view could not open. Showing the flat picture instead.',
+    ),
+  ).toBeVisible();
+  expect(blocked).toBeGreaterThan(0);
+  await expect(viewer.locator('svg.ls-game-scene')).toBeVisible();
+  await expect(
+    viewer.getByRole('button', { name: games['mixture-mission'].testLabel }),
+  ).toBeEnabled();
+  expect(errors).toEqual([]);
+});
+
+/** Short and long titles, tall pictures, story openings and many controls. */
+const layoutGames: GameId[] = [
+  'mixture-mission',
+  'array-orchard',
+  'sideways-city',
+  'meridian-relay',
+  'lighthouse-letter',
+];
+for (const [width, height] of [
+  [320, 640],
+  [390, 844],
+  [844, 390],
+  [768, 1024],
+  [1024, 768],
+  [1440, 900],
+])
+  test(`the start, test and hint buttons stay in reach at ${width} by ${height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const id of layoutGames) {
+      const game = games[id];
+      await page.goto(`/games/${id}`);
+      await expect(page.locator('[data-learning-ready]')).toBeVisible();
+      await page.getByRole('link', { name: 'Play now' }).click();
+      const viewer = page.getByRole('region', { name: 'Lesson viewer' });
+      const start = viewer.getByRole('button', { name: 'Start the game' });
+      await expect(start).toBeInViewport({ ratio: 1 });
+      await start.click();
+
+      // The level opens with its title, and the main buttons are on screen.
+      await expect(
+        viewer.getByRole('heading', { name: game.levels[0].name }),
+      ).toBeInViewport({ ratio: 1 });
+      const test = viewer.getByRole('button', { name: game.testLabel });
+      const hint = viewer.getByRole('button', { name: 'Hint', exact: true });
+      const controls = viewer.locator('.ls-game-control');
+      // Buttons can be pushed below a short screen only until the first scroll.
+      await controls.last().scrollIntoViewIfNeeded();
+      await expect(test).toBeInViewport({ ratio: 1 });
+      await expect(hint).toBeInViewport({ ratio: 1 });
+      await expect(page.locator('.tg-bubble')).toBeHidden();
+
+      // Except on a tall map, the picture stays in view with the controls.
+      const scene = viewer.locator('.ls-game-scene');
+      if (!['sideways-city', 'meridian-relay'].includes(id))
+        await expect(scene).toBeInViewport({ ratio: 0.9 });
+
+      await test.click();
+      const reply = viewer.locator('.ls-game [role=status].ls-viewer-stack');
+      await expect(reply).toBeInViewport({ ratio: 0.9 });
+      // Tomy settles after the page stops moving, and never covers a button.
+      const avatar = page.locator('.tg-avatar');
+      await expect
+        .poll(async () => {
+          const tomy = (await avatar.boundingBox())!;
+          const boxes = await Promise.all(
+            [test, hint].map((button) => button.boundingBox()),
+          );
+          return boxes.some(
+            (box) =>
+              box!.x < tomy.x + tomy.width &&
+              box!.x + box!.width > tomy.x &&
+              box!.y < tomy.y + tomy.height &&
+              box!.y + box!.height > tomy.y,
+          );
+        })
+        .toBe(false);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(width);
+    }
+  });
 
 test('the other ending is a practice copy that leaves the results alone', async ({
   page,

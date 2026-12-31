@@ -62,8 +62,14 @@ export function LessonViewer({
   });
   const [selected, setMode] = useState<LessonMode>();
   useEffect(() => {
-    if (location.hash === '#play') setMode('watch');
-    if (location.hash === '#practise') setMode('practise');
+    const follow = () => {
+      if (location.hash === '#play') setMode('watch');
+      if (location.hash === '#practise') setMode('practise');
+    };
+    follow();
+    // The page's own “Play now” link changes only the hash.
+    addEventListener('hashchange', follow);
+    return () => removeEventListener('hashchange', follow);
   }, [path]);
   const mode = selected ?? progress.mode;
   const [visited, setVisited] = useState<ReadonlySet<LessonMode>>(
@@ -216,35 +222,13 @@ export function LessonViewer({
       ref={root}
       className="ls-viewer-stack"
       aria-label="Lesson viewer"
+      data-mode={mode}
       onPlayCapture={managePlayback}
     >
-      {ready && (
-        <div className="ls-viewer-stack">
-          <p>
-            <strong>{progressLabels[progress.state]}</strong>
-          </p>
-          <LearningProgress
-            id={`${data.id}-practice-progress`}
-            label="Required practice checks"
-            completed={
-              data.requiredChecks.filter((id) =>
-                progress.correctRequiredCheckIds.includes(id),
-              ).length
-            }
-            total={data.requiredChecks.length}
-          />
-          {!persistent && (
-            <p role="status">
-              This browser couldn’t save progress. It will only be kept in this
-              open tab.
-            </p>
-          )}
-        </div>
-      )}
       <div
         role="group"
         aria-label="Learning modes"
-        className="ls-viewer-controls"
+        className="ls-viewer-controls ls-viewer-modes"
       >
         {modes.map(({ id, title, Icon }) => {
           // Games share the saved “watch” mode, so existing progress still loads.
@@ -286,7 +270,7 @@ export function LessonViewer({
 
       {isMounted('watch') && (
         <div hidden={mode !== 'watch'} className="ls-viewer-stack">
-          <h2>
+          <h2 className={data.games.length > 0 ? 'sr-only' : undefined}>
             {data.games.length > 0 ? 'Play the lesson' : 'Watch the lesson'}
           </h2>
           {data.games.map((block) => (
@@ -462,6 +446,29 @@ export function LessonViewer({
               });
             }}
           />
+        </div>
+      )}
+      {ready && (
+        <div className="ls-viewer-stack">
+          <p>
+            <strong>{progressLabels[progress.state]}</strong>
+          </p>
+          <LearningProgress
+            id={`${data.id}-practice-progress`}
+            label="Required practice checks"
+            completed={
+              data.requiredChecks.filter((id) =>
+                progress.correctRequiredCheckIds.includes(id),
+              ).length
+            }
+            total={data.requiredChecks.length}
+          />
+          {!persistent && (
+            <p role="status">
+              This browser couldn’t save progress. It will only be kept in this
+              open tab.
+            </p>
+          )}
         </div>
       )}
     </section>

@@ -54,7 +54,13 @@ for (const id of GAME_IDS) {
                   .querySelector('.tg-avatar')!
                   .getBoundingClientRect();
                 const box = scene.getBoundingClientRect();
-                return avatar.bottom <= box.top || avatar.top >= box.bottom;
+                // Above, below or in the page margin: never over the picture.
+                return (
+                  avatar.bottom <= box.top ||
+                  avatar.top >= box.bottom ||
+                  avatar.left >= box.right ||
+                  avatar.right <= box.left
+                );
               }),
             )
             .toBe(true);

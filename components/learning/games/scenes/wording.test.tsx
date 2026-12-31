@@ -59,6 +59,59 @@ test('a straight line is written as the lesson writes it', () => {
   expect(equation([0, -3])).toBe('y = −3');
 });
 
+test('a pick on the right-hand side is never called the right pick', async () => {
+  for (const id of ['tens-harbour', 'hundreds-observatory'] as const) {
+    const { game } = await loadGame(id);
+    const levels = allLevels(game).filter((level) => 'bigger' in level.start);
+    expect(levels.length).toBeGreaterThan(0);
+    for (const level of levels) {
+      const said = game.describe(level, { ...level.start, bigger: 'right' });
+      expect(said).toContain('on the right and built');
+    }
+  }
+});
+
+async function drawn(
+  id: (typeof GAME_IDS)[number],
+  levelId: string,
+  change: Setup,
+): Promise<string> {
+  const { game, Scene } = await loadGame(id);
+  const level = allLevels(game).find((one) => one.id === levelId)!;
+  return renderToStaticMarkup(
+    <svg>
+      <Scene
+        level={level}
+        setup={{ ...level.solution, ...change }}
+        outcome="try-again"
+        misconception={null}
+        onSet={() => {}}
+      />
+    </svg>,
+  );
+}
+
+test('a caption agrees with the picture beside it', async () => {
+  const bottle = await drawn('potion-measures', 'potion-measures-fifth-third', {
+    parts: 8,
+    shaded: 3,
+  });
+  expect(bottle).toContain('3/8 is smaller than 1/3');
+  const seeds = await drawn('sprout-station', 'ss-dark-seeds', {
+    third: 'hot-sill',
+  });
+  expect(seeds).toContain('On a hot sill');
+  expect(seeds).not.toContain('20 °C');
+});
+
+test('the bird chart draws the bars its hints compare', async () => {
+  const chart = await drawn('birdwatch-chart', 'y2st-most-birds', {});
+  const bars = [...chart.matchAll(/data-part="bar"[^>]*? width="(\d+)"/g)].map(
+    (bar) => Number(bar[1]) / 24,
+  );
+  expect(bars).toEqual([9, 5, 3]);
+});
+
 for (const id of GAME_IDS)
   test(`${id} reads correctly when a control is at its limits`, async () => {
     const { game, Scene } = await loadGame(id);

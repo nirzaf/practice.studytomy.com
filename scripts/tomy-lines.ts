@@ -96,6 +96,14 @@ export const UNRECORDED_GAMES: ReadonlySet<GameId> = new Set<GameId>([
   'spelling-harbour',
 ]);
 
+/**
+ * Single hints corrected after their game was recorded. Tomy reads each with
+ * the device voice; remove a line from this set once its clip is recorded.
+ */
+export const UNRECORDED_HINTS: ReadonlySet<string> = new Set([
+  'Of these three steps, the eardrum comes last.',
+]);
+
 /** The levels whose hints Tomy speaks from recordings, for one game. */
 export function recordedLevels(game: GameDefinition) {
   return UNRECORDED_GAMES.has(game.id) ? [] : allLevels(game);
@@ -152,7 +160,8 @@ export async function tomyLines(): Promise<readonly string[]> {
       }
     }
     for (const level of recordedLevels(game))
-      for (const hint of level.hints) lines.add(hint);
+      for (const hint of level.hints)
+        if (!UNRECORDED_HINTS.has(hint)) lines.add(hint);
   }
   const catalogue = await learningRepository.load();
   for (const {

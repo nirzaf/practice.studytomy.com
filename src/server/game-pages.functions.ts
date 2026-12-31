@@ -42,7 +42,7 @@ export const loadGamePage = createServerFn({ method: 'GET' })
       gameTitle: page.title,
       eyebrow: page.group,
       title: page.title,
-      introduction: `This game practises ${page.lessonTitle}. Here is what you will learn.`,
+      introduction: `This game practises ${page.lessonTitle}.`,
       breadcrumbs: [
         { path: '/games', label: 'Games' },
         {

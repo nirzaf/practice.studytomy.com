@@ -1,5 +1,5 @@
 import { useRouter } from '@tanstack/react-router';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Play } from 'lucide-react';
 import {
   BOARD_LABELS,
   type LearningNavigation,
@@ -64,6 +64,43 @@ export function GameLessonPage({ view }: { view: GameLessonView }) {
           <p>{view.eyebrow}</p>
           <h1 tabIndex={-1}>{view.title}</h1>
           <p>{view.introduction}</p>
+          {view.viewer && (
+            <a
+              className="ls-button ls-play-link"
+              href="#play"
+              onClick={() => {
+                // The browser says nothing when the hash is already #play.
+                if (location.hash === '#play')
+                  dispatchEvent(new HashChangeEvent('hashchange'));
+              }}
+            >
+              <Play size={20} aria-hidden="true" />
+              Play now
+            </a>
+          )}
+        </div>
+        <GameCover game={view.gameId} featured />
+      </div>
+
+      {view.viewer && (
+        <LessonViewer
+          key={view.viewer.id}
+          data={view.viewer}
+          path={view.lessonPath ?? currentPath}
+          title={view.title}
+        />
+      )}
+      {view.objectives && (
+        <section
+          className="ls-library-objectives"
+          aria-labelledby="learning-objectives"
+        >
+          <h2 id="learning-objectives">What you will learn</h2>
+          <ul>
+            {view.objectives.map((objective, index) => (
+              <li key={index}>{objective}</li>
+            ))}
+          </ul>
           {badges && (
             <div className="ls-meta-badges">
               {view.metadata?.board && (
@@ -83,30 +120,7 @@ export function GameLessonPage({ view }: { view: GameLessonView }) {
               ))}
             </div>
           )}
-        </div>
-        <GameCover game={view.gameId} featured />
-      </div>
-
-      {view.objectives && (
-        <section
-          className="ls-library-objectives"
-          aria-labelledby="learning-objectives"
-        >
-          <h2 id="learning-objectives">What you will learn</h2>
-          <ul>
-            {view.objectives.map((objective, index) => (
-              <li key={index}>{objective}</li>
-            ))}
-          </ul>
         </section>
-      )}
-      {view.viewer && (
-        <LessonViewer
-          key={view.viewer.id}
-          data={view.viewer}
-          path={view.lessonPath ?? currentPath}
-          title={view.title}
-        />
       )}
       {(view.previous || view.next) && (
         <nav className="ls-library-neighbours" aria-label="Other games">

@@ -23,6 +23,9 @@ async function play(page: Page, gameId: string) {
   await viewer.getByRole('button', { name: 'Play', exact: true }).click();
   await viewer.getByRole('button', { name: 'Start the game' }).click();
   await page.clock.runFor(1_500);
+  // The hello never opens over a game's picture and controls.
+  await expect(tomy(page)).toBeVisible();
+  await expect(bubble(page)).toBeHidden();
   return viewer;
 }
 
@@ -90,7 +93,6 @@ test('a stuck learner gets a nudge, then the game’s own clues one at a time', 
   const game = games['circuit-town'];
   const level = game.levels[0];
   const viewer = await play(page, circuits);
-  await skipHello(page);
 
   await page.clock.runFor(stuck);
   await expect(bubble(page)).toContainText('Read the task again');
@@ -138,7 +140,6 @@ test('two unsuccessful tests in a row offer a clue straight away', async ({
   const game = games['plank-bridge'];
   const level = game.levels[0];
   const viewer = await play(page, bridge);
-  await skipHello(page);
   const test = viewer.getByRole('button', { name: game.testLabel });
   await test.click();
   await page.clock.runFor(1_500);
@@ -151,7 +152,6 @@ test('two unsuccessful tests in a row offer a clue straight away', async ({
 
 test('Tomy waits while a slider is being dragged', async ({ page }) => {
   const viewer = await play(page, bridge);
-  await skipHello(page);
   const slider = viewer.getByRole('slider').first();
   const box = await slider.boundingBox();
   if (!box) throw new Error('The slider is not visible');
@@ -166,7 +166,6 @@ test('Tomy waits while a slider is being dragged', async ({ page }) => {
 
 test('quiet mode and hiding Tomy are remembered', async ({ page }) => {
   await play(page, circuits);
-  await skipHello(page);
   await tomy(page).click();
   await expect(bubble(page)).toBeVisible();
   await bubble(page)
@@ -194,8 +193,6 @@ test('quiet mode and hiding Tomy are remembered', async ({ page }) => {
 
 test('Year 1 hears the simplest wording', async ({ page }) => {
   await play(page, parade);
-  await expect(bubble(page)).toContainText('Hi! I’m Tomy. Tap me for help.');
-  await page.getByRole('button', { name: /Tomy’s message$/ }).click();
   await page.clock.runFor(stuck);
   await expect(bubble(page)).toContainText('Look at the picture.');
   await expect(
@@ -257,7 +254,6 @@ test('without WebGL Tomy is drawn flat, and reduced motion keeps it still', asyn
   await play(page, circuits);
   await expect(tomy(page).locator('.tg-svg')).toBeVisible();
   await expect(tomy(page).locator('canvas')).toHaveCount(0);
-  await skipHello(page);
   await page.clock.runFor(stuck);
   await expect(bubble(page)).toBeVisible();
   await expect(page.locator('.tg-dock')).toHaveAttribute(

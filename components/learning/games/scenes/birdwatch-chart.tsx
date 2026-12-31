@@ -338,6 +338,18 @@ export function Scene({ level, setup, onSet }: SceneProps) {
           <Label x={124} y={96 + row * 44} size={15} anchor="end">
             {BIRD_COLOURS[species].label}
           </Label>
+          {/* The hints compare bars, so each row of birds sits on one. */}
+          <rect
+            data-part="bar"
+            x="130"
+            y={74 + row * 44}
+            width={(value / scale) * 24}
+            height="32"
+            rx="6"
+            fill="#f3d9a4"
+            stroke="#b98a3e"
+            strokeWidth="2"
+          />
           <g data-count="picture">
             {list(Math.round(value / scale)).map((i) => (
               <Bird

@@ -131,7 +131,7 @@ Challenge (stage 4). Skill: Explain how sound travels. ID: `ss-steps`.
 
 1. Every sound starts with something vibrating.
 2. What is between the drum and my ear?
-3. The eardrum is the last thing to vibrate.
+3. Of these three steps, the eardrum comes last.
 
 **Another way to picture it:** Picture a line of dominoes from the drum to your ear. Which one falls first?
 

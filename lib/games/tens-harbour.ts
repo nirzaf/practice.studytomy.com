@@ -394,7 +394,7 @@ export const tensHarbour: GameDefinition = {
     if (level.mode === 'partition')
       return `The ferry needs ${level.goal.target} crates. You have stacked ${setup.tens} ten-crates and ${setup.ones} one-crates.`;
     if (level.mode === 'compare')
-      return `Two boats carry ${level.goal.left} and ${level.goal.right} crates. You chose the ${setup.bigger} boat and built ${setup.tens} tens and ${setup.ones} ones.`;
+      return `Two boats carry ${level.goal.left} and ${level.goal.right} crates. You chose the boat on the ${setup.bigger} and built ${setup.tens} tens and ${setup.ones} ones.`;
     return `The jetty line runs from 0 to 100. Your buoy sits at ${setup.position} and your flag is at ${setup.nearest}.`;
   },
 };

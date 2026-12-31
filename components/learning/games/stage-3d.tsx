@@ -1,11 +1,9 @@
 import {
-  Component,
   useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
   useState,
-  type ReactNode,
   type RefObject,
 } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
@@ -431,34 +429,7 @@ function SkyDome({ top, horizon }: { top: string; horizon: string }) {
   );
 }
 
-/** Shows the flat picture again if the 3D view throws while drawing. */
-class Fallback extends Component<
-  { onFail: (reason: string) => void; children: ReactNode },
-  { failed: boolean }
-> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  componentDidCatch(error: unknown) {
-    this.props.onFail(
-      error instanceof Error ? error.message : 'The 3D view could not start.',
-    );
-  }
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
-}
-
-export function Stage3D({
-  model,
-  label,
-  onFail,
-}: {
-  model: Model3D;
-  label: string;
-  onFail: (reason: string) => void;
-}) {
+export function Stage3D({ model, label }: { model: Model3D; label: string }) {
   const [ready, setReady] = useState(false);
   const turner = useRef<Turner | null>(null);
   return (
@@ -484,31 +455,29 @@ export function Stage3D({
           turner.current?.turn(...move);
         }}
       >
-        <Fallback onFail={onFail}>
-          <Canvas
-            frameloop="demand"
-            dpr={[1, 2]}
-            shadows={{ type: PCFShadowMap }}
-            camera={{ fov: 40, near: 0.05, far: 140 }}
-            gl={{
-              antialias: true,
-              powerPreference: 'low-power',
-              toneMapping: NeutralToneMapping,
-            }}
-            onCreated={() => setReady(true)}
-          >
-            <color attach="background" args={[model.sky ?? '#e6f0f2']} />
-            {model.horizon && (
-              <SkyDome top={model.sky ?? '#e6f0f2'} horizon={model.horizon} />
-            )}
-            {model.stars && <StarField />}
-            <Lights model={model} />
-            {model.solids.map((solid, i) => (
-              <SolidMesh key={i} solid={solid} />
-            ))}
-            <Controls model={model} turner={turner} />
-          </Canvas>
-        </Fallback>
+        <Canvas
+          frameloop="demand"
+          dpr={[1, 2]}
+          shadows={{ type: PCFShadowMap }}
+          camera={{ fov: 40, near: 0.05, far: 140 }}
+          gl={{
+            antialias: true,
+            powerPreference: 'low-power',
+            toneMapping: NeutralToneMapping,
+          }}
+          onCreated={() => setReady(true)}
+        >
+          <color attach="background" args={[model.sky ?? '#e6f0f2']} />
+          {model.horizon && (
+            <SkyDome top={model.sky ?? '#e6f0f2'} horizon={model.horizon} />
+          )}
+          {model.stars && <StarField />}
+          <Lights model={model} />
+          {model.solids.map((solid, i) => (
+            <SolidMesh key={i} solid={solid} />
+          ))}
+          <Controls model={model} turner={turner} />
+        </Canvas>
       </div>
       {!ready && <p className="ls-game-3d-status">Loading the 3D view…</p>}
     </div>

@@ -132,8 +132,8 @@ export const FAIR_SHORT: Readonly<Record<string, string>> = {
   higherfirst: 'Higher for the first',
   highersecond: 'Higher for the second',
   touching: 'Different heights',
-  longerfirst: 'Wait longer first',
-  longersecond: 'Wait longer second',
+  longerfirst: 'Wait longer for the first',
+  longersecond: 'Wait longer for the second',
   nowait: 'No waiting',
 };
 

@@ -242,7 +242,7 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
           caption="1/3 spoon"
         />
         <Label x={185} y={252} size={16}>
-          {`1/${parts} is ${comparedWith(setup.verdict)} 1/3`}
+          {`${shaded}/${parts} is ${comparedWith(setup.verdict)} 1/3`}
         </Label>
         <rect
           className="ls-game-touch"
@@ -584,7 +584,7 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
       b,
       [-1.1, 2.4, -1.55],
       [2.4, 0.42],
-      `You say 1/${parts} is ${comparedWith(setup.verdict)} 1/3`,
+      `You say ${shaded}/${parts} is ${comparedWith(setup.verdict)} 1/3`,
       { letters: 0.18 },
     );
   } else if (level.mode === 'mix' || level.mode === 'design') {

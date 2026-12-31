@@ -206,7 +206,7 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           y={222}
           size={15}
           width={44}
-          text={`${WATER[String(setup.water)] ?? ''} · ${WARMTH[String(setup.warmth)] ?? ''}`}
+          text={`${WATER[String(setup.water)] ?? ''} · ${scorched ? 'On a hot sill' : (WARMTH[String(setup.warmth)] ?? '')}`}
         />
         {tested && (
           <Label x={240} y={102} size={16} fill={dark ? '#fff' : ink}>

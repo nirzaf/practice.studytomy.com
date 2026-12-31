@@ -615,7 +615,7 @@ export const travellingWorkshop: GameDefinition = {
     if (mode === 'window')
       return `A window frame in front of a hidden marble ${goal.exhibit === 'lion' ? 'lion' : 'statue'}. You chose ${setup.pane === 'glass' ? 'clear glass' : setup.pane === 'stone' ? 'a stone slab' : 'a wooden board'}.`;
     if (mode === 'curtain')
-      return 'A bare curtain rail, a cotton plant, a sheep and a goat, a fabric panel and a stiff board.';
+      return 'A bare curtain rail, a cotton plant, a ball of wool, a fabric panel and a stiff board.';
     if (mode === 'step')
       return 'A model shoe on a test track with two blue plastic step tops, one ridged and one smooth.';
     if (mode === 'tool')

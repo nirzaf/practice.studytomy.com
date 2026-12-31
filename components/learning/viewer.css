@@ -34,6 +34,20 @@ video.ls-media {
   background: var(--studytomy-accent-soft, #fff0e8);
   box-shadow: inset 0 -3px 0 var(--ls-ink);
 }
+/* Four equal tabs on a phone, so they stay on one row. */
+@media (max-width: 33rem) {
+  .ls-viewer-modes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .ls-viewer-modes .ls-button {
+    flex-direction: column;
+    gap: 0.15rem;
+    padding-inline: 0;
+    font-size: clamp(0.85rem, 3.9vw, 0.95rem);
+    line-height: 1.2;
+  }
+}
 .ls-speed {
   display: inline-flex;
   align-items: center;

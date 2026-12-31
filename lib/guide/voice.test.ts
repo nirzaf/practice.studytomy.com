@@ -2,9 +2,11 @@ import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { test } from 'bun:test';
 import { games } from '../games';
+import { allLevels } from '../games/engine';
 import {
   FULL_HINT_GAMES,
   UNRECORDED_GAMES,
+  UNRECORDED_HINTS,
   recordedLevels,
   tomyLines,
 } from '../../scripts/tomy-lines';
@@ -34,8 +36,16 @@ test('every game (including Grade 9) records core, review and bonus hints', asyn
     }
     assert.deepEqual(levels, [...game.levels, ...game.reviews, game.bonus]);
     for (const level of levels)
-      for (const hint of level.hints) assert.ok(lines.has(hint), hint);
+      for (const hint of level.hints)
+        assert.equal(lines.has(hint), !UNRECORDED_HINTS.has(hint), hint);
   }
+  // One corrected hint waits for its recording. The device voice reads it.
+  assert.deepEqual(
+    [...UNRECORDED_HINTS],
+    ['Of these three steps, the eardrum comes last.'],
+  );
+  const soundHints = allLevels(games['sound-studio']).flatMap((l) => l.hints);
+  for (const hint of UNRECORDED_HINTS) assert.ok(soundHints.includes(hint));
   assert.equal(FULL_HINT_GAMES.size, 7);
   for (const id of FULL_HINT_GAMES) assert.ok(id in games, id);
   assert.equal(UNRECORDED_GAMES.size, 42);

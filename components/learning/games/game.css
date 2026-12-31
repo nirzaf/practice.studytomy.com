@@ -11,12 +11,31 @@
 .ls-game h4:focus {
   outline: none;
 }
+.ls-game {
+  scroll-margin-block-start: var(--ls-space-2);
+}
 .ls-game-bar {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--ls-space-3);
+}
+.ls-game-place p {
+  color: var(--ls-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.ls-game-place h4 {
+  font-size: clamp(1.2rem, 1rem + 0.8vw, 1.5rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.ls-game-score {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ls-space-2);
+  color: var(--ls-ink);
 }
 .ls-game-map {
   display: flex;
@@ -221,7 +240,6 @@ ol.ls-game-list {
   display: flex;
   flex-wrap: wrap;
   gap: var(--ls-space-2);
-  margin-block-end: var(--ls-space-2);
 }
 .ls-game-3d {
   position: relative;
@@ -491,43 +509,331 @@ ol.ls-game-list {
     translate: 0 0;
   }
 }
-.ls-game-flow,
-.ls-game-flow > .ls-game-workspace {
-  display: contents;
-}
-.ls-game-prologue .ls-game-scene {
-  max-inline-size: min(46rem, calc(60vh * 480 / 260));
-}
 .ls-game[hidden] *,
 .ls-viewer[hidden] .ls-game * {
   animation-play-state: paused !important;
 }
-.ls-game-lab,
-.ls-game-prologue,
-.ls-game-prologue > .ls-game-workspace,
-.ls-game-lab > .ls-game-workspace {
-  display: grid;
-  align-items: start;
-  align-content: start;
+/* The first screen: artwork, mission, and a start button that stays in view. */
+.ls-game-welcome,
+.ls-game-lab {
+  display: flex;
+  flex-flow: row wrap;
   min-inline-size: 0;
   gap: var(--ls-space-4);
 }
-.ls-game-lab .ls-game-control {
-  border-block-end: 1px solid var(--ls-border);
-  padding-block-end: var(--ls-space-3);
+.ls-game-welcome > *,
+.ls-game-brief,
+.ls-game-play-side > * {
+  flex: 0 0 100%;
+  min-inline-size: 0;
 }
-@media (min-width: 64rem) {
-  .ls-game-prologue {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
-  }
-  .ls-game-lab {
-    grid-template-columns: minmax(0, 1.55fr) minmax(21rem, 1fr);
+.ls-game-welcome-art .game-cover,
+.ls-game-welcome-art img {
+  display: block;
+  inline-size: 100%;
+}
+.ls-game-welcome-art img {
+  aspect-ratio: 16 / 9;
+  max-block-size: 40vh;
+  border-radius: var(--ls-radius-control);
+  object-fit: cover;
+}
+.ls-game-welcome-art .ls-game-scene {
+  max-inline-size: 100%;
+}
+.ls-game-welcome-text,
+.ls-game-brief {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--ls-space-3);
+}
+.ls-game-welcome .ls-game-task {
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+.ls-game-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ls-space-2);
+}
+.ls-game-facts li {
+  padding: var(--ls-space-1) var(--ls-space-3);
+  border-radius: 999px;
+  background: #e5edf2;
+  color: var(--ls-ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.ls-game-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--ls-space-3);
+}
+.ls-game-name .ls-viewer-controls {
+  flex-wrap: nowrap;
+  gap: 0;
+  margin-inline: calc(-1 * var(--ls-space-2));
+}
+.ls-game-name .ls-button {
+  min-block-size: 44px;
+  padding: 0 var(--ls-space-2);
+  border-color: transparent;
+  background: none;
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+/* The finish: the game's own artwork beside what the learner earned. */
+.ls-game-finish {
+  display: grid;
+  gap: var(--ls-space-4);
+  align-items: center;
+  padding: var(--ls-space-4);
+  border-radius: var(--ls-radius-card);
+  background: linear-gradient(120deg, #003049, #0b4a6b);
+  color: white;
+}
+.ls-game-finish img {
+  display: block;
+  inline-size: 100%;
+  border-radius: var(--ls-radius-control);
+}
+.ls-game-finish-words {
+  display: grid;
+  gap: var(--ls-space-3);
+  min-inline-size: 0;
+}
+.ls-game-finish h4 {
+  color: white;
+  font-size: clamp(1.6rem, 1.3rem + 1.5vw, 2.25rem);
+  line-height: 1.15;
+}
+.ls-game-learned {
+  display: grid;
+  gap: var(--ls-space-4);
+}
+.ls-game-learned > section {
+  display: grid;
+  align-content: start;
+  gap: var(--ls-space-2);
+  min-inline-size: 0;
+}
+@media (min-width: 48rem) {
+  .ls-game-finish {
+    grid-template-columns: minmax(12rem, 20rem) minmax(0, 1fr);
+    padding: var(--ls-space-5);
     gap: var(--ls-space-5);
   }
-  .ls-game-lab > .ls-game-workspace:first-child {
+  .ls-game-learned {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* The main buttons, always within reach of a thumb. */
+.ls-game-actions {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 3;
+  display: flex;
+  gap: var(--ls-space-2);
+  padding-block: var(--ls-space-3);
+  border-block-start: 1px solid var(--ls-border);
+  background: var(--ls-surface);
+}
+.ls-game-actions > .ls-button {
+  flex: none;
+  padding-inline: var(--ls-space-3);
+}
+.ls-game-actions > .ls-game-go {
+  flex: 1 1 0;
+  font-size: 1.1rem;
+}
+.ls-game [role='status'].ls-viewer-stack {
+  scroll-margin-block: 1rem 6rem;
+}
+.ls-game [role='status'].ls-viewer-stack:empty {
+  display: none;
+}
+.ls-game-welcome-text > .ls-viewer-controls:empty {
+  display: none;
+}
+.ls-game-controls {
+  padding: var(--ls-space-4);
+  border-radius: var(--ls-radius-card);
+  background: #f1f6f9;
+}
+.ls-game-control + .ls-game-control {
+  padding-block-start: var(--ls-space-4);
+  border-block-start: 1px solid var(--ls-border);
+}
+/*
+ * One column: the workspaces dissolve, so the picture can stay on screen
+ * while the learner scrolls through every control below it.
+ */
+.ls-game-view-side,
+.ls-game-play-side,
+.ls-game-view-side > figure,
+.ls-game-view-side .ls-game-picture {
+  display: contents;
+}
+.ls-game-view-side > *,
+.ls-game-view-side > figure > *,
+.ls-game-view-side .ls-game-frame {
+  flex: 0 0 100%;
+  min-inline-size: 0;
+}
+.ls-game-view-side .ls-game-view,
+.ls-game-view-side .ls-game-size {
+  flex: 0 1 auto;
+  margin: 0;
+}
+@media (max-width: 63.99rem) and (min-height: 35rem) {
+  .ls-game-view-side
+    .ls-game-picture:not([data-big])
+    .ls-game-frame:not(:has(.city-plan)),
+  .ls-game-view-side .ls-game-3d {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: var(--ls-surface);
+    /* Hides the controls that pass beside and just above the picture. */
+    box-shadow: 0 0 0 0.5rem var(--ls-surface);
+  }
+  .ls-game-view-side .ls-game-scene {
+    max-inline-size: calc(38vh * 480 / 260);
+    max-block-size: 38vh;
+  }
+  /* A control reached by keyboard stops between the picture and the buttons. */
+  .ls-game-control :is(button, input) {
+    scroll-margin-block: min(42vh, 58vw) 6rem;
+  }
+}
+@media (max-width: 47.99rem) {
+  .ls-game-guide {
+    inline-size: 3rem;
+    block-size: 3rem;
+  }
+  .ls-game-says {
+    gap: var(--ls-space-2);
+  }
+  .ls-game-speech {
+    gap: var(--ls-space-1);
+    padding: var(--ls-space-2) var(--ls-space-3);
+  }
+  .ls-game-map {
+    display: grid;
+    grid-auto-columns: minmax(0, 2rem);
+    grid-auto-flow: column;
+    gap: 0.3rem;
+  }
+  .ls-game-map li {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1;
+    font-size: 0.85rem;
+  }
+  .ls-game-score .ls-button > span {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .ls-game-view-side :is(.ls-game-view, .ls-game-size) .ls-button {
+    min-block-size: 44px;
+    padding-inline: var(--ls-space-3);
+    font-size: 0.95rem;
+  }
+}
+/* Two columns on a computer, a wide tablet, or a phone held sideways. */
+@media (min-width: 64rem), (min-width: 40rem) and (max-height: 35rem) {
+  .ls-game-welcome {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--ls-space-5);
+  }
+  .ls-game-welcome-art {
+    grid-row: 1 / 3;
+  }
+  .ls-game-welcome-art img {
+    max-block-size: none;
+  }
+  .ls-game-welcome > .ls-game-actions {
+    align-self: start;
+    border-block-start: 0;
+  }
+  .ls-game-lab {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(min(21rem, 46%), 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--ls-space-5);
+    align-items: start;
+  }
+  .ls-game-brief {
+    grid-area: 1 / 2;
+  }
+  .ls-game-view-side {
+    grid-area: 1 / 1 / 3;
+    display: grid;
+    gap: var(--ls-space-3);
+    min-inline-size: 0;
     position: sticky;
     inset-block-start: 1rem;
+  }
+  .ls-game-view-side > figure,
+  .ls-game-view-side .ls-game-picture {
+    display: grid;
+  }
+  .ls-game-play-side {
+    grid-area: 2 / 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ls-space-4);
+    min-inline-size: 0;
+  }
+}
+@media (max-height: 35rem) and (min-width: 40rem) {
+  /* A sideways phone is short, so the picture and buttons get the height. */
+  .ls-game-lab {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* Only the picture stays; its caption and tools scroll away below it. */
+  .ls-game-view-side {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+  }
+  .ls-game-view-side > figure,
+  .ls-game-view-side .ls-game-picture {
+    display: contents;
+  }
+  .ls-game-view-side > *,
+  .ls-game-view-side > figure > *,
+  .ls-game-view-side .ls-game-frame {
+    flex: none;
+  }
+  .ls-game-view-side .ls-game-frame,
+  .ls-game-view-side .ls-game-3d {
+    position: sticky;
+    inset-block-start: var(--ls-space-2);
+    z-index: 2;
+    background: var(--ls-surface);
+  }
+  .ls-game-view-side .ls-game-scene {
+    max-block-size: 72vh;
+  }
+  .ls-game-actions {
+    padding-block: var(--ls-space-2);
+  }
+}
+@media print {
+  .ls-game-actions,
+  .ls-game-view-side * {
+    position: static;
   }
 }
 /* A mounted Three canvas retains its intrinsic pixel width until its host can shrink. */

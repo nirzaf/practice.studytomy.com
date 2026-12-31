@@ -112,7 +112,8 @@ export function useGuideTask(task: GuideTask | null) {
 }
 
 const GuideDock = lazy(() => import('./guide-dock'));
-const PHONE = '(max-width: 639px)';
+/** Screens where a full voice panel would cover the task or the picture. */
+const PHONE = '(max-width: 1023px)';
 const GREETED_KEY = 'studytomy:guide-greeted';
 
 function viewOf(task: GuideTask | null): TaskView | null {
@@ -272,12 +273,13 @@ export function GuideProvider({ children }: { children: ReactNode }) {
     return () => phone.removeEventListener('change', clear);
   }, [inGame, message]);
 
-  // The first activity of a visit gets a short hello.
+  // The first activity of a visit gets a short hello. A game has its own
+  // character, story and Hint button, so the panel does not open over it.
   const taskKind = task ? task.audience : null;
   useEffect(() => {
     if (
       !taskKind ||
-      (inGame && window.matchMedia(PHONE).matches) ||
+      inGame ||
       prefs.quiet ||
       prefs.hidden ||
       !mounted ||

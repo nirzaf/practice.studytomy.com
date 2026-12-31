@@ -573,7 +573,7 @@ export const hundredsObservatory: GameDefinition = {
   describe: (level, setup) => {
     const g = level.goal;
     if (level.mode === 'compare')
-      return `Two clusters have ${g.left} and ${g.right} stars. You chose the ${setup.bigger} cluster and built ${setup.hundreds} hundreds, ${setup.tens} tens and ${setup.ones} ones.`;
+      return `Two clusters have ${g.left} and ${g.right} stars. You chose the cluster on the ${setup.bigger} and built ${setup.hundreds} hundreds, ${setup.tens} tens and ${setup.ones} ones.`;
     if (level.mode === 'order')
       return `Three clusters have ${g.a}, ${g.b} and ${g.c} stars. Your order is ${String(setup.order).replaceAll('-', ', ')} and you built ${setup.hundreds} hundreds, ${setup.tens} tens and ${setup.ones} ones for the middle number.`;
     if (level.mode === 'jump')
