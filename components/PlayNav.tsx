@@ -145,6 +145,7 @@ export function PlayNav() {
                 key={href}
                 to={href}
                 aria-current={current === href ? 'page' : undefined}
+                data-tomy-stop={href === '/progress' ? 'progress' : undefined}
                 onClick={() => {
                   set(false);
                   search(false);

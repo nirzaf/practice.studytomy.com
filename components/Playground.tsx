@@ -255,7 +255,11 @@ export function Playground({
         <p data-tomy-avoid="">
           {games.length} free games, each with its own story. No account needed.
         </p>
-        <div className="play-search">
+        <div
+          className="play-search"
+          data-tomy-stop="search"
+          data-tomy-do="focus"
+        >
           <Search aria-hidden="true" size={24} />
           <input
             ref={box}
@@ -336,7 +340,11 @@ export function Playground({
               ))}
           </ul>
         </div>
-        <div className="home-topics">
+        <div
+          className="home-topics"
+          data-tomy-stop="topics"
+          data-tomy-do="focus"
+        >
           {TOPICS.map((t) => (
             <button key={t} disabled={!ready} onClick={() => change({ q: t })}>
               {t}
@@ -344,6 +352,8 @@ export function Playground({
           ))}
           <button
             disabled={!ready}
+            data-tomy-stop="surprise"
+            data-tomy-do="click"
             onClick={() => {
               const near = scopedAll.filter(
                 (a) => !activeYear || a.year === activeYear,

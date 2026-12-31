@@ -28,7 +28,7 @@ export function NewGames({
     : variety(newestGames(own), (a) => a.subject + a.year, 4);
   return (
     <section id="games" className="home-wrap">
-      <div className="home-title">
+      <div className="home-title" data-tomy-stop="new-games">
         <h2>{year ? `Games for ${year}` : 'New games'}</h2>
         <a href={year ? `/games?year=${year.replace('Year ', '')}` : '/games'}>
           {own.length === 1 ? '1 game' : `All ${own.length} games`}
@@ -80,7 +80,7 @@ function MixBuilder({ sets }: { sets: readonly Activity[] }) {
     </select>
   );
   return (
-    <div className="home-mix">
+    <div className="home-mix" data-tomy-stop="mix" data-tomy-do="focus">
       <strong>Mix two topics</strong>
       {choose(0)}
       <span>with</span>
@@ -107,7 +107,7 @@ export function Challenges({ sets }: { sets: readonly Activity[] }) {
         <a href="/discover/type-assessment">All assessments</a>
       </div>
       <div className="home-challenges">
-        <a className="home-daily" href="/daily">
+        <a className="home-daily" href="/daily" data-tomy-stop="daily">
           <span className="home-pips" aria-hidden="true">
             {[1, 2, 3, 4, 5].map((n) => (
               <i key={n}>{n}</i>
@@ -146,7 +146,12 @@ export function Subjects({ all }: { all: readonly Activity[] }) {
       <div className="home-title">
         <h2>Choose a subject</h2>
       </div>
-      <nav className="home-subjects" aria-label="Subjects">
+      <nav
+        className="home-subjects"
+        aria-label="Subjects"
+        data-tomy-stop="subjects"
+        data-tomy-do="focus"
+      >
         {SUBJECTS.map(({ name, art }) => {
           const items = all.filter((a) => a.subject === name);
           const games = items.filter((a) => a.type === 'Game').length;
