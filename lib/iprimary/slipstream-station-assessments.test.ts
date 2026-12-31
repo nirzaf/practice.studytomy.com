@@ -33,9 +33,9 @@ test('Slipstream maps only the Pearson Year 6 source-linked topic and validates 
   expect(qs.map((q) => q.id)).toEqual(
     Array.from({ length: 8 }, (_, i) => `ss-q${i + 1}`),
   );
-  expect(qs.map((q) => q.answerId)).toEqual(answers);
-  for (const q of qs) {
+  for (const [index, q] of qs.entries()) {
     if (q.kind !== 'multiple_choice') throw Error('Unexpected question type');
+    expect(q.answerId).toBe(answers[index]);
     expect(scorePractice(q, q.answerId)).toBe('correct');
     for (const wrong of q.options.filter((o) => o.id !== q.answerId)) {
       expect(scorePractice(q, wrong.id)).toBe('incorrect');

@@ -143,13 +143,14 @@ test('Trial physics are separate from proposals and malformed inputs; the equal 
       shape: 'tapered',
     }),
   ).toBe(true);
-  for (const malformed of [
+  const invalid: readonly Setup[] = [
     { speed: 'impossible' },
     { medium: 'oil' },
     { shape: 'bad' },
     { predict: 'nan' },
     { extra: 42 },
-  ]) {
+  ];
+  for (const malformed of invalid) {
     expect(game.evaluate(finish, { ...finish.solution, ...malformed }).ok).toBe(
       false,
     );

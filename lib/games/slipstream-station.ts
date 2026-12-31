@@ -189,7 +189,7 @@ const contact = (id: string, stage: Stage, bearing: boolean): Level => {
   return {
     id,
     stage,
-    skill: 'friction',
+    skill: bearing ? 'friction' : 'forces',
     mode: 'contact',
     name: bearing ? 'Quiet bearing bay' : 'Brake-pad trial',
     story: bearing
@@ -350,11 +350,11 @@ export const slipstreamStation: GameDefinition = {
       id: 'forces',
       label: 'Force instruments',
       objective:
-        'Recognise weight in newtons and compare opposed horizontal force arrows.',
+        'Recognise weight in newtons, compare opposed horizontal forces, and apply braking friction.',
       mechanic:
-        'Load the model scale, then adjust the opposing trolley winches.',
+        'Load the model scale, adjust the opposed trolley winches, and select a matched braking trial.',
       evidence:
-        'Reads the instrument, chooses correct unit and direction, and predicts the immediate motion.',
+        'Reads the instrument, chooses force unit/direction, predicts immediate motion, and selects useful braking friction.',
     },
     {
       id: 'friction',

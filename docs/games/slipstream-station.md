@@ -21,11 +21,11 @@ Generated from `lib/games/slipstream-station.ts` by `bun run games:specs`. Edit 
 
 ## Educational mapping
 
-| Skill                    | Learning objective                                                                       | Mechanic                                                                                    | Evidence                                                                                     |
-| ------------------------ | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Force instruments        | Recognise weight in newtons and compare opposed horizontal force arrows.                 | Load the model scale, then adjust the opposing trolley winches.                             | Reads the instrument, chooses correct unit and direction, and predicts the immediate motion. |
-| Control the contact      | Distinguish useful and unwanted friction and tread grip.                                 | Swap friction contact or sole against a fixed reference while controlling the load or tile. | Makes the specified fair comparison and predicts the relative response.                      |
-| Compare fluid resistance | Explain how air and water resist relative movement and how streamlining can reduce drag. | Fit body shapes to twin flow tunnels at matched conditions.                                 | Controls medium and speed and predicts qualitative resistance.                               |
+| Skill                    | Learning objective                                                                          | Mechanic                                                                                      | Evidence                                                                                                            |
+| ------------------------ | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Force instruments        | Recognise weight in newtons, compare opposed horizontal forces, and apply braking friction. | Load the model scale, adjust the opposed trolley winches, and select a matched braking trial. | Reads the instrument, chooses force unit/direction, predicts immediate motion, and selects useful braking friction. |
+| Control the contact      | Distinguish useful and unwanted friction and tread grip.                                    | Swap friction contact or sole against a fixed reference while controlling the load or tile.   | Makes the specified fair comparison and predicts the relative response.                                             |
+| Compare fluid resistance | Explain how air and water resist relative movement and how streamlining can reduce drag.    | Fit body shapes to twin flow tunnels at matched conditions.                                   | Controls medium and speed and predicts qualitative resistance.                                                      |
 
 ## Scene
 
@@ -113,7 +113,7 @@ Challenge (stage 4). Skill: Force instruments. ID: `ss-slow`.
 
 ### Brake-pad trial
 
-Challenge (stage 4). Skill: Control the contact. ID: `ss-brake`.
+Challenge (stage 4). Skill: Force instruments. ID: `ss-brake`.
 
 **TOMY says:** The brake rig has a smooth reference pad. Find a textured contact that supplies greater braking resistance at the same load.
 

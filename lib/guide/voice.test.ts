@@ -61,7 +61,7 @@ test('every game (including Grade 9) records core, review and bonus hints', asyn
   }
   assert.equal(FULL_HINT_GAMES.size, 7);
   for (const id of FULL_HINT_GAMES) assert.ok(id in games, id);
-  assert.equal(UNRECORDED_GAMES.size, 47);
+  assert.equal(UNRECORDED_GAMES.size, 48);
   assert.ok(UNRECORDED_GAMES.has('aurora-switchworks'));
   assert.ok(UNRECORDED_GAMES.has('slipstream-station'));
   assert.ok(UNRECORDED_GAMES.has('microbe-commons'));
