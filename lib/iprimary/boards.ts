@@ -3,7 +3,7 @@ import { CURRICULUM_BOARDS, type CurriculumBoard } from './schema';
 /** Full display names for every supported curriculum syllabus. */
 export const BOARD_LABELS: Readonly<Record<CurriculumBoard, string>> = {
   'edexcel-iprimary': 'Pearson Edexcel iPrimary',
-  'cambridge-primary': 'Cambridge Primary (0097)',
+  'cambridge-primary': 'Cambridge Primary',
   'sri-lanka-national': 'Sri Lankan National Syllabus',
 };
 

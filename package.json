@@ -14,7 +14,7 @@
     "build:hostinger": "DEPLOY_TARGET=hostinger bun run build",
     "curriculum:generate": "bun run scripts/build-curriculum-index.ts",
     "curriculum:check": "bun run scripts/validate-curriculum.ts && bun run learning:check",
-    "learning:check": "bun run scripts/validate-iprimary-content.ts && bun scripts/build-daily.ts --check && bun scripts/build-curriculum-gap-matrix.ts --check",
+    "learning:check": "bun run scripts/validate-iprimary-content.ts && bun scripts/build-daily.ts --check && bun scripts/build-curriculum-gap-matrix.ts --check && bun scripts/build-board-scope.ts --check",
     "practice:coverage": "bun run scripts/build-practice-interaction-matrix.ts",
     "games:specs": "bun run scripts/build-game-specs.ts && bunx --no-install prettier --write docs/games",
     "tomy:record": "uv run --script scripts/record-tomy.py",

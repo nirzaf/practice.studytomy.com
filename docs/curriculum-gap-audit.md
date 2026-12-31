@@ -4,7 +4,11 @@ Historical baseline: cloud main `3849f85` (30 December 2026). This increment was
 
 The generated [authored-objective matrix](../records/curriculum-gap-matrix.csv) records each existing authored objective, its primary curriculum, grade, subject, unit, lesson, associated game, reference information and review status. Regenerate with `bun run scripts/build-curriculum-gap-matrix.ts` after any lesson change. The separate 147 Year 5 Maths Practice Lab objectives are included as practice-and-assessment, not counted as individual games. Official codes in the game rows are lesson-level references, not automatically one-to-one matches.
 
-## Current increment: verify Year 2 material choices
+## Current increment: primary board scope and award denominator
+
+See the [public-source board scope](board-scope.md) for the Cambridge/Pearson subject and edition register, exact 110-item Pearson Science Award subset, candidate mappings, source limitations and new accessibility findings. The stage/subject inventory is checked on every curriculum validation.
+
+## Previous increment: verify Year 2 material choices
 
 The previous inventory below is historical. At baseline `cc4d8a4` the catalogue had **107** games and **302** game-lesson objectives. Twin Sample Studio brings the branch to **108 games, 304 game-lesson objectives and 147 separate Year 5 practice objectives** (451 authored rows). These are not counts of official objectives fulfilled. The generated matrix is now checked during curriculum validation so a change to lesson objectives cannot silently leave it stale.
 

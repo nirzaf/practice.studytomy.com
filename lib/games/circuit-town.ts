@@ -73,6 +73,8 @@ export function circuit(level: Level, setup: Setup) {
   };
 }
 
+export const glowReading = (glow: number) => Math.round(glow * 10) / 10;
+
 const build = levelsFor('circuits', 'circuit');
 const home = levelsFor('home', 'home');
 const sort = levelsFor('materials', 'sort');
@@ -485,7 +487,7 @@ export const circuitTown: GameDefinition = {
     if (made.glow === want) return yes;
     return no(made.glow < want ? 'dim' : 'bright');
   },
-  describe: (level, setup) => {
+  describe: (level, setup, tested = false) => {
     if (level.mode === 'home')
       return `Job: we need ${level.goal.need}. Your choice: ${applianceNames[setup.appliance].toLowerCase()}. ${SAFETY[setup.action]}.`;
     if (level.mode === 'wire')
@@ -495,6 +497,12 @@ export const circuitTown: GameDefinition = {
         .map((id) => `${objectNames[id].toLowerCase()} ${setup[id]}`)
         .join('; ')}.`;
     const made = circuit(level, setup);
-    return `One loop with ${made.cells} ${made.cells === 1 ? 'cell' : 'cells'} and ${made.lamps} ${made.lamps === 1 ? 'lamp' : 'lamps'}. The switch is ${made.switch}. In the gap: ${objectNames[made.bridge].toLowerCase()}.`;
+    const description = `One loop with ${made.cells} ${made.cells === 1 ? 'cell' : 'cells'} and ${made.lamps} ${made.lamps === 1 ? 'lamp' : 'lamps'}. The switch is ${made.switch}. In the gap: ${objectNames[made.bridge].toLowerCase()}.`;
+    return (
+      description +
+      (tested
+        ? ` Glow meter: ${glowReading(made.glow)}. ${made.glow > 0 ? 'The lamps light up.' : 'The lamps stay off.'}`
+        : ` Target glow: ${level.goal.want}. The circuit has not been tested.`)
+    );
   },
 };

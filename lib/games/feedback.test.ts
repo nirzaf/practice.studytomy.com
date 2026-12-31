@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import { loadGame } from '@/components/learning/games/load';
-import { everySetup } from '@/tests/game-settings';
+import { everySetup, iterateSetups } from '@/tests/game-settings';
 import { allLevels } from './engine';
 import { GAME_IDS, type GameId } from './ids';
 import { sproutCm, sproutStation } from './sprout-station';
@@ -154,7 +154,7 @@ for (const id of GAME_IDS)
     const level = game.design;
     if (!level) return;
     const seen = new Set<string>();
-    for (const setup of everySetup(game, level)) {
+    for (const setup of iterateSetups(game, level)) {
       const verdict = game.evaluate(level, setup);
       if (verdict.ok || seen.has(verdict.misconception)) continue;
       seen.add(verdict.misconception);
@@ -165,3 +165,16 @@ for (const id of GAME_IDS)
       expect(text, `${id}: ${verdict.misconception}`).toBeTruthy();
     }
   });
+
+test('lazy feedback enumeration preserves every setting and its order', async () => {
+  for (const id of [
+    'circuit-town',
+    'raincoat-workshop',
+    'digit-lift-depot',
+  ] as const) {
+    const { game } = await loadGame(id);
+    for (const level of allLevels(game)) {
+      expect([...iterateSetups(game, level)]).toEqual(everySetup(game, level));
+    }
+  }
+});

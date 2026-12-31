@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { OBJECTS, circuit } from '@/lib/games/circuit-town';
+import { OBJECTS, circuit, glowReading } from '@/lib/games/circuit-town';
 import { items } from '@/lib/games/level';
 import {
   Label,
@@ -231,7 +231,7 @@ function Loop({ level, setup, outcome, onSet }: SceneProps) {
       >{`${cells} ${cells === 1 ? 'cell' : 'cells'}`}</Label>
       <Label x={240} y={140} size={16} fill={shown > 0 ? '#fff' : ink}>
         {wasTested(outcome)
-          ? `Glow meter: ${Math.round(shown * 10) / 10}`
+          ? `Glow meter: ${glowReading(shown)}`
           : `Target glow: ${level.goal.want}`}
       </Label>
     </>
