@@ -62,7 +62,9 @@ export function GameLessonPage({ view }: { view: GameLessonView }) {
       <div className="ls-library-hero">
         <div className="ls-library-intro">
           <p>{view.eyebrow}</p>
-          <h1 tabIndex={-1}>{view.title}</h1>
+          <h1 tabIndex={-1} data-tomy-avoid>
+            {view.title}
+          </h1>
           <p>{view.introduction}</p>
           {view.viewer && (
             <a
@@ -94,6 +96,7 @@ export function GameLessonPage({ view }: { view: GameLessonView }) {
         <section
           className="ls-library-objectives"
           aria-labelledby="learning-objectives"
+          data-tomy-avoid
         >
           <h2 id="learning-objectives">What you will learn</h2>
           <ul>

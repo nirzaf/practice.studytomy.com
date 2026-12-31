@@ -59,7 +59,14 @@ export function clearance(
 export const protect =
   'input,select,textarea,button,a[href]:not(:has(> [data-tomy-avoid="label"])),video,audio[controls],iframe,canvas,summary,[contenteditable="true"],[role="slider"],[role="button"],[data-tomy-avoid],[tabindex]:not([tabindex="-1"])';
 
-type Shift = { x: number; y: number; flying: boolean; crowded?: boolean };
+type Shift = {
+  x: number;
+  y: number;
+  flying: boolean;
+  crowded?: boolean;
+  /** Scroll-induced clearance must not fade the guide out under reduced motion. */
+  scrollAdjusted?: boolean;
+};
 const homeShift: Shift = { x: 0, y: 0, flying: false };
 const scrollDelay = 160;
 interface DockOptions {
@@ -124,7 +131,8 @@ export function useClearance(
       return;
     }
     let frame = 0,
-      settling = 0;
+      settling = 0,
+      scrollAdjusted = false;
     const measure = () => {
       frame = 0;
       if (document.hidden || !button.isConnected || grab?.current || settling)
@@ -138,6 +146,8 @@ export function useClearance(
         height: button.offsetHeight,
       };
       if (!home.width || !home.height) return;
+      const causedByScroll = scrollAdjusted;
+      scrollAdjusted = false;
       const panel = open && bubble?.current;
       const target = panel && width >= 1024 && anchor?.current;
       const visible: Box[] = [];
@@ -168,7 +178,9 @@ export function useClearance(
                   y: Math.min(0, Math.max(minimumY, old.y)),
                   flying: false,
                 });
-          return sameShift(old, next) ? old : next;
+          return sameShift(old, next)
+            ? old
+            : { ...next, scrollAdjusted: causedByScroll };
         });
         return;
       }
@@ -176,7 +188,12 @@ export function useClearance(
         ...clearance(home, visible, width, height),
         flying: false,
       };
-      if (managed) setShift((old) => (sameShift(old, next) ? old : next));
+      if (managed)
+        setShift((old) =>
+          sameShift(old, next)
+            ? old
+            : { ...next, scrollAdjusted: causedByScroll },
+        );
       else
         button.style.translate =
           next.x || next.y ? next.x + 'px ' + next.y + 'px' : '';
@@ -189,6 +206,7 @@ export function useClearance(
       clearTimeout(settling);
       settling = window.setTimeout(() => {
         settling = 0;
+        scrollAdjusted = true;
         schedule();
       }, scrollDelay);
     };

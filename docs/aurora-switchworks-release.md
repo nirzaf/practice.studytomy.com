@@ -30,3 +30,13 @@ A single original, native Pearson iPrimary Year 6 Science game fills a previousl
 ## Deployment and rollback
 
 This is a feature-branch review candidate only, not a merge or deployment request. No production data changed. Normal rollback is the release revert if the branch is ever merged, subject to existing deployment retention policy. No migration or manual intervention needed.
+
+## Mascot Tomy stability update
+
+The new scroll requirement revealed three failure modes during the same locked game's real-browser review:
+
+- Long headings and bottom curriculum metadata could sit under the floating companion. The existing avoidance contract now includes those learning navigation regions; actual text line boxes are checked at captured scroll positions.
+- The companion's compact-to-full size toggle caused an unanimated 47–89px centre snap at 768px. Keep the outer avatar's anchor constant and interpolate only compact scale and translate, including under the software-rendered low-frame-rate test. This does not change the separate native walking, jumping, landing, drag, trick or WebGL pose systems.
+- Reduced-motion scrolling could trigger the legacy fade for clearance. Scroll-induced clearance now keeps the dock fully opaque and relocates immediately after the scroll settles; explicit/non-scroll fade behavior is preserved. The pre-existing fade regression and new reduced-motion scroll regression passed together.
+
+Six of six final active-game scroll tests passed: five widths, normal motion, rapid scroll, actual mouse wheel / touch movement, simulated dynamic viewport height, stable DOM node identity, non-hidden actual rendered figure, hit-test protection, text-line non-overlap and unchanged strict continuity threshold; plus the specific reduced-motion scroll probe. Fifteen full viewport screenshots show top/middle/bottom. Browser resize is an emulation of toolbar changes, not a claim about native mobile hardware. The previous type/lint-corrected head passed all seven hosted CI jobs; latest head must pass again before the draft can be considered for release.

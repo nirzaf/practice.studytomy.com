@@ -59,6 +59,7 @@ export function useTomyTravel(
     spot,
     off,
     suspended,
+    instant,
     reduced,
     dir,
   }: {
@@ -68,6 +69,8 @@ export function useTomyTravel(
     off: boolean;
     /** Being dragged: follow the pointer exactly. */
     suspended: boolean;
+    /** Reduced-motion scroll clearance relocates without a visibility fade. */
+    instant?: boolean;
     reduced: boolean;
     dir: -1 | 1;
   },
@@ -107,7 +110,7 @@ export function useTomyTravel(
     state.at = at;
     state.view = view;
     state.dragged = suspended;
-    if (suspended || !sameView || dropped) return stop();
+    if (suspended || !sameView || dropped || instant) return stop();
     if (!before || Math.hypot(before.x - at.x, before.y - at.y) < 2) return;
     if (typeof element.animate !== 'function') return;
 
@@ -160,7 +163,7 @@ export function useTomyTravel(
       setTravel(null);
     };
     setTravel(clock);
-  }, [spot, off, suspended, reduced, dir, dock, body, shadow]);
+  }, [spot, off, suspended, instant, reduced, dir, dock, body, shadow]);
 
   useEffect(
     () => () => {
