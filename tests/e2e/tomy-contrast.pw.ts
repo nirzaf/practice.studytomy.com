@@ -3,12 +3,12 @@ import { expect, test } from '@playwright/test';
 test.use({
   viewport: { width: 390, height: 844 },
   deviceScaleFactor: 2,
-  reducedMotion: 'reduce',
 });
 
 test('both sides of Tomy’s slim limbs stay legible on dark and pale surfaces', async ({
   page,
 }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   // Use a stationary real pose. Flat mode is deterministic even without a GPU.
   await page.goto('/progress', { waitUntil: 'domcontentloaded' });
   const companion = page.locator('.tg-figure');
@@ -31,9 +31,9 @@ test('both sides of Tomy’s slim limbs stay legible on dark and pale surfaces',
       node.style.setProperty('animation', 'none', 'important');
       node.style.setProperty('transition', 'none', 'important');
     }
-    figure.append(svg);
-    plate.append(figure);
-    document.body.append(plate);
+    figure.appendChild(svg);
+    plate.appendChild(figure);
+    document.body.appendChild(plate);
   });
   const plate = page.getByTestId('tomy-edge-plate');
   const figure = plate.locator(':scope > div');
