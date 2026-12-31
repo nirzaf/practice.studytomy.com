@@ -85,6 +85,7 @@ export const GAME_IDS = [
   'rainbow-lunchbox',
   'healthy-habits',
   'growing-up-hollow',
+  'twin-sample-studio',
   'texture-trail',
   'raincoat-workshop',
   'hedgerow-homes',

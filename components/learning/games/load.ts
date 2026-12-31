@@ -479,6 +479,11 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('@/lib/games/growing-up-hollow').then((m) => m.growingUpHollow),
       import('./scenes/growing-up-hollow').then((m) => m.Scene),
     ),
+  'twin-sample-studio': () =>
+    from(
+      import('@/lib/games/twin-sample-studio').then((m) => m.twinSampleStudio),
+      import('./scenes/twin-sample-studio').then((m) => m.Scene),
+    ),
   'texture-trail': () =>
     from(
       import('@/lib/games/texture-trail').then((m) => m.textureTrail),

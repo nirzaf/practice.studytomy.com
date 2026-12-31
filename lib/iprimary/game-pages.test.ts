@@ -73,7 +73,9 @@ test('games can be filtered by Edexcel, Cambridge, and Sri Lankan National Sylla
   const cambridge = filterGamePagesByBoards(pages, ['cambridge-primary']);
   const sriLanka = filterGamePagesByBoards(pages, ['sri-lanka-national']);
 
-  expect(edexcel).toHaveLength(57);
+  expect(edexcel).toHaveLength(58);
+  expect(edexcel.some((p) => p.gameId === 'twin-sample-studio')).toBe(true);
+  expect(cambridge.some((p) => p.gameId === 'twin-sample-studio')).toBe(false);
   expect(cambridge).toHaveLength(56);
   expect(sriLanka).toHaveLength(103);
   expect(cambridge.some((page) => page.gameId === 'life-nursery')).toBe(false);

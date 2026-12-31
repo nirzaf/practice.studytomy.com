@@ -1373,6 +1373,20 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
       <ellipse cx="40" cy="64" rx="15" ry="10" fill="#e8d3ae" />
     </g>
   ),
+  'twin-sample-studio': (
+    <g>
+      <path
+        d="M25 17h30l9 16v25L52 68H28L16 58V33z"
+        fill="#228182"
+        stroke="#173546"
+        strokeWidth="3"
+      />
+      <rect x="20" y="28" width="40" height="19" rx="8" fill="#e5f7ef" />
+      <circle cx="30" cy="37" r="5" fill="#173546" />
+      <circle cx="50" cy="37" r="5" fill="#173546" />
+      <path d="M30 54q10 8 20 0" stroke="#f8c981" strokeWidth="4" fill="none" />
+    </g>
+  ),
   'texture-trail': (
     <g>
       <path
