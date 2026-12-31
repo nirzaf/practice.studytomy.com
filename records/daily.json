@@ -1733,6 +1733,86 @@
       ]
     },
     {
+      "lesson": "y6-aurora-switchworks",
+      "id": "as-q1",
+      "answer": "lamp",
+      "options": [
+        "cell",
+        "lamp",
+        "motor"
+      ]
+    },
+    {
+      "lesson": "y6-aurora-switchworks",
+      "id": "as-q2",
+      "answer": "switch",
+      "options": [
+        "switch",
+        "buzzer",
+        "wire"
+      ]
+    },
+    {
+      "lesson": "y6-aurora-switchworks",
+      "id": "as-q3",
+      "answer": "m",
+      "options": [
+        "m",
+        "cross",
+        "bell"
+      ]
+    },
+    {
+      "lesson": "y6-aurora-switchworks",
+      "id": "as-q4",
+      "answer": "both",
+      "options": [
+        "both",
+        "one",
+        "same"
+      ]
+    },
+    {
+      "lesson": "y6-aurora-switchworks",
+      "id": "as-q5",
+      "answer": "brighter",
+      "options": [
+        "same",
+        "brighter",
+        "dim"
+      ]
+    },
+    {
+      "lesson": "y6-aurora-switchworks",
+      "id": "as-q6",
+      "answer": "slower",
+      "options": [
+        "faster",
+        "slower",
+        "off"
+      ]
+    },
+    {
+      "lesson": "y6-aurora-switchworks",
+      "id": "as-q7",
+      "answer": "one",
+      "options": [
+        "many",
+        "one",
+        "switch"
+      ]
+    },
+    {
+      "lesson": "y6-aurora-switchworks",
+      "id": "as-q8",
+      "answer": "equal",
+      "options": [
+        "equal",
+        "double",
+        "none"
+      ]
+    },
+    {
       "lesson": "lk7-kites",
       "id": "lk7-kites-check",
       "answer": "c7r2",

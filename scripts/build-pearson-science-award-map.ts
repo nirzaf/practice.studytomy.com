@@ -41,6 +41,14 @@ const info = (code: string): [string, string, string] => {
       boundaries[code]!,
     ];
   }
+  if (code.startsWith('14.'))
+    return [
+      'source-linked subset; independent review pending',
+      'aurora-switchworks',
+      code === '14.1'
+        ? 'Original physical components and six standard symbol pairings, plus interpretable series diagrams; no freehand drawing claim.'
+        : 'Controlled virtual series-circuit comparisons of cell count/voltage, identical loads and switch; qualitative equal-load model, not calibrated real device output.',
+    ];
   if (code.startsWith('12.'))
     return [
       'source-linked subset; independent review pending',

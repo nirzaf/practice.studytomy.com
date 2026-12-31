@@ -690,6 +690,363 @@
           ]
         }
       ]
+    },
+    {
+      "id": "changing-circuits",
+      "title": "Electricity: changing circuits",
+      "order": 3,
+      "canonicalTopicId": "changing-series-circuits",
+      "lessons": [
+        {
+          "id": "y6-aurora-switchworks",
+          "title": "Changing series circuits: symbols and fair tests",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "edexcel-iprimary",
+          "boards": ["edexcel-iprimary"],
+          "frameworkVersion": "Pearson iPrimary Science (2018); JSC11 award Issue 2 (Nov 2024)",
+          "gradeLevel": 6,
+          "strand": "physics",
+          "canonicalTopicId": "changing-series-circuits",
+          "objectiveCodes": ["14.1", "14.2"],
+          "curriculumRef": {
+            "objectiveCode": "14.1, 14.2",
+            "sourceEdition": "Pearson International Award in Primary Science, JSC11, Issue 2, November 2024",
+            "sourceLocator": "Printed p. 18, topic 14; source and boundaries in docs/single-game-quality-tracker.md."
+          },
+          "objectives": [
+            {
+              "id": "symbols",
+              "text": "Recognise physical components and match their conventional circuit symbols."
+            },
+            {
+              "id": "comparisons",
+              "text": "Change one setting at a time in virtual series circuits and compare lamp, buzzer and motor outputs."
+            },
+            {
+              "id": "explain",
+              "text": "Explain why an open series loop stops all outputs and distinguish equal-output model configurations."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "blueprint",
+                "textBlockId": "read",
+                "startMs": 0,
+                "endMs": 10000,
+                "text": "Circuit diagrams use conventional symbols and connecting lines. A series circuit is a single loop."
+              },
+              {
+                "id": "compare",
+                "textBlockId": "worked",
+                "startMs": 10000,
+                "endMs": 20000,
+                "text": "Change one setting while keeping the other conditions alike. Compare the observed result with the reference."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "game",
+              "title": "Aurora Switchworks: Signal the City",
+              "gameId": "aurora-switchworks",
+              "summary": "Match blueprint tiles, manipulate the cells, switch and output bays, predict and test a series circuit."
+            },
+            {
+              "id": "read",
+              "kind": "text",
+              "title": "Read the workshop blueprint",
+              "paragraphs": [
+                "A series circuit has one complete path. Cells provide a voltage; wires connect parts. A closed switch completes the path and an open switch breaks it. A lamp transfers energy as light and heat, a buzzer as sound, and a motor as movement.",
+                "Recognised symbols help us interpret a diagram: a cell has a long and a short parallel line; a lamp a cross inside a circle; a motor a capital M inside a circle; a buzzer a bell outline with terminals; a switch a movable arm between two contacts; and a wire a straight line. Two or more cells in the same direction make a battery of cells.",
+                "Compare two circuits by changing only one feature. With the same kind and number of components, more identical cells connected in the same direction increase the supply voltage. At fixed supply, adding identical series outputs usually reduces each output. Opening a switch stops every output. Use the game’s ideal qualitative model: real component ratings and performance vary; never use it to choose real electrical parts or wire mains supplies."
+              ]
+            },
+            {
+              "id": "worked",
+              "kind": "worked_example",
+              "title": "A fair signal comparison",
+              "prompt": "Two virtual boards contain one identical lamp and the same cell voltage. The reference uses one cell; the test uses two cells connected in the same direction. Both switches are closed. Predict the difference.",
+              "steps": [
+                {
+                  "id": "check",
+                  "title": "Hold the other conditions fixed",
+                  "explanation": "Both boards have one lamp, the same type of cell, and a closed switch."
+                },
+                {
+                  "id": "read-result",
+                  "title": "Compare the supply",
+                  "explanation": "The two-cell board has a higher total voltage. In this model the lamp has a stronger output."
+                }
+              ]
+            },
+            {
+              "id": "notes",
+              "kind": "callout",
+              "title": "Virtual comparisons only",
+              "tone": "tip",
+              "text": "The model uses equal idealised loads. It compares direction of change, never exact brightness, loudness or motor speed in real equipment. Do not attempt wiring from this game."
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Workshop vocabulary",
+              "terms": [
+                {
+                  "id": "cell",
+                  "term": "Cell",
+                  "definition": "A source of electrical energy that provides a voltage."
+                },
+                {
+                  "id": "series",
+                  "term": "Series circuit",
+                  "definition": "A circuit with a single path through its connected components."
+                },
+                {
+                  "id": "voltage",
+                  "term": "Voltage",
+                  "definition": "Potential difference, measured in volts (V)."
+                },
+                {
+                  "id": "symbol",
+                  "term": "Circuit symbol",
+                  "definition": "A conventional drawing representing an electrical component."
+                }
+              ]
+            },
+            {
+              "id": "questions",
+              "kind": "practice",
+              "title": "Check the signal report",
+              "questions": [
+                {
+                  "id": "as-q1",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "14.1",
+                  "prompt": "The blueprint tile has a circle with a cross in it. Which part belongs in the bay?",
+                  "hint": "Read the component shape or compare one circuit change at a time.",
+                  "workedSolution": "A lamp is represented by a circle with a cross.",
+                  "correctFeedback": "A lamp is represented by a circle with a cross.",
+                  "options": [
+                    {
+                      "id": "cell",
+                      "label": "Cell",
+                      "feedback": "The cell symbol uses unequal parallel lines."
+                    },
+                    {
+                      "id": "lamp",
+                      "label": "Lamp"
+                    },
+                    {
+                      "id": "motor",
+                      "label": "Motor",
+                      "feedback": "A motor has M in its circle."
+                    }
+                  ],
+                  "answerId": "lamp"
+                },
+                {
+                  "id": "as-q2",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "14.1",
+                  "prompt": "A workshop diagram shows two contacts and a raised movable arm. Which part does this represent?",
+                  "hint": "Read the component shape or compare one circuit change at a time.",
+                  "workedSolution": "An open switch has a gap between its contacts.",
+                  "correctFeedback": "An open switch has a gap between its contacts.",
+                  "options": [
+                    {
+                      "id": "switch",
+                      "label": "Open switch"
+                    },
+                    {
+                      "id": "buzzer",
+                      "label": "Buzzer",
+                      "feedback": "The buzzer is a bell outline with two terminals."
+                    },
+                    {
+                      "id": "wire",
+                      "label": "Wire",
+                      "feedback": "An unbroken wire is drawn as a straight line."
+                    }
+                  ],
+                  "answerId": "switch"
+                },
+                {
+                  "id": "as-q3",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "14.1",
+                  "prompt": "Which description identifies the motor tile?",
+                  "hint": "Read the component shape or compare one circuit change at a time.",
+                  "workedSolution": "A motor uses a circle containing M.",
+                  "correctFeedback": "A motor uses a circle containing M.",
+                  "options": [
+                    {
+                      "id": "m",
+                      "label": "Circle containing capital M"
+                    },
+                    {
+                      "id": "cross",
+                      "label": "Circle containing a cross",
+                      "feedback": "A cross indicates a lamp."
+                    },
+                    {
+                      "id": "bell",
+                      "label": "Bell outline",
+                      "feedback": "A bell outline represents a buzzer."
+                    }
+                  ],
+                  "answerId": "m"
+                },
+                {
+                  "id": "as-q4",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "14.2",
+                  "prompt": "A single series loop powers two virtual lamps. The switch opens. What happens?",
+                  "hint": "Read the component shape or compare one circuit change at a time.",
+                  "workedSolution": "Opening the one series path stops all outputs.",
+                  "correctFeedback": "Opening the one series path stops all outputs.",
+                  "options": [
+                    {
+                      "id": "both",
+                      "label": "Both lamps stop working"
+                    },
+                    {
+                      "id": "one",
+                      "label": "Only the first lamp stops",
+                      "feedback": "Opening the only loop stops both."
+                    },
+                    {
+                      "id": "same",
+                      "label": "Nothing changes",
+                      "feedback": "There is no longer a complete path."
+                    }
+                  ],
+                  "answerId": "both"
+                },
+                {
+                  "id": "as-q5",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "14.2",
+                  "prompt": "Keep the same identical lamp and closed switch. Replace the reference cell with a higher-voltage cell. What is expected in this model?",
+                  "hint": "Read the component shape or compare one circuit change at a time.",
+                  "workedSolution": "The higher supply with the same load increases model output.",
+                  "correctFeedback": "The higher supply with the same load increases model output.",
+                  "options": [
+                    {
+                      "id": "same",
+                      "label": "The lamp has the same output",
+                      "feedback": "The model supply has changed."
+                    },
+                    {
+                      "id": "brighter",
+                      "label": "The lamp is brighter"
+                    },
+                    {
+                      "id": "dim",
+                      "label": "The lamp is dimmer",
+                      "feedback": "With the same load, higher voltage gives a stronger model output."
+                    }
+                  ],
+                  "answerId": "brighter"
+                },
+                {
+                  "id": "as-q6",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "14.2",
+                  "prompt": "The workshop adds another identical motor in series without changing the supply. What is the expected qualitative model result for each motor?",
+                  "hint": "Read the component shape or compare one circuit change at a time.",
+                  "workedSolution": "More identical series outputs at fixed supply reduce the output per component in this model.",
+                  "correctFeedback": "More identical series outputs at fixed supply reduce the output per component in this model.",
+                  "options": [
+                    {
+                      "id": "faster",
+                      "label": "Each motor speeds up",
+                      "feedback": "The same supply is shared by more identical loads."
+                    },
+                    {
+                      "id": "slower",
+                      "label": "Each motor slows down"
+                    },
+                    {
+                      "id": "off",
+                      "label": "Both always stop completely",
+                      "feedback": "The loop is still closed; the model output weakens."
+                    }
+                  ],
+                  "answerId": "slower"
+                },
+                {
+                  "id": "as-q7",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "14.2",
+                  "prompt": "To investigate the effect of cell number alone, which plan is fairest?",
+                  "hint": "Read the component shape or compare one circuit change at a time.",
+                  "workedSolution": "Change only the chosen variable to compare it fairly.",
+                  "correctFeedback": "Change only the chosen variable to compare it fairly.",
+                  "options": [
+                    {
+                      "id": "many",
+                      "label": "Change cell number and lamp number together",
+                      "feedback": "Changing two features makes the cause unclear."
+                    },
+                    {
+                      "id": "one",
+                      "label": "Change cell number and keep the other conditions alike"
+                    },
+                    {
+                      "id": "switch",
+                      "label": "Change cell count and open the switch",
+                      "feedback": "Opening the switch also affects the result."
+                    }
+                  ],
+                  "answerId": "one"
+                },
+                {
+                  "id": "as-q8",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "14.2",
+                  "prompt": "The same ideal model is used: one cell and one load versus two identical cells and two identical loads. Both switches are closed. What can we say?",
+                  "hint": "Read the component shape or compare one circuit change at a time.",
+                  "workedSolution": "The model share per identical load is equal; real devices vary.",
+                  "correctFeedback": "The model share per identical load is equal; real devices vary.",
+                  "options": [
+                    {
+                      "id": "equal",
+                      "label": "Equal model output per identical load"
+                    },
+                    {
+                      "id": "double",
+                      "label": "Exactly twice the real lamp brightness",
+                      "feedback": "The game is not a calibrated brightness measurement."
+                    },
+                    {
+                      "id": "none",
+                      "label": "The second board must be off",
+                      "feedback": "Both loops are closed."
+                    }
+                  ],
+                  "answerId": "equal"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "as-q1",
+            "as-q2",
+            "as-q3",
+            "as-q4",
+            "as-q5",
+            "as-q6",
+            "as-q7",
+            "as-q8"
+          ]
+        }
+      ]
     }
   ]
 }

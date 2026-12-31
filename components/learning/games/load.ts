@@ -479,6 +479,11 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('@/lib/games/growing-up-hollow').then((m) => m.growingUpHollow),
       import('./scenes/growing-up-hollow').then((m) => m.Scene),
     ),
+  'aurora-switchworks': () =>
+    with3D(
+      import('@/lib/games/aurora-switchworks').then((m) => m.auroraSwitchworks),
+      import('./scenes/aurora-switchworks'),
+    ),
   'microbe-commons': () =>
     from(
       import('@/lib/games/microbe-commons').then((m) => m.microbeCommons),

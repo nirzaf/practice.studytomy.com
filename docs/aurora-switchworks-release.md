@@ -1,0 +1,31 @@
+# Aurora Switchworks — incremental release candidate
+
+## Purpose and scope
+
+A single original, native Pearson iPrimary Year 6 Science game fills a previously unmapped circuit lesson. It is the only game under the new locked sequential mastery process. The remaining 111 games are queued, not independently signed off. This branch changes no other game's mechanics, visual assets, assessment content, or history.
+
+## Learning and gameplay
+
+- Eight original core challenges, two adaptive reviews, a bonus and a free-design laboratory.
+- Match cell, lamp, motor, buzzer, wire and switch symbols to physical components; predict and compare two ideal series circuits with targeted misconception feedback, progressive hints and alternate solutions.
+- Hold other inputs constant for fair tests. Open switching is visually and logically consistent; equal supply per identical output can be achieved in more than one final configuration.
+- Relative model, not a claim of real lamp brightness, motor RPM or buzzer loudness. No mains wiring or real construction activity.
+- Original assessment scenarios with eight separately checked answer keys, native JSC11 14.1–14.2 source-linked subset, and curriculum review status retained. Independent educator sign-off remains outstanding.
+
+## Visual and accessibility changes
+
+- Night-time aurora workshop with engraved schematic tiles, contrasting brass contacts, six distinctive physical components and twin comparison benches.
+- Standard circuit symbol diagrams and meaningful textual output in the primary SVG view, with optional WebGL2 geometry as a secondary view; no 3D dependency or new package.
+- Genuine existing TOMY mascot in unique 480px and 960px original workshop artwork. No copied book figures.
+- Existing guest access, XP, badges, progress, reduced-motion, mute and fallback contracts preserved. No database or authentication migration.
+
+## Verification and status
+
+- Source and design brief: see the [locked register](single-game-quality-tracker.md).
+- Independent exact arithmetic comparison of 1,296 reachable game configurations, 16 accepted outcomes, eight assessment answer keys and feedback.
+- Built Hostinger preview: six targeted Chromium journeys passed, including responsive five-width checks, axe accessibility checks and a complete campaign/bonus/alternate ending.
+- The initial complete local check hit memory/resource exhaustion and did not finish; corrected local wording/recorded-voice assertions passed in focused checks. Track final remaining checks and educator review in the locked register. No claim of a complete catalogue quality gate or launch approval.
+
+## Deployment and rollback
+
+This is a feature-branch review candidate only, not a merge or deployment request. No production data changed. Normal rollback is the release revert if the branch is ever merged, subject to existing deployment retention policy. No migration or manual intervention needed.

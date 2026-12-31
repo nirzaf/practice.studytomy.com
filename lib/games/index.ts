@@ -22,6 +22,7 @@ import { healthyHabits } from './healthy-habits';
 import { growingUpHollow } from './growing-up-hollow';
 import { pulseCourier } from './pulse-courier';
 import { microbeCommons } from './microbe-commons';
+import { auroraSwitchworks } from './aurora-switchworks';
 import { digitLiftDepot } from './digit-lift-depot';
 import { twinSampleStudio } from './twin-sample-studio';
 import { textureTrail } from './texture-trail';
@@ -201,6 +202,7 @@ export const games: Readonly<Record<GameId, GameDefinition>> = {
   'growing-up-hollow': growingUpHollow,
   'pulse-courier': pulseCourier,
   'microbe-commons': microbeCommons,
+  'aurora-switchworks': auroraSwitchworks,
   'digit-lift-depot': digitLiftDepot,
   'twin-sample-studio': twinSampleStudio,
   'texture-trail': textureTrail,
