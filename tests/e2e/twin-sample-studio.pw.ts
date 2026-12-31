@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { join } from 'node:path';
 import { twinSampleStudio as game } from '../../lib/games/twin-sample-studio';
 import { arrange } from '../arrange-game';
 
@@ -37,9 +38,20 @@ for (const width of [320, 390, 768, 1024, 1440]) {
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(width);
-      const lab = v.locator('.ls-game-lab');
+      // Capture the picture itself after scrolling it into view. A stitched
+      // full-page capture can displace sticky artwork on a narrow phone.
+      const bench = v.locator('svg.ls-game-scene');
+      await bench.scrollIntoViewIfNeeded();
+      await expect(bench).toBeInViewport({ ratio: 0.95 });
+      const proofDir = process.env.GAME_REVIEW_DIR;
+      const picture = await bench.screenshot({
+        animations: 'disabled',
+        path: proofDir
+          ? join(proofDir, 'twin-sample-studio', 'bench-' + width + '.png')
+          : undefined,
+      });
       await info.attach('sample-bench-' + width, {
-        body: await lab.screenshot(),
+        body: picture,
         contentType: 'image/png',
       });
     },

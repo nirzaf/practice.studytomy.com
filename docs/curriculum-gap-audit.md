@@ -1,10 +1,35 @@
-# Curriculum gap register — increment 1
+# Curriculum gap register
 
-Initial baseline: cloud main `3849f85` (30 December 2026). This increment was subsequently synchronised with main `a760033`, preserving upstream visual, scoring and Tomy improvements plus its separately authored 16 Year 2 games. The initial baseline contained 74 distinct games, and main subsequently added 16 Year 2 games. This branch adds one new game, Meridian Relay, to the resulting 90-game base without removing or renaming old games. Count game IDs, not levels, questions or board tags.
+Historical baseline: cloud main `3849f85` (30 December 2026). This increment was subsequently synchronised with main `a760033`, preserving upstream visual, scoring and Tomy improvements plus its separately authored 16 Year 2 games. The initial baseline contained 74 distinct games, and main subsequently added 16 Year 2 games. This branch adds one new game, Meridian Relay, to the resulting 90-game base without removing or renaming old games. Count game IDs, not levels, questions or board tags.
 
 The generated [authored-objective matrix](../records/curriculum-gap-matrix.csv) records each existing authored objective, its primary curriculum, grade, subject, unit, lesson, associated game, reference information and review status. Regenerate with `bun run scripts/build-curriculum-gap-matrix.ts` after any lesson change. The separate 147 Year 5 Maths Practice Lab objectives are included as practice-and-assessment, not counted as individual games. Official codes in the game rows are lesson-level references, not automatically one-to-one matches.
 
-## Actual repository inventory after this increment
+## Current increment: verify Year 2 material choices
+
+The previous inventory below is historical. At baseline `cc4d8a4` the catalogue had **107** games and **302** game-lesson objectives. Twin Sample Studio brings the branch to **108 games, 304 game-lesson objectives and 147 separate Year 5 practice objectives** (451 authored rows). These are not counts of official objectives fulfilled. The generated matrix is now checked during curriculum validation so a change to lesson objectives cannot silently leave it stale.
+
+[The public Pearson Year 2 sample](https://qualifications.pearson.com/content/dam/pdf/International-Primary-Curriculum/Science/2018/TeachingandLearningMaterials/iPrimary-Science-Example-SoW.pdf), page 1, Term 1 materials, identifies the following relevant objective codes. Each new or amended lesson mapping remains `needs_review`; this is not a claim of board certification.
+
+| Game               | Coverage for this increment                                                                                                                                                                       | Limits                                                                                                                                        |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Texture Trail      | C2.1B, C2.1D, C2.1G: identify and compare specimen properties, material origins and controlled tests.                                                                                             | Lesson-level references, not full official coverage.                                                                                          |
+| Raincoat Workshop  | C2.1C, C2.1F, C2.1G: material choice and fair comparison for a specified job. Zero water now leaves a dry specimen. Equal-size trials actually draw equal squares.                                | The simplified specimen model is not an engineering load or permeability measurement.                                                         |
+| Twin Sample Studio | C2.1A, C2.1C, C2.1F: make two versions of one object from different specimens, select the relevant test and use its evidence. Rejects duplicated samples and accepts valid pairs in either order. | Six prepared specimens, four test choices; no Cambridge board tag inferred from a Pearson example. Independent educator sign-off outstanding. |
+
+The source gives a **sample**, not a complete Edexcel framework. Cambridge's [description of framework progression](https://blog.cambridgeinternational.org/developing-curriculum-progression-forwards-backwards-up-down-and-across/) confirms that stage placement matters. The catalogue's 56 shared Cambridge filter entries are not an official lesson-by-lesson mapping. Full Cambridge and Edexcel stage inventories, board-specific review, and two clean catalogue-wide review cycles remain open. Recent main added Year 3 maths and Year 4 English: those should not be listed as absent or reimplemented.
+
+### Verified Cambridge follow-up
+
+Cambridge International's [curriculum coherence example, Number strand](https://blog.cambridgeinternational.org/describing-coherence-of-curriculum-pedagogy-and-assessment/) identifies Stage 4 Mathematics **4Np.02**: whole-number scaling by factors of ten and one hundred using place value. At this baseline, the only Year 4 maths game, Plank Bridge, practises fractions. The separate Edexcel Year 5 L13 practise set includes related calculations but is neither a Cambridge Stage 4 game nor evidence of a complete framework. This makes 4Np.02 a specific source-backed candidate, not a reason to re-tag L13.
+
+### Local verification for the materials increment
+
+- All 1,347 unit tests passed, including exhaustive checks of all 144 configurations for each scored, review, bonus and design case in Twin Sample Studio.
+- Eight design-system browser checks passed. Two adaptive journeys and two bonus/alternate-outcome journeys passed for Twin Sample Studio and Raincoat Workshop. The five guest browser tests verified original controls, duplicate-sample feedback, alternate valid pairs, accessible result text, and no horizontal page overflow at 320, 390, 768, 1024 and 1440 pixels.
+- [320-pixel learner-view diagram](evidence/twin-sample-phone.webp) and [1440-pixel learner-view diagram](evidence/twin-sample-desktop.webp) show the same correct experiment in Chromium. These are diagrams captured from a local production build, not a public release or an audit using a hardware screen reader.
+- Browser gates used the repository's Hostinger build target because this executor's Cloudflare preview cannot enumerate network interfaces. A production deployment and independent teacher acceptance have not been performed.
+
+## Historical inventory after increment 1
 
 | Primary curriculum | Grade/year |       Games | Status                                                                   |
 | ------------------ | ---------- | ----------: | ------------------------------------------------------------------------ |
@@ -48,7 +73,7 @@ Meridian Relay introduces selected straight-line skills in source competency 18:
 
 The complete competency 18 is not declared complete. The original game has eight increasingly demanding levels, three adaptive review cases, two valid alternative finale routes, a bonus, an unscored design bench and four separately authored practice questions. Existing shared game progress and guest access are reused. A 2D coordinate board, touch drag handles and shared keyboard-operable controls feed the same exact line model as the optional 3D view. The cover artwork and map graphics are original, without external asset downloads. Text narration and the established device-voice fallback are provided. The offline Kokoro recording attempt was stopped when its dependency attempted unapproved telemetry; none of the partial recordings are included. Existing recorded audio is unchanged.
 
-## Next cycle priorities
+## Original increment priorities (historical)
 
 1. The parallel Year 2 release now contains Texture Trail and Raincoat Workshop, so evaluate those against public sample objectives C2.1C, C2.1F and C2.1G before adding new Year 2 materials games. Do not duplicate them; fill only documented remaining gaps.
 2. Grade 13 remaining straight-line gaps (18.3 and 18.5), then integration competency 16 and other Term I subject topics. Preserve distinct A-level subject and stream labels when adding supported subjects.
@@ -57,7 +82,7 @@ The complete competency 18 is not declared complete. The original game has eight
 
 No curriculum lane is declared complete until the authorised official objectives have been inventoried and every mapping reviewed. Each meaningful batch requires independent subject checks, exhaustive reachable setup checks, real-browser interaction, mobile and desktop visual review, regression checks and updated documentation before release.
 
-## Current verification and release boundary
+## Historical Meridian verification and release boundary
 
 Meridian's rule tests independently enumerate all 117 possible settings for each scored case, check all expected accepted configurations, reject every initial configuration, verify both endings, and validate clipping and finite 3D geometry. Whole-repo unit verification against 6617bc5 passed 715 tests; both production builds passed and the earlier local SSR verified the Grade 13 route. After integrating a760033, the combined suite passed 763 of 764 tests. The remaining failure comes from the upstream Year 2 release: sixteen games have no required 480px/960px WebP covers, including Tens Harbour. Meridian has both responsive cover files. The cover validation has not been weakened and the missing upstream covers are explicitly outstanding.
 
