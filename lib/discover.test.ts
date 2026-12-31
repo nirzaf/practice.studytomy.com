@@ -107,8 +107,8 @@ test('discovery filters and groups support Edexcel, Cambridge, and Sri Lankan Na
   });
 
   expect(sriLankaGames).toHaveLength(103);
-  expect(cambridgeGames).toHaveLength(56);
-  expect(combinedGames).toHaveLength(107);
+  expect(cambridgeGames).toHaveLength(57);
+  expect(combinedGames).toHaveLength(108);
   expect(combinedGames.some((g) => g.title === 'Twin Sample Studio')).toBe(
     false,
   );

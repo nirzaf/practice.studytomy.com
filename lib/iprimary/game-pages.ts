@@ -70,7 +70,9 @@ export function gamePages(catalogue: LearningCatalogue): GamePage[] {
       group:
         entry.board === 'sri-lanka-national'
           ? `Sri Lanka · Grade ${gradeLevel} ${subjectTitle}`
-          : `Year ${gradeLevel} ${subjectTitle}`,
+          : entry.board === 'cambridge-primary'
+            ? `Cambridge · Stage ${gradeLevel} ${subjectTitle}`
+            : `Year ${gradeLevel} ${subjectTitle}`,
     });
   }
   // allLessons keeps each subject's unit order, so a stable sort by year and subject is enough.

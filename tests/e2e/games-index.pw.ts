@@ -198,7 +198,7 @@ test('the games page lists every game by year and opens one with the keyboard', 
     await expect(
       main.getByRole('heading', { name: group, level: 2, exact: true }),
     ).toBeVisible();
-  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(108);
+  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(109);
   const play = main.getByRole('link', {
     name: 'Play now: Pip’s Moving Toy Parade',
   });
@@ -256,7 +256,7 @@ test('learners can add Edexcel, Cambridge, or Sri Lankan National Syllabus to fi
   const main = page.getByRole('main');
   const syllabus = main.getByRole('group', { name: 'Syllabus options' });
 
-  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(108);
+  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(109);
   await main.getByText('Syllabus: All').click();
   await expect(
     syllabus.getByRole('button', { name: /All syllabuses/ }),
@@ -282,7 +282,7 @@ test('learners can add Edexcel, Cambridge, or Sri Lankan National Syllabus to fi
   const cambridgeButton = syllabus.getByRole('button', { name: /Cambridge/ });
   await cambridgeButton.click();
   await expect(cambridgeButton).toHaveAttribute('aria-pressed', 'true');
-  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(107);
+  await expect(main.getByRole('link', { name: /^Play / })).toHaveCount(108);
 
   await page.goto('/');
   await expect(

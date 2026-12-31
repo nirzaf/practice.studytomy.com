@@ -1373,6 +1373,29 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
       <ellipse cx="40" cy="64" rx="15" ry="10" fill="#e8d3ae" />
     </g>
   ),
+  'digit-lift-depot': (
+    <g>
+      <path
+        d="M27 17h26l4 12 7 5v28l-8 8H24l-8-8V34l7-5z"
+        fill="#42657a"
+        stroke="#193e4c"
+        strokeWidth="3"
+      />
+      <path
+        d="M25 31h30v22H25z"
+        fill="#f6cd72"
+        stroke="#704a22"
+        strokeWidth="3"
+      />
+      <path
+        d="M32 40h2m11 0h2m-16 19h18"
+        stroke="#193e4c"
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+      <path d="M29 14h22" stroke="#a77738" strokeWidth="5" />
+    </g>
+  ),
   'twin-sample-studio': (
     <g>
       <path
