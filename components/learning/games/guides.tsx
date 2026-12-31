@@ -1373,6 +1373,32 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
       <ellipse cx="40" cy="64" rx="15" ry="10" fill="#e8d3ae" />
     </g>
   ),
+  'slipstream-station': (
+    <g>
+      <rect
+        x="9"
+        y="13"
+        width="62"
+        height="54"
+        rx="22"
+        fill="#ed9f47"
+        stroke="#163a4b"
+        strokeWidth="3"
+      />
+      <path
+        d="M10 33Q40 7 70 33L66 48Q40 58 14 48Z"
+        fill="#78cbd1"
+        stroke="#1b5365"
+        strokeWidth="2"
+      />
+      <path
+        d="M15 20h50M13 58h54"
+        stroke="#f7d599"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+    </g>
+  ),
   'aurora-switchworks': (
     <g>
       <rect

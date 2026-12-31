@@ -92,6 +92,11 @@ const lessons: readonly (readonly [GameId, string, number])[] = [
   ['pulse-courier', 'year-6/science/circulation/y6-pulse-courier', 390],
   ['microbe-commons', 'year-6/science/microorganisms/y6-microbe-commons', 390],
   [
+    'slipstream-station',
+    'year-6/science/forces-air-water/y6-slipstream-station',
+    390,
+  ],
+  [
     'aurora-switchworks',
     'year-6/science/changing-circuits/y6-aurora-switchworks',
     390,

@@ -1,0 +1,24 @@
+# Slipstream Station — sequential mastery release candidate
+
+## User-facing changes
+
+- New original Pearson iPrimary Year 6 Science game and lesson at `/games/slipstream-station`: eight core force investigations, three adaptive reviews, one bonus, a separate unscored design laboratory and two authentic alternative streamlined configurations. Guest play, XP, badges, progress and standard TOMY controls are preserved.
+- Commission a model spring scale, set the proposed gravity direction, adjust two opposing winch arrows by accessible sliders or tactile diagram drag, fit contrasting contact surfaces and footwear treads, and choose virtual body shapes in matched air and water tunnels. Predict then inspect the actual simulated observation. Specific wrong setups trigger diagnostic feedback; no generic quiz-only game.
+- Eight original practice checks, a reader lesson, model safety note, vocabulary and worked fair-test explanation. The new native lesson has mapping status `needs_review`.
+
+## Educational evidence and limits
+
+- [Pearson International Award in Primary Science JSC11 Issue 2, printed pp. 19–20](https://qualifications.pearson.com/content/dam/pdf/International-Primary-Curriculum/Science/2018/SpecificationandSampleAssessments/iprimary-science-spec.pdf#page=25), objectives 16.1–16.8. Native source-linked subset, not a whole-year or board accreditation claim. [OpenStax first law](https://openstax.org/books/university-physics-volume-1/pages/5-2-newtons-first-law), [friction](https://openstax.org/books/university-physics-volume-1/pages/6-2-friction), and [NASA's drag factors](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/) cross-check direction, force balance and comparison conditions.
+- Model weight is a displayed instrument example in N; the direction arrow is explicitly the learner's proposal, not changeable gravity. Horizontal arrows use exactly 12 SVG units per newton and a zero-resultant case on an initially moving trolley. Qualitative position animation illustrates changing motion without claiming measured time, speed or distance. Positive and negative resultants are kept distinct from zero.
+- Friction, wet grip and resistance comparisons are deliberately qualitative, matched conditions and fictional model responses. Contact/grip and flow scores are internal dimensionless categories; never present them as empirical coefficients or advise actual safe equipment parameters. Air is distinguished from water, resistance opposes relative motion, and both rounded and tapered model bodies reduce model drag at matched conditions. No actual equipment experiment or safety guarantee.
+- Independent tabular expected results exercise all 531 reachable settings (21 accepted) including malformed controls, equivalent final designs and both visual/text model observations. Eight assessment answer keys separately checked; educator sign-off pending. Aurora's independent educational review also remains pending under the owner's express permission to advance.
+
+## Artwork, rendering and accessibility
+
+- Custom original layered SVG harbour gantry, proportional force arrows, instrument track and twin apparatus bays, responsive controls, muted and reduced-motion modes, optional WebGL2 secondary model with the flat picture always playable.
+- Two original 480×270 and 960×540 WebP covers. Genuine native TOMY shader rendered in an original pose, composed with a separately modelled and lit Blender miniature of the paired test tunnels. No reused existing backdrop, protected diagrams or external asset.
+- No new dependency, no public server/credential/learner data and no migration. Rollback is a normal revert if later released.
+
+## Gate status
+
+Initial unit checks passed 531 independent settings and 8 assessment keys. Source/curriculum regeneration completed. Final exact-head real browser, accessibility, full checks and educator review still outstanding; the cloud machine's initial typecheck was killed by resource pressure and is not counted as a pass. Keep the sole current game **IN PROGRESS [LOCKED]** and unmerged until agreed release gates. No other game changed.

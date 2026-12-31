@@ -1813,6 +1813,86 @@
       ]
     },
     {
+      "lesson": "y6-slipstream-station",
+      "id": "ss-q1",
+      "answer": "gravity",
+      "options": [
+        "air",
+        "gravity",
+        "mass"
+      ]
+    },
+    {
+      "lesson": "y6-slipstream-station",
+      "id": "ss-q2",
+      "answer": "newtons",
+      "options": [
+        "kg",
+        "newtons",
+        "cm"
+      ]
+    },
+    {
+      "lesson": "y6-slipstream-station",
+      "id": "ss-q3",
+      "answer": "steady",
+      "options": [
+        "stop",
+        "steady",
+        "faster"
+      ]
+    },
+    {
+      "lesson": "y6-slipstream-station",
+      "id": "ss-q4",
+      "answer": "oil",
+      "options": [
+        "rough",
+        "oil",
+        "brake"
+      ]
+    },
+    {
+      "lesson": "y6-slipstream-station",
+      "id": "ss-q5",
+      "answer": "drain",
+      "options": [
+        "heavier",
+        "drain",
+        "always"
+      ]
+    },
+    {
+      "lesson": "y6-slipstream-station",
+      "id": "ss-q6",
+      "answer": "both",
+      "options": [
+        "air",
+        "both",
+        "water"
+      ]
+    },
+    {
+      "lesson": "y6-slipstream-station",
+      "id": "ss-q7",
+      "answer": "left",
+      "options": [
+        "right",
+        "left",
+        "up"
+      ]
+    },
+    {
+      "lesson": "y6-slipstream-station",
+      "id": "ss-q8",
+      "answer": "shape",
+      "options": [
+        "speed",
+        "shape",
+        "fluid"
+      ]
+    },
+    {
       "lesson": "lk7-kites",
       "id": "lk7-kites-check",
       "answer": "c7r2",

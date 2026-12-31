@@ -41,6 +41,31 @@ const info = (code: string): [string, string, string] => {
       boundaries[code]!,
     ];
   }
+  if (code.startsWith('16.')) {
+    const boundaries: Record<string, string> = {
+      '16.1':
+        'Year 6 payload selection and proposed earthward gravity arrow; explanation of unsupported falling, not a measured drop.',
+      '16.2':
+        'Read the model spring scale, identify newtons as force units, distinguish mass units.',
+      '16.3':
+        'Opposed horizontal integer-newton arrows, balanced and unbalanced moving trolley; qualitative acceleration, not calibrated dynamics.',
+      '16.4':
+        'Matched virtual braking and lubricated bearing contact comparisons; no real-world performance or handling claim.',
+      '16.5':
+        'Specified model wet-tile groove versus plain sole grip; not a universal tread safety claim.',
+      '16.6':
+        'Virtual moving body relative to air and water; resistance on the body opposes relative movement.',
+      '16.7':
+        'Matched model air/water and shape comparisons; resistance can slow a moving object, no real force or speed values.',
+      '16.8':
+        'Two alternative streamlined body configurations at matched medium, speed and frontal width; qualitative model only.',
+    };
+    return [
+      'source-linked subset; independent review pending',
+      'slipstream-station',
+      boundaries[code]!,
+    ];
+  }
   if (code.startsWith('14.'))
     return [
       'source-linked subset; independent review pending',

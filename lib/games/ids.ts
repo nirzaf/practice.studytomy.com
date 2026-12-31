@@ -88,6 +88,7 @@ export const GAME_IDS = [
   'pulse-courier',
   'microbe-commons',
   'aurora-switchworks',
+  'slipstream-station',
   'digit-lift-depot',
   'twin-sample-studio',
   'texture-trail',
