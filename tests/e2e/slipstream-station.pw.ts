@@ -225,6 +225,26 @@ test.describe('Slipstream comparison rail', () => {
       page.on('pageerror', (e) => errors.push(e.message));
       const original = await avatar.elementHandle();
       const figure = await avatar.locator('.tg-figure').elementHandle();
+      const stableHeading = async (name: string) => {
+        await expect(
+          viewer.getByRole('heading', { name, exact: true }),
+        ).toBeFocused();
+        // There must be no outstanding programmatic page pan from the old
+        // panel. Otherwise a rapid next touch can hit a different control.
+        expect(
+          await page.evaluate(async () => {
+            const top = window.scrollY;
+            let drift = 0;
+            for (let i = 0; i < 12; i++) {
+              await new Promise<void>((resolve) =>
+                requestAnimationFrame(() => resolve()),
+              );
+              drift = Math.max(drift, Math.abs(window.scrollY - top));
+            }
+            return drift;
+          }),
+        ).toBeLessThanOrEqual(1);
+      };
       const rest = async () => {
         await expect(dock).toHaveAttribute('data-compact', 'true');
         await expect(dock).not.toHaveAttribute('data-travel', /.+/);
@@ -262,11 +282,14 @@ test.describe('Slipstream comparison rail', () => {
         ).tap();
       }
       await expect(rail).toBeVisible();
+      await stableHeading('Mission complete!');
       await rest();
       const comparison = game.compareEndings!;
       const finale = game.levels.at(-1)!;
       await button(comparison.buttonLabel).tap();
+      await stableHeading(comparison.buttonLabel);
       await button('Skip prediction').tap();
+      await stableHeading(comparison.buttonLabel);
       await arrange(
         viewer,
         game,
@@ -382,14 +405,17 @@ test.describe('Slipstream comparison rail', () => {
       await page.keyboard.press('Escape');
       await rest();
       await button('Back to recap').tap();
+      await stableHeading('Mission complete!');
       await button('Design your own').tap();
       await expect(rail).toBeVisible();
+      await stableHeading(game.design!.name);
       await rest();
       await button('Preview').tap();
       await expect(
         viewer.getByText('Look at the result', { exact: true }),
       ).toBeVisible();
       await button('Back to recap').tap();
+      await stableHeading('Mission complete!');
       await button('Try the bonus mission').tap();
       await expect(rail).toHaveCount(0);
       await expect(

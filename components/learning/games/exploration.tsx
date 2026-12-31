@@ -1,5 +1,5 @@
 import { agree } from '@/lib/games/words';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   validSetup,
   type GameDefinition,
@@ -18,6 +18,16 @@ import {
   type View3D,
 } from './player-parts';
 import { playTrial } from './sound';
+
+/** A replaced result panel is a new reading position, not a journey over
+ * the old layout. Focus it before paint and cancel competing smooth page
+ * scrolling so a second tap cannot land on a different control. Tomy's own
+ * visible movement continues independently of document scrolling. */
+export function focusStableResult(heading: HTMLHeadingElement | null) {
+  if (!heading) return;
+  heading.focus({ preventScroll: true });
+  heading.scrollIntoView({ block: 'start', behavior: 'instant' });
+}
 
 export function Reading({
   game,
@@ -144,9 +154,13 @@ export function Exploration({
   const [predict, setPredict] = useState(!!comparison && !!game.design);
   const heading = useRef<HTMLHeadingElement>(null);
   const controls = useRef<HTMLDivElement>(null);
+  const stableComparison = game.id === 'slipstream-station';
+  useLayoutEffect(() => {
+    if (stableComparison) focusStableResult(heading.current);
+  }, [predict, stableComparison]);
   useEffect(() => {
-    heading.current?.focus();
-  }, [predict]);
+    if (!stableComparison) heading.current?.focus();
+  }, [predict, stableComparison]);
   const tested = trial?.setup === setup;
   const solved = tested && !!trial?.success;
   function edit(key: string, value: Value) {
@@ -304,7 +318,8 @@ export function Exploration({
                     setAccepted(setup);
                     setTrial(undefined);
                     setSetup({ ...setup });
-                    heading.current?.focus();
+                    if (stableComparison) focusStableResult(heading.current);
+                    else heading.current?.focus();
                   }}
                 >
                   Change one thing
