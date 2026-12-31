@@ -32,6 +32,7 @@ Measured in Chromium with software WebGL (SwiftShader), the CPU slowed 4 times, 
 - A still scene draws nothing: every animation ends, and the view goes back to drawing only on change.
 - Idle motion plays for at most 10 seconds after a change (5 on the lighter tier), never with reduced motion and never while the page is hidden.
 - A scene stays under about 260 solids.
+- Words a learner needs read at least 10 px high on a 390 px phone at the start view, as large as the flat picture's labels. As a rule of thumb, letters need to be at least 0.035 times the camera distance.
 
 The lighter tier (`lib/three-d/quality.ts`) is chosen for phones and machines with few cores or little memory, and when the browser asks to save data. It draws at most 1.5 device pixels per CSS pixel, uses 1024-pixel shadow maps and keeps idle motion to 5 seconds. Both tiers show the same scene in the same colours.
 
@@ -58,7 +59,7 @@ For a game that had no 3D view before, the budget is the slowest existing view o
 | Greenhouse Rescue |  7.5 s | 3.1 s |         170 |
 | Sliding Lab       |  8.6 s | 2.8 s |         111 |
 
-Droplet Journey is ready 0.6 s later than the slowest existing view; it builds three particle lenses and a whole diorama world.
+Over three repeated runs Droplet Journey was ready in 3.2 to 3.8 s (median 3.7 s) against 3.3 to 4.5 s (median 3.4 s) for Enthalpy Hotel, so the gap is inside the run-to-run spread.
 
 ## Order of work
 

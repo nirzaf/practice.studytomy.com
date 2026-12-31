@@ -58,11 +58,16 @@ function label(
     letters = 0.12,
   }: { board?: string; frame?: string; ink?: string; letters?: number } = {},
 ) {
-  b.box(x, y, z - 0.035, w + 0.08, h + 0.08, 0.05, frame, { id: `${id}-f` });
-  b.box(x, y, z, w, h, 0.04, board, {
+  // Signs are drawn a third larger than designed, so their words read at
+  // least 10 px high on a 390 px phone at the start view.
+  const big = 1.3;
+  b.box(x, y, z - 0.035, w * big + 0.08, h * big + 0.08, 0.05, frame, {
+    id: `${id}-f`,
+  });
+  b.box(x, y, z, w * big, h * big, 0.04, board, {
     id,
     rough: 0.85,
-    print: { text, ink, letters },
+    print: { text, ink, letters: letters * big },
   });
 }
 
@@ -458,20 +463,20 @@ function track(b: Bench, t: Track) {
   for (let n = 0; n <= t.span; n += t.every)
     b.box(
       t.x0 + n * t.scale,
-      t.y - 0.175,
+      t.y - 0.2,
       face + 0.016,
-      0.22,
-      0.12,
+      0.34,
+      0.2,
       0.006,
       PAPER,
       {
         id: `${t.id}-n${n}`,
-        print: { text: String(n), ink: INK, letters: 0.1 },
+        print: { text: String(n), ink: INK, letters: 0.17 },
       },
     );
-  b.box(t.x0 - 0.2, t.y - 0.175, face + 0.016, 0.18, 0.12, 0.006, PAPER, {
+  b.box(t.x0 - 0.24, t.y - 0.2, face + 0.016, 0.28, 0.2, 0.006, PAPER, {
     id: `${t.id}-cm`,
-    print: { text: 'cm', ink: INK, letters: 0.09 },
+    print: { text: 'cm', ink: INK, letters: 0.15 },
   });
 
   // The block: waiting at the top of the ramp, or stopped on the track.
@@ -948,7 +953,7 @@ function single(props: ModelProps): Model3D {
     label(
       b,
       'notebook',
-      [-1.15, 1.62, -1.25],
+      [-1.35, 2.25, -1.25],
       [1.7, 0.44],
       `${SURFACES[a]}: ${goal.aTrials} cm\n${SURFACES[surface]}: ${bTrials[0]}, ${bTrials[1]}, ${last} cm`,
       { letters: 0.14 },

@@ -548,8 +548,8 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
   lens(b, 'solid', [-3.25, 1.5, 0.15]);
   lens(b, 'liquid', [1.35, 0.85, 1.35]);
   lens(b, 'gas', [2.85, 2.45, -0.6]);
-  sign(b, [-2.3, 0.22, 2.0], [1.6, 0.26], 'Lenses: particles up close', {
-    letters: 0.13,
+  sign(b, [-2.3, 0.22, 2.0], [2.4, 0.4], 'Lenses: particles up close', {
+    letters: 0.2,
   });
 
   // Which places are the start, the finish and the stops to visit.

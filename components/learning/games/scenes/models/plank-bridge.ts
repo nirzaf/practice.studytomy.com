@@ -2,7 +2,7 @@ import { plankLength } from '@/lib/games/plank-bridge';
 import type { Model3D, Solid } from '@/lib/three-d/model';
 import { place } from '../cast-3d';
 import { bench } from '../physics-kit';
-import { sign, tree } from '../set-3d';
+import { sign as plainSign, tree } from '../set-3d';
 import type { ModelProps } from '../../scene-kit';
 
 /*
@@ -13,6 +13,23 @@ import type { ModelProps } from '../../scene-kit';
  */
 
 type Bench = ReturnType<typeof bench>;
+
+/**
+ * A sign drawn half as large again as its design size, so its words read at
+ * least 10 px high on a 390 px phone at the start view.
+ */
+function sign(
+  b: Bench,
+  at: Parameters<typeof plainSign>[1],
+  [w, h]: readonly [number, number],
+  text: string,
+  options: { letters?: number } = {},
+) {
+  plainSign(b, at, [w * 1.5, h * 1.5], text, {
+    ...options,
+    letters: (options.letters ?? 0.12) * 1.5,
+  });
+}
 
 const WOOD = '#d98a3d';
 const WOOD_DARK = '#b86f2c';
@@ -234,8 +251,8 @@ function build({ level, setup, outcome }: ModelProps): Model3D {
           id: `board${i}`,
         },
       );
-  sign(b, [-2.5, 1.08 + BANK, -0.25], [0.7, 0.22], `${cut} equal pieces`, {
-    letters: 0.1,
+  sign(b, [-2.5, 1.18 + BANK, -0.25], [0.8, 0.26], `${cut} equal pieces`, {
+    letters: 0.14,
   });
 
   // The plank: held up while it is planned, laid once tested.
@@ -409,14 +426,14 @@ function workshop({ level, setup }: ModelProps): Model3D {
   });
   sign(
     b,
-    [-0.9, 1.4, -1.0],
+    [-1.25, 1.45, -1.0],
     [1.1, 0.22],
     'gap' in goal ? `Gap: ${marker} cm` : `Pip’s plank: ${marker} cm`,
     { letters: 0.12 },
   );
   sign(
     b,
-    [0.5, 1.4, -1.0],
+    [0.65, 1.45, -1.0],
     [1.1, 0.22],
     `Yours: ${plankLength(level, setup)} cm`,
     {

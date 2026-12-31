@@ -417,12 +417,13 @@ function protractor(
       // The zeros and 180s sit just above the base line.
       const [lx, ly] =
         i === 0 || i === 18 ? polar([px, py], 90 + turn, 0.11) : [px, py];
-      b.box(lx, ly, 0.036, 0.25, 0.15, 0.006, CREAM, {
+      // Sized to read at least 10 px high on a 390 px phone at the start view.
+      b.box(lx, ly, 0.036, 0.3, 0.2, 0.006, CREAM, {
         id: `${scale}-${i}`,
         print: {
           text: String(value),
           ink: faded ? mix(ink, CREAM, 0.55) : ink,
-          letters: scale === 'right' ? 0.125 : 0.135,
+          letters: scale === 'right' ? 0.165 : 0.18,
         },
         castShadow: false,
         rough: 0.75,
@@ -625,7 +626,7 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
           ? [side * 0.15, VY + 1.0, 0.3]
           : [side * 0.1, VY + 0.78, 0.3],
     ),
-    distance: lining ? 7.6 : long ? 6.6 : 6.1,
+    distance: lining ? 6.6 : long ? 5.7 : 5.0,
     sky: '#0c1b3a',
     horizon: '#3d5a8c',
     lighting: 'stage',
