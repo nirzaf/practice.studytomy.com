@@ -207,3 +207,36 @@ test('Both renderers remain bounded, and the visible trial result agrees with th
     }
   }
 });
+
+test('Flow direction markers cannot imply measured drag magnitude; optional bodies share their circular frontal diameter', () => {
+  const l = game.levels.at(-1)!;
+  const s = l.solution;
+  const markup = renderToStaticMarkup(
+    createElement(
+      'svg',
+      null,
+      createElement(Scene, {
+        level: l,
+        setup: s,
+        outcome: 'solved',
+        onSet: () => {},
+        misconception: null,
+      }),
+    ),
+  );
+  expect(markup.match(/data-magnitude="not-to-scale"/g)?.length).toBe(2);
+  expect(markup.match(/Drag direction/g)?.length).toBe(2);
+  const candidateColors = ['#f4af55', '#e9a248', '#e5a257', '#edbc68'];
+  for (const shape of ['blunt', 'capsule', 'tapered'] as const) {
+    const m = model({ level: l, setup: { ...s, shape }, outcome: 'solved' });
+    const bodies = m.solids.filter((solid) =>
+      candidateColors.includes(solid.color),
+    );
+    expect(bodies.length).toBe(shape === 'tapered' ? 3 : 2);
+    for (const body of bodies) {
+      expect(body.size[0]).toBe(0.65);
+      expect(body.size[2]).toBe(0.65);
+      expect(body.turn).toEqual([0, 0, 90]);
+    }
+  }
+});

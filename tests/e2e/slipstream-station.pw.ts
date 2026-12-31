@@ -165,6 +165,11 @@ test('Slipstream makes controlled trial states visible and supports actual optio
   ).toHaveCount(1);
   await button(game.testLabel).click();
   await expect(caption).toContainText('Less model resistance');
+  await expect(
+    picture.locator(
+      '[data-resistance-direction="left"][data-magnitude="not-to-scale"]',
+    ),
+  ).toHaveCount(2);
   await picture.scrollIntoViewIfNeeded();
   await picture.screenshot({ path: info.outputPath('tapered-solution.png') });
   // 3D remains optional; it uses the same solved rather than predicted state.
@@ -177,12 +182,20 @@ test('Slipstream makes controlled trial states visible and supports actual optio
 test('Slipstream flat apparatus works when WebGL2 is unavailable', async ({
   page,
 }) => {
-  await page.addInitScript(() =>
+  await page.addInitScript(() => {
     Object.defineProperty(window, 'WebGL2RenderingContext', {
       value: undefined,
       configurable: true,
-    }),
-  );
+    });
+    const draw = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      ...args: Parameters<typeof draw>
+    ) {
+      if (args[0] === 'webgl2') return null;
+      return draw.apply(this, args);
+    } as typeof draw;
+  });
   const { viewer, button, picture } = await open(page, 390);
   await expect(button('3D model')).toHaveCount(0);
   const l = game.levels[0];

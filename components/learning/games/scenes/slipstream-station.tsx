@@ -20,8 +20,7 @@ import {
 import { bench, grip, useTrial } from './physics-kit';
 import type { Model3D } from '@/lib/three-d/model';
 
-const sky = '#0b263d',
-  pale = '#e9f5ec',
+const pale = '#e9f5ec',
   mint = '#90e5d5',
   amber = '#ffd17c',
   dark = '#15384a',
@@ -579,10 +578,13 @@ function Bay({
             {'Relative flow from right'}
           </Label>
           {tested && (
-            <g data-resistance-direction="left">
+            <g data-resistance-direction="left" data-magnitude="not-to-scale">
               <Arrow from={[cx + 12, 174]} to={[cx - 18, 174]} color={amber} />
-              <Label x={cx + 59} y={178} size={10.5} fill={amber}>
-                {'Drag'}
+              <Label x={cx + 59} y={171} size={10} fill={amber}>
+                {'Drag direction'}
+              </Label>
+              <Label x={cx + 59} y={182} size={9} fill={pale}>
+                {'Not to scale'}
               </Label>
             </g>
           )}
@@ -775,31 +777,30 @@ export function model({ level, setup, outcome }: ModelProps): Model3D {
       b.box(cx, 0.46, 0.65, 2.4, 0.16, 0.13, '#a9c2c0', { metal: true });
       const c = s.medium === 'water' ? '#2596a7' : '#b8d9de';
       b.box(cx, 0.39, 0, 2.45, 0.08, 1.24, c, { rough: 0.15 });
+      // The three side profiles share a 0.65-unit circular frontal diameter.
+      // Their geometric comparison must not inadvertently vary frontal area.
       if (s.shape === 'blunt')
-        b.box(cx, 0.7, 0, 1.38, 0.48, 0.65, '#f4af55', {
+        b.disc(cx, 0.73, 0, 0.65, 1.42, 0.65, '#f4af55', {
+          turn: [0, 0, 90],
           metal: true,
           rough: 0.3,
         });
       else if (s.shape === 'capsule')
-        b.pill(cx, 0.7, 0, 0.58, 1.42, 0.65, '#e9a248', {
+        b.pill(cx, 0.73, 0, 0.65, 1.42, 0.65, '#e9a248', {
           turn: [0, 0, 90],
           metal: true,
           rough: 0.3,
         });
       else {
-        b.cone(cx - 0.36, 0.7, 0, 0.62, 0.73, 0.62, '#e5a257', {
+        b.cone(cx - 0.36, 0.73, 0, 0.65, 0.73, 0.65, '#e5a257', {
           turn: [0, 0, 90],
           metal: true,
         });
-        b.pill(cx + 0.28, 0.7, 0, 0.6, 0.8, 0.64, '#edbc68', {
+        b.pill(cx + 0.28, 0.73, 0, 0.65, 0.8, 0.65, '#edbc68', {
           turn: [0, 0, 90],
           metal: true,
         });
       }
-      b.box(cx + 0.37, 0.97, 0, 0.42, 0.07, 0.44, '#357e8b', {
-        rough: 0.2,
-        clear: 0.25,
-      });
       b.box(cx, 0.58, -0.75, 2.51, 0.22, 0.05, '#173b49', {
         print: { text: `${s.medium} / ${s.speed}`, ink: pale, letters: 0.11 },
       });

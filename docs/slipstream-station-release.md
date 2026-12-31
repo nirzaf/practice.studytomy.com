@@ -22,3 +22,9 @@
 ## Gate status
 
 Initial unit checks passed 531 independent settings and 8 assessment keys. Source/curriculum regeneration completed. Final exact-head real browser, accessibility, full checks and educator review still outstanding; the cloud machine's initial typecheck was killed by resource pressure and is not counted as a pass. Keep the sole current game **IN PROGRESS [LOCKED]** and unmerged until agreed release gates. No other game changed.
+
+### Verification follow-up
+
+- Corrected the brake investigation’s skill mapping to provide multiple genuinely independent advanced force investigations; voice availability tests account for the newly authored game’s existing device-speech fallback rather than implying recorded narration exists.
+- Fresh visual review corrected optional 3D frontal area: all blunt, rounded and tapered models have the same circular diameter, and the flat arrow legend explicitly denotes direction rather than a numerical drag magnitude. Added independent geometry and browser assertions. The fallback test now disables the actual WebGL2 canvas context, rather than only removing the global constructor.
+- The first focused production-bundle run was 14/15, including every required width and TOMY scroll journey. The one failure was the incomplete forced-context setup above. Initial whole-repo unit/type gates passed after the skill/voice corrections, but lint caught an unused colour constant; it has been removed. Final exact-candidate reruns pending; no independent educator approval is represented.
