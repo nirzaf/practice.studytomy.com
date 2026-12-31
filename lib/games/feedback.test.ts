@@ -147,11 +147,12 @@ test('Sprout Station gives seedlings in shade the height its reply describes', (
   expect(height('shady')).toBeGreaterThan(height('bright'));
 });
 
-test('every mistake on a design level has a written reply', async () => {
-  for (const id of GAME_IDS) {
+// One test per game, so a slow machine does not run out of time on them all.
+for (const id of GAME_IDS)
+  test(`${id}: every mistake on the design level has a written reply`, async () => {
     const { game } = await loadGame(id);
     const level = game.design;
-    if (!level) continue;
+    if (!level) return;
     const seen = new Set<string>();
     for (const setup of everySetup(game, level)) {
       const verdict = game.evaluate(level, setup);
@@ -163,5 +164,4 @@ test('every mistake on a design level has a written reply', async () => {
         game.misconceptions[verdict.misconception];
       expect(text, `${id}: ${verdict.misconception}`).toBeTruthy();
     }
-  }
-});
+  });

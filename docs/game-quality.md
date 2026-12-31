@@ -254,7 +254,7 @@ The first review looked at each level at its start and at its answer. Pictures c
 
 | Check                                                 | Result                                                           |
 | ----------------------------------------------------- | ---------------------------------------------------------------- |
-| `bun run check`                                       | Passed: curriculum, 1,230 unit tests, types, lint and formatting |
+| `bun run check`                                       | Passed: curriculum, 1,336 unit tests, types, lint and formatting |
 | Quality suite                                         | 535 passed, 0 failed                                             |
 | Full browser suite against the built site             | 227 passed, 0 failed                                             |
 | `bun run test:design`                                 | 8 passed, 0 failed, in the installed Chrome                      |
