@@ -22,6 +22,17 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     const dock = page.locator('.tg-dock');
     const figure = avatar.locator('.tg-figure');
     await expect(avatar).toBeVisible();
+    // The analytical visible-step bound below uses this same 640ms interval.
+    // A 320ms stylesheet could appear fine on a fast machine but jump on tablets.
+    const compactDurations = await avatar.evaluate((node) => {
+      const css = getComputedStyle(node);
+      const names = css.transitionProperty.split(',').map((s) => s.trim());
+      const times = css.transitionDuration.split(',').map((s) => s.trim());
+      return ['scale', 'translate'].map(
+        (property) => times[names.indexOf(property) % times.length],
+      );
+    });
+    expect(compactDurations).toEqual(['0.64s', '0.64s']);
     // Closing a greeting must not remove the guide. Mute through the actual UI.
     await avatar.click();
     const mute = dock.getByRole('button', { name: 'Mute Tomy', exact: true });

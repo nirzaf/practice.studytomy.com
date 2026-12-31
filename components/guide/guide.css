@@ -81,8 +81,8 @@
      avatar anchored to the same edge; the inner body owns tricks/travel. */
   transform-origin: right center;
   transition:
-    scale 320ms linear,
-    translate 320ms linear;
+    scale 640ms linear,
+    translate 640ms linear;
   inline-size: var(--tg-size);
   block-size: var(--tg-size);
   padding: 0;
