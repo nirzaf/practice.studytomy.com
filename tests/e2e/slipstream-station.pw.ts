@@ -218,7 +218,6 @@ test.describe('Slipstream comparison rail', () => {
       page,
     }, info) => {
       const { viewer, button } = await open(page, width);
-      await page.emulateMedia({ reducedMotion: motion });
       const avatar = page.locator('.tg-avatar');
       const dock = page.locator('.tg-dock');
       const rail = viewer.locator('[data-tomy-rail="comparison"]');
@@ -242,9 +241,22 @@ test.describe('Slipstream comparison rail', () => {
           .toBe(0);
         await expect(avatar).toBeInViewport({ ratio: 1 });
       };
+      // Replay the real core campaign as the precondition. The separate core
+      // scroll suite already covers normal-motion play at all five widths;
+      // avoid spending this rail-specific test's 60s budget animating setup.
+      // Switch to the requested mode *before* entering recap so the original
+      // guide motion into/out of the comparison rail remains exercised.
       for (const l of game.levels) {
         await arrange(viewer, game, l, l.solution);
         await button(game.testLabel).tap();
+        if (l === game.levels.at(-1)) {
+          await page.emulateMedia({ reducedMotion: motion });
+          expect(
+            await page.evaluate(
+              () => matchMedia('(prefers-reduced-motion: reduce)').matches,
+            ),
+          ).toBe(motion === 'reduce');
+        }
         await button(
           l === game.levels.at(-1) ? 'Finish the mission' : 'Next level',
         ).tap();
