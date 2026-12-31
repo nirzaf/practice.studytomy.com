@@ -85,6 +85,8 @@ export interface GuideDockProps {
   readonly cheers: number;
   readonly idleMs: number;
   readonly prefs: GuidePrefs;
+  /** The page's path, so Tomy can start each page afresh. */
+  readonly page: string;
   readonly dockRef: RefObject<HTMLElement | null>;
   readonly onTap: () => void;
   readonly onClose: () => void;
@@ -451,6 +453,7 @@ export function GuideProvider({ children }: { children: ReactNode }) {
             cheers={cheers}
             idleMs={idleMs}
             prefs={prefs}
+            page={path}
             dockRef={dockRef}
             onTap={onTap}
             onClose={onClose}

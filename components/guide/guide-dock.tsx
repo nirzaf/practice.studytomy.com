@@ -35,23 +35,27 @@ import { NextIdeas } from './guide-next';
 import { useClearance } from '@/packages/tomy/clearance';
 import { useTomyTravel } from '@/packages/tomy/tomy-travel';
 import { register, expression, moods } from '@/packages/tomy/core';
+import { useLively, type Visit } from './tomy-lively';
 import './guide.css';
 
 const HELPER = `${GUIDE_NAME}, your helper`;
 
-function useReducedMotion() {
-  const [reduced, setReduced] = useState(
-    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+function useMedia(media: string) {
+  const [matches, setMatches] = useState(
+    () => window.matchMedia(media).matches,
   );
   useEffect(() => {
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => setReduced(query.matches);
+    const query = window.matchMedia(media);
+    const update = () => setMatches(query.matches);
     update();
     query.addEventListener('change', update);
     return () => query.removeEventListener('change', update);
-  }, []);
-  return reduced;
+  }, [media]);
+  return matches;
 }
+const useReducedMotion = () => useMedia('(prefers-reduced-motion: reduce)');
+/** Trips around the page need room beside the content: desktops only. */
+const ROOMY = '(min-width: 1024px) and (min-height: 620px)';
 
 function GuideDock({
   task,
@@ -59,6 +63,7 @@ function GuideDock({
   cheers,
   idleMs,
   prefs,
+  page,
   dockRef,
   onTap,
   onClose,
@@ -72,8 +77,16 @@ function GuideDock({
   const moveId = useId();
   const position = useTomyPosition(avatar, prefs.hidden);
   const pinned = !!position.pinned;
+  const roomy = useMedia(ROOMY);
+  // Between jobs on a browsing page, Tomy keeps busy and shows the way round.
+  const lively = useLively(avatar, dockRef, 'tg-quip', {
+    on: !reduced && !prefs.hidden && !task && !message && !position.dragging,
+    visits: roomy && !pinned && !prefs.quiet && page === '/',
+    page,
+  });
+  const visit: Visit | null = pinned ? null : lively.visit;
   const bubble = useRef<HTMLDivElement>(null);
-  const shift = useClearance(avatar, pinned || prefs.hidden, {
+  const shift = useClearance(avatar, pinned || prefs.hidden || !!visit, {
     view: position.view,
     grab: position.grab,
     bubble,
@@ -154,14 +167,17 @@ function GuideDock({
     };
   }, [open, onClose, dockRef]);
 
-  const restingDir: -1 | 1 =
-    position.pinned && position.pinned.dock.left < window.innerWidth / 2
+  const restingDir: -1 | 1 = visit
+    ? visit.perch.dir
+    : position.pinned && position.pinned.dock.left < window.innerWidth / 2
       ? 1
       : -1;
   // Runs on every render, hidden or not, so hooks keep their order.
   const spot = position.pinned
     ? `${position.pinned.dock.left},${position.pinned.dock.top}`
-    : `auto:${shift.x},${shift.y}`;
+    : visit
+      ? `visit:${visit.perch.left},${visit.perch.top}`
+      : `auto:${shift.x},${shift.y}`;
   const travel = useTomyTravel(dockRef, body, avatar, {
     spot: `${spot}@${position.view?.width}x${position.view?.height}`,
     off: prefs.hidden,
@@ -170,6 +186,17 @@ function GuideDock({
     dir: restingDir,
   });
   const travelling = !!travel && travel.plan.kind !== 'fade';
+  // Speak up once he has arrived, never mid-leap.
+  const quip = visit && !travel && !message ? visit : null;
+  const { leave } = lively;
+  useEffect(() => {
+    if (!quip) return;
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') leave(true);
+    };
+    document.addEventListener('keydown', escape);
+    return () => document.removeEventListener('keydown', escape);
+  }, [quip, leave]);
 
   if (prefs.hidden)
     return (
@@ -219,16 +246,28 @@ function GuideDock({
   const mood: GuideMood =
     position.dragging || travelling
       ? 'move'
-      : message?.kind === 'greet'
-        ? 'wave'
-        : message?.kind === 'praise'
-          ? 'celebrate'
-          : moods[state];
+      : quip
+        ? 'point'
+        : lively.napping
+          ? 'rest'
+          : message?.kind === 'greet'
+            ? 'wave'
+            : message?.kind === 'praise'
+              ? 'celebrate'
+              : moods[state];
   const spoken = lines.join('. ');
   const autoPosition: CSSProperties & Record<'--tg-x' | '--tg-y', string> = {
     '--tg-x': shift.x + 'px',
     '--tg-y': shift.y + 'px',
   };
+  const visitPosition: CSSProperties | undefined = visit
+    ? {
+        left: visit.perch.left,
+        top: visit.perch.top,
+        right: 'auto',
+        bottom: 'auto',
+      }
+    : undefined;
 
   return (
     <aside
@@ -243,7 +282,9 @@ function GuideDock({
       data-pinned={pinned}
       data-dragging={position.dragging}
       data-travel={travel?.plan.kind}
-      style={position.pinned?.dock ?? autoPosition}
+      data-visiting={!!visit}
+      data-napping={lively.napping}
+      style={position.pinned?.dock ?? visitPosition ?? autoPosition}
     >
       <button
         ref={avatar}
@@ -255,10 +296,13 @@ function GuideDock({
         aria-describedby={moveId}
         title="Tap for a trick and help, or drag to move Tomy"
         data-trick={!reduced ? reaction?.trick : undefined}
+        data-antic={lively.antic?.antic}
         style={{ animationDuration: TRICK_MS + 'ms' }}
         {...position.controls}
+        onPointerEnter={lively.wake}
         onClick={(event) => {
           if (event.detail && position.wasDragged()) return;
+          lively.wake();
           const trick = pickTrick(lastTrick.current);
           lastTrick.current = trick;
           if (!reduced) setReaction({ trick, start: performance.now() });
@@ -277,7 +321,17 @@ function GuideDock({
             speaking={voice.talking}
             reaction={reduced ? null : reaction}
             travel={travelling ? travel : null}
+            antic={lively.antic}
+            napping={lively.napping}
+            gaze={lively.gaze}
           />
+          {lively.napping && (
+            <span className="tg-zzz" aria-hidden="true">
+              <i>z</i>
+              <i>z</i>
+              <i>Z</i>
+            </span>
+          )}
           {reaction && !reduced && (
             <span className="tg-sparks" aria-hidden="true" key={reaction.trick}>
               <i />
@@ -407,6 +461,57 @@ function GuideDock({
           </>
         )}
       </div>
+      {quip && (
+        <div
+          key={quip.key}
+          className="tg-quip"
+          data-stop={quip.id}
+          style={{
+            left: quip.perch.bubble.left,
+            top: quip.perch.bubble.top,
+            width: quip.perch.bubble.width,
+          }}
+          onPointerEnter={() => lively.hold(true)}
+          onPointerLeave={() => lively.hold(false)}
+          onFocus={() => lively.hold(true)}
+          onBlur={() => lively.hold(false)}
+        >
+          <p>{quip.line}</p>
+          {quip.action.kind === 'link' ? (
+            <a
+              className="tg-button tg-primary"
+              href={quip.action.href}
+              onClick={() => leave()}
+            >
+              {quip.label} →
+            </a>
+          ) : (
+            <button
+              type="button"
+              className="tg-button tg-primary"
+              onClick={() => {
+                const { action } = quip;
+                leave();
+                if (action.kind === 'link') return;
+                if (action.kind === 'click') return action.element.click();
+                action.element.scrollIntoView({ block: 'nearest' });
+                action.element.focus();
+              }}
+            >
+              {quip.label} →
+            </button>
+          )}
+          <button
+            type="button"
+            className="tg-quip-close"
+            aria-label={`Not now, ${GUIDE_NAME}`}
+            title="Not now"
+            onClick={() => leave(true)}
+          >
+            <X size={16} aria-hidden="true" />
+          </button>
+        </div>
+      )}
       <p className="sr-only" role="status" aria-live="polite">
         {message ? `${GUIDE_NAME} says: ${spoken}` : ''}
       </p>
