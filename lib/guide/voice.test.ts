@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { test } from 'bun:test';
+import {
+  ensureAllGenerators,
+  getRegisteredGenerators,
+  registerGenerator,
+} from '../practice/registry';
 import { games } from '../games';
 import { allLevels } from '../games/engine';
 import {
@@ -13,6 +18,24 @@ import {
 import { CLIPS } from './clips.generated';
 import { greetLine } from './copy';
 import { clipName, clipUrl, spokenForm } from './voice';
+
+test('a stand-in question generator never changes the recorded lines', async () => {
+  await ensureAllGenerators();
+  const real = getRegisteredGenerators()[0];
+  const before = await tomyLines();
+  registerGenerator({
+    ...real,
+    generate: (context) => ({
+      ...real.generate(context),
+      hints: ['Stand-in one.', 'Stand-in two.'],
+    }),
+  });
+  try {
+    assert.deepEqual(await tomyLines(), before);
+  } finally {
+    registerGenerator(real);
+  }
+});
 
 test('each recorded message maps to one MP3 and the browser index is current', async () => {
   const names = (await tomyLines()).map(clipName).sort();

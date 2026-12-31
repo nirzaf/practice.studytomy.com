@@ -249,7 +249,7 @@ The first review looked at each level at its start and at its answer. Pictures c
 
 | Check                                                 | Result                                                                                                                                                          |
 | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `bun run check`                                       | Passed: curriculum, 1,218 unit tests, types, lint and formatting                                                                                                |
+| `bun run check`                                       | Passed: curriculum, 1,219 unit tests, types, lint and formatting                                                                                                |
 | Quality suite                                         | 535 passed. One failed in the complete run because its rule about Tomy’s position was too narrow. After correcting that test, all 107 tests in its file passed. |
 | Full browser suite against the built site             | 221 passed, 0 failed                                                                                                                                            |
 | `bun run test:design`                                 | 8 passed, 0 failed, in the installed Chrome                                                                                                                     |

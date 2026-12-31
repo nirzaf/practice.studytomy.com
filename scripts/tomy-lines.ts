@@ -22,10 +22,7 @@ import {
   type Audience,
 } from '../lib/guide/copy';
 import { clipName, spokenForm } from '../lib/guide/voice';
-import {
-  ensureAllGenerators,
-  getRegisteredGenerators,
-} from '../lib/practice/registry';
+import { unitGeneratorLoaders } from '../lib/practice/registry';
 import { learningRepository } from '../src/server/learning-catalogue.server';
 
 const AUDIENCES: readonly Audience[] = ['young', 'older'];
@@ -111,9 +108,12 @@ export function recordedLevels(game: GameDefinition) {
 
 /** Hints that are fixed, or that come up often. */
 async function fixedPracticeHints() {
-  await ensureAllGenerators();
+  // Read the units themselves: a test may have put stand-ins in the registry.
+  const units = await Promise.all(
+    Object.values(unitGeneratorLoaders).map((load) => load()),
+  );
   const lines: string[] = [];
-  for (const generator of getRegisteredGenerators()) {
+  for (const generator of units.flatMap((unit) => unit.generators)) {
     const seen = new Map<string, number>();
     for (let index = 0; index < SAMPLES; index += 1) {
       const { hints } = generator.generate({
