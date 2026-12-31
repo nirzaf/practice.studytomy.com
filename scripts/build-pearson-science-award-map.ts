@@ -42,12 +42,130 @@ const info = (code: string): [string, string, string] => {
         ? 'Water transport explained/assessed in lesson; only oxygen/nutrients in dispatch game.'
         : 'Original circulation route and pulse-evidence lesson and tests; detailed respiratory-system coverage excluded.',
     ];
-  const other: Record<string, string> = {
-    '1': 'meadow-web',
-    '6': 'bloom-valley',
-    '10': 'undo-machine',
-    '16': 'sky-sea-rescue',
+  // Inspected existing game and lesson evidence for Year 6 topics which
+  // already have some content in an earlier catalogue year. Preserve those
+  // lessons, IDs, assessment versions and progress; this is not native coverage.
+  const crossYear: Record<string, [string, string]> = {
+    '6.1': [
+      'bloom-valley',
+      'Year 5: seed formation and sprouting; full development from germination to adult flowering not simulated.',
+    ],
+    '6.2': [
+      'bloom-valley',
+      'Year 5: pollination, fertilisation, dispersal and sprouting tasks; the lesson explains the sequence.',
+    ],
+    '6.3': [
+      'bloom-valley',
+      'Year 5: crowded seeds story and the lesson question about competition for resources.',
+    ],
+    '6.4': [
+      'bloom-valley',
+      'Year 5: choose dampness, temperature and oxygen for cress; not all seed varieties.',
+    ],
+    '6.5': [
+      'bloom-valley',
+      'Year 5: direct anther-to-stigma transfer task; lesson explains pollination.',
+    ],
+    '6.6': [
+      'bloom-valley',
+      'Year 5: insect- and wind-pollinated flower design tasks and corresponding explanations.',
+    ],
+    '6.7': [
+      'bloom-valley',
+      'Year 5: flower-parts lesson and jobs/route tasks; review sepals and every named part explicitly.',
+    ],
+    '6.8': [
+      'bloom-valley',
+      'Year 5: flower-part functions and pollen-tube path; not every part assessed individually.',
+    ],
+    '6.9': [
+      'bloom-valley',
+      'Year 5: pollen transfer and tube route; cell union explained in lesson rather than simulated in detail.',
+    ],
+    '6.10': [
+      'bloom-valley',
+      'Year 5: animal dispersal and other examples in lesson; game subset, not all mechanisms independently assessed.',
+    ],
+    '10.1': [
+      'salvage-lab',
+      'Year 5: use sieve, magnet or filter based on a mixture property.',
+    ],
+    '10.2': [
+      'salvage-lab',
+      'Year 5: vocabulary in linked lesson and dissolution/mass tasks; no complete terminology assessment.',
+    ],
+    '10.3': [
+      'salvage-lab',
+      'Year 5: remove solvent by evaporation to recover dissolved salt.',
+    ],
+    '10.4': [
+      'droplet-journey',
+      'Year 4: name four state changes in water; no broader material claim.',
+    ],
+    '10.5': [
+      'droplet-journey',
+      'Year 4: choose warming/cooling and explain evaporation can occur without boiling; example-dependent.',
+    ],
+    '10.6': [
+      'weather-workshop',
+      'Year 4: arrange evaporation, condensation, rain and surface flow in water-cycle tasks.',
+    ],
+    '10.7': [
+      'undo-machine',
+      'Year 5: classify reversible changes and recover original material; mixture separation is supported by Salvage Lab.',
+    ],
+    '10.8': [
+      'undo-machine',
+      'Year 5: spot gas, soot/ash and rust as evidence of new substances.',
+    ],
+    '10.9': [
+      'undo-machine',
+      'Year 5: rusting, burning and baking examples; not every source example separately assessed.',
+    ],
+    '10.10': [
+      'undo-machine',
+      'Year 5: virtual vinegar/bicarbonate trial showing gas production; tested accessible observation.',
+    ],
+    '16.1': [
+      'sky-sea-rescue',
+      'Year 5: falling parachute and gravity lesson; model drag also acts when air is present.',
+    ],
+    '16.2': [
+      'sky-sea-rescue',
+      'Year 5: choose newton-meter readings and distinguish weight from mass.',
+    ],
+    '16.3': [
+      'sky-sea-rescue',
+      'Year 5: balance upthrust/weight arrows and predict change in motion.',
+    ],
+    '16.4': [
+      'sliding-lab',
+      'Year 5: slide in different directions, fair surface comparison and stopping distances; useful friction/lubrication breadth remains partial.',
+    ],
+    '16.5': [
+      'sky-sea-rescue',
+      'Year 5: linked lesson practice includes shoe grip and brakes; no dedicated interactive grip experiment.',
+    ],
+    '16.6': [
+      'sky-sea-rescue',
+      'Year 5: parachute and boat drag tasks; air/water resistance uses simplified apparatus.',
+    ],
+    '16.7': [
+      'sky-sea-rescue',
+      'Year 5: timed drop and boat speed choices show resistance opposing motion.',
+    ],
+    '16.8': [
+      'sky-sea-rescue',
+      'Year 5: choose a streamlined hull and parachute shape; broader real-world examples not exhaustive.',
+    ],
   };
+  const reviewed = crossYear[code];
+  if (reviewed)
+    return [
+      'reviewed cross-year subset; independent review pending',
+      ...reviewed,
+    ];
+  const other: Record<string, string> = { '1': 'meadow-web' };
   const candidate = other[code.split('.')[0]];
   return candidate
     ? [
@@ -94,6 +212,15 @@ for (const row of ranges) {
         String(lesson.gradeLevel) !== grade
       )
         throw Error('Reviewed source year no longer matches: ' + mapping[1]);
+      if (
+        mapping[0].startsWith('reviewed cross-year') &&
+        String(lesson.gradeLevel) === grade
+      )
+        throw Error(
+          'Cross-year candidate now has native year: ' +
+            mapping[1] +
+            '; reassess its evidence.',
+        );
     }
     result.push([award, issue, key, grade, pages, ...mapping]);
   }
@@ -115,5 +242,7 @@ if (process.argv.includes('--check')) {
 console.log(
   '110 unique award-assessable identifiers; ' +
     result.filter((r) => r[5].startsWith('source-linked')).length +
-    ' source-linked subset mappings; none independently verified.',
+    ' source-linked subset mappings; ' +
+    result.filter((r) => r[5].startsWith('reviewed cross-year')).length +
+    ' reviewed cross-year subset mappings; none independently verified.',
 );

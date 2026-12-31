@@ -1143,12 +1143,12 @@
                 {
                   "id": "solute",
                   "term": "Solute",
-                  "definition": "A solid substance that dissolves in a liquid."
+                  "definition": "A substance dissolved in a solvent; in our examples it is solid salt or sugar."
                 },
                 {
                   "id": "solvent",
                   "term": "Solvent",
-                  "definition": "A liquid (such as water) that dissolves a solute."
+                  "definition": "The substance in which a solute dissolves; water is the solvent in our examples."
                 },
                 {
                   "id": "filtration",

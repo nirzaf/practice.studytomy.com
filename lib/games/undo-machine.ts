@@ -1,5 +1,12 @@
 import { controlsFor, firstDifference, levelsFor } from './level';
-import { choice, no, yes, type GameDefinition, type Setup } from './types';
+import {
+  choice,
+  no,
+  yes,
+  type GameDefinition,
+  type Level,
+  type Setup,
+} from './types';
 
 export const CHANGES: Readonly<Record<string, { name: string; undo: string }>> =
   {
@@ -40,6 +47,56 @@ export function reaction(setup: Setup): 'gas' | 'dissolves' | 'nothing' {
 }
 export const rusts = (setup: Setup) =>
   setup.metal === 'iron' && setup.water === 'wet' && setup.air === 'open';
+
+/** One observed result for the picture and its tested caption. */
+export function mixObservation(setup: Setup) {
+  const result = reaction(setup);
+  return result === 'gas'
+    ? { label: 'New gas!', detail: 'The balloon inflates as gas is produced.' }
+    : result === 'dissolves'
+      ? {
+          label: 'It dissolved',
+          detail: 'The visible powder disappears into the solution.',
+        }
+      : {
+          label: 'No visible change',
+          detail: 'The solid is still visible and the balloon remains flat.',
+        };
+}
+export function rustObservation(level: Level, setup: Setup) {
+  const rusty = level.goal.protect ? setup.coat !== 'paint' : rusts(setup);
+  return {
+    rusty,
+    label: rusty ? 'Rust!' : 'No rust',
+    detail: rusty
+      ? 'Rust appears in this model.'
+      : 'No rust appears in this model.',
+  };
+}
+export function undoObservation(level: Level, setup: Setup) {
+  const change = String(level.goal.change);
+  const right = CHANGES[change].undo;
+  const undone = setup.action === right && right !== 'none';
+  const restored: Record<string, string> = {
+    ice: 'Solid ice returned.',
+    salt: 'Solid salt returned.',
+    butter: 'The butter softened.',
+    chocolate: 'The chocolate set again.',
+  };
+  return {
+    undone,
+    label: undone
+      ? 'Undone!'
+      : right === 'none' && setup.action !== 'none'
+        ? 'Jammed!'
+        : setup.action === 'none'
+          ? 'Stopped'
+          : 'Not reversed',
+    detail: undone
+      ? restored[change]
+      : 'The original changed material remains.',
+  };
+}
 
 const undo = levelsFor('undo', 'undo');
 const mix = levelsFor('new', 'mix');
@@ -450,18 +507,22 @@ export const undoMachine: GameDefinition = {
         return rusts(setup) ? yes : no('rust-air');
     }
   },
-  describe: (level, setup) => {
+  describe: (level, setup, tested = false) => {
+    const evidence = (observation: { label: string; detail: string }) =>
+      tested
+        ? ` Observed: ${observation.label}${/[.!?]$/.test(observation.label) ? '' : '.'} ${observation.detail}`
+        : '';
     switch (level.mode) {
       case 'undo':
-        return `${CHANGES[level.goal.change].name}. The machine is set to: ${ACTIONS[setup.action].toLowerCase()}.`;
+        return `${CHANGES[level.goal.change].name}. The machine is set to: ${ACTIONS[setup.action].toLowerCase()}.${evidence(undoObservation(level, setup))}`;
       case 'mix':
-        return `A bottle with a balloon on top. In the bottle: ${LIQUIDS[setup.liquid].toLowerCase()} and ${POWDERS[setup.powder].toLowerCase()}.`;
+        return `A bottle with a balloon on top. In the bottle: ${LIQUIDS[setup.liquid].toLowerCase()} and ${POWDERS[setup.powder].toLowerCase()}.${evidence(mixObservation(setup))}`;
       case 'pair':
         return `Two changes side by side. ${level.goal.first}: ${setup.a === 'undo' ? 'can be undone' : 'cannot be undone'}. ${level.goal.second}: ${setup.b === 'undo' ? 'can be undone' : 'cannot be undone'}.`;
       default:
         if (level.goal.protect)
-          return `An iron wheel in the rain. Coating: ${{ paint: 'paint', 'salt-water': 'salty water', none: 'none' }[String(setup.coat)]}.`;
-        return `${METALS[setup.metal]}, ${setup.water === 'wet' ? 'wet' : 'dry'}, ${setup.air === 'open' ? 'open to the air' : 'sealed away from the air'}.`;
+          return `An iron wheel in the rain. Coating: ${{ paint: 'paint', 'salt-water': 'salty water', none: 'none' }[String(setup.coat)]}.${evidence(rustObservation(level, setup))}`;
+        return `${METALS[setup.metal]}, ${setup.water === 'wet' ? 'wet' : 'dry'}, ${setup.air === 'open' ? 'open to the air' : 'air excluded in the model'}.${evidence(rustObservation(level, setup))}`;
     }
   },
 };

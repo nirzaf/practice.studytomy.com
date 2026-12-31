@@ -1,5 +1,10 @@
 import type { ReactNode } from 'react';
-import { CHANGES, reaction, rusts } from '@/lib/games/undo-machine';
+import {
+  reaction,
+  mixObservation,
+  undoObservation,
+  rustObservation,
+} from '@/lib/games/undo-machine';
 import {
   Arrow,
   Label,
@@ -233,12 +238,8 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   const tested = wasTested(outcome);
   if (level.mode === 'undo') {
     const change = String(level.goal.change);
-    const undone =
-      tested &&
-      setup.action === CHANGES[change].undo &&
-      setup.action !== 'none';
-    const jammed =
-      tested && CHANGES[change].undo === 'none' && setup.action !== 'none';
+    const observation = undoObservation(level, setup);
+    const undone = tested && observation.undone;
     return (
       <>
         <Room look="kitchen" floor={260} />
@@ -279,15 +280,11 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           />
           <circle r="15" fill="#7a5716" />
         </g>
-        <Label x={400} y={48} size={17}>
-          {undone
-            ? 'Undone!'
-            : jammed
-              ? 'Jammed!'
-              : tested && setup.action === 'none'
-                ? 'Stopped'
-                : ''}
-        </Label>
+        <g data-observation={tested ? observation.label : undefined}>
+          <Label x={400} y={48} size={17}>
+            {tested ? observation.label : ''}
+          </Label>
+        </g>
         <Lines
           x={400}
           y={76}
@@ -359,15 +356,15 @@ export function Scene({ level, setup, outcome }: SceneProps) {
             strokeWidth="3"
           />
         )}
-        <Label x={394} y={130} size={16}>
-          {tested
-            ? {
-                gas: 'New gas!',
-                dissolves: 'It dissolved',
-                nothing: 'No change',
-              }[result]
-            : 'Ready to mix'}
-        </Label>
+        <g data-observation={tested ? mixObservation(setup).label : undefined}>
+          <Lines
+            x={394}
+            y={130}
+            size={16}
+            width={12}
+            text={tested ? mixObservation(setup).label : 'Ready to mix'}
+          />
+        </g>
       </>
     );
   }
@@ -397,7 +394,8 @@ export function Scene({ level, setup, outcome }: SceneProps) {
   }
   if (level.goal.protect) {
     const painted = setup.coat === 'paint';
-    const rusty = tested && !painted;
+    const observation = rustObservation(level, setup);
+    const rusty = tested && observation.rusty;
     return (
       <>
         <rect width="480" height="260" fill="#c9d8e3" />
@@ -439,6 +437,11 @@ export function Scene({ level, setup, outcome }: SceneProps) {
               />
             ))}
         </g>
+        <g data-observation={tested ? observation.label : undefined}>
+          <Label x={412} y={42} size={18}>
+            {tested ? observation.label : 'Test the coating'}
+          </Label>
+        </g>
         <Label x={412} y={244} size={16} fill="#fff">
           {painted
             ? 'Painted'
@@ -449,7 +452,8 @@ export function Scene({ level, setup, outcome }: SceneProps) {
       </>
     );
   }
-  const rusty = tested && rusts(setup);
+  const observation = rustObservation(level, setup);
+  const rusty = tested && observation.rusty;
   const wet = setup.water === 'wet';
   return (
     <>
@@ -501,13 +505,15 @@ export function Scene({ level, setup, outcome }: SceneProps) {
           />
         )}
       </g>
-      <Lines
-        x={408}
-        y={118}
-        text={tested ? (rusty ? 'Rust!' : 'No rust') : 'Will it rust?'}
-        size={17}
-        width={12}
-      />
+      <g data-observation={tested ? observation.label : undefined}>
+        <Lines
+          x={408}
+          y={118}
+          text={tested ? observation.label : 'Will it rust?'}
+          size={17}
+          width={12}
+        />
+      </g>
       <Lines
         x={74}
         y={118}
