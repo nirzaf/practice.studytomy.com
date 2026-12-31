@@ -248,17 +248,18 @@ The first review looked at each level at its start and at its answer. Pictures c
 - Curriculum mapping is still marked `needs_review`. No exam board has approved the content.
 - These models are simplified on purpose: Orbit Station uses a 28-day Moon cycle, Sky and Sea Rescue uses 10 N per kg, Sugarwing Studio uses 22/7 for π and Skykeepers’ sundial is at a northern site.
 - The covers of the eight English games are simpler drawings than the painted covers of the other 99.
-- Checks ran in Chromium with emulated phone sizes. No physical phone, tablet or screen reader was used.
+- The automated suites run in Chromium with emulated phone sizes. The first level of every game was also opened and tested once in WebKit, Safari’s engine, and in Firefox. No physical phone, tablet or screen reader was used.
 
 ### Results
 
-| Check                                                 | Result                                                           |
-| ----------------------------------------------------- | ---------------------------------------------------------------- |
-| `bun run check`                                       | Passed: curriculum, 1,336 unit tests, types, lint and formatting |
-| Quality suite                                         | 535 passed, 0 failed                                             |
-| Full browser suite against the built site             | 227 passed, 0 failed                                             |
-| `bun run test:design`                                 | 8 passed, 0 failed, in the installed Chrome                      |
-| Home page with axe at 320, 390, 768, 1024 and 1440 px | No overflow and no undersized control                            |
+| Check                                                                      | Result                                                                                                                                                                            |
+| -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bun run check`                                                            | Passed: curriculum, 1,336 unit tests, types, lint and formatting                                                                                                                  |
+| Quality suite                                                              | 535 passed, 0 failed                                                                                                                                                              |
+| Full browser suite against the built site                                  | 227 passed, 0 failed                                                                                                                                                              |
+| `bun run test:design`                                                      | 8 passed, 0 failed, in the installed Chrome                                                                                                                                       |
+| Live site in WebKit 27.2 (iPhone and iPad profiles, touch) and Firefox 162 | All 107 games started and answered a test press, and all 73 3D views opened, in each. No sideways scrolling. WebKit reports one harmless ResizeObserver notice as a page settles. |
+| Home page with axe at 320, 390, 768, 1024 and 1440 px                      | No overflow and no undersized control                                                                                                                                             |
 
 ## Corrections to scoring and feedback
 
