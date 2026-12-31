@@ -5,6 +5,7 @@ import type { TomyRenderer } from './tomy-gl';
 import type { TravelClock } from './tomy-travel';
 import { travelPose } from './travel';
 import { TomySvg } from './tomy-svg';
+import { anticPose, gazePose, napPose, type AnticClock } from './antics';
 
 /** Calm moods are drawn at 30 frames a second to save battery. */
 const CALM: readonly GuideMood[] = ['idle', 'rest'];
@@ -24,6 +25,9 @@ export const TomyFigure = memo(function TomyFigure({
   speaking,
   reaction,
   travel = null,
+  antic = null,
+  napping = false,
+  gaze,
 }: {
   active?: boolean;
   mood: GuideMood;
@@ -34,6 +38,12 @@ export const TomyFigure = memo(function TomyFigure({
   reaction: Reaction | null;
   /** A journey in progress: legs, arms and face follow its clock. */
   travel?: TravelClock | null;
+  /** A little routine between jobs, layered over the mood. */
+  antic?: AnticClock | null;
+  /** Asleep on his feet until something wakes him. */
+  napping?: boolean;
+  /** Where to look, from -1 to 1 around Tomy, such as at the cursor. */
+  gaze?: () => { x: number; y: number } | null;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [flat, setFlat] = useState(false);
@@ -46,12 +56,37 @@ export const TomyFigure = memo(function TomyFigure({
     speaking,
     reaction,
     travel,
+    antic,
+    napping,
+    gaze,
   });
   const redraw = useRef<() => void>(() => {});
   useEffect(() => {
-    wanted.current = { mood, dir, still, mouth, speaking, reaction, travel };
+    wanted.current = {
+      mood,
+      dir,
+      still,
+      mouth,
+      speaking,
+      reaction,
+      travel,
+      antic,
+      napping,
+      gaze,
+    };
     redraw.current();
-  }, [mood, dir, still, mouth, speaking, reaction, travel]);
+  }, [
+    mood,
+    dir,
+    still,
+    mouth,
+    speaking,
+    reaction,
+    travel,
+    antic,
+    napping,
+    gaze,
+  ]);
 
   useEffect(() => {
     const element = canvas.current;
@@ -85,18 +120,37 @@ export const TomyFigure = memo(function TomyFigure({
           setFlat(true);
         };
         const draw = (now: number) => {
-          const { mood, dir, still, mouth, speaking, reaction, travel } =
-            wanted.current;
+          const {
+            mood,
+            dir,
+            still,
+            mouth,
+            speaking,
+            reaction,
+            travel,
+            antic,
+            napping,
+            gaze,
+          } = wanted.current;
           if (priorMood !== mood) {
             priorMood = mood;
             entered = now;
           }
-          const target = responsePose(
+          let target = responsePose(
             mood,
             now / 1_000,
             (now - entered) / 1_000,
             { dir, still },
           );
+          if (!still && napping) target = napPose(target, now / 1_000);
+          // Following the cursor is eased like any other change of pose.
+          else if (
+            !still &&
+            !travel &&
+            gaze &&
+            (CALM.includes(mood) || mood === 'point')
+          )
+            target = gazePose(target, gaze());
           // Calm poses skip frames. Ease from the last actual draw and limit
           // the step when the main thread stalls or a tab has been asleep.
           const dt = Math.min(now - lastDraw, SLOW_FRAME_MS) / 1_000;
@@ -110,6 +164,8 @@ export const TomyFigure = memo(function TomyFigure({
           const journey = !still && travel ? travel.time() : null;
           if (journey !== null && travel)
             pose = travelPose(pose, travel.plan, journey);
+          if (!still && antic && !travel && !napping)
+            pose = anticPose(pose, antic, now);
           painted = !still && reaction ? trickPose(pose, reaction, now) : pose;
           renderer.draw(painted);
           lastDraw = now;
@@ -122,6 +178,7 @@ export const TomyFigure = memo(function TomyFigure({
           if (
             wanted.current.reaction ||
             wanted.current.travel ||
+            wanted.current.antic ||
             !CALM.includes(wanted.current.mood) ||
             now - lastDraw > 30
           ) {

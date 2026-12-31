@@ -5,6 +5,8 @@ export * from './pose';
 export * from './position';
 export * from './reaction';
 export * from './travel';
+export * from './antics';
+export * from './perch';
 export * from './voice';
 
 export const capabilities = {
