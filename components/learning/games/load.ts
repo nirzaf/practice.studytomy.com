@@ -136,29 +136,34 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('./scenes/models/sliding-lab'),
     ),
   'key-keepers': () =>
-    from(
+    withModel(
       import('@/lib/games/key-keepers').then((m) => m.keyKeepers),
       import('./scenes/key-keepers').then((m) => m.Scene),
+      import('./scenes/models/key-keepers'),
     ),
   'bone-workshop': () =>
-    from(
+    withModel(
       import('@/lib/games/bone-workshop').then((m) => m.boneWorkshop),
       import('./scenes/bone-workshop').then((m) => m.Scene),
+      import('./scenes/models/bone-workshop'),
     ),
   'sunny-patch': () =>
-    from(
+    withModel(
       import('@/lib/games/sunny-patch').then((m) => m.sunnyPatch),
       import('./scenes/sunny-patch').then((m) => m.Scene),
+      import('./scenes/models/sunny-patch'),
     ),
   'meadow-web': () =>
-    from(
+    withModel(
       import('@/lib/games/meadow-web').then((m) => m.meadowWeb),
       import('./scenes/meadow-web').then((m) => m.Scene),
+      import('./scenes/models/meadow-web'),
     ),
   'weather-workshop': () =>
-    from(
+    withModel(
       import('@/lib/games/weather-workshop').then((m) => m.weatherWorkshop),
       import('./scenes/weather-workshop').then((m) => m.Scene),
+      import('./scenes/models/weather-workshop'),
     ),
   'circuit-town': () =>
     from(

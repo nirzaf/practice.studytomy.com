@@ -320,11 +320,15 @@ function SolidMesh({
         transparent={see}
         opacity={finish.opacity}
         depthWrite={!see}
-        // Closed shapes only need their outside; flat panels need both faces.
+        // Closed shapes only need their outside, which halves the faces drawn
+        // and the shader variants a phone compiles. Flat panels, paper-thin
+        // boxes and see-through solids (whose far wall should show) need both.
         side={
-          solid.shape === 'box' && Math.min(...solid.size) > 0.004
-            ? FrontSide
-            : DoubleSide
+          solid.shape === 'plate' ||
+          see ||
+          (solid.shape === 'box' && Math.min(...solid.size) <= 0.004)
+            ? DoubleSide
+            : FrontSide
         }
       />
       {solid.print && <Printed print={solid.print} size={solid.size} />}
