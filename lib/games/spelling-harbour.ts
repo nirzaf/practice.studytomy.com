@@ -93,6 +93,39 @@ export function cratesFor(
   }));
 }
 
+/** Wrong words whose mistake is not the one the crate usually shows. */
+const OWN_REPLY: Readonly<Record<string, string>> = {
+  theirs: 'homophone-other',
+  toe: 'homophone-other',
+  tow: 'homophone-other',
+  heere: 'homophone-spelling',
+  hier: 'homophone-spelling',
+  makking: 'suffix-e-letters',
+  macking: 'suffix-e-letters',
+  smilling: 'suffix-e-letters',
+  smilng: 'suffix-e-letters',
+  hoppping: 'suffix-e-letters',
+  hopping: 'suffix-e-letters',
+  danccing: 'suffix-e-letters',
+  dansing: 'suffix-e-letters',
+  carriedd: 'suffix-y-letters',
+  caried: 'suffix-y-letters',
+  hapier: 'suffix-y-letters',
+  happiest: 'suffix-y-letters',
+  criedd: 'suffix-y-letters',
+  triedd: 'suffix-y-letters',
+  triied: 'suffix-y-letters',
+};
+
+/** The reply for one wrong crate. A word with three p’s fits two rules. */
+function replyFor(
+  s: { misconception: string; options: Readonly<Record<string, string>> },
+  value: string,
+): string {
+  if (s.misconception === 'suffix-double') return s.misconception;
+  return OWN_REPLY[s.options[value]] ?? s.misconception;
+}
+
 export const spellingHarbour: GameDefinition = {
   id: 'spelling-harbour',
   title: 'The Spelling Harbour',
@@ -809,7 +842,8 @@ export const spellingHarbour: GameDefinition = {
     if (!spec) return no('suffix-spelling');
     if (spec.kind === 'cargo') {
       for (const s of spec.slots)
-        if (setup[s.key] !== level.solution[s.key]) return no(s.misconception);
+        if (setup[s.key] !== level.solution[s.key])
+          return no(replyFor(s, String(setup[s.key])));
       return yes;
     }
     const tags = spec.slots.map(
@@ -820,7 +854,10 @@ export const spellingHarbour: GameDefinition = {
       const stray = spec.slots.findIndex(
         (s, i) => tags[i] === 'other' && s.key !== 'card',
       );
-      if (stray >= 0) return no(spec.slots[stray].misconception);
+      if (stray >= 0)
+        return no(
+          replyFor(spec.slots[stray], String(setup[spec.slots[stray].key])),
+        );
       return no('finale-mixed-load');
     }
     // Design: a misspelled crate first, then the card, then a mixed load.
@@ -841,6 +878,14 @@ export const spellingHarbour: GameDefinition = {
       '“Check the suffix rule for that crate,” says Sam. “Swim doubles its m, and smile drops its e.”',
     'homophone-meaning':
       '“Those words sound the same, so choose by meaning,” says Sam. “Read the sentence and ask what it means.”',
+    'homophone-other':
+      '“That word does not even sound right here,” says Sam. “Say the sentence aloud, then choose the word that fits the sound and the meaning.”',
+    'homophone-spelling':
+      '“That spelling is not an English word,” says Sam. “Hear has ear inside it, and here is a place.”',
+    'suffix-e-letters':
+      '“You dropped the e, and that is right,” says Sam. “Now check the other letters. Each one stays the same, and nothing doubles before -ing.”',
+    'suffix-y-letters':
+      '“You changed the y to i, and that is right,” says Sam. “Now check the other letters and the ending you were asked to add.”',
     'prefix-spelling':
       '“Keep the root word whole after the prefix,” says Sam. “Un + happy, re + write, dis + appear.”',
     'plural-ending':

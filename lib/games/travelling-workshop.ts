@@ -387,9 +387,9 @@ export const travellingWorkshop: GameDefinition = {
       'This piece has a curved side, so it rolls. A shelf needs a flat board.',
     'tree-part': 'Logs come from the trunk and the big branches of a tree.',
     'not-see-through':
-      'The lion is hidden. Light cannot pass through that pane.',
+      'The statue is hidden. Light cannot pass through that pane.',
     'light-blocked':
-      'Look through the glass. Light passes through it, so we can see the lion.',
+      'Look through the glass. Light passes through it, so we can see the statue.',
     'why-marble':
       'Marble is a hard stone. That is why statues made from it last.',
     'cotton-source': 'Cotton grows on a plant.',

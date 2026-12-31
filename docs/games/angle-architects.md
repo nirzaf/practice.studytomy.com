@@ -405,6 +405,7 @@ Unscored design challenge. Skill: Spot parallel, perpendicular and symmetry. ID:
 - `turn-direction`: “That is the other way round,” says Mira. “Clockwise follows the clock hands; anticlockwise goes against them. I asked for one special way.”
 - `turn-amount`: “How far did the crane swing?” asks Mira. “A quarter, a half and a three-quarter turn all land differently.”
 - `right-angle-count`: “Count the right angles,” says Mira. “A quarter turn is 1 right angle, a half turn is 2, and a three-quarter turn is 3.”
+- `square-corners`: “Look at each corner,” says Mira. “A right angle is a square corner, like the corner of a book. How many are there?”
 - `facing-way`: “Check where the crane points now,” says Mira. “North is up, east is right, south is down and west is left.”
 - `shape-name`: “That name belongs to a different shape,” says Mira. “Count the sides and look at the corners.”
 - `count-sides`: “Count the sides slowly,” says Mira. “Touch each straight side as you count.”
@@ -420,7 +421,8 @@ Unscored design challenge. Skill: Spot parallel, perpendicular and symmetry. ID:
 - `fold-line`: “That fold does not make the halves match,” says Mira. “Picture folding the panel and see where the corners land.”
 - `roof-shape`: “You wrote five faces, but that block does not have five faces,” says Mira. “Choose a block that really has five.”
 - `finale-faces`: “The tower roof must have exactly five faces,” says Mira. “Count the faces of each block again.”
-- `design-no-symmetry`: “That panel cannot fold exactly in half,” says Mira. “Choose a shape with at least one line of symmetry, and pick a fold line.”
+- `design-no-symmetry`: “That panel cannot fold exactly in half,” says Mira. “Choose a shape with at least one line of symmetry.”
+- `design-has-fold`: “That panel does have a fold line,” says Mira. “Picture folding it so both halves match, then pick that line.”
 - `design-counts`: “Check your counts for that shape,” says Mira. “How many lines of symmetry and right angles does it really have?”
 - `design-fold`: “That fold does not make the halves match for this shape,” says Mira. “Try a different fold line.”
 

@@ -16,6 +16,7 @@ import {
   Dices,
   Play,
   Search,
+  SlidersHorizontal,
   X,
 } from 'lucide-react';
 import { GameCover } from './games/game-cover';
@@ -94,6 +95,24 @@ export function GamesIndex({
     setFromAddress(search.boards.length > 0);
   }, [address, search]);
   useEffect(() => () => clearTimeout(typing.current), []);
+
+  // Once the filters have scrolled away, the results line offers a way back.
+  const [passed, setPassed] = useState(false);
+  useEffect(() => {
+    if (!tools.current) return;
+    const watch = new IntersectionObserver(([entry]) =>
+      setPassed(!entry.isIntersecting && entry.boundingClientRect.top < 0),
+    );
+    watch.observe(tools.current);
+    return () => watch.disconnect();
+  }, []);
+  const showFilters = () => {
+    tools.current?.scrollIntoView({ block: 'start' });
+    // Focus a filter rather than the search box, which would open a keyboard.
+    tools.current
+      ?.querySelector<HTMLElement>('.games-years [aria-pressed="true"]')
+      ?.focus({ preventScroll: true });
+  };
 
   // “/” jumps to the search box, as it does across the site.
   useEffect(() => {
@@ -318,12 +337,22 @@ export function GamesIndex({
       </form>
 
       <div className="games-wrap games-results" ref={results}>
-        <div className="games-status">
+        <div className="games-status" data-passed={passed || undefined}>
           <p role="status" data-tomy-avoid>
             <strong>{matches.length}</strong> {describe(matches.length, shown)}
             {searching && <> for “{shown.q.trim()}”</>}
           </p>
           <div>
+            {passed && (
+              <button
+                type="button"
+                className="games-back"
+                onClick={showFilters}
+              >
+                <SlidersHorizontal size={18} aria-hidden="true" />
+                Filters
+              </button>
+            )}
             {filtered && (
               <button type="button" onClick={clear}>
                 <X size={18} aria-hidden="true" />
@@ -437,8 +466,8 @@ function NoMatches({
     .filter(({ count }) => count > 0 && count < pages.length);
   return (
     <div className="games-empty">
-      <h2>No games match yet</h2>
-      <p>
+      <h2 data-tomy-avoid>No games match yet</h2>
+      <p data-tomy-avoid>
         {filters.q.trim()
           ? 'Check the spelling, try a shorter word, or widen your filters.'
           : 'We have not made one for this mix. Try one of these.'}

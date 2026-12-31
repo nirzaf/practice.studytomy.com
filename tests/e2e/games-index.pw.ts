@@ -128,7 +128,8 @@ test('Tomy leaves the mission and play controls readable on a small phone', asyn
   await card.evaluate(async (article) => {
     await document.fonts.ready;
     const text = article.querySelector('p')!.getBoundingClientRect();
-    const dock = document.querySelector('.tg-avatar')!.getBoundingClientRect();
+    // The dock keeps its size when Tomy shrinks into the margin.
+    const dock = document.querySelector('.tg-dock')!.getBoundingClientRect();
     window.scrollBy({ top: text.top - dock.top - 5, behavior: 'instant' });
   });
   await expect(card.locator('p')).toBeInViewport({ ratio: 1 });
@@ -390,6 +391,76 @@ test('a search with no games offers one change that finds some', async ({
     .click();
   await expect(page).toHaveURL(/\/games\?q=magnets$/);
   expect(await plays(page).count()).toBeGreaterThan(0);
+});
+
+for (const [width, height] of [
+  [320, 640],
+  [390, 844],
+  [768, 1024],
+  [1024, 600],
+  [1440, 900],
+])
+  test(`the filters are one tap away down the whole list at ${width} by ${height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/games?subject=science');
+    const main = page.getByRole('main');
+    const back = main.getByRole('button', { name: 'Filters', exact: true });
+    const year = main.getByRole('button', { name: /^Year 3, / });
+    await expect(back).toHaveCount(0);
+    await plays(page).last().scrollIntoViewIfNeeded();
+    if (width >= 1000 && height >= 720) {
+      // There is room for the filters themselves.
+      await expect(back).toBeHidden();
+    } else {
+      await expect(main.getByRole('status')).toBeInViewport({ ratio: 1 });
+      await back.click();
+      await expect(
+        main.getByRole('button', { name: 'All years' }),
+      ).toBeFocused();
+    }
+    await expect(year).toBeInViewport({ ratio: 1 });
+    await year.click();
+    await expect(page).toHaveURL(/subject=science&year=3/);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+  });
+
+test('Tomy leaves the message about an empty search readable', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/games?q=zzzz');
+  const message = page.getByText(/^Check the spelling/);
+  await expect(message).toBeVisible();
+  await expect
+    .poll(async () => {
+      const tomy = (await page.locator('.tg-avatar').boundingBox())!;
+      // Each line of words, without the empty space at its end.
+      const lines = await message.evaluate((element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return Array.from(
+          range.getClientRects(),
+          ({ x, y, right, bottom }) => ({
+            x,
+            y,
+            right,
+            bottom,
+          }),
+        );
+      });
+      return lines.some(
+        (line) =>
+          tomy.x < line.right &&
+          tomy.x + tomy.width > line.x &&
+          tomy.y < line.bottom &&
+          tomy.y + tomy.height > line.y,
+      );
+    })
+    .toBe(false);
 });
 
 test('the slash key starts a search, and unknown filters are ignored', async ({

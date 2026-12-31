@@ -388,7 +388,7 @@ export const toyParade: GameDefinition = {
       'Look at the arrows on the floor. Which way is the crate rolling?',
     'rope-pull': 'A rope can only pull. Look at the rope.',
     'left-is-pull':
-      'Going left is not always a pull. Look at the hands: flat hands push.',
+      'The way the crate goes does not tell you. Look at the hands: flat hands push.',
     'push-always-moves':
       'The stone is not too heavy. Two equal pushes the opposite way balance.',
     balanced: 'The pushes still go opposite ways, so they balance.',

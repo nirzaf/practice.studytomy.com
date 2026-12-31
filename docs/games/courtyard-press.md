@@ -365,6 +365,7 @@ Bonus mission (stage 8). Skill: Interpret dependencies. ID: `courtyard-press-bon
 - `press-opening`: Check your availability at the invited time before you answer.
 - `press-reason`: Find your actual booking at the invited time.
 - `press-closing`: Confirm or propose a change — which does this reply need?
+- `press-confirm-time`: You said yes to the invitation. Confirm the day and time it asked for.
 - `press-period`: Compare both diaries and choose the first later time you can both attend.
 - `press-collision`: Give each station one job.
 - `press-l1-job-1`: Read the note again for “sketch the courtyard”. Which day does it name, and is it morning or afternoon?

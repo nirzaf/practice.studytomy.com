@@ -62,7 +62,7 @@
   }
 }
 
-/* A screen full of controls leaves only the game's page margin.
+/* A screen full of controls leaves only the page margin.
    Keep Tomy tappable there without changing the measured layout box. */
 .tg-dock[data-compact='true'] .tg-avatar {
   transform-origin: right center;

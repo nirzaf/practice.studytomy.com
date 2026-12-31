@@ -453,6 +453,31 @@
     scroll-margin-top: 230px;
   }
 }
+/* Elsewhere the results line stays, with a button that leads back to them. */
+@media (max-width: 999.98px), (max-height: 719.98px) {
+  .games-status {
+    position: sticky;
+    z-index: 20;
+    top: 0;
+  }
+  .games-status[data-passed] {
+    padding-block: 4px;
+    background: #f4f8fb;
+    border-bottom: 1px solid var(--line);
+  }
+  .games-status[data-passed] button:not(.games-back) {
+    display: none;
+  }
+  .games-results section,
+  .game-card {
+    scroll-margin-top: 72px;
+  }
+}
+@media (min-width: 1000px) and (min-height: 720px) {
+  .games-back {
+    display: none;
+  }
+}
 @media (max-width: 1100px) {
   .games-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));

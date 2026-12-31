@@ -14,7 +14,13 @@ import {
  * word form) into every gap. `mark` is what appears in the finished text;
  * `label` is the longer, EAL-friendly wording on the choice button.
  */
-type StampOption = readonly [value: string, label: string, mark: string];
+type StampOption = readonly [
+  value: string,
+  label: string,
+  mark: string,
+  /** The mistake this option shows, when it is not the usual one for the gap. */
+  error?: string,
+];
 interface StampControl {
   readonly key: string;
   readonly label: string;
@@ -211,7 +217,7 @@ const SPECS: Readonly<Record<string, LetterSpec>> = {
         options: [
           ['open-capital', '“T — speech marks and a capital T', '“T'],
           ['open-small', '“t — speech marks and a small t', '“t'],
-          ['capital', 'T — capital T, no speech marks', 'T'],
+          ['capital', 'T — capital T, no speech marks', 'T', 'speech-marks'],
         ],
       },
       {
@@ -237,7 +243,7 @@ const SPECS: Readonly<Record<string, LetterSpec>> = {
         options: [
           ['river', 'River — capital R for a name', 'River'],
           ['small-river', 'river — small r', 'river'],
-          ['rivers', 'Rivers — capital R with an s', 'Rivers'],
+          ['all-river', 'RIVER — every letter a capital', 'RIVER'],
         ],
       },
       {
@@ -257,7 +263,7 @@ const SPECS: Readonly<Record<string, LetterSpec>> = {
         options: [
           ['small-monday', 'monday — small m', 'monday'],
           ['monday', 'Monday — capital M for a day', 'Monday'],
-          ['mondays', 'Mondays — capital M with an s', 'Mondays'],
+          ['all-monday', 'MONDAY — every letter a capital', 'MONDAY'],
         ],
       },
       {
@@ -391,7 +397,12 @@ const SPECS: Readonly<Record<string, LetterSpec>> = {
         label: 'Gap 2 — after “arrived”',
         error: 'speech-marks',
         options: [
-          ['comma-close', ',” — comma and closing speech marks', ',”'],
+          [
+            'comma-close',
+            ',” — comma and closing speech marks',
+            ',”',
+            'exclamation-mark',
+          ],
           [
             'exclaim-close',
             '!” — exclamation mark inside the speech marks',
@@ -428,7 +439,7 @@ const SPECS: Readonly<Record<string, LetterSpec>> = {
         options: [
           ['open-small', '“h — speech marks and a small h', '“h'],
           ['open-capital', '“H — speech marks and a capital H', '“H'],
-          ['capital', 'H — capital H, no speech marks', 'H'],
+          ['capital', 'H — capital H, no speech marks', 'H', 'speech-marks'],
         ],
       },
       {
@@ -952,8 +963,12 @@ export const punctuationPost: GameDefinition = {
     const spec = SPECS[level.id];
     if (!spec) return no('end-mark');
     for (const control of spec.controls)
-      if (setup[control.key] !== level.solution[control.key])
-        return no(control.error);
+      if (setup[control.key] !== level.solution[control.key]) {
+        const stamp = control.options.find(
+          ([value]) => value === setup[control.key],
+        );
+        return no(stamp?.[3] ?? control.error);
+      }
     return yes;
   },
   describe: (level, setup) =>
@@ -966,7 +981,7 @@ export const punctuationPost: GameDefinition = {
     'exclamation-mark':
       '“That sentence is full of strong feeling,” says Pippa. “Give it an exclamation mark.”',
     'capital-letter':
-      '“Capital letters, please,” says Pippa. “Names, days and the first word of speech all start with a capital.”',
+      '“Capital letters, please,” says Pippa. “Names, days and the first word of speech start with one capital. The other letters stay small.”',
     'list-comma':
       '“Commas keep the list tidy,” says Pippa. “Put one between each thing, except before ‘and’.”',
     'contraction-apostrophe':

@@ -359,8 +359,8 @@ Bonus mission (stage 8). Skill: Name materials. ID: `tw-bonus`.
 - `not-wood`: Look for grain, the lines in wood. Which box is made of boards?
 - `log-curved`: This piece has a curved side, so it rolls. A shelf needs a flat board.
 - `tree-part`: Logs come from the trunk and the big branches of a tree.
-- `not-see-through`: The lion is hidden. Light cannot pass through that pane.
-- `light-blocked`: Look through the glass. Light passes through it, so we can see the lion.
+- `not-see-through`: The statue is hidden. Light cannot pass through that pane.
+- `light-blocked`: Look through the glass. Light passes through it, so we can see the statue.
 - `why-marble`: Marble is a hard stone. That is why statues made from it last.
 - `cotton-source`: Cotton grows on a plant.
 - `wool-source`: Wool comes from animals such as sheep and goats.

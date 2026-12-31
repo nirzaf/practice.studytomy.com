@@ -197,9 +197,9 @@ Advanced mission (stage 6). Skill: Choose full stops, question marks and exclama
 
 **Player instruction:** Choose the capital letters for the lane and the day, and stamp the question mark and full stop.
 
-- **Gap 1 — the name of the lane:** River — capital R for a name / river — small r / Rivers — capital R with an s
+- **Gap 1 — the name of the lane:** River — capital R for a name / river — small r / RIVER — every letter a capital
 - **Gap 2 — after “open”:** ? — question mark after “open” / ! — exclamation mark after “open” / . — full stop after “open”
-- **Gap 3 — the day of the week:** monday — small m / Monday — capital M for a day / Mondays — capital M with an s
+- **Gap 3 — the day of the week:** monday — small m / Monday — capital M for a day / MONDAY — every letter a capital
 - **Gap 4 — after the day:** . — full stop at the end / ? — question mark at the end / ! — exclamation mark at the end
 
 **Starting setup:** Gap 1 — the name of the lane: river — small r; Gap 2 — after “open”: . — full stop after “open”; Gap 3 — the day of the week: monday — small m; Gap 4 — after the day: ? — question mark at the end
@@ -397,7 +397,7 @@ Unscored design challenge. Skill: Punctuate direct speech. ID: `punctuation-post
 - `end-mark`: “That sentence is telling us something,” says Pippa. “A telling sentence ends with a full stop.”
 - `question-mark`: “That sentence asks something,” says Pippa. “Questions end with a question mark — or keep it inside the speech marks.”
 - `exclamation-mark`: “That sentence is full of strong feeling,” says Pippa. “Give it an exclamation mark.”
-- `capital-letter`: “Capital letters, please,” says Pippa. “Names, days and the first word of speech all start with a capital.”
+- `capital-letter`: “Capital letters, please,” says Pippa. “Names, days and the first word of speech start with one capital. The other letters stay small.”
 - `list-comma`: “Commas keep the list tidy,” says Pippa. “Put one between each thing, except before ‘and’.”
 - `contraction-apostrophe`: “The apostrophe shows missing letters,” says Pippa. “It’s is it has, and we’re is we are.”
 - `possession-apostrophe`: “Check who owns it,” says Pippa. “One owner takes ’s, more than one owner takes s’, and a plain plural takes no apostrophe.”

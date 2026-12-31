@@ -169,21 +169,21 @@ Problem-solving mission (stage 5). Skill: Build words with prefixes and suffixes
 
 **Hazel says:** “Dis- can mean not, pre- means before, and -ness makes a word for a state or quality,” says Hazel, watering the roots.
 
-**Player instruction:** Build three words: one meaning not like, one meaning see before, and one meaning the quality of being kind.
+**Player instruction:** Build three words: one meaning do not like, one meaning see before, and one meaning the quality of being kind.
 
-- **Word meaning not like:** un- + like / dis- + like / re- + like / pre- + like
+- **Word meaning do not like:** un- + like / dis- + like / re- + like / pre- + like
 - **Word meaning see before:** re- + view / un- + view / pre- + view / dis- + view
 - **Word for the quality of being kind:** kind + -ly / kind + -less / kind + -ful / kind + -ness
 
-**Starting setup:** Word meaning not like: un- + like; Word meaning see before: re- + view; Word for the quality of being kind: kind + -ly
+**Starting setup:** Word meaning do not like: un- + like; Word meaning see before: re- + view; Word for the quality of being kind: kind + -ly
 
-**A correct setup:** Word meaning not like: dis- + like; Word meaning see before: pre- + view; Word for the quality of being kind: kind + -ness
+**A correct setup:** Word meaning do not like: dis- + like; Word meaning see before: pre- + view; Word for the quality of being kind: kind + -ness
 
 **When it works:** “Dislike, preview, kindness,” says Hazel. “Each affix did its job.”
 
 **Hints, one at a time:**
 
-1. Unlike means different, not the same as not like.
+1. Unlike means different from. The word for do not like needs another prefix.
 2. Review means look again. Preview means see something early, before the main event.
 3. Dislike, preview and kindness are the three built words.
 
@@ -219,7 +219,7 @@ Advanced mission (stage 6). Skill: Work out word meanings from clues. ID: `word-
 
 Final challenge (stage 7). Skill: Use synonyms, antonyms and shades. ID: `word-garden-l8`.
 
-**Hazel says:** “For the garden show, plant a pair of words that tells one story,” says Hazel. “Either not happy with full of care, or not like with without hope. Predict: can both stories grow?”
+**Hazel says:** “For the garden show, plant a pair of words that tells one story,” says Hazel. “Either not happy with full of care, or do not like with without hope. Predict: can both stories grow?”
 
 **Player instruction:** Build a matching pair: a prefix and root for the first word, and a root and suffix for the second. The pair must tell one of Hazel’s two stories.
 
@@ -356,7 +356,7 @@ Bonus mission (stage 8). Skill: Build words with prefixes and suffixes. ID: `wor
 
 ## Compare endings
 
-**Grow the other story bed** · Predict first: if your pair told the sad-but-caring story, can the not-like and without-hope story also fit every rule? Then grow that different pair.
+**Grow the other story bed** · Predict first: if your pair told the sad-but-caring story, can the story of do not like and without hope also fit every rule? Then grow that different pair.
 
 Both pairs use a prefix meaning not and a suffix. What changed between the stories, and what stayed the same?
 
@@ -395,13 +395,14 @@ Unscored design challenge. Skill: Build words with prefixes and suffixes. ID: `w
 
 - `clue-missed`: “That does not fit the clue words,” says Hazel. “Read the whole sentence again and look for words that point to the meaning.”
 - `opposite-meaning`: “That is the opposite meaning,” says Hazel. “Check whether you need a synonym, an antonym, or the meaning itself.”
-- `not-opposite`: “That word is not the opposite,” says Hazel. “An antonym means the opposite, so ask what the opposite of without hope is.”
+- `not-opposite`: “That word is not the opposite,” says Hazel. “An antonym means the opposite. Say what the first word means, then turn that meaning round.”
 - `similar-looking`: “That word only looks similar,” says Hazel. “Similar spelling does not mean similar meaning. Check the root.”
 - `shade-of-meaning`: “Right family, wrong shade,” says Hazel. “Is the word too weak or too strong for this sentence?”
 - `prefix-meaning`: “That prefix changes the meaning the wrong way,” says Hazel. “Un- and dis- can mean not, re- means again, and pre- means before.”
+- `unlike`: “Unlike is a real word, but it means different from,” says Hazel. “Which other prefix makes the word for do not like?”
 - `suffix-meaning`: “That suffix does not give the meaning you need,” says Hazel. “-Ful means full of, -less means without, -ness names a quality, and -ly tells how.”
 - `not-a-word`: “That seed did not grow — it is not an English word,” says Hazel. “Not every prefix or suffix fits every root.”
-- `pair-mismatch`: “Both words are real, but they tell different stories,” says Hazel. “Plant one matching pair: not happy with full of care, or not like with without hope.”
+- `pair-mismatch`: “Both words are real, but they tell different stories,” says Hazel. “Plant one matching pair: not happy with full of care, or do not like with without hope.”
 - `design-no-affix`: “Your word needs one affix to grow,” says Hazel. “Add a prefix or a suffix to the root.”
 - `design-two-affixes`: “One affix only in this bed,” says Hazel. “Keep the prefix or the suffix, not both.”
 - `design-not-a-word`: “That combination is not an English word,” says Hazel. “Try a different affix with your root.”

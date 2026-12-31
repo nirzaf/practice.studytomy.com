@@ -127,7 +127,7 @@ const DEFS: readonly LevelDef[] = [
         options: [
           ['digs', 'digs', 'tense-mismatch'],
           ['dug', 'dug'],
-          ['dig', 'dig', 'subject-agreement'],
+          ['dig', 'dig', 'tense-mismatch'],
           ['will-dig', 'will dig', 'tense-mismatch'],
         ],
       },
@@ -319,7 +319,7 @@ const DEFS: readonly LevelDef[] = [
         start: 'build',
         options: [
           ['build', 'build', 'tense-mismatch'],
-          ['builds', 'builds', 'subject-agreement'],
+          ['builds', 'builds', 'tense-mismatch'],
           ['built', 'built'],
           ['will-build', 'will build', 'tense-mismatch'],
         ],
@@ -712,12 +712,12 @@ const BONUS: LevelDef = {
     {
       key: 'opener',
       label: 'Past time opener',
-      start: 'today',
+      start: 'next-week',
       options: [
-        ['today', 'Today', 'tense-mismatch'],
+        ['next-week', 'Next week', 'tense-mismatch'],
         ['yesterday', 'Yesterday'],
         ['tomorrow', 'Tomorrow', 'tense-mismatch'],
-        ['every-morning', 'Every morning', 'tense-mismatch'],
+        ['soon', 'Soon', 'tense-mismatch'],
       ],
     },
     {
@@ -726,7 +726,7 @@ const BONUS: LevelDef = {
       start: 'digs',
       options: [
         ['digs', 'digs', 'tense-mismatch'],
-        ['dig', 'dig', 'subject-agreement'],
+        ['dig', 'dig', 'tense-mismatch'],
         ['dug', 'dug'],
         ['will-dig', 'will dig', 'tense-mismatch'],
       ],
@@ -1032,7 +1032,9 @@ export const sentenceForge: GameDefinition = {
         String(setup.ending).startsWith('so-')
       )
         return no('conjunction-meaning');
-      if (setup.verb === 'dig') return no('subject-agreement');
+      // Agreement only decides the verb once the time is the present.
+      if (setup.verb === 'dig' && setup.opener === 'now')
+        return no('subject-agreement');
       return no('tense-mismatch');
     }
     const solution = solutionOf(def);

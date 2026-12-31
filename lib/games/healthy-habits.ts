@@ -475,12 +475,16 @@ export const healthyHabits: GameDefinition = {
       'Rinsing with water alone is not enough. Soap helps lift tiny germs off hands.',
     'step-order':
       'The steps are in the wrong order. Wet and soap, rub everywhere, then rinse and dry.',
+    'wipe-on-clothes':
+      'Clothes can carry germs, so wiping hands on them does not finish the job. Choose a step that cleans hands properly.',
     'skip-wash':
       'Hands need washing at this moment, or germs can spread to food and faces.',
     'teeth-care':
       'Brush morning and night with a pea-sized amount of toothpaste, and let a grown-up help check.',
     'medicine-not-sweets':
       'Medicine is not like sweets. Never taste it, take it yourself, or treat it as a treat.',
+    'medicine-storage':
+      'A small child could reach medicine there. Where can a grown-up lock it away?',
     'never-share-medicine':
       'Sharing medicine or unknown food does not help. It can harm someone it was not given for.',
     'ask-adult':
@@ -557,6 +561,7 @@ export const healthyHabits: GameDefinition = {
       if (level.goal.kind === 'order') {
         const steps = [setup.first, setup.second, setup.third];
         if (steps.includes('rinseonly')) return no('rinse-only');
+        if (steps.includes('clothes')) return no('wipe-on-clothes');
         return steps.join() === 'wetsoap,rub,rinsedry' ? yes : no('step-order');
       }
       if (level.goal.kind === 'when') {
@@ -589,7 +594,7 @@ export const healthyHabits: GameDefinition = {
       return no('medicine-not-sweets');
     if (setup.action !== 'adult' || setup.who !== 'trusted')
       return no('ask-adult');
-    if (setup.storage !== 'locked') return no('medicine-not-sweets');
+    if (setup.storage !== 'locked') return no('medicine-storage');
     return yes;
   },
   describe: (level, setup) => {

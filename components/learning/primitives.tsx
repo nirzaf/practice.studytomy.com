@@ -189,7 +189,7 @@ export function LearningProgress({
   return (
     <div className="ls-progress">
       <label htmlFor={id}>
-        <strong>{label}</strong>
+        <strong data-tomy-avoid="">{label}</strong>
       </label>
       <progress
         id={id}
@@ -198,7 +198,9 @@ export function LearningProgress({
         aria-describedby={`${id}-count`}
       />
       <p id={`${id}-count`}>
-        {value} of {maximum} complete
+        <span data-tomy-avoid="">
+          {value} of {maximum} complete
+        </span>
       </p>
     </div>
   );

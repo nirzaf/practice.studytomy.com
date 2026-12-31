@@ -400,6 +400,10 @@ Unscored design challenge. Skill: Add suffixes with spelling rules. ID: `spellin
 - `suffix-y`: “Change the y to i first,” says Sam. “Carried, happier and cried all swap y for i.”
 - `suffix-spelling`: “Check the suffix rule for that crate,” says Sam. “Swim doubles its m, and smile drops its e.”
 - `homophone-meaning`: “Those words sound the same, so choose by meaning,” says Sam. “Read the sentence and ask what it means.”
+- `homophone-other`: “That word does not even sound right here,” says Sam. “Say the sentence aloud, then choose the word that fits the sound and the meaning.”
+- `homophone-spelling`: “That spelling is not an English word,” says Sam. “Hear has ear inside it, and here is a place.”
+- `suffix-e-letters`: “You dropped the e, and that is right,” says Sam. “Now check the other letters. Each one stays the same, and nothing doubles before -ing.”
+- `suffix-y-letters`: “You changed the y to i, and that is right,” says Sam. “Now check the other letters and the ending you were asked to add.”
 - `prefix-spelling`: “Keep the root word whole after the prefix,” says Sam. “Un + happy, re + write, dis + appear.”
 - `plural-ending`: “Check the plural ending,” says Sam. “Boxes and wishes add -es, babies changes y to i, and days just adds -s.”
 - `silent-letter`: “That word hides quiet letters,” says Sam. “Remember the silent k in knight, -ough in thought and silent s in island.”

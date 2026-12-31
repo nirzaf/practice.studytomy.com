@@ -571,7 +571,7 @@ export function Scene(props: SceneProps) {
           <rect x="8" y="12" width="236" height="236" rx="6" />
         </clipPath>
       </defs>
-      <g className="city-skyline">
+      <g className="city-skyline" data-solved={solved || undefined}>
         <rect width="480" height="260" fill={'url(#' + id + 'sky)'} />
         {/* First stars, sun halo and shimmering rays. */}
         <g aria-hidden="true" style={{ pointerEvents: 'none' }}>

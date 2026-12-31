@@ -137,7 +137,7 @@ const DEFS: readonly LevelDef[] = [
           ['gigantic', 'gigantic', 'opposite-meaning'],
           ['massive', 'massive', 'opposite-meaning'],
           ['tiny', 'tiny'],
-          ['wide', 'wide', 'shade-of-meaning'],
+          ['wide', 'wide', 'not-opposite'],
         ],
       },
       {
@@ -338,16 +338,16 @@ const DEFS: readonly LevelDef[] = [
     name: 'Dislike, preview, kindness',
     story:
       '“Dis- can mean not, pre- means before, and -ness makes a word for a state or quality,” says Hazel, watering the roots.',
-    task: 'Build three words: one meaning not like, one meaning see before, and one meaning the quality of being kind.',
-    prompt: 'Build: not like · see before · quality of being kind',
+    task: 'Build three words: one meaning do not like, one meaning see before, and one meaning the quality of being kind.',
+    prompt: 'Build: do not like · see before · quality of being kind',
     built: (labels) => `Built words: ${labels.join(' · ')}`,
     controls: [
       {
         key: 'not-like',
-        label: 'Word meaning not like',
+        label: 'Word meaning do not like',
         start: 'un-like',
         options: [
-          ['un-like', 'un- + like', 'prefix-meaning'],
+          ['un-like', 'un- + like', 'unlike'],
           ['dis-like', 'dis- + like'],
           ['re-like', 're- + like', 'not-a-word'],
           ['pre-like', 'pre- + like', 'not-a-word'],
@@ -377,7 +377,7 @@ const DEFS: readonly LevelDef[] = [
       },
     ],
     hints: [
-      'Unlike means different, not the same as not like.',
+      'Unlike means different from. The word for do not like needs another prefix.',
       'Review means look again. Preview means see something early, before the main event.',
       'Dislike, preview and kindness are the three built words.',
     ],
@@ -450,9 +450,10 @@ const DEFS: readonly LevelDef[] = [
     mode: 'finale-beds',
     name: 'Two story beds for the show',
     story:
-      '“For the garden show, plant a pair of words that tells one story,” says Hazel. “Either not happy with full of care, or not like with without hope. Predict: can both stories grow?”',
+      '“For the garden show, plant a pair of words that tells one story,” says Hazel. “Either not happy with full of care, or do not like with without hope. Predict: can both stories grow?”',
     task: 'Build a matching pair: a prefix and root for the first word, and a root and suffix for the second. The pair must tell one of Hazel’s two stories.',
-    prompt: 'Story pair: not happy + full of care, OR not like + without hope',
+    prompt:
+      'Story pair: not happy + full of care, OR do not like + without hope',
     built: (labels) =>
       `Your pair: ${labels[0]}${labels[1]} + ${labels[2]}${labels[3]}`,
     controls: [
@@ -1051,6 +1052,8 @@ export const wordGarden: GameDefinition = {
         return yes;
       const first = `${setup.prefix}${setup['root-one']}`;
       const second = `${setup['root-two']}${setup.suffix}`;
+      // Unlike is a real word that nearly means the target, so it has its own reply.
+      if (first === 'unlike') return no('unlike');
       if (!REAL_FIRST.has(first)) return no('not-a-word');
       if (!REAL_SECOND.has(second)) return no('suffix-meaning');
       return no('pair-mismatch');
@@ -1075,35 +1078,37 @@ export const wordGarden: GameDefinition = {
     'opposite-meaning':
       '“That is the opposite meaning,” says Hazel. “Check whether you need a synonym, an antonym, or the meaning itself.”',
     'not-opposite':
-      '“That word is not the opposite,” says Hazel. “An antonym means the opposite, so ask what the opposite of without hope is.”',
+      '“That word is not the opposite,” says Hazel. “An antonym means the opposite. Say what the first word means, then turn that meaning round.”',
     'similar-looking':
       '“That word only looks similar,” says Hazel. “Similar spelling does not mean similar meaning. Check the root.”',
     'shade-of-meaning':
       '“Right family, wrong shade,” says Hazel. “Is the word too weak or too strong for this sentence?”',
     'prefix-meaning':
       '“That prefix changes the meaning the wrong way,” says Hazel. “Un- and dis- can mean not, re- means again, and pre- means before.”',
+    unlike:
+      '“Unlike is a real word, but it means different from,” says Hazel. “Which other prefix makes the word for do not like?”',
     'suffix-meaning':
       '“That suffix does not give the meaning you need,” says Hazel. “-Ful means full of, -less means without, -ness names a quality, and -ly tells how.”',
     'not-a-word':
       '“That seed did not grow — it is not an English word,” says Hazel. “Not every prefix or suffix fits every root.”',
     'pair-mismatch':
-      '“Both words are real, but they tell different stories,” says Hazel. “Plant one matching pair: not happy with full of care, or not like with without hope.”',
+      '“Both words are real, but they tell different stories,” says Hazel. “Plant one matching pair: not happy with full of care, or do not like with without hope.”',
   },
   successLine: (level, setup) =>
     level.mode === 'finale-beds' && setup.prefix === 'dis'
-      ? 'A bed that says not like and without hope: dislike beside hopeless, both in bloom.'
+      ? 'A bed that says do not like and without hope: dislike beside hopeless, both in bloom.'
       : level.success,
   compareEndings: {
     buttonLabel: 'Grow the other story bed',
     prompt:
-      'Predict first: if your pair told the sad-but-caring story, can the not-like and without-hope story also fit every rule? Then grow that different pair.',
+      'Predict first: if your pair told the sad-but-caring story, can the story of do not like and without hope also fit every rule? Then grow that different pair.',
     reflection:
       'Both pairs use a prefix meaning not and a suffix. What changed between the stories, and what stayed the same?',
     isDifferent: (first, second) => first.prefix !== second.prefix,
     initialSetup: (first) => ({ ...first }),
     describeEnding: (_level, setup) =>
       setup.prefix === 'dis'
-        ? 'Not-like story · dislike + hopeless'
+        ? 'Do-not-like story · dislike + hopeless'
         : 'Sad-but-caring story · unhappy + careful',
   },
   designMisconceptions: {

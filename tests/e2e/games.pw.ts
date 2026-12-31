@@ -814,21 +814,26 @@ for (const [width, height] of [
       await expect(hint).toBeInViewport({ ratio: 1 });
       await expect(page.locator('.tg-bubble')).toBeHidden();
 
-      // Except on a tall map, the picture stays in view with the controls.
+      // The picture stays in view with the controls.
       const scene = viewer.locator('.ls-game-scene');
-      if (!['sideways-city', 'meridian-relay'].includes(id))
-        await expect(scene).toBeInViewport({ ratio: 0.9 });
+      await expect(scene).toBeInViewport({ ratio: 0.9 });
 
       await test.click();
       const reply = viewer.locator('.ls-game [role=status].ls-viewer-stack');
       await expect(reply).toBeInViewport({ ratio: 0.9 });
-      // Tomy settles after the page stops moving, and never covers a button.
+      // Tomy settles after the page stops moving. He never covers a button or
+      // the progress words under the game.
       const avatar = page.locator('.tg-avatar');
       await expect
         .poll(async () => {
           const tomy = (await avatar.boundingBox())!;
           const boxes = await Promise.all(
-            [test, hint].map((button) => button.boundingBox()),
+            [
+              test,
+              hint,
+              viewer.getByText('In progress', { exact: true }),
+              viewer.getByText('Required practice checks', { exact: true }),
+            ].map((item) => item.boundingBox()),
           );
           return boxes.some(
             (box) =>

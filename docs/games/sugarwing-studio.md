@@ -366,7 +366,7 @@ Bonus mission (stage 8). Skill: Measure a composite outline. ID: `sugarwing-stud
 - `arc-long`: The strip runs past the tip.
 - `curved-short`: Follow the gap in the curved trim.
 - `curved-long`: Curved trim is left over.
-- `straight-short`: One straight edge still shows.
+- `straight-short`: A straight edge still shows.
 - `straight-long`: Straight trim is left over.
 
 ## Rewards and recap

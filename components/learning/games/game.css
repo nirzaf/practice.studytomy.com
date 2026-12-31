@@ -692,7 +692,7 @@ ol.ls-game-list {
 @media (max-width: 63.99rem) and (min-height: 35rem) {
   .ls-game-view-side
     .ls-game-picture:not([data-big])
-    .ls-game-frame:not(:has(.city-plan)),
+    .ls-game-frame:not(:has(.city-skyline[data-solved])),
   .ls-game-view-side .ls-game-3d {
     position: sticky;
     inset-block-start: 0;
@@ -846,18 +846,37 @@ ol.ls-game-list {
   min-inline-size: 0;
   max-inline-size: 100%;
 }
-/* A square map above the bell gives each signed unit more space on a phone. */
+/*
+ * On a phone the square map fills the picture, so each signed unit is wide and
+ * the map stays above the controls. The bell tower only repeats the settings,
+ * so it waits below the map until the level is solved.
+ */
 @media (max-width: 30rem) {
   .ls-game-scene:has(.city-plan) {
-    aspect-ratio: 480/956;
+    aspect-ratio: 1;
     max-block-size: none;
     background: #134955;
   }
+  .ls-game-picture:not([data-big]) .ls-game-scene:has(.city-plan) {
+    max-inline-size: max(42vh, 14rem);
+  }
   .ls-game-scene .city-plan {
+    transform: translate(0, -107px) scale(1.9);
+  }
+  .city-skyline:not([data-solved]) {
+    display: none;
+  }
+  .ls-game-scene:has(.city-skyline[data-solved]) {
+    aspect-ratio: 480/956;
+  }
+  .ls-game-scene .city-skyline[data-solved] {
+    transform: translate(-415px, 132px) scale(1.8);
+  }
+  .ls-game-scene .city-skyline[data-solved] ~ .city-plan {
     transform: translate(0, -345px) scale(1.9);
   }
-  .ls-game-scene .city-skyline {
-    transform: translate(-415px, 132px) scale(1.8);
+  .ls-game:has(.city-plan) .ls-game-control :is(button, input) {
+    scroll-margin-block-start: min(45vh, 90vw);
   }
 }
 

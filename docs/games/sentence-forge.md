@@ -335,11 +335,11 @@ Bonus mission (stage 8). Skill: Join sentences and open with adverbials. ID: `se
 
 **Player instruction:** Forge the bonus sentence: a past time opener, a past verb that agrees with Mabel, and a reason ending in the past.
 
-- **Past time opener:** Today / Yesterday / Tomorrow / Every morning
+- **Past time opener:** Next week / Yesterday / Tomorrow / Soon
 - **Mabel ___ a tunnel:** digs / dig / dug / will dig
 - **Reason ending in the past:** because she needs a home / but she needed a home / so she needed a home / because she needed a home
 
-**Starting setup:** Past time opener: Today; Mabel ___ a tunnel: digs; Reason ending in the past: because she needs a home
+**Starting setup:** Past time opener: Next week; Mabel ___ a tunnel: digs; Reason ending in the past: because she needs a home
 
 **A correct setup:** Past time opener: Yesterday; Mabel ___ a tunnel: dug; Reason ending in the past: because she needed a home
 

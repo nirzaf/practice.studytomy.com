@@ -451,7 +451,7 @@ export function LessonViewer({
       {ready && (
         <div className="ls-viewer-stack">
           <p>
-            <strong>{progressLabels[progress.state]}</strong>
+            <strong data-tomy-avoid="">{progressLabels[progress.state]}</strong>
           </p>
           <LearningProgress
             id={`${data.id}-practice-progress`}

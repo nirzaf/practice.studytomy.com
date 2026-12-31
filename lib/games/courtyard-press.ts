@@ -500,7 +500,10 @@ function judgeReply(
       return fail('press-l4-late', 'period');
     if (short === 'l7' && setup.period === '6')
       return fail('press-l7-handover', 'period');
-    return fail('press-period', 'period');
+    return fail(
+      want.opening === 'accept' ? 'press-confirm-time' : 'press-period',
+      'period',
+    );
   }
   return pass;
 }
@@ -909,6 +912,8 @@ export const courtyardPress: GameDefinition = {
     'press-reason': 'Find your actual booking at the invited time.',
     'press-closing':
       'Confirm or propose a change — which does this reply need?',
+    'press-confirm-time':
+      'You said yes to the invitation. Confirm the day and time it asked for.',
     'press-period':
       'Compare both diaries and choose the first later time you can both attend.',
     'press-collision': 'Give each station one job.',

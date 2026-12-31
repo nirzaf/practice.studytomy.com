@@ -632,18 +632,13 @@ export const angleArchitects: GameDefinition = {
     const want = level.solution;
     if (level.mode === 'design-frame') {
       const facts = SHAPES[String(setup.shape)];
-      if (
-        !facts ||
-        facts.symmetry === 0 ||
-        setup.fold === 'none' ||
-        Number(setup.symmetryLines) === 0
-      )
-        return no('design-no-symmetry');
+      if (!facts || facts.symmetry === 0) return no('design-no-symmetry');
       if (
         Number(setup.symmetryLines) !== facts.symmetry ||
         Number(setup.rightAngles) !== facts.rightAngles
       )
         return no('design-counts');
+      if (setup.fold === 'none') return no('design-has-fold');
       if (!facts.folds.includes(String(setup.fold))) return no('design-fold');
       return yes;
     }
@@ -671,8 +666,7 @@ export const angleArchitects: GameDefinition = {
       if (setup.shape !== want.shape) return no('shape-name');
       if (setup.sides !== want.sides) return no('count-sides');
       if (setup.vertices !== want.vertices) return no('count-vertices');
-      if (setup.rightAngles !== want.rightAngles)
-        return no('right-angle-count');
+      if (setup.rightAngles !== want.rightAngles) return no('square-corners');
       return yes;
     }
     if (level.mode === 'shape-3d') {
@@ -696,8 +690,7 @@ export const angleArchitects: GameDefinition = {
             : 'perpendicular-lines',
         );
       if (setup.gap !== want.gap) return no('parallel-gap');
-      if (setup.rightAngles !== want.rightAngles)
-        return no('right-angle-count');
+      if (setup.rightAngles !== want.rightAngles) return no('square-corners');
       return yes;
     }
     if (setup.shape !== want.shape) return no('shape-name');
@@ -723,6 +716,8 @@ export const angleArchitects: GameDefinition = {
       '“How far did the crane swing?” asks Mira. “A quarter, a half and a three-quarter turn all land differently.”',
     'right-angle-count':
       '“Count the right angles,” says Mira. “A quarter turn is 1 right angle, a half turn is 2, and a three-quarter turn is 3.”',
+    'square-corners':
+      '“Look at each corner,” says Mira. “A right angle is a square corner, like the corner of a book. How many are there?”',
     'facing-way':
       '“Check where the crane points now,” says Mira. “North is up, east is right, south is down and west is left.”',
     'shape-name':
@@ -805,7 +800,9 @@ export const angleArchitects: GameDefinition = {
   },
   designMisconceptions: {
     'design-no-symmetry':
-      '“That panel cannot fold exactly in half,” says Mira. “Choose a shape with at least one line of symmetry, and pick a fold line.”',
+      '“That panel cannot fold exactly in half,” says Mira. “Choose a shape with at least one line of symmetry.”',
+    'design-has-fold':
+      '“That panel does have a fold line,” says Mira. “Picture folding it so both halves match, then pick that line.”',
     'design-counts':
       '“Check your counts for that shape,” says Mira. “How many lines of symmetry and right angles does it really have?”',
     'design-fold':
