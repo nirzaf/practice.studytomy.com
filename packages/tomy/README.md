@@ -1,4 +1,4 @@
-# Tomy 1.1.0
+# Tomy 1.2.0
 
 Practice owns this private TypeScript source package. Its initial character, recording names, sound effects, poses, coach, settings and position rules come from Practice revision `eb7c4e58e15b67de1e7eafe0d056b0d61a392c22`. The independent Studytomy Portal build uses a reviewed source distribution with a SHA-256 receipt. Nothing is fetched from another app at runtime.
 
@@ -28,6 +28,14 @@ if (clue) help.select(clue);
 ## Travel
 
 Since 1.1.0 Tomy never teleports. `useTomyTravel` (React) watches where the dock lands after each render. The layout box moves at once, so clearance, hit testing and tests read the real spot, and a Web Animations journey carries him there visibly: a crouch with a small wind-up, running strides, a leap (with a forward roll on long trips), a squash on landing and a settle. `planTravel`, `travelFrame`, `travelKeyframes` and `travelPose` (framework-free) describe the same timeline, so the 3D feet and arms follow the animation's clock, including when a grab pauses it. Duration grows with distance. A new spot mid-journey starts from where he is drawn, without a new crouch. Drags, the end of a drag and viewport changes never animate. With reduced motion he fades out and back in at the new spot, with no movement. Every travel animation has the id `tg-travel`. The host supplies the dock, a body layer (`.tg-body`, transform origin at the feet) and the avatar button, whose `::before` is the shadow.
+
+## Antics and visits
+
+Since 1.2.0 Tomy keeps busy between jobs. `nextBeat` (framework-free) plans a routine of short antics (looking around, stretching, a dance, tapping a foot, scratching his head, peeking, waving, a spin, a hop, a yawn), never repeating one of the last four, with the odd nap and, where the host allows, a trip to a useful part of the page every second to fourth beat. `anticPose`, `gazePose` and `napPose` layer these over the current mood, so the 3D figure's arms, eyes and feet follow; the flat figure gets simpler CSS versions. `findPerch` chooses where he stands for a trip: level with the target where possible, close enough that the point is clear, and with his speech bubble covering no control, no line of text and no more than a corner of a picture. Without a clear perch he does an antic instead.
+
+The Practice host (`components/guide/tomy-lively.ts`) runs the routine only when no activity has registered a task, no message is open and nobody is dragging him. Trips happen on the home page, on screens at least 1024 by 620 pixels, when he isn't pinned and "Only help when I tap" is off. Pages mark places with `data-tomy-stop` (and `data-tomy-do="focus"` or `"click"` where the bubble's button should focus or press the element rather than follow its link); the lines are in `lib/guide/stops.ts`. Each bubble has one button and a "Not now". Scrolling, typing or tapping elsewhere sends him home and holds the routine for a few seconds. One "Not now" stops trips for three minutes and slows him down; a second stops trips for the rest of the visit. With reduced motion he does none of this. His eyes follow a nearby mouse pointer. A nap ends with a start when the pointer reaches him.
+
+Automated browsers (`navigator.webdriver`) get the still Tomy, so other browser tests stay predictable. A test opts in with `sessionStorage['studytomy:tomy-lively'] = '{"speed": 8}'`, which also shortens the gaps.
 
 ## Practice adapter
 
@@ -64,4 +72,4 @@ node scripts/sync-tomy.mjs
 
 Review the files and receipt together. Remove retired files explicitly after checking consumers. The sync is a build-time copy, with no sibling checkout needed in CI. Roll back by restoring the matching source pin and adapter revision in each independent build.
 
-Run `bun run check`, `bun run build` and `PLAYWRIGHT_SERVER=preview bunx --no-install playwright test tests/e2e/guide.pw.ts tests/e2e/tomy-audio.pw.ts tests/e2e/tomy-move.pw.ts` from Practice. Use a separate browser test output path when retaining any local test-results files.
+Run `bun run check`, `bun run build` and `PLAYWRIGHT_SERVER=preview bunx --no-install playwright test tests/e2e/guide.pw.ts tests/e2e/tomy-audio.pw.ts tests/e2e/tomy-move.pw.ts tests/e2e/tomy-lively.pw.ts` from Practice. Use a separate browser test output path when retaining any local test-results files.

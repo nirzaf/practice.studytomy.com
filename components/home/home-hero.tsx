@@ -86,7 +86,10 @@ export function HomeHero({
           <div className="home-years">
             <div className="home-years-head">
               <strong id="home-years-label">Pick your year</strong>
-              <a href={year ? collectionPath('year', year) : '/games'}>
+              <a
+                href={year ? collectionPath('year', year) : '/games'}
+                data-tomy-stop="all-games"
+              >
                 {year ? `Everything for ${year}` : `See all ${total} games`}{' '}
                 <ArrowRight size={17} aria-hidden="true" />
               </a>
@@ -94,6 +97,8 @@ export function HomeHero({
             <div
               role="group"
               aria-labelledby="home-years-label"
+              data-tomy-stop="years"
+              data-tomy-do="focus"
               style={{
                 // Two even rows, however many years have games.
                 ['--columns' as string]: Math.ceil((years.length + 1) / 2),
@@ -145,13 +150,20 @@ export function HomeHero({
               <a
                 className="home-play"
                 href={current.url}
+                data-tomy-stop="featured"
                 aria-label={'Play now: ' + current.title}
               >
                 <Play size={20} fill="currentColor" aria-hidden="true" />
                 Play now
               </a>
             </div>
-            <div className="home-reel" role="group" aria-label="More games">
+            <div
+              className="home-reel"
+              role="group"
+              aria-label="More games"
+              data-tomy-stop="reel"
+              data-tomy-do="focus"
+            >
               {reel.map(
                 (game) =>
                   isGameId(game.game) && (

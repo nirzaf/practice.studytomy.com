@@ -56,7 +56,7 @@ export function clearance(
 
 // Illustrated links can protect their label separately. On a narrow screen
 // the decorative part of a cover may be the only space clear of text.
-const protect =
+export const protect =
   'input,select,textarea,button,a[href]:not(:has(> [data-tomy-avoid="label"])),video,audio[controls],iframe,canvas,summary,[contenteditable="true"],[role="slider"],[role="button"],[data-tomy-avoid],[tabindex]:not([tabindex="-1"])';
 
 type Shift = { x: number; y: number; flying: boolean; crowded?: boolean };

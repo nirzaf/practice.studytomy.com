@@ -672,3 +672,135 @@
   margin-right: 6px;
   accent-color: #01304c;
 }
+
+/* Between jobs on a browsing page (tomy-lively.ts): trips to useful places,
+   antics in place and the odd nap. */
+.tg-dock[data-visiting='true'] {
+  transform: none;
+}
+.tg-quip {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 12px 38px 12px 14px;
+  border: 1.5px solid #acc4d2;
+  border-radius: 20px;
+  color: var(--studytomy-text, #172b3a);
+  background: #fff;
+  box-shadow:
+    0 10px 28px rgb(0 47 73 / 16%),
+    0 3px 0 rgb(0 47 73 / 6%);
+  font-size: 0.98rem;
+  line-height: 1.4;
+  pointer-events: auto;
+  animation: tg-pop 200ms ease-out;
+}
+.tg-quip p {
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+.tg-quip .tg-button {
+  min-block-size: 40px;
+  text-decoration: none;
+}
+.tg-quip-close {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--studytomy-muted, #526778);
+  background: transparent;
+  cursor: pointer;
+}
+.tg-quip-close:hover {
+  background: #edf6fa;
+  color: var(--tg-ink);
+}
+.tg-quip-close:focus-visible {
+  outline: 3px solid var(--tg-ink);
+  outline-offset: 1px;
+}
+
+/* Fast asleep: little letters float up from his head. */
+.tg-zzz,
+.tg-zzz i {
+  position: absolute;
+  pointer-events: none;
+}
+.tg-zzz {
+  top: -2%;
+  right: 6%;
+  inline-size: 30%;
+  block-size: 40%;
+}
+.tg-zzz i {
+  bottom: 0;
+  left: 0;
+  color: var(--tg-ink);
+  font: italic 800 15px/1 var(--font-sans, system-ui, sans-serif);
+  text-shadow:
+    0 0 3px #fff,
+    0 0 6px #fff;
+  opacity: 0;
+  animation: tg-zzz 2.7s ease-out infinite;
+}
+.tg-zzz i:nth-child(2) {
+  animation-delay: 0.9s;
+  font-size: 19px;
+}
+.tg-zzz i:nth-child(3) {
+  animation-delay: 1.8s;
+  font-size: 23px;
+}
+@keyframes tg-zzz {
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(26px, -46px) rotate(14deg);
+  }
+}
+
+/* The flat Tomy, while the 3D one loads or on slow devices, gets simple
+   versions of the antics. The 3D one moves its arms, eyes and feet. */
+.tg-avatar[data-antic] .tg-figure[data-ready='false'] {
+  transform-origin: 50% 93%;
+  animation: tg-flat-sway 2.4s ease-in-out;
+}
+.tg-avatar[data-antic='dance'] .tg-figure[data-ready='false'] {
+  animation: tg-disco 0.8s ease-in-out 4;
+}
+.tg-avatar[data-antic='hop'] .tg-figure[data-ready='false'] {
+  animation: tg-spring 0.8s ease-in-out 2;
+}
+.tg-avatar[data-antic='spin'] .tg-figure[data-ready='false'] {
+  animation: tg-flat-twirl 1.4s ease-in-out;
+}
+.tg-avatar[data-antic='stretch'] .tg-figure[data-ready='false'],
+.tg-avatar[data-antic='yawn'] .tg-figure[data-ready='false'] {
+  animation: tg-flat-stretch 2.2s ease-in-out;
+}
+@keyframes tg-flat-sway {
+  30% {
+    transform: rotate(-6deg);
+  }
+  70% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes tg-flat-stretch {
+  45%,
+  60% {
+    transform: scale(0.94, 1.08);
+  }
+}
+.tg-dock[data-napping='true'] .tg-svg-eyes {
+  transform: scaleY(0.1);
+  animation: none;
+}
