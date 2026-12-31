@@ -20,9 +20,7 @@ import { bench, useTrial } from './physics-kit';
 
 const pale = '#f8f6e8',
   ink = '#142e3d',
-  brass = '#b9955e',
-  sea = '#1e5b60',
-  navy = '#0e2938';
+  brass = '#b9955e';
 function Atlas({ id }: { id: string }) {
   return (
     <>

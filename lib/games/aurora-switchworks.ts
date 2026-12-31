@@ -63,7 +63,7 @@ export function outputIndex(s: Setup): number {
     n = Number(s.loads);
   return (c * v) / n;
 }
-export function reference(level: Level): Setup {
+export function reference(level: Pick<Level, 'goal'>): Setup {
   return {
     cells: level.goal.cells,
     voltage: level.goal.voltage,
@@ -71,7 +71,7 @@ export function reference(level: Level): Setup {
     gate: level.goal.gate,
   };
 }
-export function relation(level: Level, s: Setup): Prediction {
+export function relation(level: Pick<Level, 'goal'>, s: Setup): Prediction {
   const a = outputIndex(reference(level));
   const b = outputIndex(s);
   return b === 0 ? 'off' : b > a ? 'higher' : b < a ? 'lower' : 'same';
@@ -150,7 +150,7 @@ function compare(
     variable === 'gate'
       ? 'Open the test switch, keep the other parts unchanged, and predict what happens to every output.'
       : `Change only the ${labels[variable].toLowerCase()} to ${settings[variable][target as never]}, and predict the test output.`;
-  const predicted = relation({ goal } as Level, result);
+  const predicted = relation({ goal }, result);
   return {
     id,
     stage,

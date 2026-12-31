@@ -3,6 +3,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { everySetup } from '../../tests/game-settings';
 import { allLevels } from './engine';
+import type { Setup } from './types';
 import {
   auroraSwitchworks as game,
   outputIndex,
@@ -143,13 +144,14 @@ test('Every tested result matches its displayed caption, switch connectivity and
 
 test('Malformed inputs and false equal-output cases fail closed; authentic alternatives are accepted', () => {
   const finish = game.levels.at(-1)!;
-  for (const patch of [
+  const patches: Setup[] = [
     { cells: 'nan' },
     { loads: '0' },
     { voltage: '7' },
     { gate: 'maybe' },
     { predict: 'off' },
-  ])
+  ];
+  for (const patch of patches)
     expect(game.evaluate(finish, { ...finish.solution, ...patch }).ok).toBe(
       false,
     );
