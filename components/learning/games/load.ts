@@ -36,6 +36,15 @@ const with3D = async (
   ]);
   return { game, Scene, Opening, Tools, model };
 };
+/** For games whose 3D model lives in its own module, beside the flat picture. */
+const withModel = async (
+  rules: Promise<GameDefinition>,
+  picture: Promise<ComponentType<SceneProps>>,
+  shape: Promise<{ model: (props: ModelProps) => Model3D }>,
+): Promise<LoadedGame> => {
+  const [game, Scene, { model }] = await Promise.all([rules, picture, shape]);
+  return { game, Scene, model };
+};
 const firstScenes = async (id: keyof typeof import('./scenes').scenes) =>
   (await import('./scenes')).scenes[id];
 
@@ -97,29 +106,34 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('./scenes/room-in-words'),
     ),
   'plank-bridge': () =>
-    from(
+    withModel(
       import('@/lib/games/plank-bridge').then((m) => m.plankBridge),
       firstScenes('plank-bridge'),
+      import('./scenes/models/plank-bridge'),
     ),
   'droplet-journey': () =>
-    from(
+    withModel(
       import('@/lib/games/droplet-journey').then((m) => m.dropletJourney),
       firstScenes('droplet-journey'),
+      import('./scenes/models/droplet-journey'),
     ),
   'beam-keeper': () =>
-    from(
+    withModel(
       import('@/lib/games/beam-keeper').then((m) => m.beamKeeper),
       import('./scenes/beam-keeper').then((m) => m.Scene),
+      import('./scenes/models/beam-keeper'),
     ),
   'greenhouse-rescue': () =>
-    from(
+    withModel(
       import('@/lib/games/greenhouse-rescue').then((m) => m.greenhouseRescue),
       firstScenes('greenhouse-rescue'),
+      import('./scenes/models/greenhouse-rescue'),
     ),
   'sliding-lab': () =>
-    from(
+    withModel(
       import('@/lib/games/sliding-lab').then((m) => m.slidingLab),
       firstScenes('sliding-lab'),
+      import('./scenes/models/sliding-lab'),
     ),
   'key-keepers': () =>
     from(

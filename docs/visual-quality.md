@@ -46,10 +46,24 @@ The lighter tier (`lib/three-d/quality.ts`) is chosen for phones and machines wi
 
 The 21% slower drag in Mixture Mission comes from the new shadow-catching floor under a model that has no floor of its own. Repeated runs vary by about 15%.
 
+For a game that had no 3D view before, the budget is the slowest existing view on `main` (Enthalpy Hotel, 13.4 s to turn and 3.5 s to be ready).
+
+### Batch 2 measurements (new 3D views)
+
+| Game              |   Drag | Ready | Most solids |
+| ----------------- | -----: | ----: | ----------: |
+| Plank Bridge      |  6.1 s | 2.9 s |          82 |
+| Droplet Journey   | 12.7 s | 4.1 s |         194 |
+| Beam Keeper       |  7.7 s | 3.3 s |         199 |
+| Greenhouse Rescue |  7.5 s | 3.1 s |         170 |
+| Sliding Lab       |  8.6 s | 2.8 s |         111 |
+
+Droplet Journey is ready 0.6 s later than the slowest existing view; it builds three particle lenses and a whole diorama world.
+
 ## Order of work
 
 1. **Shared renderer (batch 1).** Every one of the 73 3D views gets the opening build-up, gliding and popping changes, idle motion where a model asks for it, a short shower of sparks on a solve, a cool rim light, soft reflections in every preset, haze toward the horizon, a shadow-catching floor and the lighter tier.
-2. **3D views and new flat art for the 37 games without one,** about five games a batch, each with its own setting.
+2. **3D views and new flat art for the games without one** (37 at the audit, plus Microbe Commons, added on 31 December), about five games a batch, each with its own setting. Batch 2: Plank Bridge, Droplet Journey, Beam Keeper, Greenhouse Rescue and Sliding Lab.
 3. **Thin 3D views** from the list above.
 4. **Tomy's in-game moments,** alongside each batch.
 

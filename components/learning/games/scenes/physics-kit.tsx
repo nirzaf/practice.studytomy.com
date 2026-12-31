@@ -103,6 +103,9 @@ export function bench() {
           | 'print'
           | 'outline'
           | 'castShadow'
+          | 'id'
+          | 'motion'
+          | 'glide'
         >
       > = {},
     ) => {
