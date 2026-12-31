@@ -56,14 +56,23 @@ export function TomySvg({ mood, dir }: { mood: GuideMood; dir: -1 | 1 }) {
               />
               <circle cx={50 + side * 16} cy="80" r="4.1" />
             </g>
-            <ellipse
-              cx={48 + side * 6}
-              cy="90.7"
-              rx="5.8"
-              ry="3.8"
-              fill="#f46b26"
-            />
-            <ellipse cx={48 + side * 6} cy="89.4" rx="5.9" ry="3.6" />
+            <g className={'tg-svg-foot tg-svg-foot-' + (side < 0 ? 'l' : 'r')}>
+              <path
+                d={side < 0 ? 'M47 80L42 89' : 'M52 80L54 89'}
+                fill="none"
+                stroke="#01324b"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+              />
+              <ellipse
+                cx={48 + side * 6}
+                cy="90.7"
+                rx="5.8"
+                ry="3.8"
+                fill="#f46b26"
+              />
+              <ellipse cx={48 + side * 6} cy="89.4" rx="5.9" ry="3.6" />
+            </g>
           </g>
         ))}
         <g clipPath={url('clip')}>

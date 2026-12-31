@@ -36,7 +36,7 @@ import { useClearance } from '@/packages/tomy/clearance';
 import { register, expression, moods } from '@/packages/tomy/core';
 import './guide.css';
 
-const FLIGHT_MS = 700;
+import { useTomyTravel } from './use-tomy-travel';
 const HELPER = `${GUIDE_NAME}, your helper`;
 
 function useReducedMotion() {
@@ -93,7 +93,16 @@ function GuideDock({
       ? [message.title, message.text]
       : [message.text]
     : [];
-  const [moving, setMoving] = useState(false);
+  const travel = useTomyTravel(
+    dockRef,
+    position.view,
+    position.pinned?.dock.left ?? shift.x,
+    position.pinned?.dock.top ?? shift.y,
+    pinned,
+    position.dragging,
+    reduced || prefs.hidden,
+    !!message,
+  );
   const [cheering, setCheering] = useState(false);
   const labels = buttonLabels(message?.audience ?? task?.audience ?? 'older');
 
@@ -106,17 +115,6 @@ function GuideDock({
     const timer = window.setTimeout(() => setCheering(false), 2_400);
     return () => window.clearTimeout(timer);
   }, [cheers]);
-
-  // A new clue at the same landing spot does not restart the gesture.
-  useEffect(() => {
-    if (!shift.flying || pinned || reduced) {
-      setMoving(false);
-      return;
-    }
-    setMoving(true);
-    const timer = window.setTimeout(() => setMoving(false), FLIGHT_MS);
-    return () => window.clearTimeout(timer);
-  }, [shift.flying, pinned, reduced]);
 
   // Auto-read each new message once, even if the device voice list changes.
   const readMessage = useEffectEvent(() => {
@@ -214,7 +212,7 @@ function GuideDock({
     quiet: prefs.quiet,
   });
   const mood: GuideMood =
-    position.dragging || moving
+    position.dragging || travel
       ? 'move'
       : message?.kind === 'greet'
         ? 'wave'
@@ -235,6 +233,7 @@ function GuideDock({
       data-expression={state}
       data-speaking={voice.talking}
       ref={dockRef}
+      data-locomotion={travel?.gait}
       data-flying={shift.flying && !pinned}
       data-compact={shift.crowded && !pinned && !message}
       data-pinned={pinned}
@@ -264,7 +263,8 @@ function GuideDock({
       >
         <TomyFigure
           mood={mood}
-          dir={dir}
+          dir={travel?.dir ?? dir}
+          travel={travel}
           still={reduced}
           active={!reduced}
           mouth={voice.mouth}

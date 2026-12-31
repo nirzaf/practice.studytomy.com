@@ -16,6 +16,8 @@ import {
   type Viewport,
 } from './position';
 
+import { travelAnimation } from './locomotion';
+
 const KEY = 'studytomy:guide-position';
 const STEP = 24;
 const DRAG_THRESHOLD = 6;
@@ -110,7 +112,11 @@ export function useTomyPosition(
     const dock = button.parentElement ?? button;
     const flights = dock
       .getAnimations()
-      .filter((a) => 'transitionProperty' in a && a.playState === 'running');
+      .filter(
+        (a) =>
+          (a.id === travelAnimation || 'transitionProperty' in a) &&
+          a.playState === 'running',
+      );
     for (const flight of flights) flight.pause();
     const { left, top } = dock.getBoundingClientRect();
     grab.current = {
@@ -168,7 +174,9 @@ export function useTomyPosition(
     event.stopPropagation();
     if (event.key === 'Home') return remember(null);
     const dock = event.currentTarget.parentElement ?? event.currentTarget;
-    const { left, top } = dock.getBoundingClientRect();
+    const rect = dock.getBoundingClientRect();
+    // Repeated key presses advance the intended pin, not a mid-stride frame.
+    const { left, top } = position ? placement(position, view).dock : rect;
     const step = event.shiftKey ? STEP * 3 : STEP;
     let x = left,
       y = top;

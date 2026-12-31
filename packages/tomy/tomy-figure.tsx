@@ -1,6 +1,7 @@
-import { memo, useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { trickPose, type Reaction } from './reaction';
-import { easePose, responsePose, type GuideMood } from './pose';
+import { easePose, responsePose, travelPose, type GuideMood } from './pose';
+import type { Travel } from './locomotion';
 import type { TomyRenderer } from './tomy-gl';
 import { TomySvg } from './tomy-svg';
 
@@ -21,8 +22,10 @@ export const TomyFigure = memo(function TomyFigure({
   mouth,
   speaking,
   reaction,
+  travel,
 }: {
   active?: boolean;
+  travel?: Travel | null;
   mood: GuideMood;
   dir: -1 | 1;
   still: boolean;
@@ -33,12 +36,20 @@ export const TomyFigure = memo(function TomyFigure({
   const canvas = useRef<HTMLCanvasElement>(null);
   const [flat, setFlat] = useState(false);
   const [ready, setReady] = useState(false);
-  const wanted = useRef({ mood, dir, still, mouth, speaking, reaction });
+  const wanted = useRef({
+    mood,
+    dir,
+    still,
+    mouth,
+    speaking,
+    reaction,
+    travel,
+  });
   const redraw = useRef<() => void>(() => {});
   useEffect(() => {
-    wanted.current = { mood, dir, still, mouth, speaking, reaction };
+    wanted.current = { mood, dir, still, mouth, speaking, reaction, travel };
     redraw.current();
-  }, [mood, dir, still, mouth, speaking, reaction]);
+  }, [mood, dir, still, mouth, speaking, reaction, travel]);
 
   useEffect(() => {
     const element = canvas.current;
@@ -72,29 +83,43 @@ export const TomyFigure = memo(function TomyFigure({
           setFlat(true);
         };
         const draw = (now: number) => {
-          const { mood, dir, still, mouth, speaking, reaction } =
+          const { mood, dir, still, mouth, speaking, reaction, travel } =
             wanted.current;
           if (priorMood !== mood) {
             priorMood = mood;
             entered = now;
           }
-          const target = responsePose(
+          let target = responsePose(
             mood,
             now / 1_000,
             (now - entered) / 1_000,
             { dir, still },
           );
+          if (!still && travel) {
+            const progress =
+              Number(travel.animation.currentTime ?? 0) / travel.duration;
+            target = travelPose(
+              target,
+              travel.gait,
+              travel.dir,
+              travel.steps,
+              progress,
+            );
+          }
           // Calm poses skip frames. Ease from the last actual draw and limit
           // the step when the main thread stalls or a tab has been asleep.
           const dt = Math.min(now - lastDraw, SLOW_FRAME_MS) / 1_000;
-          pose = still ? target : easePose(pose, target, dt);
+          pose = still ? target : easePose(pose, target, dt, travel ? 30 : 9);
           // Match the recording's actual loudness, including pauses between words.
           if (!still) {
             const level = speaking ? mouth() : 0;
             if (level !== null && (speaking || mood !== 'celebrate'))
               pose = { ...pose, mouth: level };
           }
-          painted = !still && reaction ? trickPose(pose, reaction, now) : pose;
+          painted =
+            !still && reaction && !travel
+              ? trickPose(pose, reaction, now)
+              : pose;
           renderer.draw(painted);
           lastDraw = now;
         };
@@ -171,6 +196,16 @@ export const TomyFigure = memo(function TomyFigure({
   return (
     <span
       className="tg-figure"
+      data-gait={!still ? travel?.gait : undefined}
+      style={
+        travel
+          ? ({
+              '--tg-step': travel.duration / travel.steps + 'ms',
+              '--tg-journey': travel.duration + 'ms',
+              '--tg-face': travel.dir,
+            } as CSSProperties)
+          : undefined
+      }
       data-mood={mood}
       data-ready={active && ready && !flat}
     >

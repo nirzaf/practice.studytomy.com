@@ -95,7 +95,9 @@ TTS_PREWARM_KEY="<operator-secret>" \
 bun run tts:prewarm --execute --max-cues 887 --concurrency 3
 ```
 
-### Tomy's voice
+### Tomy's movement and voice
+
+Tomy walks to nearby spots, runs across the screen and springs between heights. Drag him directly, use arrow keys to reposition him, or press Home to return him to his automatic position. Reduced motion skips the travel.
 
 See the [Tomy package and integration guide](packages/tomy/README.md) for the coaching rules, accessibility controls, shared source pin and optional on-device speech.
 

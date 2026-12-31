@@ -217,7 +217,7 @@ test.describe('touch input', () => {
     await expect(dock).toHaveAttribute('data-dragging', 'true');
     await touch('touchCancel');
     await expect(dock).toHaveAttribute('data-dragging', 'false');
-    expect(await dock.boundingBox()).toEqual(saved);
+    await expect.poll(() => dock.boundingBox()).toEqual(saved);
     await expect(dock.locator('.tg-bubble')).toBeHidden();
     await avatar.tap();
     for (const viewport of [
@@ -229,7 +229,7 @@ test.describe('touch input', () => {
       await expect(dock.locator('.tg-bubble')).toBeInViewport({ ratio: 1 });
     }
     expect(await read()).toEqual(pin);
-    expect(await dock.boundingBox()).toEqual(saved);
+    await expect.poll(() => dock.boundingBox()).toEqual(saved);
   });
 });
 
@@ -340,4 +340,64 @@ test('dragging an anchored hint takes priority over automatic movement and scrol
   await dock.locator('.tg-avatar').press('Enter');
   await expect(dock.locator('.tg-bubble')).toBeVisible();
   expect(await dock.boundingBox()).toEqual(pinned);
+});
+
+test('keyboard travel, interruption and reset keep one visible Tomy and follow a continuous path', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1100, height: 720 });
+  await page.addInitScript(() => {
+    sessionStorage.setItem(
+      'studytomy:guide-position',
+      JSON.stringify({ x: 0.12, y: 0.55 }),
+    );
+    sessionStorage.setItem('studytomy:guide-greeted', '1');
+  });
+  await page.goto('/progress');
+  const dock = page.locator('.tg-dock');
+  const avatar = dock.locator('.tg-avatar');
+  await expect(dock).toHaveAttribute('data-pinned', 'true');
+  await avatar.focus();
+  // Pause the browser's animation clock and sample this exact journey. This
+  // checks the rendered geometry without relying on wall time on a busy CI node.
+  await (
+    await page.context().newCDPSession(page)
+  ).send('Animation.setPlaybackRate', { playbackRate: 0 });
+  const x = async () => (await dock.boundingBox())!.x;
+  const initial = await x();
+  await avatar.press('ArrowRight');
+  await expect(dock).toHaveAttribute('data-locomotion', 'walk');
+  const seek = (p: number) =>
+    dock.evaluate((el, t) => {
+      const a = el.getAnimations().find((a) => a.id === 'tomy-travel')!;
+      a.currentTime = Number(a.effect!.getTiming().duration) * t;
+      return el.getBoundingClientRect().left;
+    }, p);
+  expect(await seek(0)).toBeCloseTo(initial, 0);
+  const half = await seek(0.5);
+  expect(half).toBeGreaterThan(initial + 4);
+  expect(half).toBeLessThan(initial + 21);
+  await avatar.press('ArrowRight');
+  expect(await seek(0)).toBeCloseTo(half, 0);
+  expect(await seek(1)).toBeCloseTo(initial + 48, 0);
+  await avatar.press('Shift+ArrowUp');
+  await expect(dock).toHaveAttribute('data-locomotion', 'jump');
+  const identity = await avatar.elementHandle();
+  await seek(0.5);
+  const atJump = await dock.boundingBox();
+  await avatar.press('Home');
+  await expect(dock).toHaveAttribute('data-locomotion', 'run');
+  expect(await seek(0)).toBeCloseTo(atJump!.x, 0);
+  expect((await dock.boundingBox())!.y).toBeCloseTo(atJump!.y, 0);
+  expect(await seek(0.5)).toBeGreaterThan(atJump!.x + 30);
+  expect(
+    await identity!.evaluate(
+      (el) => el.isConnected && el === document.activeElement,
+    ),
+  ).toBe(true);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(dock).not.toHaveAttribute('data-locomotion', /.+/);
+  expect(await dock.evaluate((el) => el.getAnimations().length)).toBe(0);
+  await avatar.press('Enter');
+  await expect(dock.locator('.tg-bubble')).toBeVisible();
 });

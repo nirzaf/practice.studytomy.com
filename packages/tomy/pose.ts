@@ -5,6 +5,8 @@
  * near 2.6. `dir` is -1 when Tomy faces left and 1 when it faces right.
  */
 
+import type { Gait } from './locomotion';
+
 export type GuideMood =
   | 'idle'
   | 'talk'
@@ -24,6 +26,8 @@ export interface Pose {
   readonly lean: number;
   readonly bob: number;
   readonly squash: number;
+  readonly stride: number;
+  readonly tuck: number;
   readonly armL: number;
   readonly armR: number;
   readonly blink: number;
@@ -39,6 +43,8 @@ export const restingPose: Pose = {
   lean: 0,
   bob: 0,
   squash: 1,
+  stride: 0,
+  tuck: 0,
   armL: 0.42,
   armR: 0.42,
   blink: 1,
@@ -260,4 +266,39 @@ export function responsePose(
     return { ...target, [hand]: 0.5 + (target[hand] - 0.5) * reach };
   }
   return target;
+}
+
+/** Gait is sampled from the same animation as the screen-space journey.
+ * Feet alternate through contact/recovery. A jump gathers both feet and
+ * compresses briefly on landing rather than looping a run in mid-air. */
+export function travelPose(
+  pose: Pose,
+  gait: Gait,
+  dir: -1 | 1,
+  steps: number,
+  progress: number,
+): Pose {
+  const t = Math.max(0, Math.min(1, progress));
+  const envelope = Math.min(1, t / 0.12, (1 - t) / 0.15);
+  const jump = gait === 'jump';
+  const airborne = Math.sin(Math.PI * t) ** 2;
+  const stride =
+    Math.sin(2 * Math.PI * steps * t) * envelope * (gait === 'run' ? 1 : 0.65);
+  const contact = jump
+    ? Math.max(0, 1 - Math.abs(t - 0.11) / 0.11, 1 - Math.abs(t - 0.87) / 0.13)
+    : 0;
+  return {
+    ...pose,
+    yaw: dir * 0.48 * envelope,
+    lean: -dir * (gait === 'run' ? 0.23 : 0.12) * envelope,
+    lookX: dir * 0.8,
+    stride: jump ? 0 : dir * stride,
+    tuck: jump ? airborne : 0,
+    bob: jump ? -0.1 * contact : 0.052 * Math.abs(stride),
+    squash: 1 - 0.14 * contact + (jump ? 0.052 * airborne : 0),
+    armL:
+      0.48 + (jump ? 0.92 * airborne : 0.48 * (1 + dir * stride) * envelope),
+    armR:
+      0.48 + (jump ? 0.92 * airborne : 0.48 * (1 - dir * stride) * envelope),
+  };
 }

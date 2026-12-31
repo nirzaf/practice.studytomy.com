@@ -31,6 +31,10 @@ GuideProvider registers the visible task and suspends assistance on assessment r
 
 Daily challenge advice, lesson links and game links reuse native routes. Browser progress and signed-in online saving remain under the existing Practice controls. Tomy neither signs anyone in nor opts anyone into synchronisation. No new service, account or analytics event is required.
 
+### Practice movement update
+
+Tomy walks for short moves, runs for longer crossings and springs to a different height. Arrow keys, Home and automatic avoidance use the same continuous journey. A second move starts from the visible position, not the previous destination. Dragging stays directly under the pointer. Both the 3D and flat figures use their original artwork, with alternating foot and arm movement. Reduced motion keeps a stationary pose and changes location without decorative travel. This change is local to Practice; it does not deploy or update another host. To roll back, revert the movement change as a unit; the stored position format is unchanged.
+
 ## Speech
 
 Prefer the existing British English recordings. Device speech requires a browser voice marked local and English. Missing playback leaves readable text. For unrecorded text the optional neural pack runs entirely on the origin in a disposable worker. Stop, page hide, media playback and activity teardown interrupt playback. Web Audio drives the mouth. Word following uses boundary events where available and approximate timings for rendered audio.
