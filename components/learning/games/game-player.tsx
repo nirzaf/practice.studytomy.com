@@ -354,7 +354,12 @@ function LoadedPlayer({
     ).length;
     const assessed = game.levels.filter((l) => l.stage >= 4);
     return (
-      <LearningCard className="ls-game">
+      <LearningCard
+        className="ls-game"
+        data-tomy-rail={
+          game.id === 'slipstream-station' ? 'comparison' : undefined
+        }
+      >
         <h3 className="sr-only">{game.title}</h3>
         <div className="ls-game-finish">
           <GameCover

@@ -339,6 +339,13 @@ ol.ls-game-list {
 .ls-ending-tag {
   background: #e5edf2;
 }
+/* The opt-in compact guide rail keeps both dense comparison diagrams and
+   their controls clear of Tomy even during fast phone/tablet scrolling. */
+@media (max-width: 1023px) {
+  .ls-game[data-tomy-rail='comparison'] {
+    margin-inline-end: 8px;
+  }
+}
 .ls-ending-grid {
   display: grid;
   gap: var(--ls-space-4);

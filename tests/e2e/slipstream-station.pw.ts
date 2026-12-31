@@ -203,3 +203,187 @@ test('Slipstream flat apparatus works when WebGL2 is unavailable', async ({
   await button(game.testLabel).click();
   await expect(picture.locator('[data-trial-result="shown"]')).toHaveCount(1);
 });
+
+test.describe('Slipstream comparison rail', () => {
+  test.use({ hasTouch: true });
+  for (const [width, motion] of [
+    [320, 'no-preference'],
+    [320, 'reduce'],
+    [390, 'no-preference'],
+    [390, 'reduce'],
+    [768, 'no-preference'],
+    [768, 'reduce'],
+  ] as const) {
+    test(`Slipstream dual-apparatus comparison keeps Tomy in the clear rail during scrolling · ${width}px ${motion}`, async ({
+      page,
+    }, info) => {
+      const { viewer, button } = await open(page, width);
+      await page.emulateMedia({ reducedMotion: motion });
+      const avatar = page.locator('.tg-avatar');
+      const dock = page.locator('.tg-dock');
+      const rail = viewer.locator('[data-tomy-rail="comparison"]');
+      const errors: string[] = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      const original = await avatar.elementHandle();
+      const figure = await avatar.locator('.tg-figure').elementHandle();
+      const rest = async () => {
+        await expect(dock).toHaveAttribute('data-compact', 'true');
+        await expect(dock).not.toHaveAttribute('data-travel', /.+/);
+        await expect
+          .poll(() =>
+            avatar.evaluate(
+              (node) =>
+                node
+                  .getAnimations()
+                  .filter((animation) => animation instanceof CSSTransition)
+                  .length,
+            ),
+          )
+          .toBe(0);
+        await expect(avatar).toBeInViewport({ ratio: 1 });
+      };
+      for (const l of game.levels) {
+        await arrange(viewer, game, l, l.solution);
+        await button(game.testLabel).tap();
+        await button(
+          l === game.levels.at(-1) ? 'Finish the mission' : 'Next level',
+        ).tap();
+      }
+      await expect(rail).toBeVisible();
+      await rest();
+      const comparison = game.compareEndings!;
+      const finale = game.levels.at(-1)!;
+      await button(comparison.buttonLabel).tap();
+      await button('Skip prediction').tap();
+      await arrange(
+        viewer,
+        game,
+        finale,
+        { ...finale.solution, shape: 'tapered' },
+        comparison.initialSetup?.(finale.solution, finale) ?? finale.start,
+        comparison.lockedKeys,
+      );
+      await button(game.testLabel).click();
+      await expect(
+        viewer.getByText('Second valid ending found', { exact: true }),
+      ).toBeVisible();
+      await rest();
+      const pictures = rail.locator('svg.ls-game-scene');
+      await expect(pictures).toHaveCount(2);
+      const frames = await page.evaluate(async () => {
+        const a = document.querySelector('.tg-avatar')!;
+        const fixed = a.getBoundingClientRect();
+        const targets = [
+          ...document.querySelectorAll(
+            '[data-tomy-rail="comparison"] svg.ls-game-scene, [data-tomy-rail="comparison"] button, [data-tomy-rail="comparison"] input, [data-tomy-rail="comparison"] figcaption',
+          ),
+        ];
+        const diagrams = [
+          ...document.querySelectorAll(
+            '[data-tomy-rail="comparison"] svg.ls-game-scene',
+          ),
+        ];
+        const points = [
+          window.scrollY,
+          ...diagrams.map((diagram) =>
+            Math.max(
+              0,
+              diagram.getBoundingClientRect().top + window.scrollY - 250,
+            ),
+          ),
+          document.documentElement.scrollHeight,
+          0,
+        ];
+        const errors: string[] = [];
+        let count = 0;
+        for (const point of [...points, ...points.slice().reverse()]) {
+          scrollTo({ top: point, behavior: 'instant' });
+          for (let i = 0; i < 4; i++) {
+            await new Promise<void>((resolve) =>
+              requestAnimationFrame(() => resolve()),
+            );
+            const box = a.getBoundingClientRect();
+            const style = getComputedStyle(a);
+            if (
+              Math.hypot(box.x - fixed.x, box.y - fixed.y) > 1 ||
+              Math.abs(box.width - fixed.width) > 1
+            )
+              errors.push('moved during comparison scroll');
+            if (
+              box.width < 24 ||
+              box.left < 0 ||
+              box.right > innerWidth ||
+              box.top < 0 ||
+              box.bottom > innerHeight ||
+              Number(style.opacity) < 0.9 ||
+              style.visibility !== 'visible'
+            )
+              errors.push('invisible or outside the viewport');
+            for (const target of targets) {
+              const b = target.getBoundingClientRect();
+              if (
+                Math.min(box.right, b.right) - Math.max(box.left, b.left) > 1 &&
+                Math.min(box.bottom, b.bottom) - Math.max(box.top, b.top) > 1
+              )
+                errors.push('covered comparison/control');
+            }
+            const hit = document.elementFromPoint(
+              box.x + box.width / 2,
+              box.y + box.height / 2,
+            );
+            if (!hit || !a.contains(hit)) errors.push('not tappable');
+            count++;
+          }
+        }
+        return { count, errors: [...new Set(errors)] };
+      });
+      expect(frames.count).toBeGreaterThan(30);
+      expect(frames.errors).toEqual([]);
+      await pictures.last().scrollIntoViewIfNeeded();
+      await pictures
+        .last()
+        .screenshot({ path: info.outputPath('alternate-rail-clear.png') });
+      await page.screenshot({
+        path: info.outputPath('alternate-viewport.png'),
+      });
+      expect(
+        await original?.evaluate(
+          (node) => node === document.querySelector('.tg-avatar'),
+        ),
+      ).toBe(true);
+      expect(
+        await figure?.evaluate(
+          (node) => node === document.querySelector('.tg-figure'),
+        ),
+      ).toBe(true);
+      // An intentional user position is not overwritten by the activity's rail.
+      await avatar.press('ArrowLeft');
+      await expect(dock).toHaveAttribute('data-pinned', 'true');
+      await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+      await expect(dock).toHaveAttribute('data-pinned', 'true');
+      await avatar.press('Home');
+      await expect(dock).toHaveAttribute('data-pinned', 'false');
+      await page.keyboard.press('Escape');
+      await rest();
+      await avatar.tap();
+      await expect(dock.locator('.tg-bubble')).toBeVisible();
+      await page.keyboard.press('Escape');
+      await rest();
+      await button('Back to recap').tap();
+      await button('Design your own').tap();
+      await expect(rail).toBeVisible();
+      await rest();
+      await button('Preview').tap();
+      await expect(
+        viewer.getByText('Look at the result', { exact: true }),
+      ).toBeVisible();
+      await button('Back to recap').tap();
+      await button('Try the bonus mission').tap();
+      await expect(rail).toHaveCount(0);
+      await expect(
+        viewer.getByRole('heading', { name: game.bonus.name, exact: true }),
+      ).toBeVisible();
+      expect(errors).toEqual([]);
+    });
+  }
+});

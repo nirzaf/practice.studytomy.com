@@ -180,7 +180,12 @@ export function Exploration({
   );
   const reference = comparison ? original : accepted;
   return (
-    <LearningCard className="ls-game">
+    <LearningCard
+      className="ls-game"
+      data-tomy-rail={
+        game.id === 'slipstream-station' ? 'comparison' : undefined
+      }
+    >
       <div className="ls-game-bar">
         <h3>{game.title}</h3>
         <strong className="ls-ending-tag">Unscored exploration</strong>

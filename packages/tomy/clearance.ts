@@ -69,6 +69,7 @@ type Shift = {
 };
 const homeShift: Shift = { x: 0, y: 0, flying: false };
 const scrollDelay = 160;
+const reservedRail = '[data-tomy-rail="comparison"]';
 interface DockOptions {
   view?: Viewport;
   grab: RefObject<unknown>;
@@ -149,6 +150,20 @@ export function useClearance(
       const causedByScroll = scrollAdjusted;
       scrollAdjusted = false;
       const panel = open && bubble?.current;
+      // For an activity that explicitly reserves a narrow, clear right rail,
+      // stay compact in the same edge location instead of chasing its dense
+      // moving diagrams after every scroll. Manual pinning and an explicitly
+      // opened help panel retain their usual behaviour.
+      if (
+        managed &&
+        !panel &&
+        width < 1024 &&
+        document.querySelector(reservedRail)
+      ) {
+        const next = { ...homeShift, crowded: true, scrollAdjusted: true };
+        setShift((old) => (sameShift(old, next) ? old : next));
+        return;
+      }
       const target = panel && width >= 1024 && anchor?.current;
       const visible: Box[] = [];
       if (!panel || target) {
@@ -216,6 +231,25 @@ export function useClearance(
     if (open && bubble?.current) observer.observe(bubble.current);
     if (anchor?.current) observer.observe(anchor.current);
     const changes = new MutationObserver((entries) => {
+      // Enter/leave the reserved rail before a pending scroll-settle timer.
+      // The marker is opt-in; ordinary page scrolls keep their cheap debounce.
+      if (
+        entries.some(
+          (entry) =>
+            !dock.contains(entry.target) &&
+            (entry.attributeName === 'data-tomy-rail' ||
+              [...entry.addedNodes, ...entry.removedNodes].some(
+                (n) =>
+                  n instanceof Element &&
+                  (n.matches(reservedRail) || n.querySelector(reservedRail)),
+              )),
+        )
+      ) {
+        clearTimeout(settling);
+        settling = 0;
+        schedule();
+        return;
+      }
       if (
         entries.some(
           (entry) =>
@@ -229,7 +263,12 @@ export function useClearance(
       )
         schedule();
     });
-    changes.observe(document.body, { childList: true, subtree: true });
+    changes.observe(document.body, {
+      childList: true,
+      attributes: true,
+      attributeFilter: ['data-tomy-rail'],
+      subtree: true,
+    });
     const events = ['focusin', 'visibilitychange', 'change'];
     if (!managed) events.push('resize');
     events.forEach((type) => window.addEventListener(type, schedule, true));
