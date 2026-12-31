@@ -38,8 +38,15 @@ for (const width of [320, 390, 768, 1024, 1440]) {
       let frames = 0;
       let maxJump = 0;
       const jumps: string[] = [];
-      let previous: { x: number; y: number; w: number; h: number } | null =
-        null;
+      const compactViolations: string[] = [];
+      let previous: {
+        x: number;
+        y: number;
+        w: number;
+        h: number;
+        at: number;
+        compactTransition: boolean;
+      } | null = null;
       let previousTravel = false;
       const sample = () => {
         if (stop) return;
@@ -61,23 +68,53 @@ for (const width of [320, 390, 768, 1024, 1440]) {
           },
         );
         const travel = !!dock.getAttribute('data-travel');
+        const compactTransition = node
+          .getAnimations()
+          .some(
+            (animation) =>
+              animation instanceof CSSTransition &&
+              ['scale', 'translate'].includes(animation.transitionProperty) &&
+              animation.playState === 'running',
+          );
+        const at = performance.now();
         const sameViewport = previous && previous.w === w && previous.h === h;
         if (sameViewport && !travel && !previousTravel) {
           const jump = Math.hypot(x - previous!.x, y - previous!.y);
-          maxJump = Math.max(maxJump, jump);
-          if (jump >= 8)
-            jumps.push(
-              JSON.stringify({
-                phase: document.documentElement.dataset.scrollPhase,
-                previous,
-                x,
-                y,
-                scrollY,
-                compact: dock.getAttribute('data-compact'),
-                transform: getComputedStyle(dock).transform,
-                dockStyle: (dock as HTMLElement).style.cssText,
-              }),
-            );
+          if (compactTransition || previous!.compactTransition) {
+            // A real compact interpolation covers at most .34 * layout width
+            // plus the 9px edge nudge in 640ms. Test its rate against elapsed
+            // time; a compositor frame gap isn't an unanimated teleport.
+            // Keep the existing <8px gate for all unanimated samples.
+            const rate = ((node as HTMLElement).offsetWidth * 0.34 + 9) / 640;
+            const limit = Math.max(8, rate * (at - previous!.at) + 2);
+            if (jump > limit)
+              compactViolations.push(
+                JSON.stringify({
+                  phase: document.documentElement.dataset.scrollPhase,
+                  jump,
+                  limit,
+                  elapsed: at - previous!.at,
+                  previous,
+                  x,
+                  y,
+                }),
+              );
+          } else {
+            maxJump = Math.max(maxJump, jump);
+            if (jump >= 8)
+              jumps.push(
+                JSON.stringify({
+                  phase: document.documentElement.dataset.scrollPhase,
+                  previous,
+                  x,
+                  y,
+                  scrollY,
+                  compact: dock.getAttribute('data-compact'),
+                  transform: getComputedStyle(dock).transform,
+                  dockStyle: (dock as HTMLElement).style.cssText,
+                }),
+              );
+          }
         }
         if (
           document.querySelectorAll('.tg-avatar').length !== 1 ||
@@ -99,7 +136,7 @@ for (const width of [320, 390, 768, 1024, 1440]) {
           errors.push('out of visual viewport');
         if (!tops[0] || !(node.contains(tops[0]) || tops[0] === node))
           errors.push('occluded');
-        previous = { x, y, w, h };
+        previous = { x, y, w, h, at, compactTransition };
         previousTravel = travel;
         frames++;
         requestAnimationFrame(sample);
@@ -107,7 +144,13 @@ for (const width of [320, 390, 768, 1024, 1440]) {
       Object.assign(window, {
         __auroraTomyEvidence: () => {
           stop = true;
-          return { errors: [...new Set(errors)], frames, maxJump, jumps };
+          return {
+            errors: [...new Set(errors)],
+            frames,
+            maxJump,
+            jumps,
+            compactViolations,
+          };
         },
       });
       requestAnimationFrame(sample);
@@ -118,7 +161,7 @@ for (const width of [320, 390, 768, 1024, 1440]) {
       expect(
         await avatar.evaluate((node) => {
           const text = document.querySelectorAll(
-            '.ls-library-intro h1, .ls-library-objectives h2, .ls-library-objectives li, .ls-meta-badges span',
+            '.ls-library-intro h1, .ls-library-objectives h2, .ls-library-objectives li, .ls-meta-badges span, .ls-progress progress',
           );
           if (!text.length)
             throw new Error('Missing game title and objectives');
@@ -126,7 +169,11 @@ for (const width of [320, 390, 768, 1024, 1440]) {
           return [...text].some((line) => {
             const range = document.createRange();
             range.selectNodeContents(line);
-            return [...range.getClientRects()].some(
+            const bounds =
+              line instanceof HTMLProgressElement
+                ? [line.getBoundingClientRect()]
+                : [...range.getClientRects()];
+            return bounds.some(
               (r) =>
                 r.bottom > 0 &&
                 r.top < innerHeight &&
@@ -253,6 +300,7 @@ for (const width of [320, 390, 768, 1024, 1440]) {
             frames: number;
             maxJump: number;
             jumps: string[];
+            compactViolations: string[];
           };
         }
       ).__auroraTomyEvidence(),
@@ -260,6 +308,7 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     expect(result.frames).toBeGreaterThan(40);
     expect(result.errors).toEqual([]);
     expect(result.maxJump, result.jumps.join('\n')).toBeLessThan(8);
+    expect(result.compactViolations).toEqual([]);
     expect(errors).toEqual([]);
   });
 }
