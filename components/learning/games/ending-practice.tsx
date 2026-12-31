@@ -62,7 +62,7 @@ function EndingStill({
         className="ls-game-scene"
         data-tomy-avoid=""
         role="img"
-        aria-label={agree(game.describe(level, setup))}
+        aria-label={agree(game.describe(level, setup, true))}
       >
         <Scene
           level={level}

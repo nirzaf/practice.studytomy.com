@@ -247,7 +247,7 @@ export function ProgressDashboard() {
           <p className="text-sm text-slate-600 mt-1">
             Track Year 5 Maths mastery alongside Grade 1, 2, 3, 4, 5, 6, 7, 8,
             9, 10 11, 12 &amp; 13 multi-board Maths, Science and English
-            (Pearson Edexcel iPrimary, Cambridge Primary 0097 &amp; Sri Lankan
+            (Pearson Edexcel iPrimary, Cambridge Primary &amp; Sri Lankan
             National Syllabus).
           </p>
         </div>
@@ -360,8 +360,8 @@ export function ProgressDashboard() {
               </h2>
               <p className="text-sm text-slate-600">
                 Completed lessons sync shared canonical concepts across Pearson
-                Edexcel iPrimary, Cambridge Primary (0097) and the Sri Lanka
-                National Curriculum.
+                Edexcel iPrimary, Cambridge Primary and the Sri Lanka National
+                Curriculum.
               </p>
             </div>
             <Link

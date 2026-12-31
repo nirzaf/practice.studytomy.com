@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import { loadGame } from '@/components/learning/games/load';
-import { everySetup } from '@/tests/game-settings';
+import { everySetup, forEachSetup } from '@/tests/game-settings';
 import { allLevels } from './engine';
 import { GAME_IDS, type GameId } from './ids';
 import { sproutCm, sproutStation } from './sprout-station';
@@ -154,14 +154,51 @@ for (const id of GAME_IDS)
     const level = game.design;
     if (!level) return;
     const seen = new Set<string>();
-    for (const setup of everySetup(game, level)) {
+    const distribution =
+      id === 'glass-detective' ? new Map<string, number>() : undefined;
+    const count = forEachSetup(game, level, (setup) => {
       const verdict = game.evaluate(level, setup);
-      if (verdict.ok || seen.has(verdict.misconception)) continue;
+      if (distribution) {
+        const key = verdict.ok ? 'accepted' : verdict.misconception;
+        distribution.set(key, (distribution.get(key) ?? 0) + 1);
+      }
+      if (verdict.ok || seen.has(verdict.misconception)) return;
       seen.add(verdict.misconception);
       const text =
         game.designMisconceptions?.[verdict.misconception] ??
         game.feedback?.(level, setup, verdict.misconception) ??
         game.misconceptions[verdict.misconception];
       expect(text, `${id}: ${verdict.misconception}`).toBeTruthy();
+    });
+    if (distribution) {
+      // Independently compared all verdicts with exact checkpoint e40171e.
+      expect(count).toBe(7_938_000);
+      expect(Object.fromEntries(distribution)).toEqual({
+        swap: 226800,
+        length: 6168960,
+        virtual: 233280,
+        parallel: 46656,
+        near: 466560,
+        far: 419904,
+        viewerHeight: 2584,
+        park: 373248,
+        accepted: 8,
+      });
     }
   });
+
+test('lazy feedback enumeration preserves every setting and its order', async () => {
+  for (const id of [
+    'circuit-town',
+    'raincoat-workshop',
+    'digit-lift-depot',
+  ] as const) {
+    const { game } = await loadGame(id);
+    for (const level of allLevels(game)) {
+      const visited: Setup[] = [];
+      const count = forEachSetup(game, level, (s) => visited.push(s));
+      expect(visited).toEqual(everySetup(game, level));
+      expect(count).toBe(visited.length);
+    }
+  }
+});

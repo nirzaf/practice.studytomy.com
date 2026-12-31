@@ -1,5 +1,5 @@
 /** Rebuild the authored objective inventory; a board tag never verifies official alignment. */
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { fileLearningRepository } from '../lib/iprimary/files';
 import { curriculumManifest as manifest } from '../lib/curriculum/manifest';
 import { getLesson } from '../lib/curriculum/registry';
@@ -77,12 +77,18 @@ for (const unit of manifest.units) {
   }
 }
 const escape = (s: string) => '"' + s.replaceAll('"', '""') + '"';
-await writeFile(
-  'records/curriculum-gap-matrix.csv',
-  rows.map((row) => row.map(escape).join(',')).join('\n') + '\n',
-);
+const file = 'records/curriculum-gap-matrix.csv';
+const csv = rows.map((row) => row.map(escape).join(',')).join('\n') + '\n';
+if (process.argv.includes('--check')) {
+  if ((await readFile(file, 'utf8')).replaceAll('\r\n', '\n') !== csv)
+    throw new Error(
+      'Stale curriculum gap matrix. Run bun scripts/build-curriculum-gap-matrix.ts and review the changes.',
+    );
+} else {
+  await writeFile(file, csv);
+}
 console.log(
-  'Wrote ' +
-    (rows.length - 1) +
+  rows.length -
+    1 +
     ' authored objective records; not a count of official objectives.',
 );

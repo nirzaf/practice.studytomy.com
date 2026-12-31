@@ -139,7 +139,7 @@ export interface GameDefinition {
   readonly controls: (level: Level, setup: Setup) => readonly Control[];
   readonly evaluate: (level: Level, setup: Setup) => Verdict;
   /** Text description of the picture, for screen readers. */
-  readonly describe: (level: Level, setup: Setup) => string;
+  readonly describe: (level: Level, setup: Setup, tested?: boolean) => string;
   /** Resolves a branch-specific success message for a solved setup. */
   readonly successLine?: (level: Level, setup: Setup) => string;
   /** Optional unscored comparison view shown from recap after solving L8. */

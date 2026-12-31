@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "kind": "subject",
+  "id": "science",
+  "yearId": "year-6",
+  "title": "Science",
+  "order": 1,
+  "board": "edexcel-iprimary",
+  "boards": [
+    "edexcel-iprimary"
+  ],
+  "frameworkVersion": "Pearson iPrimary Science (2018)",
+  "gradeLevel": 6,
+  "accent": "prussian",
+  "icon": "flask",
+  "status": "available",
+  "units": [
+    {
+      "id": "circulation",
+      "title": "Heart, blood and circulation",
+      "order": 1,
+      "canonicalTopicId": "circulation-pulse-rates",
+      "lessons": [
+        {
+          "id": "y6-pulse-courier",
+          "title": "The heart, blood and circulation",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "edexcel-iprimary",
+          "boards": [
+            "edexcel-iprimary"
+          ],
+          "frameworkVersion": "Pearson iPrimary Science (2018); JSC11 award Issue 2 (Nov 2024)",
+          "gradeLevel": 6,
+          "strand": "biology",
+          "canonicalTopicId": "circulation-pulse-rates",
+          "objectiveCodes": [
+            "7.1",
+            "7.2",
+            "7.3",
+            "7.4",
+            "7.5",
+            "7.8"
+          ],
+          "curriculumRef": {
+            "objectiveCode": "7.1, 7.2, 7.3, 7.4, 7.5, 7.8",
+            "sourceEdition": "Pearson International Award in Primary Science, JSC11, Issue 2, November 2024",
+            "sourceLocator": "Printed p. 12, topic 7; source URL under docs/board-scope.md."
+          },
+          "objectives": [
+            {
+              "id": "circulation",
+              "text": "Trace blood as the heart pumps it through vessels to the lungs and around the body."
+            },
+            {
+              "id": "deliveries",
+              "text": "Describe how blood brings oxygen, water and nutrients to body tissues."
+            },
+            {
+              "id": "pulse",
+              "text": "Convert a pulse count into beats per minute, and explain why active muscles need more oxygen and nutrients."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "pump",
+                "textBlockId": "read",
+                "startMs": 0,
+                "endMs": 9000,
+                "text": "The heart is a pump. Blood passes through vessels to the lungs and returns, then travels to the body and returns to the heart."
+              },
+              {
+                "id": "rate",
+                "textBlockId": "worked",
+                "startMs": 9000,
+                "endMs": 18000,
+                "text": "Count twenty-seven beats in fifteen seconds. Multiply by four because one minute has four fifteen-second windows. The rate is one hundred and eight beats per minute."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "game",
+              "title": "Pulse Courier: The Living Loop",
+              "gameId": "pulse-courier",
+              "summary": "Follow two connected routes in the circulation map. Compare fictional pulse counts from rest and after movement, using the same length of time."
+            },
+            {
+              "id": "read",
+              "kind": "text",
+              "title": "Two connected loops",
+              "paragraphs": [
+                "The heart pumps blood through blood vessels. Blood leaving the heart travels to the lungs, picks up oxygen and returns to the heart. Another route takes oxygen-rich blood from the heart to other organs, including muscles, and returns blood to the heart.",
+                "Blood also carries water and nutrients. Working muscles need increased supplies of oxygen and nutrients, so the heart normally beats faster during activity. Only compare counts over the same period, or convert each one into beats per minute.",
+                "The lungs bring air into the body; they do not pump blood. Breathing moves air in and out of the lungs. Respiration happens in cells, releasing energy from food. This game focuses on circulation and pulse, not all respiratory-system objectives."
+              ]
+            },
+            {
+              "id": "worked",
+              "kind": "worked_example",
+              "title": "A recording at the dispatch station",
+              "prompt": "In two recordings of a fictional character, 18 beats and 27 beats are counted in 15 seconds. Compare the pulse rates.",
+              "steps": [
+                {
+                  "id": "convert",
+                  "title": "Convert the resting count",
+                  "explanation": "Four 15-second windows make 60 seconds. 18 × 4 = 72 beats per minute."
+                },
+                {
+                  "id": "compare",
+                  "title": "Convert the active count",
+                  "explanation": "27 × 4 = 108 beats per minute. This is 36 beats per minute faster; the heart is supplying active muscles."
+                }
+              ]
+            },
+            {
+              "id": "notes",
+              "kind": "callout",
+              "title": "A model, not a health measurement",
+              "tone": "tip",
+              "text": "The recordings here are invented to practise science and arithmetic. Real pulse varies between people and with many factors. No personal measurements are required."
+            },
+            {
+              "id": "words",
+              "kind": "vocabulary",
+              "title": "Dispatch words",
+              "terms": [
+                {
+                  "id": "circulation",
+                  "term": "Circulation",
+                  "definition": "The continuous movement of blood through the heart and vessels."
+                },
+                {
+                  "id": "pulse",
+                  "term": "Pulse rate",
+                  "definition": "The number of heartbeats in a minute, often measured by feeling the pressure wave in an artery."
+                },
+                {
+                  "id": "nutrients",
+                  "term": "Nutrients",
+                  "definition": "Substances our bodies use for energy, growth and repair."
+                }
+              ]
+            },
+            {
+              "id": "questions",
+              "kind": "practice",
+              "title": "Check the dispatch report",
+              "questions": [
+                {
+                  "id": "pc-q1",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "7.1",
+                  "prompt": "Which organ pumps blood round the body?",
+                  "hint": "The lungs exchange gases; the stomach helps digest food.",
+                  "workedSolution": "The heart supplies the pumping force.",
+                  "correctFeedback": "The heart supplies the pumping force.",
+                  "answerId": "option-2",
+                  "options": [
+                    {
+                      "id": "option-1",
+                      "label": "The lungs",
+                      "feedback": "The lungs exchange gases; the stomach helps digest food."
+                    },
+                    {
+                      "id": "option-2",
+                      "label": "The heart"
+                    },
+                    {
+                      "id": "option-3",
+                      "label": "The stomach",
+                      "feedback": "The lungs exchange gases; the stomach helps digest food."
+                    }
+                  ]
+                },
+                {
+                  "id": "pc-q2",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "7.3",
+                  "prompt": "What carries blood between the heart and other organs?",
+                  "hint": "The question asks for the tubes that carry blood.",
+                  "workedSolution": "Blood moves in vessels. Airways carry air, not blood.",
+                  "correctFeedback": "Blood moves in vessels. Airways carry air, not blood.",
+                  "answerId": "option-1",
+                  "options": [
+                    {
+                      "id": "option-1",
+                      "label": "Blood vessels"
+                    },
+                    {
+                      "id": "option-2",
+                      "label": "Nerves",
+                      "feedback": "The question asks for the tubes that carry blood."
+                    },
+                    {
+                      "id": "option-3",
+                      "label": "Airways",
+                      "feedback": "The question asks for the tubes that carry blood."
+                    }
+                  ]
+                },
+                {
+                  "id": "pc-q3",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "7.8",
+                  "prompt": "Blood returning from the lungs goes where next?",
+                  "hint": "Follow the connected circulation route.",
+                  "workedSolution": "Oxygen-rich blood returns to the heart before being pumped to the body.",
+                  "correctFeedback": "Oxygen-rich blood returns to the heart before being pumped to the body.",
+                  "answerId": "option-3",
+                  "options": [
+                    {
+                      "id": "option-1",
+                      "label": "Directly to the feet",
+                      "feedback": "Follow the connected circulation route."
+                    },
+                    {
+                      "id": "option-2",
+                      "label": "Into the airways",
+                      "feedback": "Follow the connected circulation route."
+                    },
+                    {
+                      "id": "option-3",
+                      "label": "To the heart"
+                    }
+                  ]
+                },
+                {
+                  "id": "pc-q4",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "7.2",
+                  "prompt": "What else does blood carry besides oxygen?",
+                  "hint": "Think of what tissues need.",
+                  "workedSolution": "Blood carries dissolved nutrients and water around the body.",
+                  "correctFeedback": "Blood carries dissolved nutrients and water around the body.",
+                  "answerId": "option-2",
+                  "options": [
+                    {
+                      "id": "option-1",
+                      "label": "Only air",
+                      "feedback": "Think of what tissues need."
+                    },
+                    {
+                      "id": "option-2",
+                      "label": "Water and nutrients"
+                    },
+                    {
+                      "id": "option-3",
+                      "label": "Only bones",
+                      "feedback": "Think of what tissues need."
+                    }
+                  ]
+                },
+                {
+                  "id": "pc-q5",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "7.4",
+                  "prompt": "A fictional recording has 25 beats in 15 seconds. What is the rate?",
+                  "hint": "A count is not a rate until you convert the time.",
+                  "workedSolution": "15 seconds is one quarter of a minute, so 25 × 4 = 100.",
+                  "correctFeedback": "15 seconds is one quarter of a minute, so 25 × 4 = 100.",
+                  "answerId": "option-1",
+                  "options": [
+                    {
+                      "id": "option-1",
+                      "label": "100 beats per minute"
+                    },
+                    {
+                      "id": "option-2",
+                      "label": "25 beats per minute",
+                      "feedback": "A count is not a rate until you convert the time."
+                    },
+                    {
+                      "id": "option-3",
+                      "label": "50 beats per minute",
+                      "feedback": "A count is not a rate until you convert the time."
+                    }
+                  ]
+                },
+                {
+                  "id": "pc-q6",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "7.5",
+                  "prompt": "Why does pulse normally increase during movement?",
+                  "hint": "The heart pumps blood to tissues. Think why active muscles need more supply.",
+                  "workedSolution": "A faster heart rate helps supply working muscles with oxygen and nutrients in blood.",
+                  "correctFeedback": "A faster heart rate helps supply working muscles with oxygen and nutrients in blood.",
+                  "answerId": "option-3",
+                  "options": [
+                    {
+                      "id": "option-1",
+                      "label": "The lungs pump the blood",
+                      "feedback": "The heart pumps blood to tissues. Think why active muscles need more supply."
+                    },
+                    {
+                      "id": "option-2",
+                      "label": "Blood stops carrying nutrients",
+                      "feedback": "The heart pumps blood to tissues. Think why active muscles need more supply."
+                    },
+                    {
+                      "id": "option-3",
+                      "label": "Working muscles need more oxygen and nutrients"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "pc-q1",
+            "pc-q2",
+            "pc-q3",
+            "pc-q4",
+            "pc-q5",
+            "pc-q6"
+          ]
+        }
+      ]
+    }
+  ]
+}

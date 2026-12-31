@@ -25,6 +25,7 @@ const YOUNG_GAMES: ReadonlySet<string> = new Set([
   'rainbow-lunchbox',
   'healthy-habits',
   'growing-up-hollow',
+  'twin-sample-studio',
   'texture-trail',
   'raincoat-workshop',
   'hedgerow-homes',

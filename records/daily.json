@@ -449,6 +449,66 @@
       ]
     },
     {
+      "lesson": "y2-two-materials-one-object",
+      "id": "ts-q1",
+      "answer": "option-2",
+      "options": [
+        "option-1",
+        "option-2",
+        "option-3"
+      ]
+    },
+    {
+      "lesson": "y2-two-materials-one-object",
+      "id": "ts-q2",
+      "answer": "option-3",
+      "options": [
+        "option-1",
+        "option-2",
+        "option-3"
+      ]
+    },
+    {
+      "lesson": "y2-two-materials-one-object",
+      "id": "ts-q3",
+      "answer": "option-1",
+      "options": [
+        "option-1",
+        "option-2",
+        "option-3"
+      ]
+    },
+    {
+      "lesson": "y2-two-materials-one-object",
+      "id": "ts-q4",
+      "answer": "option-2",
+      "options": [
+        "option-1",
+        "option-2",
+        "option-3"
+      ]
+    },
+    {
+      "lesson": "y2-two-materials-one-object",
+      "id": "ts-q5",
+      "answer": "option-1",
+      "options": [
+        "option-1",
+        "option-2",
+        "option-3"
+      ]
+    },
+    {
+      "lesson": "y2-two-materials-one-object",
+      "id": "ts-q6",
+      "answer": "option-3",
+      "options": [
+        "option-1",
+        "option-2",
+        "option-3"
+      ]
+    },
+    {
       "lesson": "y2-habitats",
       "id": "y2ha-q1",
       "answer": "pond",
@@ -809,6 +869,66 @@
         "fifteen",
         "twenty-five",
         "forty-five"
+      ]
+    },
+    {
+      "lesson": "cam4-digit-lift",
+      "id": "dd-q1",
+      "answer": "option-2",
+      "options": [
+        "option-1",
+        "option-2",
+        "option-3"
+      ]
+    },
+    {
+      "lesson": "cam4-digit-lift",
+      "id": "dd-q2",
+      "answer": "option-3",
+      "options": [
+        "option-1",
+        "option-2",
+        "option-3"
+      ]
+    },
+    {
+      "lesson": "cam4-digit-lift",
+      "id": "dd-q3",
+      "answer": "option-1",
+      "options": [
+        "option-1",
+        "option-2",
+        "option-3"
+      ]
+    },
+    {
+      "lesson": "cam4-digit-lift",
+      "id": "dd-q4",
+      "answer": "option-1",
+      "options": [
+        "option-1",
+        "option-2",
+        "option-3"
+      ]
+    },
+    {
+      "lesson": "cam4-digit-lift",
+      "id": "dd-q5",
+      "answer": "option-2",
+      "options": [
+        "option-1",
+        "option-2",
+        "option-3"
+      ]
+    },
+    {
+      "lesson": "cam4-digit-lift",
+      "id": "dd-q6",
+      "answer": "option-3",
+      "options": [
+        "option-1",
+        "option-2",
+        "option-3"
       ]
     },
     {
@@ -1470,6 +1590,66 @@
         "21mm",
         "27mm",
         "15mm"
+      ]
+    },
+    {
+      "lesson": "y6-pulse-courier",
+      "id": "pc-q1",
+      "answer": "option-2",
+      "options": [
+        "option-1",
+        "option-2",
+        "option-3"
+      ]
+    },
+    {
+      "lesson": "y6-pulse-courier",
+      "id": "pc-q2",
+      "answer": "option-1",
+      "options": [
+        "option-1",
+        "option-2",
+        "option-3"
+      ]
+    },
+    {
+      "lesson": "y6-pulse-courier",
+      "id": "pc-q3",
+      "answer": "option-3",
+      "options": [
+        "option-1",
+        "option-2",
+        "option-3"
+      ]
+    },
+    {
+      "lesson": "y6-pulse-courier",
+      "id": "pc-q4",
+      "answer": "option-2",
+      "options": [
+        "option-1",
+        "option-2",
+        "option-3"
+      ]
+    },
+    {
+      "lesson": "y6-pulse-courier",
+      "id": "pc-q5",
+      "answer": "option-1",
+      "options": [
+        "option-1",
+        "option-2",
+        "option-3"
+      ]
+    },
+    {
+      "lesson": "y6-pulse-courier",
+      "id": "pc-q6",
+      "answer": "option-3",
+      "options": [
+        "option-1",
+        "option-2",
+        "option-3"
       ]
     },
     {

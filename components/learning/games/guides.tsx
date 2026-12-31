@@ -1373,6 +1373,66 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
       <ellipse cx="40" cy="64" rx="15" ry="10" fill="#e8d3ae" />
     </g>
   ),
+  'pulse-courier': (
+    <g>
+      <rect
+        x="16"
+        y="16"
+        width="48"
+        height="52"
+        rx="17"
+        fill="#267a78"
+        stroke="#143b48"
+        strokeWidth="3"
+      />
+      <rect x="22" y="23" width="36" height="18" rx="7" fill="#ecf7ea" />
+      <circle cx="31" cy="32" r="4" fill="#143b48" />
+      <circle cx="49" cy="32" r="4" fill="#143b48" />
+      <path
+        d="M27 55q0-13 13-6 13-7 13 6L40 63Z"
+        fill="#f5a290"
+        stroke="#681e2a"
+        strokeWidth="2"
+      />
+    </g>
+  ),
+  'digit-lift-depot': (
+    <g>
+      <path
+        d="M27 17h26l4 12 7 5v28l-8 8H24l-8-8V34l7-5z"
+        fill="#42657a"
+        stroke="#193e4c"
+        strokeWidth="3"
+      />
+      <path
+        d="M25 31h30v22H25z"
+        fill="#f6cd72"
+        stroke="#704a22"
+        strokeWidth="3"
+      />
+      <path
+        d="M32 40h2m11 0h2m-16 19h18"
+        stroke="#193e4c"
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+      <path d="M29 14h22" stroke="#a77738" strokeWidth="5" />
+    </g>
+  ),
+  'twin-sample-studio': (
+    <g>
+      <path
+        d="M25 17h30l9 16v25L52 68H28L16 58V33z"
+        fill="#228182"
+        stroke="#173546"
+        strokeWidth="3"
+      />
+      <rect x="20" y="28" width="40" height="19" rx="8" fill="#e5f7ef" />
+      <circle cx="30" cy="37" r="5" fill="#173546" />
+      <circle cx="50" cy="37" r="5" fill="#173546" />
+      <path d="M30 54q10 8 20 0" stroke="#f8c981" strokeWidth="4" fill="none" />
+    </g>
+  ),
   'texture-trail': (
     <g>
       <path

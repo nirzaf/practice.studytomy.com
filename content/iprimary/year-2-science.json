@@ -1320,7 +1320,13 @@
             "y2mp-q4",
             "y2mp-q5",
             "y2mp-q6"
-          ]
+          ],
+          "curriculumRef": {
+            "objectiveCode": "C2.1B, C2.1D, C2.1G",
+            "sourceEdition": "Pearson iPrimary Science (2018), public Year 2 sample scheme of work",
+            "sourceLocator": "Public example scheme, p. 1, Year 2 Term 1: Materials, properties and uses."
+          },
+          "objectiveCodes": ["C2.1B", "C2.1D", "C2.1G"]
         },
         {
           "id": "y2-choosing-materials",
@@ -1656,7 +1662,292 @@
             "y2cm-q4",
             "y2cm-q5",
             "y2cm-q6"
-          ]
+          ],
+          "curriculumRef": {
+            "objectiveCode": "C2.1C, C2.1F, C2.1G",
+            "sourceEdition": "Pearson iPrimary Science (2018), public Year 2 sample scheme of work",
+            "sourceLocator": "Public example scheme, p. 1, Year 2 Term 1: Materials, properties and uses."
+          },
+          "objectiveCodes": ["C2.1C", "C2.1F", "C2.1G"]
+        },
+        {
+          "id": "y2-two-materials-one-object",
+          "title": "One object, two suitable materials",
+          "order": 3,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "edexcel-iprimary",
+          "boards": ["edexcel-iprimary"],
+          "frameworkVersion": "Edexcel iPrimary Science (2018)",
+          "gradeLevel": 2,
+          "strand": "chemistry",
+          "canonicalTopicId": "materials-properties-uses",
+          "objectiveCodes": ["C2.1A", "C2.1C", "C2.1F"],
+          "curriculumRef": {
+            "objectiveCode": "C2.1A, C2.1C, C2.1F",
+            "sourceEdition": "Pearson iPrimary Science (2018), public Year 2 sample scheme of work",
+            "sourceLocator": "Public example scheme, p. 1, Year 2 Term 1: Materials, properties and uses."
+          },
+          "objectives": [
+            {
+              "id": "pair",
+              "text": "Choose two different materials that can do the same job."
+            },
+            {
+              "id": "test",
+              "text": "Explain a choice using the result of a suitable test."
+            }
+          ],
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "game",
+              "title": "Twin Sample Studio",
+              "gameId": "twin-sample-studio",
+              "summary": "Compare two samples, run the same test on both, and find more than one way to make an object."
+            },
+            {
+              "id": "read",
+              "kind": "text",
+              "title": "The job stays the same",
+              "paragraphs": [
+                "A coin tray is an object. A potter might make one from clay and a carpenter might make one from wood. Different materials can make the same kind of object.",
+                "Ask what the object must do. A bend test can tell you whether a sample will curl round a handle. It cannot tell you whether the sample will blot a spill."
+              ]
+            },
+            {
+              "id": "example",
+              "kind": "worked_example",
+              "title": "Two handles for one bag",
+              "prompt": "A cloth strip and a webbing strip both bent round a test handle. Can either strip hold a heavy bag?",
+              "steps": [
+                {
+                  "id": "s1",
+                  "title": "Read the observation",
+                  "explanation": "Both strips can bend round the test handle."
+                },
+                {
+                  "id": "s2",
+                  "title": "Spot the missing evidence",
+                  "explanation": "Bending does not show how much weight a material can hold. A load test would be needed for that question."
+                }
+              ]
+            },
+            {
+              "id": "one-test",
+              "kind": "callout",
+              "title": "What did your test show?",
+              "tone": "tip",
+              "text": "Say what happened to the piece you tested. A clear piece of plastic film and an opaque piece of plastic do not act the same way in a window test."
+            },
+            {
+              "id": "word-box",
+              "kind": "vocabulary",
+              "title": "Workshop words",
+              "terms": [
+                {
+                  "id": "object",
+                  "term": "Object",
+                  "definition": "A thing, such as a bowl or a sleeve."
+                },
+                {
+                  "id": "material",
+                  "term": "Material",
+                  "definition": "What an object is made from."
+                },
+                {
+                  "id": "sample",
+                  "term": "Sample",
+                  "definition": "A piece you choose to look at or test."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Explain your evidence",
+              "questions": [
+                {
+                  "id": "ts-q1",
+                  "kind": "multiple_choice",
+                  "prompt": "A wooden bowl and a steel bowl both hold counters. What stayed the same?",
+                  "hint": "Name each object before naming its material.",
+                  "workedSolution": "Both objects are bowls.",
+                  "correctFeedback": "Both objects are bowls.",
+                  "answerId": "option-2",
+                  "options": [
+                    {
+                      "id": "option-1",
+                      "label": "The material",
+                      "feedback": "Wood and steel are different materials."
+                    },
+                    {
+                      "id": "option-2",
+                      "label": "The kind of object"
+                    },
+                    {
+                      "id": "option-3",
+                      "label": "The colour of every counter",
+                      "feedback": "The test did not tell us about the colours."
+                    }
+                  ]
+                },
+                {
+                  "id": "ts-q2",
+                  "kind": "multiple_choice",
+                  "prompt": "You need a panel that lets you read a sign behind it. Which comparison gives useful evidence?",
+                  "hint": "Test the property needed for this job.",
+                  "workedSolution": "Keeping the sign the same lets you compare what you can see.",
+                  "correctFeedback": "Keeping the sign the same lets you compare what you can see.",
+                  "answerId": "option-3",
+                  "options": [
+                    {
+                      "id": "option-1",
+                      "label": "See which panel feels heavier",
+                      "feedback": "Weight does not tell you whether you can read through it."
+                    },
+                    {
+                      "id": "option-2",
+                      "label": "Fold both panels",
+                      "feedback": "Bending tests flexibility, not whether the sign is visible."
+                    },
+                    {
+                      "id": "option-3",
+                      "label": "Look at the same sign through each panel"
+                    }
+                  ]
+                },
+                {
+                  "id": "ts-q3",
+                  "kind": "multiple_choice",
+                  "prompt": "Two different samples both lifted a water drop. Which conclusion fits that test?",
+                  "hint": "Say what you observed, not a property you did not test.",
+                  "workedSolution": "Both samples showed absorption in this test.",
+                  "correctFeedback": "Both samples showed absorption in this test.",
+                  "answerId": "option-1",
+                  "options": [
+                    {
+                      "id": "option-1",
+                      "label": "Either sample could help blot a small spill"
+                    },
+                    {
+                      "id": "option-2",
+                      "label": "Both samples must be made of cotton",
+                      "feedback": "Different materials can both take up water."
+                    },
+                    {
+                      "id": "option-3",
+                      "label": "Both samples are see-through",
+                      "feedback": "No one checked whether light passes through."
+                    }
+                  ]
+                },
+                {
+                  "id": "ts-q4",
+                  "kind": "multiple_choice",
+                  "prompt": "A sleeve has to bend AND blot a drop. The sample bends but leaves the drop on the tile. What can you say?",
+                  "hint": "Check each need separately.",
+                  "workedSolution": "Bending alone is not enough for this sleeve.",
+                  "correctFeedback": "Bending alone is not enough for this sleeve.",
+                  "answerId": "option-2",
+                  "options": [
+                    {
+                      "id": "option-1",
+                      "label": "It cannot bend",
+                      "feedback": "You saw it bend."
+                    },
+                    {
+                      "id": "option-2",
+                      "label": "It meets only one of the two needs"
+                    },
+                    {
+                      "id": "option-3",
+                      "label": "It meets both needs",
+                      "feedback": "It left the drop on the tile."
+                    }
+                  ]
+                },
+                {
+                  "id": "ts-q5",
+                  "kind": "multiple_choice",
+                  "prompt": "Mira compared the very same piece of felt on both benches. Did she compare two different materials?",
+                  "hint": "Which material was on each bench?",
+                  "workedSolution": "Both benches had felt. A new material is needed for this comparison.",
+                  "correctFeedback": "Both benches had felt. A new material is needed for this comparison.",
+                  "answerId": "option-1",
+                  "options": [
+                    {
+                      "id": "option-1",
+                      "label": "No. She needs a different material on one bench."
+                    },
+                    {
+                      "id": "option-2",
+                      "label": "Yes. There were two benches.",
+                      "feedback": "Count the materials, not the benches."
+                    },
+                    {
+                      "id": "option-3",
+                      "label": "Yes. She tested it twice.",
+                      "feedback": "Repeating a test is useful, but does not change the material."
+                    }
+                  ]
+                },
+                {
+                  "id": "ts-q6",
+                  "kind": "multiple_choice",
+                  "prompt": "A clear window panel and a shiny steel tile are tested with the same printed star. The star is visible only through the clear panel. What does this show?",
+                  "hint": "Think about what you saw, not how shiny the tile looked.",
+                  "workedSolution": "The shiny tile hid the star in this test.",
+                  "correctFeedback": "The shiny tile hid the star in this test.",
+                  "answerId": "option-3",
+                  "options": [
+                    {
+                      "id": "option-1",
+                      "label": "Both let you read the star.",
+                      "feedback": "The tile hid the star."
+                    },
+                    {
+                      "id": "option-2",
+                      "label": "The tile will not fold.",
+                      "feedback": "There was no folding test."
+                    },
+                    {
+                      "id": "option-3",
+                      "label": "A shiny surface need not be see-through."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "ts-q1",
+            "ts-q2",
+            "ts-q3",
+            "ts-q4",
+            "ts-q5",
+            "ts-q6"
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "job",
+                "textBlockId": "read",
+                "startMs": 0,
+                "endMs": 7500,
+                "text": "A wooden tray and a clay tray are still trays. Think about the job as well as the material."
+              },
+              {
+                "id": "evidence",
+                "textBlockId": "example",
+                "startMs": 7500,
+                "endMs": 15000,
+                "text": "A strip can bend, but a bend test does not tell us how much weight it holds. Pick the test that answers your question."
+              }
+            ]
+          }
         }
       ]
     },

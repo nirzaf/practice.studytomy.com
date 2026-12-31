@@ -285,7 +285,7 @@ export const raincoatWorkshop: GameDefinition = {
           'Same weights, same length — just swap wood for paper.',
         ],
         success:
-          'Fair again! The paper bent under the same load, so wood really is stronger.',
+          'Fair test! Under the same load, this paper strip bent more than the wooden strip.',
         support: 'To compare two bridges, the same duck must waddle over both.',
       },
       {
@@ -417,6 +417,7 @@ export const raincoatWorkshop: GameDefinition = {
       {
         trayA: 'plastic',
         mats: 'thick-cotton,plastic,wool,paper',
+        fixedSize: 10,
         amountLabel: 'Water dripped on',
         amountUnit: ' ml',
         amountMin: 0,
@@ -721,7 +722,7 @@ export const raincoatWorkshop: GameDefinition = {
     if (level.mode === 'improve')
       return `The design uses ${materialLabel(setup.part1).toLowerCase()} for the ${String(level.goal.part1Label).toLowerCase()} and ${materialLabel(setup.part2).toLowerCase()} for the ${String(level.goal.part2Label).toLowerCase()}, with ${setup.qty}${String(level.goal.qtyUnit)} for the ${String(level.goal.qtyLabel).toLowerCase()}.`;
     if (level.mode === 'final')
-      return `Tray A holds ${materialLabel(level.goal.trayA).toLowerCase()} with 20 millilitres of water. Tray B holds ${materialLabel(setup.material).toLowerCase()} with ${setup.amount} millilitres. You chose ${materialLabel(setup.winner).toLowerCase()} for the umbrella.`;
+      return `Both squares are ${level.goal.fixedSize} centimetres across. Tray A holds ${materialLabel(level.goal.trayA).toLowerCase()} with ${level.solution.amount} millilitres of water. Tray B holds ${materialLabel(setup.material).toLowerCase()} with ${setup.amount} millilitres. You chose ${materialLabel(setup.winner).toLowerCase()} for the umbrella.`;
     return `Tray A holds ${materialLabel(level.goal.trayA).toLowerCase()}. Tray B holds ${materialLabel(setup.material).toLowerCase()} with ${setup.amount}${String(level.goal.amountUnit)} and a size of ${setup.size} centimetres.`;
   },
 };

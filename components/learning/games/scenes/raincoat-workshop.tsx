@@ -373,11 +373,11 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
       material: unknown,
       amount: number,
       unit: string,
-      size?: number,
+      size: number,
     ) => {
       // Four units for each centimetre, so a 10 cm square is half a 20 cm one.
-      const side = size ? size * 4 : 116;
-      const tall = size ? size * 4 : 56;
+      const side = size * 4;
+      const wet = tested && amount > 0;
       const drops = Math.min(8, Math.round(amount / 5));
       const gap = Math.min(14, side / Math.max(1, drops));
       return (
@@ -398,19 +398,19 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
           <rect
             data-part="square"
             x={x - side / 2}
-            y={102 - tall / 2}
+            y={102 - side / 2}
             width={side}
-            height={tall}
-            rx={size ? 3 : 8}
+            height={side}
+            rx={3}
             fill={colour(material)}
             stroke={ink}
             strokeWidth="3"
-            opacity={tested && absorbent(material) ? 0.6 : 1}
+            opacity={wet && absorbent(material) ? 0.6 : 1}
           />
           {list(drops).map((i) => (
             <path
               key={i}
-              d={`M${x + (i - (drops - 1) / 2) * gap} ${size ? 94 : 62} q6 10 0 15 q-6 -5 0 -15z`}
+              d={`M${x + (i - (drops - 1) / 2) * gap} 94 q6 10 0 15 q-6 -5 0 -15z`}
               fill="#2f86bd"
             />
           ))}
@@ -422,7 +422,11 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
           </Label>
           {tested && (
             <Label x={x} y={218} size={15}>
-              {absorbent(material) ? 'Soaked up' : 'Runs off'}
+              {!wet
+                ? 'No water added'
+                : absorbent(material)
+                  ? 'Soaked up'
+                  : 'Runs off'}
             </Label>
           )}
         </g>
@@ -436,9 +440,9 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
           128,
           'Tray A',
           level.goal.trayA,
-          level.mode === 'final' ? 20 : Number(level.solution.amount),
+          Number(level.solution.amount),
           unit,
-          Number(level.solution.size) || undefined,
+          Number(level.goal.fixedSize ?? level.solution.size),
         )}
         {tray(
           352,
@@ -446,7 +450,7 @@ export function Scene({ level, setup, outcome, onSet }: SceneProps) {
           setup.material,
           Number(setup.amount),
           unit,
-          Number(setup.size) || undefined,
+          Number(level.goal.fixedSize ?? setup.size),
         )}
         {level.mode === 'test' && (
           <Label x={240} y={240} size={16}>

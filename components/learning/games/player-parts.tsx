@@ -317,7 +317,7 @@ export function SceneFigure({
     () => (view.on && model ? model({ level, setup, outcome }) : null),
     [view.on, model, level, setup, outcome],
   );
-  const description = agree(game.describe(level, setup));
+  const description = agree(game.describe(level, setup, outcome !== 'none'));
   return (
     <figure>
       {view.possible && (

@@ -107,8 +107,16 @@ test('discovery filters and groups support Edexcel, Cambridge, and Sri Lankan Na
   });
 
   expect(sriLankaGames).toHaveLength(103);
-  expect(cambridgeGames).toHaveLength(56);
-  expect(combinedGames).toHaveLength(GAME_IDS.length);
+  expect(cambridgeGames).toHaveLength(57);
+  expect(combinedGames).toHaveLength(108);
+  expect(combinedGames.some((g) => g.title === 'Twin Sample Studio')).toBe(
+    false,
+  );
+  expect(
+    findActivities(rows, { board: 'edexcel-iprimary', type: 'Game' }).some(
+      (g) => g.title === 'Twin Sample Studio',
+    ),
+  ).toBe(true);
   expect(titles('sri lankan').length).toBeGreaterThan(0);
   expect(parseQuery('grade 10 logarithms').year).toBe('Year 10');
 
