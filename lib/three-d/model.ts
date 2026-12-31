@@ -18,8 +18,29 @@ export type Shape =
   /** A flat panel cut to an exact outline, facing the front. */
   | 'plate';
 
+/**
+ * Gentle movement while the learner looks: bob up and down, spin about the
+ * vertical axis, sway side to side, pulse in size and glow, or flicker like a
+ * flame. It plays for a few seconds after each change, then settles exactly
+ * back on the solid's own place, and never plays with reduced motion.
+ */
+export type Motion = 'bob' | 'spin' | 'sway' | 'pulse' | 'flicker';
+
 export interface Solid {
   readonly shape: Shape;
+  /**
+   * A name that stays the same between pictures, so the 3D view can glide
+   * this solid to its new place. Solids without one are matched by shape and
+   * order.
+   */
+  readonly id?: string;
+  readonly motion?: Motion;
+  /**
+   * Set false when a straight glide between two places would mislead, such
+   * as a body that really moves along an orbit; the solid then pops into its
+   * new place instead. Long moves and large turns always pop.
+   */
+  readonly glide?: boolean;
   /** Centre of the solid, in metres. Y is up. */
   readonly at: readonly [number, number, number];
   /** Width, height and depth, in metres. */
@@ -106,6 +127,17 @@ export interface Model3D {
   readonly shadowSpan?: number;
   /** Where the sun shines from, relative to the focus. */
   readonly sun?: readonly [number, number, number];
+  /**
+   * Soft haze toward the horizon colour for far parts of the scene. On by
+   * default when the model has a horizon and no stars.
+   */
+  readonly haze?: boolean;
+  /**
+   * An invisible floor under the lowest solid that catches the sun's shadow
+   * and a soft contact shade, so a model never floats. On unless the model
+   * has stars or turns it off.
+   */
+  readonly ground?: boolean;
 }
 
 type Quaternion = [number, number, number, number];

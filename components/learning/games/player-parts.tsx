@@ -348,7 +348,11 @@ export function SceneFigure({
           <Suspense
             fallback={<p className="ls-game-3d-status">Loading the 3D view…</p>}
           >
-            <Stage3D model={shape} label={description} />
+            <Stage3D
+              model={shape}
+              label={description}
+              solved={outcome === 'solved' ? runs : 0}
+            />
           </Suspense>
         </Stage3DBoundary>
       )}
