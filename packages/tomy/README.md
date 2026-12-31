@@ -1,4 +1,4 @@
-# Tomy 1.0.0
+# Tomy 1.1.0
 
 Practice owns this private TypeScript source package. Its initial character, recording names, sound effects, poses, coach, settings and position rules come from Practice revision `eb7c4e58e15b67de1e7eafe0d056b0d61a392c22`. The independent Studytomy Portal build uses a reviewed source distribution with a SHA-256 receipt. Nothing is fetched from another app at runtime.
 
@@ -24,6 +24,10 @@ const clue = help.actions[0];
 // Only from the learner's button handler
 if (clue) help.select(clue);
 ```
+
+## Travel
+
+Since 1.1.0 Tomy never teleports. `useTomyTravel` (React) watches where the dock lands after each render. The layout box moves at once, so clearance, hit testing and tests read the real spot, and a Web Animations journey carries him there visibly: a crouch with a small wind-up, running strides, a leap (with a forward roll on long trips), a squash on landing and a settle. `planTravel`, `travelFrame`, `travelKeyframes` and `travelPose` (framework-free) describe the same timeline, so the 3D feet and arms follow the animation's clock, including when a grab pauses it. Duration grows with distance. A new spot mid-journey starts from where he is drawn, without a new crouch. Drags, the end of a drag and viewport changes never animate. With reduced motion he fades out and back in at the new spot, with no movement. Every travel animation has the id `tg-travel`. The host supplies the dock, a body layer (`.tg-body`, transform origin at the feet) and the avatar button, whose `::before` is the shadow.
 
 ## Practice adapter
 

@@ -33,10 +33,10 @@ import { TomyFigure } from './tomy-figure';
 import { NarrationTools, SpokenText } from '@/packages/tomy/narration';
 import { NextIdeas } from './guide-next';
 import { useClearance } from '@/packages/tomy/clearance';
+import { useTomyTravel } from '@/packages/tomy/tomy-travel';
 import { register, expression, moods } from '@/packages/tomy/core';
 import './guide.css';
 
-const FLIGHT_MS = 700;
 const HELPER = `${GUIDE_NAME}, your helper`;
 
 function useReducedMotion() {
@@ -67,6 +67,7 @@ function GuideDock({
 }: GuideDockProps) {
   const reduced = useReducedMotion();
   const avatar = useRef<HTMLButtonElement>(null);
+  const body = useRef<HTMLSpanElement>(null);
   const bubbleId = useId();
   const moveId = useId();
   const position = useTomyPosition(avatar, prefs.hidden);
@@ -93,7 +94,6 @@ function GuideDock({
       ? [message.title, message.text]
       : [message.text]
     : [];
-  const [moving, setMoving] = useState(false);
   const [cheering, setCheering] = useState(false);
   const labels = buttonLabels(message?.audience ?? task?.audience ?? 'older');
 
@@ -106,17 +106,6 @@ function GuideDock({
     const timer = window.setTimeout(() => setCheering(false), 2_400);
     return () => window.clearTimeout(timer);
   }, [cheers]);
-
-  // A new clue at the same landing spot does not restart the gesture.
-  useEffect(() => {
-    if (!shift.flying || pinned || reduced) {
-      setMoving(false);
-      return;
-    }
-    setMoving(true);
-    const timer = window.setTimeout(() => setMoving(false), FLIGHT_MS);
-    return () => window.clearTimeout(timer);
-  }, [shift.flying, pinned, reduced]);
 
   // Auto-read each new message once, even if the device voice list changes.
   const readMessage = useEffectEvent(() => {
@@ -165,6 +154,23 @@ function GuideDock({
     };
   }, [open, onClose, dockRef]);
 
+  const restingDir: -1 | 1 =
+    position.pinned && position.pinned.dock.left < window.innerWidth / 2
+      ? 1
+      : -1;
+  // Runs on every render, hidden or not, so hooks keep their order.
+  const spot = position.pinned
+    ? `${position.pinned.dock.left},${position.pinned.dock.top}`
+    : `auto:${shift.x},${shift.y}`;
+  const travel = useTomyTravel(dockRef, body, avatar, {
+    spot: `${spot}@${position.view?.width}x${position.view?.height}`,
+    off: prefs.hidden,
+    suspended: position.dragging,
+    reduced,
+    dir: restingDir,
+  });
+  const travelling = !!travel && travel.plan.kind !== 'fade';
+
   if (prefs.hidden)
     return (
       <aside className="tg-dock" aria-label={HELPER} ref={dockRef}>
@@ -179,10 +185,6 @@ function GuideDock({
       </aside>
     );
 
-  const dir: -1 | 1 =
-    position.pinned && position.pinned.dock.left < window.innerWidth / 2
-      ? 1
-      : -1;
   const hintAction = {
     capability: 'hint' as const,
     label: message?.clueLabel ?? 'Hint',
@@ -213,8 +215,9 @@ function GuideDock({
     idleMs,
     quiet: prefs.quiet,
   });
+  const dir = travelling ? travel.plan.dir : restingDir;
   const mood: GuideMood =
-    position.dragging || moving
+    position.dragging || travelling
       ? 'move'
       : message?.kind === 'greet'
         ? 'wave'
@@ -239,6 +242,7 @@ function GuideDock({
       data-compact={shift.crowded && !pinned && !message}
       data-pinned={pinned}
       data-dragging={position.dragging}
+      data-travel={travel?.plan.kind}
       style={position.pinned?.dock ?? autoPosition}
     >
       <button
@@ -262,23 +266,27 @@ function GuideDock({
           onTap();
         }}
       >
-        <TomyFigure
-          mood={mood}
-          dir={dir}
-          still={reduced}
-          active={!reduced}
-          mouth={voice.mouth}
-          speaking={voice.talking}
-          reaction={reduced ? null : reaction}
-        />
-        {reaction && !reduced && (
-          <span className="tg-sparks" aria-hidden="true" key={reaction.trick}>
-            <i />
-            <i />
-            <i />
-            <i />
-          </span>
-        )}
+        {/* The body hops and squashes on its own layer, above the shadow. */}
+        <span className="tg-body" ref={body}>
+          <TomyFigure
+            mood={mood}
+            dir={dir}
+            still={reduced}
+            active={!reduced}
+            mouth={voice.mouth}
+            speaking={voice.talking}
+            reaction={reduced ? null : reaction}
+            travel={travelling ? travel : null}
+          />
+          {reaction && !reduced && (
+            <span className="tg-sparks" aria-hidden="true" key={reaction.trick}>
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+          )}
+        </span>
       </button>
       <span className="sr-only" id={moveId}>
         Drag or use the arrow keys to move Tomy. Press Home to reset.

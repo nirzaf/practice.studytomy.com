@@ -15,7 +15,7 @@ precision mediump float;
 #endif
 uniform vec2 uRes;
 uniform float uYaw, uLean, uBob, uSquash, uArmL, uArmR, uBlink, uWink, uMouth, uGlow;
-uniform vec2 uLook;
+uniform vec2 uLook, uFeet;
 
 uniform sampler2D uPaint;
 
@@ -74,6 +74,15 @@ float arm(vec3 p, float side, float angle) {
   return min(d,smin(sphere(p-h,.078),sphere(p-h-vec3(-side*.059,.032,.031),.038),.02));
 }
 
+// A step lifts a shoe forward; a negative step swings it back. At rest
+// both shoes sit exactly where the logo puts them.
+vec3 shoeAt(vec3 p, float side, float step) {
+  return vec3(p.x+.035-side*.118,p.y+.785-.072*max(step,0.),p.z-.018-.07*step);
+}
+float shoe(vec3 p, float side, float step) {
+  return (length(shoeAt(p,side,step) * vec3(.78,1.24,1.))-.093)/1.24;
+}
+
 // Distance and material: 1 crown, 2 stalk and arms, 3 shoes.
 vec2 map(vec3 w) {
   vec3 p = local(w);
@@ -82,8 +91,7 @@ vec2 map(vec3 w) {
   stalk = smin(stalk,capsule(p,vec3(-.11,-.28,0.),vec3(-.06,-.72,0.),.066,.053),.035);
   float arms = min(arm(p,-1.,uArmL),arm(p,1.,uArmR));
   float body = smin(stalk,arms,.03);
-  vec3 shoe = vec3(abs(p.x+.035)-.118,p.y+.785,p.z-.018);
-  float shoes = (length(shoe * vec3(.78,1.24,1.))-.093)/1.24;
+  float shoes = min(shoe(p,-1.,uFeet.x),shoe(p,1.,uFeet.y));
   vec2 res = vec2(min(head,body),head < body ? 1. : 2.);
   if (shoes < res.x) res = vec2(shoes,3.);
   return res;
@@ -146,7 +154,7 @@ vec3 material(vec3 p, float id, vec3 n, vec3 rd) {
     vec2 q = vec2(50.+50.*p.x,50.-50.*p.y);
     c = texture2D(uPaint,q*.01).rgb;
     if (p.z > .17) c = face(c,q);
-  } else if (id > 2.5 && p.y < -.816) {
+  } else if (id > 2.5 && p.y - .072*max(p.x < -.035 ? uFeet.x : uFeet.y,0.) < -.816) {
     c = vec3(1.,.43,.12);
   }
   vec3 shaded = c * (.79 + .27*light + .045*n.y);
@@ -191,6 +199,7 @@ const UNIFORMS = [
   'uMouth',
   'uGlow',
   'uLook',
+  'uFeet',
 ] as const;
 
 export interface TomyRenderer {
@@ -318,6 +327,7 @@ export function createTomyRenderer(
       context.uniform1f(at.uMouth, pose.mouth);
       context.uniform1f(at.uGlow, pose.glow);
       context.uniform2f(at.uLook, pose.lookX, pose.lookY);
+      context.uniform2f(at.uFeet, pose.footL, pose.footR);
       context.clear(context.COLOR_BUFFER_BIT);
       context.drawArrays(context.TRIANGLES, 0, 3);
     },
