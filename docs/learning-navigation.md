@@ -1,15 +1,15 @@
 # Studytomy games pages
 
-The science and maths games live at `/games`.
+The science, maths and English games live at `/games`.
 
-- `/games`: every game, grouped by year and subject (Year 1 Science, Year 4 Maths, Year 4 Science, Year 5 Maths, Year 5 Science). Each group has an anchor, such as `/games#year-1-science`.
+- `/games`: every game, grouped by year and subject (for example Year 1 Science, Cambridge · Stage 4 Maths, Year 6 Science and Sri Lanka · Grade 13 Maths). Each group has an anchor, such as `/games#year-1-science`.
 - `/games/<game-id>`: one game with its short lesson, such as `/games/toy-parade`. The page has Read, Play, Listen and Practise, breadcrumbs back to its group, and links to the previous and next game in that group.
 
 A lesson in `content/iprimary` appears here only when it has a `kind: game` block. `lib/iprimary/game-pages.ts` builds the list from the validated catalogue.
 
 ## The old library
 
-The learning library at `/learn` and its 21 Cambridge Primary lessons were removed on 29 December 2026. The last commit with the library is kept on the branch `backup/pre-library-removal-2026-12-29`.
+The old non-game learning library at `/learn` and its 21 former Cambridge Primary lessons were removed on 29 December 2026. The new source-linked Cambridge Stage 4 game lives at `/games/digit-lift-depot`, and the first native Pearson Year 6 Science game at `/games/pulse-courier`. Neither depends on restoring old library content. The last commit with the library is kept on the branch `backup/pre-library-removal-2026-12-29`.
 
 Old addresses send a 301:
 

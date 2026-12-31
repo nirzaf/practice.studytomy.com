@@ -479,6 +479,11 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('@/lib/games/growing-up-hollow').then((m) => m.growingUpHollow),
       import('./scenes/growing-up-hollow').then((m) => m.Scene),
     ),
+  'pulse-courier': () =>
+    from(
+      import('@/lib/games/pulse-courier').then((m) => m.pulseCourier),
+      import('./scenes/pulse-courier').then((m) => m.Scene),
+    ),
   'digit-lift-depot': () =>
     from(
       import('@/lib/games/digit-lift-depot').then((m) => m.digitLiftDepot),

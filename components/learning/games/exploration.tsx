@@ -87,7 +87,7 @@ export function ResultPicture({
       </svg>
       <figcaption>
         {level === game.design
-          ? agree(game.describe(level, setup))
+          ? agree(game.describe(level, setup, true))
           : (game.compareEndings?.describeEnding?.(level, setup) ??
             successLine(game, level, setup))}
       </figcaption>
@@ -266,7 +266,7 @@ export function Exploration({
                   <strong>Another valid ending</strong>
                   <p>
                     {comparison.describeEnding?.(level, setup) ??
-                      agree(game.describe(level, setup))}
+                      agree(game.describe(level, setup, true))}
                   </p>
                   <LearningCallout title="Think about this">
                     {comparison.reflection}

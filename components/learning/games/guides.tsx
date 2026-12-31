@@ -1373,6 +1373,29 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
       <ellipse cx="40" cy="64" rx="15" ry="10" fill="#e8d3ae" />
     </g>
   ),
+  'pulse-courier': (
+    <g>
+      <rect
+        x="16"
+        y="16"
+        width="48"
+        height="52"
+        rx="17"
+        fill="#267a78"
+        stroke="#143b48"
+        strokeWidth="3"
+      />
+      <rect x="22" y="23" width="36" height="18" rx="7" fill="#ecf7ea" />
+      <circle cx="31" cy="32" r="4" fill="#143b48" />
+      <circle cx="49" cy="32" r="4" fill="#143b48" />
+      <path
+        d="M27 55q0-13 13-6 13-7 13 6L40 63Z"
+        fill="#f5a290"
+        stroke="#681e2a"
+        strokeWidth="2"
+      />
+    </g>
+  ),
   'digit-lift-depot': (
     <g>
       <path

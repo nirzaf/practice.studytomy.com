@@ -18,13 +18,15 @@ export function everySetup(game: GameDefinition, level: Level): Setup[] {
 }
 
 /**
- * The same Cartesian product and settle operation as everySetup, lazily.
- * Exhaustive feedback checks need not retain millions of temporary objects.
+ * The same Cartesian product and settle operation as everySetup, streamed to
+ * a synchronous consumer. Exhaustive feedback checks need not retain millions
+ * of objects or delegate every leaf through a chain of generators.
  */
-export function* iterateSetups(
+export function forEachSetup(
   game: GameDefinition,
   level: Level,
-): Generator<Setup> {
+  visit: (setup: Setup) => void,
+): number {
   const controls = game.controls(level, level.start).map((control) => ({
     key: control.key,
     values:
@@ -36,17 +38,20 @@ export function* iterateSetups(
           ),
   }));
   const setup = { ...level.start };
-  function* walk(index: number): Generator<Setup> {
+  let count = 0;
+  function walk(index: number): void {
     if (index === controls.length) {
       const value = { ...setup };
-      yield game.settle?.(level, value) ?? value;
+      visit(game.settle?.(level, value) ?? value);
+      count++;
       return;
     }
     const { key, values } = controls[index];
     for (const v of values) {
       setup[key] = v;
-      yield* walk(index + 1);
+      walk(index + 1);
     }
   }
-  yield* walk(0);
+  walk(0);
+  return count;
 }

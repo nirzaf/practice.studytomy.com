@@ -27,6 +27,7 @@ test('every game has one page, grouped by year then subject, Grade 1 first', asy
     'Year 4 Science',
     'Year 5 Maths',
     'Year 5 Science',
+    'Year 6 Science',
     'Sri Lanka · Grade 6 English',
     'Sri Lanka · Grade 6 Maths',
     'Sri Lanka · Grade 6 Science',
@@ -74,7 +75,10 @@ test('games can be filtered by Edexcel, Cambridge, and Sri Lankan National Sylla
   const cambridge = filterGamePagesByBoards(pages, ['cambridge-primary']);
   const sriLanka = filterGamePagesByBoards(pages, ['sri-lanka-national']);
 
-  expect(edexcel).toHaveLength(58);
+  expect(edexcel).toHaveLength(59);
+  expect(edexcel.some((p) => p.gameId === 'pulse-courier')).toBe(true);
+  expect(cambridge.some((p) => p.gameId === 'pulse-courier')).toBe(false);
+  expect(sriLanka.some((p) => p.gameId === 'pulse-courier')).toBe(false);
   expect(edexcel.some((p) => p.gameId === 'twin-sample-studio')).toBe(true);
   expect(cambridge.some((p) => p.gameId === 'twin-sample-studio')).toBe(false);
   expect(cambridge).toHaveLength(57);

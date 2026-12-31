@@ -591,7 +591,7 @@ function LoadedPlayer({
           {game.design && session.observation && session.outcome === 'none' && (
             <details>
               <summary>Last test</summary>
-              <p>{agree(game.describe(level, session.observation))}</p>
+              <p>{agree(game.describe(level, session.observation, true))}</p>
               {session.misconception && (
                 <p>
                   {game.feedback?.(

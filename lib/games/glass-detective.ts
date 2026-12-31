@@ -57,20 +57,28 @@ function heightError(o: ReturnType<typeof optics>) {
 }
 
 function evaluate(level: Level, s: Setup): Verdict {
-  const o = optics(level, s),
-    { u, v, f, h, H } = o;
   if (level.mode === 'viewer') {
-    const b = optics(level, s, true);
     if (s.x === s.x2) return no('swap');
-    // Both roots must be distinct, integral, and real.
-    const discriminant = o.D * (o.D - 4 * f);
+    // The bench-length check needs no ray tracing or image-size calculation.
+    // Keep the same rejection order, and calculate the second image only
+    // when the first is in focus.
+    const g = level.goal;
+    const D = g.u ? Number(g.u) + Number(s.v) : Number(g.D ?? s.D);
+    const f = Number(g.f);
+    const discriminant = D * (D - 4 * f);
     if (discriminant <= 0 || !Number.isInteger(Math.sqrt(discriminant)))
       return no('length');
-    const miss = judgement(o) ?? judgement(b);
+    const o = optics(level, s);
+    const firstMiss = judgement(o);
+    if (firstMiss) return no(firstMiss);
+    const b = optics(level, s, true);
+    const miss = judgement(b);
     if (miss) return no(miss);
     if (!o.fits || !b.fits) return no('viewerHeight');
-    return (h - H) * (b.h - H) < 0 ? yes : no('swap');
+    return (o.h - o.H) * (b.h - o.H) < 0 ? yes : no('swap');
   }
+  const o = optics(level, s),
+    { u, v, f, h, H } = o;
   const miss = judgement(o);
   if (miss) {
     if (level.stage === 2 && v === 6) return no('focusPoint');

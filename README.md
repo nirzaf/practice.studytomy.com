@@ -1,17 +1,17 @@
 # Studytomy Practice
 
-Free Maths, Science and English lessons and games for Years 1, 2, 3, 4 and 5 and Sri Lanka Grades 6, 7, 8, 9, 10, 11, 12 and 13, live at [practice.studytomy.com](https://practice.studytomy.com). Children learn by doing: they play a game, work with a model, or answer questions that explain mistakes. No account is needed.
+The open-access Maths, Science and English practice project serves Pearson Years 1–6, a native Cambridge Stage 4 maths game, and Sri Lanka Grades 6–13. The production site is [practice.studytomy.com](https://practice.studytomy.com). Children learn by doing: they play a game, work with a model, or answer questions that explain mistakes. No account is needed.
 
 ## What it teaches
 
-| Area                         | Content                                                                                                                                                                                                      |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Year 5 Maths Learning Studio | 8 strands, 16 units and 48 animated lessons, with 147 objectives, a question generator for each objective and 21 assessments                                                                                 |
-| Learning games               | 107 [learning games](docs/games/README.md) at `/games` across Years 1, 2, 3, 4 and 5 and Sri Lanka Grades 6, 7, 8, 9, 10, 11, 12 and 13, each with a short lesson, eight levels, reviews and a bonus mission |
+| Area                         | Content                                                                                                                                                                                                |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Year 5 Maths Learning Studio | 8 strands, 16 units and 48 animated lessons, with 147 objectives, a question generator for each objective and 21 assessments                                                                           |
+| Learning games               | 110 [learning games](docs/games/README.md) in this checkout at `/games`, each with a short lesson, eight levels, adaptive reviews and a bonus mission; published counts depend on the deployed release |
 
-See the [Grade 11 release notes](docs/grade-11-release.md) and the [curriculum gap register](docs/curriculum-gap-audit.md) for the Grade 13 increment, authored-objective inventory, source limits and next verified gaps.
+See the [Grade 11 release notes](docs/grade-11-release.md), [curriculum gap register](docs/curriculum-gap-audit.md) and [public-source board scope](docs/board-scope.md) for the authored-objective inventory, precise assessment-subset denominator and remaining gaps. Board filters are not evidence of full curricular alignment.
 
-The old learning library at `/learn` and its Cambridge Primary lessons were removed on 29 December 2026. Old library addresses redirect to the matching game, or to `/games`. The Maths and Science lessons also share 31 interactive SVG models, such as fraction bars, a protractor and a circuit builder.
+The old non-game learning library at `/learn` and its former Cambridge Primary lessons were removed on 29 December 2026. New source-linked games use the normal game catalogue. Old library addresses redirect to the matching game, or to `/games`. The Maths and Science lessons also share 31 interactive SVG models, such as fraction bars, a protractor and a circuit builder.
 
 ## How children learn
 

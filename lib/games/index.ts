@@ -20,6 +20,7 @@ import { birdwatchChart } from './birdwatch-chart';
 import { rainbowLunchbox } from './rainbow-lunchbox';
 import { healthyHabits } from './healthy-habits';
 import { growingUpHollow } from './growing-up-hollow';
+import { pulseCourier } from './pulse-courier';
 import { digitLiftDepot } from './digit-lift-depot';
 import { twinSampleStudio } from './twin-sample-studio';
 import { textureTrail } from './texture-trail';
@@ -197,6 +198,7 @@ export const games: Readonly<Record<GameId, GameDefinition>> = {
   'rainbow-lunchbox': rainbowLunchbox,
   'healthy-habits': healthyHabits,
   'growing-up-hollow': growingUpHollow,
+  'pulse-courier': pulseCourier,
   'digit-lift-depot': digitLiftDepot,
   'twin-sample-studio': twinSampleStudio,
   'texture-trail': textureTrail,
