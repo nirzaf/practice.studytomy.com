@@ -341,3 +341,157 @@ test('dragging an anchored hint takes priority over automatic movement and scrol
   await expect(dock.locator('.tg-bubble')).toBeVisible();
   expect(await dock.boundingBox()).toEqual(pinned);
 });
+
+interface TravelSample {
+  x: number;
+  y: number;
+  lift: number;
+  opacity: number;
+  travel?: string;
+  mood?: string;
+}
+
+/** Records Tomy on every frame while `act` sends him somewhere. */
+async function journey(page: Page, act: () => Promise<unknown>) {
+  await page.evaluate(() => {
+    const dock = document.querySelector<HTMLElement>('.tg-dock')!;
+    const body = dock.querySelector<HTMLElement>('.tg-body')!;
+    const frames: TravelSample[] = [];
+    const w = window as unknown as {
+      tomyFrames: TravelSample[];
+      tomyDone: boolean;
+    };
+    w.tomyFrames = frames;
+    w.tomyDone = false;
+    let seen = false,
+      quiet = 0;
+    const started = performance.now();
+    const tick = () => {
+      const box = dock.getBoundingClientRect();
+      const [, lift = '0'] = getComputedStyle(body).translate.split(' ');
+      frames.push({
+        x: box.left,
+        y: box.top,
+        lift: -parseFloat(lift) || 0,
+        opacity: +getComputedStyle(dock).opacity,
+        travel: dock.dataset.travel,
+        mood: dock.querySelector<HTMLElement>('.tg-figure')?.dataset.mood,
+      });
+      const moving = dock
+        .getAnimations({ subtree: true })
+        .some((a) => a.id === 'tg-travel');
+      seen ||= moving;
+      quiet = moving ? 0 : quiet + 1;
+      if ((seen && quiet > 3) || performance.now() - started > 6000)
+        w.tomyDone = true;
+      else requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  await act();
+  await page.waitForFunction(
+    () => (window as unknown as { tomyDone: boolean }).tomyDone,
+  );
+  return page.evaluate(
+    () => (window as unknown as { tomyFrames: TravelSample[] }).tomyFrames,
+  );
+}
+
+async function settle(page: Page) {
+  await page.locator('.tg-avatar').click({ trial: true });
+  await page.locator('.tg-dock').evaluate(async (dock) => {
+    await Promise.all(
+      dock.getAnimations({ subtree: true }).map((a) => a.finished),
+    );
+  });
+}
+
+const blockRight = (page: Page) =>
+  page.evaluate(() => {
+    const el = document.body.appendChild(document.createElement('div'));
+    el.id = 'tomy-wall';
+    el.dataset.tomyAvoid = '';
+    el.style.cssText =
+      'position:fixed;top:0;bottom:0;right:0;width:150px;pointer-events:none';
+  });
+
+test('Tomy runs and leaps to a new spot, then lands at rest', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1120, height: 720 });
+  await page.goto('/progress');
+  await settle(page);
+  const start = (await page.locator('.tg-dock').boundingBox())!;
+  const frames = await journey(page, () => blockRight(page));
+  const distance = Math.abs(start.x - 12);
+  expect(frames.some((f) => f.travel === 'run')).toBe(true);
+  expect(frames.some((f) => f.mood === 'move')).toBe(true);
+  // A visible path: many places in between, with no frame skipping ahead.
+  const places = new Set(frames.map((f) => Math.round(f.x)));
+  expect(places.size).toBeGreaterThan(15);
+  for (let i = 1; i < frames.length; i++)
+    expect(Math.abs(frames[i].x - frames[i - 1].x)).toBeLessThan(
+      distance * 0.2,
+    );
+  expect(Math.max(...frames.map((f) => f.lift))).toBeGreaterThan(20);
+  const last = frames.at(-1)!;
+  expect(Math.round(last.x)).toBe(12);
+  expect(last.lift).toBe(0);
+  expect(last.travel).toBeUndefined();
+  await expect(page.locator('.tg-body')).toHaveCSS('scale', 'none');
+  // Tomy can still be tapped for help where he landed.
+  await page.locator('.tg-avatar').click();
+  await expect(page.locator('.tg-bubble')).toBeInViewport({ ratio: 1 });
+});
+
+test('a new spot mid-journey turns Tomy around without a jump', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1120, height: 720 });
+  await page.goto('/progress');
+  await settle(page);
+  const home = (await page.locator('.tg-dock').boundingBox())!;
+  const frames = await journey(page, async () => {
+    await blockRight(page);
+    await page.waitForFunction(() => {
+      const dock = document.querySelector('.tg-dock')!;
+      return dock.getBoundingClientRect().left < innerWidth - 400;
+    });
+    await page.evaluate(() => document.getElementById('tomy-wall')?.remove());
+  });
+  for (let i = 1; i < frames.length; i++)
+    expect(Math.abs(frames[i].x - frames[i - 1].x)).toBeLessThan(120);
+  const farthest = Math.min(...frames.map((f) => f.x));
+  expect(farthest).toBeLessThan(home.x - 300);
+  expect(Math.round(frames.at(-1)!.x)).toBe(Math.round(home.x));
+});
+
+test('Home brings a pinned Tomy back on foot', async ({ page }) => {
+  await page.goto('/');
+  await drag(page, 1, 1);
+  const dock = page.locator('.tg-dock');
+  await expect(dock).toHaveAttribute('data-pinned', 'true');
+  const frames = await journey(page, () =>
+    page.locator('.tg-avatar').press('Home'),
+  );
+  await expect(dock).toHaveAttribute('data-pinned', 'false');
+  expect(new Set(frames.map((f) => Math.round(f.y))).size).toBeGreaterThan(15);
+  expect(frames.some((f) => f.travel === 'run')).toBe(true);
+});
+
+test('with reduced motion Tomy fades to the new spot instead of moving', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1120, height: 720 });
+  await page.goto('/progress');
+  await settle(page);
+  const frames = await journey(page, () => blockRight(page));
+  expect(frames.some((f) => f.travel === 'fade')).toBe(true);
+  expect(Math.min(...frames.map((f) => f.opacity))).toBeLessThan(0.5);
+  expect(new Set(frames.map((f) => Math.round(f.x))).size).toBeLessThanOrEqual(
+    2,
+  );
+  expect(Math.max(...frames.map((f) => f.lift))).toBe(0);
+  expect(Math.round(frames.at(-1)!.x)).toBe(12);
+});

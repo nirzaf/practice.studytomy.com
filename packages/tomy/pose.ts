@@ -32,6 +32,9 @@ export interface Pose {
   readonly lookX: number;
   readonly lookY: number;
   readonly glow: number;
+  /** Each foot's step: positive lifts it forward, negative swings it back. */
+  readonly footL: number;
+  readonly footR: number;
 }
 
 export const restingPose: Pose = {
@@ -47,6 +50,8 @@ export const restingPose: Pose = {
   lookX: 0,
   lookY: 0,
   glow: 0,
+  footL: 0,
+  footR: 0,
 };
 
 export interface PoseOptions {
@@ -154,6 +159,9 @@ export function poseAt(
         armL: 0.95,
         armR: 0.95,
         lookX: 0.9 * dir,
+        // Held in the air, the feet kick.
+        footL: 0.35 * Math.sin(t * 9),
+        footR: -0.35 * Math.sin(t * 9),
       };
     case 'celebrate': {
       const hop = Math.abs(Math.sin(t * 6));

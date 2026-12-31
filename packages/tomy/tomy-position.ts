@@ -15,6 +15,7 @@ import {
   type Position,
   type Viewport,
 } from './position';
+import { readTranslate, TRAVEL_ID } from './tomy-travel';
 
 const KEY = 'studytomy:guide-position';
 const STEP = 24;
@@ -107,10 +108,11 @@ export function useTomyPosition(
     if (!event.isPrimary || event.button !== 0 || !view || grab.current) return;
     const button = event.currentTarget;
     // A trick scales/rotates the button. The parent is the actual moving box.
+    // Freeze a journey under the finger; a drag cancels it, a tap resumes it.
     const dock = button.parentElement ?? button;
     const flights = dock
-      .getAnimations()
-      .filter((a) => 'transitionProperty' in a && a.playState === 'running');
+      .getAnimations({ subtree: true })
+      .filter((a) => a.id === TRAVEL_ID && a.playState === 'running');
     for (const flight of flights) flight.pause();
     const { left, top } = dock.getBoundingClientRect();
     grab.current = {
@@ -168,7 +170,11 @@ export function useTomyPosition(
     event.stopPropagation();
     if (event.key === 'Home') return remember(null);
     const dock = event.currentTarget.parentElement ?? event.currentTarget;
-    const { left, top } = dock.getBoundingClientRect();
+    // Step from where Tomy is heading, not from mid-hop.
+    const box = dock.getBoundingClientRect();
+    const hop = readTranslate(dock);
+    const left = box.left - hop.x,
+      top = box.top - hop.y;
     const step = event.shiftKey ? STEP * 3 : STEP;
     let x = left,
       y = top;
