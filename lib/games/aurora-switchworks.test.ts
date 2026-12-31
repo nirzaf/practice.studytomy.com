@@ -96,22 +96,30 @@ test('Every tested result matches its displayed caption, switch connectivity and
       for (const loads of ['1', '2', '3']) {
         const s = { ...l.solution, gate, loads };
         const tested = renderToStaticMarkup(
-          createElement(Scene, {
-            level: l,
-            setup: s,
-            outcome: 'try-again',
-            misconception: null,
-            onSet: () => {},
-          }),
+          createElement(
+            'svg',
+            null,
+            createElement(Scene, {
+              level: l,
+              setup: s,
+              outcome: 'try-again',
+              misconception: null,
+              onSet: () => {},
+            }),
+          ),
         );
         const untested = renderToStaticMarkup(
-          createElement(Scene, {
-            level: l,
-            setup: s,
-            outcome: 'none',
-            misconception: null,
-            onSet: () => {},
-          }),
+          createElement(
+            'svg',
+            null,
+            createElement(Scene, {
+              level: l,
+              setup: s,
+              outcome: 'none',
+              misconception: null,
+              onSet: () => {},
+            }),
+          ),
         );
         expect(tested).toContain(observation(l, s));
         expect(untested).not.toContain(observation(l, s));

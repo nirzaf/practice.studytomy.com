@@ -24,6 +24,7 @@ A single original, native Pearson iPrimary Year 6 Science game fills a previousl
 - Source and design brief: see the [locked register](single-game-quality-tracker.md).
 - Independent exact arithmetic comparison of 1,296 reachable game configurations, 16 accepted outcomes, eight assessment answer keys and feedback.
 - Built Hostinger preview: six targeted Chromium journeys passed, including responsive five-width checks, axe accessibility checks and a complete campaign/bonus/alternate ending.
+- Exact design suite: eight of eight passed. Dedicated active-game mastery suite: final five of five passed (adaptive/recovery, alternate/bonus/design, all SVG label bounds and control extremes, five responsive widths and actual 390/1440 WebGL2 canvas/keyboard). During the initial mastery review, the motor silhouette overlapped its own label; corrected in the active game and both strict geometry tests then passed without relaxed assertions.
 - The initial complete local check hit memory/resource exhaustion and did not finish; corrected local wording/recorded-voice assertions passed in focused checks. Track final remaining checks and educator review in the locked register. No claim of a complete catalogue quality gate or launch approval.
 
 ## Deployment and rollback

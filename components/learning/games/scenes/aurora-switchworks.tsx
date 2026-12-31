@@ -369,7 +369,9 @@ function Blueprint({
       <Label x={x + 108} y={75} size={16} fill={pale}>
         {components[kind]}
       </Label>
-      <g transform={`translate(${x + 108} 114) scale(1.24)`}>
+      <g
+        transform={`translate(${x + 108} ${kind === 'motor' ? 118 : 114}) scale(${kind === 'motor' ? 0.9 : 1.24})`}
+      >
         <Physical kind={kind} id={id} />
       </g>
       <path
