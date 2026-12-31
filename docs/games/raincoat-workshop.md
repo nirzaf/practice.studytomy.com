@@ -127,7 +127,7 @@ Challenge (stage 4). Skill: Test materials fairly. ID: `rw-plank-test`.
 
 **A correct setup:** Tray B material: Paper; Weights on plank: 2 kg; Plank length: 40 cm
 
-**When it works:** Fair again! The paper bent under the same load, so wood really is stronger.
+**When it works:** Fair test! Under the same load, this paper strip bent more than the wooden strip.
 
 **Hints, one at a time:**
 
