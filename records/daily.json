@@ -1653,6 +1653,86 @@
       ]
     },
     {
+      "lesson": "y6-microbe-commons",
+      "id": "y6mc-q1",
+      "answer": "fungus",
+      "options": [
+        "bacterium",
+        "fungus",
+        "virus"
+      ]
+    },
+    {
+      "lesson": "y6-microbe-commons",
+      "id": "y6mc-q2",
+      "answer": "varied",
+      "options": [
+        "all-harm",
+        "varied",
+        "only-help"
+      ]
+    },
+    {
+      "lesson": "y6-microbe-commons",
+      "id": "y6mc-q3",
+      "answer": "multiply",
+      "options": [
+        "multiply",
+        "colour",
+        "visible"
+      ]
+    },
+    {
+      "lesson": "y6-microbe-commons",
+      "id": "y6mc-q4",
+      "answer": "hygiene",
+      "options": [
+        "look",
+        "hygiene",
+        "chill-only"
+      ]
+    },
+    {
+      "lesson": "y6-microbe-commons",
+      "id": "y6mc-q5",
+      "answer": "slow",
+      "options": [
+        "slow",
+        "all",
+        "look"
+      ]
+    },
+    {
+      "lesson": "y6-microbe-commons",
+      "id": "y6mc-q6",
+      "answer": "soil",
+      "options": [
+        "vanish",
+        "soil",
+        "light"
+      ]
+    },
+    {
+      "lesson": "y6-microbe-commons",
+      "id": "y6mc-q7",
+      "answer": "both",
+      "options": [
+        "virus",
+        "both",
+        "plastic"
+      ]
+    },
+    {
+      "lesson": "y6-microbe-commons",
+      "id": "y6mc-q8",
+      "answer": "virus",
+      "options": [
+        "virus",
+        "bacteria",
+        "fungi"
+      ]
+    },
+    {
       "lesson": "lk7-kites",
       "id": "lk7-kites-check",
       "answer": "c7r2",

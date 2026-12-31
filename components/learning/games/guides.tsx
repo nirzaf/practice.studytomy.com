@@ -1373,6 +1373,33 @@ const pictures: Readonly<Record<GameId, ReactNode>> = {
       <ellipse cx="40" cy="64" rx="15" ry="10" fill="#e8d3ae" />
     </g>
   ),
+  'microbe-commons': (
+    <g>
+      <circle
+        cx="33"
+        cy="31"
+        r="23"
+        fill="#ddf2e6"
+        stroke="#286762"
+        strokeWidth="6"
+      />
+      <path
+        d="M49 47L65 68"
+        stroke="#ba803a"
+        strokeWidth="10"
+        strokeLinecap="round"
+      />
+      <circle cx="26" cy="29" r="4" fill="#173946" />
+      <circle cx="39" cy="29" r="4" fill="#173946" />
+      <path d="M24 41q9 8 18 0" fill="none" stroke="#286762" strokeWidth="3" />
+      <path
+        d="M48 52q18-14 23 3-3 13-18 6z"
+        fill="#8cba67"
+        stroke="#38683e"
+        strokeWidth="2"
+      />
+    </g>
+  ),
   'pulse-courier': (
     <g>
       <rect

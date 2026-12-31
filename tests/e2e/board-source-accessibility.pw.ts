@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 for (const [id, button] of [
   ['pulse-courier', 'Check the evidence'],
+  ['microbe-commons', 'Check the exhibit'],
   ['digit-lift-depot', 'Dispatch the digits'],
   ['twin-sample-studio', 'Try both samples'],
 ]) {

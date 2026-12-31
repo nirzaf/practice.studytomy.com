@@ -75,7 +75,12 @@ test('games can be filtered by Edexcel, Cambridge, and Sri Lankan National Sylla
   const cambridge = filterGamePagesByBoards(pages, ['cambridge-primary']);
   const sriLanka = filterGamePagesByBoards(pages, ['sri-lanka-national']);
 
-  expect(edexcel).toHaveLength(59);
+  expect(edexcel).toHaveLength(60);
+  expect(edexcel.find((p) => p.gameId === 'microbe-commons')?.gradeLevel).toBe(
+    6,
+  );
+  expect(cambridge.some((p) => p.gameId === 'microbe-commons')).toBe(false);
+  expect(sriLanka.some((p) => p.gameId === 'microbe-commons')).toBe(false);
   expect(edexcel.some((p) => p.gameId === 'pulse-courier')).toBe(true);
   expect(cambridge.some((p) => p.gameId === 'pulse-courier')).toBe(false);
   expect(sriLanka.some((p) => p.gameId === 'pulse-courier')).toBe(false);

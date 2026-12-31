@@ -9,7 +9,7 @@ A lesson in `content/iprimary` appears here only when it has a `kind: game` bloc
 
 ## The old library
 
-The old non-game learning library at `/learn` and its 21 former Cambridge Primary lessons were removed on 29 December 2026. The new source-linked Cambridge Stage 4 game lives at `/games/digit-lift-depot`, and the first native Pearson Year 6 Science game at `/games/pulse-courier`. Neither depends on restoring old library content. The last commit with the library is kept on the branch `backup/pre-library-removal-2026-12-29`.
+The old non-game learning library at `/learn` and its 21 former Cambridge Primary lessons were removed on 29 December 2026. The new source-linked Cambridge Stage 4 game lives at `/games/digit-lift-depot`, and native Pearson Year 6 Science games at `/games/pulse-courier` and `/games/microbe-commons`. None depends on restoring old library content. The last commit with the library is kept on the branch `backup/pre-library-removal-2026-12-29`.
 
 Old addresses send a 301:
 

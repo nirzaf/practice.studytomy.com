@@ -22,6 +22,25 @@ const result: string[][] = [
 ];
 const seen = new Set<string>();
 const info = (code: string): [string, string, string] => {
+  if (code.startsWith('5.')) {
+    const boundaries: Record<string, string> = {
+      '5.1':
+        'Year 6 symbolic exhibits distinguish bacteria, microscopic fungi and viruses; no actual microscopy or cellular-detail claim.',
+      '5.2':
+        'Year 6 context-specific bread, yoghurt, cheese, cold and mould examples; not every possible microbial role.',
+      '5.3':
+        'Year 6 fictional food-storage record explains potential bacterial multiplication and invisible risk; no real cultures or growth rates.',
+      '5.4':
+        'Year 6 virtual hand/surface/storage plan and explanation; no food-safety guarantee or real handling experiment.',
+      '5.5':
+        'Year 6 build alternative dead-leaf/dead-insect routes through bacteria or fungi to soil nutrients; not a full ecosystem simulation.',
+    };
+    return [
+      'source-linked subset; independent review pending',
+      'microbe-commons',
+      boundaries[code]!,
+    ];
+  }
   if (code.startsWith('12.'))
     return [
       'source-linked subset; independent review pending',

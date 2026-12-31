@@ -6,9 +6,7 @@
   "title": "Science",
   "order": 1,
   "board": "edexcel-iprimary",
-  "boards": [
-    "edexcel-iprimary"
-  ],
+  "boards": ["edexcel-iprimary"],
   "frameworkVersion": "Pearson iPrimary Science (2018)",
   "gradeLevel": 6,
   "accent": "prussian",
@@ -29,21 +27,12 @@
           "assessmentVersion": 1,
           "mapping": "needs_review",
           "board": "edexcel-iprimary",
-          "boards": [
-            "edexcel-iprimary"
-          ],
+          "boards": ["edexcel-iprimary"],
           "frameworkVersion": "Pearson iPrimary Science (2018); JSC11 award Issue 2 (Nov 2024)",
           "gradeLevel": 6,
           "strand": "biology",
           "canonicalTopicId": "circulation-pulse-rates",
-          "objectiveCodes": [
-            "7.1",
-            "7.2",
-            "7.3",
-            "7.4",
-            "7.5",
-            "7.8"
-          ],
+          "objectiveCodes": ["7.1", "7.2", "7.3", "7.4", "7.5", "7.8"],
           "curriculumRef": {
             "objectiveCode": "7.1, 7.2, 7.3, 7.4, 7.5, 7.8",
             "sourceEdition": "Pearson International Award in Primary Science, JSC11, Issue 2, November 2024",
@@ -318,6 +307,386 @@
             "pc-q4",
             "pc-q5",
             "pc-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microorganisms",
+      "title": "Micro-organisms",
+      "order": 2,
+      "canonicalTopicId": "microorganisms-hygiene-decomposition",
+      "lessons": [
+        {
+          "id": "y6-microbe-commons",
+          "title": "Micro-organisms, food hygiene and nutrient recycling",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "edexcel-iprimary",
+          "boards": ["edexcel-iprimary"],
+          "frameworkVersion": "Pearson iPrimary Science (2018); JSC11 award Issue 2 (Nov 2024)",
+          "gradeLevel": 6,
+          "strand": "biology",
+          "canonicalTopicId": "microorganisms-hygiene-decomposition",
+          "objectiveCodes": ["5.1", "5.2", "5.3", "5.4", "5.5"],
+          "curriculumRef": {
+            "objectiveCode": "5.1, 5.2, 5.3, 5.4, 5.5",
+            "sourceEdition": "Pearson International Award in Primary Science, JSC11, Issue 2, November 2024",
+            "sourceLocator": "Printed p. 10, topic 5; public specification and factual references under docs/board-scope.md."
+          },
+          "objectives": [
+            {
+              "id": "microbe-groups",
+              "text": "Distinguish bacteria, microscopic fungi and viruses in familiar useful and harmful situations."
+            },
+            {
+              "id": "food-hygiene",
+              "text": "Explain why some harmful bacteria can cause illness and how food-hygiene precautions reduce risk."
+            },
+            {
+              "id": "nutrient-return",
+              "text": "Trace how bacteria and fungi help break down dead organic matter and return some nutrients to soil."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "groups",
+                "textBlockId": "read",
+                "startMs": 0,
+                "endMs": 12000,
+                "text": "Microbes are so tiny that special viewing tools are needed to see them individually. Bacteria, microscopic fungi such as yeast, and viruses are different groups. Their roles depend on the particular example."
+              },
+              {
+                "id": "cycle",
+                "textBlockId": "worked",
+                "startMs": 12000,
+                "endMs": 24000,
+                "text": "A dead leaf becomes food for decomposers such as bacteria and fungi. Some nutrients return to the soil, where plants can use them again. Nutrients are recycled; they do not turn into sunlight."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "game",
+              "title": "Microbe Commons: The Invisible City",
+              "gameId": "microbe-commons",
+              "summary": "Curate symbolic microbe exhibits, build a virtual hygiene plan and trace nutrient routes from dead matter to soil."
+            },
+            {
+              "id": "read",
+              "kind": "text",
+              "title": "The invisible world",
+              "paragraphs": [
+                "Micro-organisms are usually far too small to see individually with unaided eyes. Scientists use microscopes and other specialised tools; many viruses are too small for ordinary light microscopes. Microscopic fungi include yeasts and moulds. Bacteria are another group; viruses need a host cell to reproduce. The game uses symbolic models, not real microscopy or a way to identify organisms by shape.",
+                "Selected yeasts help bakers produce bread; selected bacteria help make yoghurt and cheese. Some microbes are harmful: certain bacteria cause food poisoning, viruses can cause disease, and mould may spoil food. We cannot label all members of a group as harmful or useful."
+              ]
+            },
+            {
+              "id": "hygiene",
+              "kind": "text",
+              "title": "Hidden risks and safer decisions",
+              "paragraphs": [
+                "Some harmful bacteria can increase in number on food. The food may look normal even when it is unsafe. Washing hands with soap and water, using clean surfaces and following storage instructions help reduce the risk. Suitable refrigeration slows the growth of many harmful bacteria, but does not sterilise food.",
+                "These are virtual exhibits, not practical instructions for growing or collecting microorganisms. Do not taste food to test its safety. If you are unsure about food, ask a responsible adult."
+              ]
+            },
+            {
+              "id": "worked",
+              "kind": "worked_example",
+              "title": "Follow the nutrients",
+              "prompt": "A fallen leaf and a dead insect lie on soil. Explain how material in either one becomes part of the woodland nutrient cycle.",
+              "steps": [
+                {
+                  "id": "source",
+                  "title": "1. Source",
+                  "explanation": "Dead plant or animal material provides matter for decomposers."
+                },
+                {
+                  "id": "decompose",
+                  "title": "2. Decomposers",
+                  "explanation": "Many bacteria and fungi break down dead organic material."
+                },
+                {
+                  "id": "return",
+                  "title": "3. Nutrient return",
+                  "explanation": "Some nutrients are released back into soil, where plants can take them up. Matter is recycled, rather than turning into sunlight."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Useful words",
+              "terms": [
+                {
+                  "id": "microbe",
+                  "term": "Micro-organism (microbe)",
+                  "definition": "A very small organism; at this level the term microbes also includes viruses, which are not cells."
+                },
+                {
+                  "id": "bacterium",
+                  "term": "Bacterium / bacteria",
+                  "definition": "A single bacterium is one cell; bacteria is the plural."
+                },
+                {
+                  "id": "fungus",
+                  "term": "Fungus / fungi",
+                  "definition": "A group that includes yeasts and moulds. Fungi is the plural."
+                },
+                {
+                  "id": "virus",
+                  "term": "Virus",
+                  "definition": "A tiny infectious agent that depends on a host cell to reproduce."
+                },
+                {
+                  "id": "decomposer",
+                  "term": "Decomposer",
+                  "definition": "An organism that breaks down dead organic matter."
+                },
+                {
+                  "id": "hygiene",
+                  "term": "Food hygiene",
+                  "definition": "Precautions that help reduce contamination and foodborne illness."
+                }
+              ]
+            },
+            {
+              "id": "callout",
+              "kind": "callout",
+              "title": "Looking is not testing",
+              "tone": "watch_out",
+              "text": "Never taste questionable food or collect and grow unknown microbes as an experiment. The museum is a virtual model; an adult should guide real food-safety decisions."
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "y6mc-q1",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "5.1",
+                  "prompt": "A bakery exhibit describes a tiny yeast that helps dough rise. Which group should the curator label?",
+                  "hint": "A yeast belongs to the same broad group as moulds.",
+                  "workedSolution": "Yeast is a microscopic fungus.",
+                  "correctFeedback": "Correct. Yeast is a microscopic fungus.",
+                  "options": [
+                    {
+                      "id": "bacterium",
+                      "label": "Bacterium",
+                      "feedback": "Some bacteria are helpful, but yeast belongs to fungi."
+                    },
+                    {
+                      "id": "fungus",
+                      "label": "Microscopic fungus"
+                    },
+                    {
+                      "id": "virus",
+                      "label": "Virus",
+                      "feedback": "A virus needs a living host cell to multiply; yeast is not a virus."
+                    }
+                  ],
+                  "answerId": "fungus"
+                },
+                {
+                  "id": "y6mc-q2",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "5.2",
+                  "prompt": "One exhibit uses selected bacteria to produce yoghurt. Another describes bacteria that may cause food poisoning. What does this tell us?",
+                  "hint": "Compare the two examples, not just the group name.",
+                  "workedSolution": "Some bacteria are useful, while others can be harmful. Their roles depend on the particular organisms.",
+                  "correctFeedback": "Correct. Some bacteria are useful, while others can be harmful. Their roles depend on the particular organisms.",
+                  "options": [
+                    {
+                      "id": "all-harm",
+                      "label": "Every bacterium is harmful",
+                      "feedback": "Selected bacteria help produce yoghurt."
+                    },
+                    {
+                      "id": "varied",
+                      "label": "Bacteria can have different roles"
+                    },
+                    {
+                      "id": "only-help",
+                      "label": "Every bacterium is useful",
+                      "feedback": "Some bacteria can cause illness."
+                    }
+                  ],
+                  "answerId": "varied"
+                },
+                {
+                  "id": "y6mc-q3",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "5.3",
+                  "prompt": "A model lunchbox looks normal, but the safe storage record is missing. Why is a photograph not enough to decide whether it is safe?",
+                  "hint": "Unwanted microbes may not be visible to our eyes.",
+                  "workedSolution": "Some harmful bacteria can multiply on food even when its appearance does not change.",
+                  "correctFeedback": "Correct. Some harmful bacteria can multiply on food even when its appearance does not change.",
+                  "options": [
+                    {
+                      "id": "multiply",
+                      "label": "Harmful bacteria may be present and multiply without visible changes"
+                    },
+                    {
+                      "id": "colour",
+                      "label": "The food colour proves it is safe",
+                      "feedback": "Appearance alone is not a safety test."
+                    },
+                    {
+                      "id": "visible",
+                      "label": "Bacteria become directly visible whenever food is unsafe",
+                      "feedback": "Individual bacteria are tiny and may not produce visible changes."
+                    }
+                  ],
+                  "answerId": "multiply"
+                },
+                {
+                  "id": "y6mc-q4",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "5.4",
+                  "prompt": "The model café is writing a food-hygiene sign. Which plan reduces the risk?",
+                  "hint": "Consider hands, the surfaces and suitable storage.",
+                  "workedSolution": "Wash hands with soap and water, use clean surfaces and follow food storage instructions. Ask an adult if safety is uncertain.",
+                  "correctFeedback": "Correct. Wash hands with soap and water, use clean surfaces and follow food storage instructions. Ask an adult if safety is uncertain.",
+                  "options": [
+                    {
+                      "id": "look",
+                      "label": "Check appearance alone and skip cleaning",
+                      "feedback": "Appearance alone cannot establish safety."
+                    },
+                    {
+                      "id": "hygiene",
+                      "label": "Wash hands, clean surfaces and store food as instructed"
+                    },
+                    {
+                      "id": "chill-only",
+                      "label": "Refrigerate but ignore hygiene",
+                      "feedback": "Suitable refrigeration helps, but hand and surface hygiene still matter."
+                    }
+                  ],
+                  "answerId": "hygiene"
+                },
+                {
+                  "id": "y6mc-q5",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "5.4",
+                  "prompt": "Why may suitable refrigeration help protect perishable food?",
+                  "hint": "Think about the effect of cold on the growth of many bacteria.",
+                  "workedSolution": "Cold slows the growth of many harmful bacteria. It does not kill every microbe or make unsafe food safe.",
+                  "correctFeedback": "Correct. Cold slows the growth of many harmful bacteria. It does not kill every microbe or make unsafe food safe.",
+                  "options": [
+                    {
+                      "id": "slow",
+                      "label": "It slows the growth of many harmful bacteria"
+                    },
+                    {
+                      "id": "all",
+                      "label": "It kills all microorganisms instantly",
+                      "feedback": "Refrigeration does not sterilise food."
+                    },
+                    {
+                      "id": "look",
+                      "label": "It proves by appearance that food is safe",
+                      "feedback": "Storage and handling matter; appearance is not enough."
+                    }
+                  ],
+                  "answerId": "slow"
+                },
+                {
+                  "id": "y6mc-q6",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "5.5",
+                  "prompt": "A dead leaf breaks down on soil. Which description best completes the nutrient route?",
+                  "hint": "Think of the decomposers and what plants can take up later.",
+                  "workedSolution": "Many bacteria and fungi break down dead organic matter. Some nutrients are released back to soil and become available to plants.",
+                  "correctFeedback": "Correct. Many bacteria and fungi break down dead organic matter. Some nutrients are released back to soil and become available to plants.",
+                  "options": [
+                    {
+                      "id": "vanish",
+                      "label": "All nutrients disappear",
+                      "feedback": "Matter is recycled rather than disappearing."
+                    },
+                    {
+                      "id": "soil",
+                      "label": "Decomposers release some nutrients into the soil"
+                    },
+                    {
+                      "id": "light",
+                      "label": "Dead leaves turn directly into sunlight",
+                      "feedback": "Sunlight supplies energy, not recycled mineral nutrients."
+                    }
+                  ],
+                  "answerId": "soil"
+                },
+                {
+                  "id": "y6mc-q7",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "5.5",
+                  "prompt": "A woodland display includes a dead insect rather than a dead leaf. Which group could act as a decomposer in this case?",
+                  "hint": "A decomposer can break down dead organic material.",
+                  "workedSolution": "Many fungi and bacteria act as decomposers of dead plant and animal material.",
+                  "correctFeedback": "Correct. Many fungi and bacteria act as decomposers of dead plant and animal material.",
+                  "options": [
+                    {
+                      "id": "virus",
+                      "label": "Viruses that reproduce independently",
+                      "feedback": "Viruses require host cells and do not break down dead matter on their own."
+                    },
+                    {
+                      "id": "both",
+                      "label": "Some bacteria and fungi"
+                    },
+                    {
+                      "id": "plastic",
+                      "label": "Plastic tokens",
+                      "feedback": "A plastic model token is not a decomposer."
+                    }
+                  ],
+                  "answerId": "both"
+                },
+                {
+                  "id": "y6mc-q8",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "5.1",
+                  "prompt": "The exhibit describes a tiny infectious agent that must enter a living host cell to reproduce. Which group fits that clue?",
+                  "hint": "Which group cannot multiply on its own?",
+                  "workedSolution": "Viruses need living host cells in order to multiply.",
+                  "correctFeedback": "Correct. Viruses need living host cells in order to multiply.",
+                  "options": [
+                    {
+                      "id": "virus",
+                      "label": "Virus"
+                    },
+                    {
+                      "id": "bacteria",
+                      "label": "Bacteria",
+                      "feedback": "Bacteria are cells; many can reproduce independently in suitable surroundings."
+                    },
+                    {
+                      "id": "fungi",
+                      "label": "Microscopic fungi",
+                      "feedback": "Microscopic fungi include yeasts, which are cells."
+                    }
+                  ],
+                  "answerId": "virus"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "y6mc-q1",
+            "y6mc-q2",
+            "y6mc-q3",
+            "y6mc-q4",
+            "y6mc-q5",
+            "y6mc-q6",
+            "y6mc-q7",
+            "y6mc-q8"
           ]
         }
       ]
