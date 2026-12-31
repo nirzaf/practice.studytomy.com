@@ -401,7 +401,12 @@ async function settle(page: Page) {
   await page.locator('.tg-avatar').click({ trial: true });
   await page.locator('.tg-dock').evaluate(async (dock) => {
     await Promise.all(
-      dock.getAnimations({ subtree: true }).map((a) => a.finished),
+      dock
+        .getAnimations({ subtree: true })
+        // The accessible SVG has a deliberately infinite idle blink. Only a
+        // finite relocation affects the starting position of the next journey.
+        .filter((a) => a.id === 'tg-travel')
+        .map((a) => a.finished),
     );
   });
 }
@@ -442,6 +447,36 @@ test('Tomy runs and leaps to a new spot, then lands at rest', async ({
   // Tomy can still be tapped for help where he landed.
   await page.locator('.tg-avatar').click();
   await expect(page.locator('.tg-bubble')).toBeInViewport({ ratio: 1 });
+});
+
+test('a 300ms main-thread stall does not skip the visible running path', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1120, height: 720 });
+  await page.goto('/progress');
+  await settle(page);
+  const frames = await journey(page, async () => {
+    await blockRight(page);
+    await page.waitForFunction(() => {
+      const time = document
+        .querySelector('.tg-dock')
+        ?.getAnimations()
+        .find((a) => a.id === 'tg-travel')?.currentTime;
+      return typeof time === 'number' && time > 300;
+    });
+    await page.evaluate(() => {
+      const end = performance.now() + 300;
+      // Real work on the main thread: animation must recover as visible steps.
+      while (performance.now() < end) {
+        /* deliberately block one paint */
+      }
+    });
+  });
+  expect(frames.some((f) => f.travel === 'run')).toBe(true);
+  for (let i = 1; i < frames.length; i++)
+    expect(Math.abs(frames[i].x - frames[i - 1].x)).toBeLessThan(120);
+  expect(Math.round(frames.at(-1)!.x)).toBe(12);
+  expect(frames.at(-1)!.lift).toBe(0);
 });
 
 test('a new spot mid-journey turns Tomy around without a jump', async ({
