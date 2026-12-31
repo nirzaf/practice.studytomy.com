@@ -7,7 +7,7 @@ The open-access Maths, Science and English practice project serves Pearson Years
 | Area                         | Content                                                                                                                                                                                                |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Year 5 Maths Learning Studio | 8 strands, 16 units and 48 animated lessons, with 147 objectives, a question generator for each objective and 21 assessments                                                                           |
-| Learning games               | 110 [learning games](docs/games/README.md) in this checkout at `/games`, each with a short lesson, eight levels, adaptive reviews and a bonus mission; published counts depend on the deployed release |
+| Learning games               | 111 [learning games](docs/games/README.md) in this checkout at `/games`, each with a short lesson, eight levels, adaptive reviews and a bonus mission; published counts depend on the deployed release |
 
 See the [Grade 11 release notes](docs/grade-11-release.md), [curriculum gap register](docs/curriculum-gap-audit.md) and [public-source board scope](docs/board-scope.md) for the authored-objective inventory, precise assessment-subset denominator and remaining gaps. Board filters are not evidence of full curricular alignment.
 
@@ -39,7 +39,7 @@ Run `bun test lib/seo/seo.test.ts` and `bun run test:e2e --output=test-results/d
 | [Lesson viewer](docs/lesson-viewer.md)                         | Play, Watch, Listen, Read and Practise; completion |
 | [Games pages](docs/learning-navigation.md)                     | Game addresses, redirects and public discovery     |
 | [Science curriculum](docs/SCIENCE_CURRICULUM_SPEC.md)          | Boards, topics, objectives and content rules       |
-| [Science coverage](docs/science-curriculum-coverage.md)        | Every Science lesson and its objective codes       |
+| [Science coverage](docs/science-curriculum-coverage.md)        | Historical science table and current audit links   |
 | [Practice interactions](docs/practice-interaction-coverage.md) | The model used for each Maths objective            |
 | [Sample lessons](docs/sample-lessons.md)                       | The five sample lessons and their sources          |
 | [Search engine decisions](SEO_DECISIONS.md)                    | Titles, indexing, crawler rules and redirects      |

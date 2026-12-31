@@ -2,7 +2,7 @@
 
 Generated directly from validated content under `content/iprimary/`.
 
-The Cambridge Primary lessons were removed on 29 December 2026, with the rest of the old learning library. Every lesson below has a [learning game](games/README.md) at `/games/<game-id>`. This table was last generated before the Mixture Mission, Skykeepers and Lightkeepers lessons and the Grade 1 Science section were added; see [the games list](games/README.md) for those.
+The Cambridge Primary lessons were removed on 29 December 2026, with the rest of the old learning library. Every lesson below has a [learning game](games/README.md) at `/games/<game-id>`. This historical table predates later science and Year 1 lessons. For the current inventory, see the [authored-objective matrix](../records/curriculum-gap-matrix.csv), [public-source board scope](board-scope.md) and [games list](games/README.md). The native Pearson Year 6 Science lessons are Pulse Courier (Award topic 7 subset) and Microbe Commons (topic 5 subset). Both remain pending educator review.
 
 | Board            | Grade   | Strand          | Unit                                         | Lesson ID                               | Objective Codes                          | Canonical Topic ID                         | Manipulative(s)                           | Practice Items |
 | ---------------- | ------- | --------------- | -------------------------------------------- | --------------------------------------- | ---------------------------------------- | ------------------------------------------ | ----------------------------------------- | -------------- |

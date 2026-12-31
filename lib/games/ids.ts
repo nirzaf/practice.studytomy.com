@@ -86,6 +86,7 @@ export const GAME_IDS = [
   'healthy-habits',
   'growing-up-hollow',
   'pulse-courier',
+  'microbe-commons',
   'digit-lift-depot',
   'twin-sample-studio',
   'texture-trail',
