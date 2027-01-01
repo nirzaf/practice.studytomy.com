@@ -91,3 +91,7 @@ Guest scene evidence from the final production bundle: [exhibit phone](evidence/
 ### Fourth incremental cycle: Aurora Switchworks (locked single-game review)
 
 Aurora Switchworks adds a native Year 6 virtual-series-circuit lesson for JSC11 identifiers 14.1 and 14.2 (printed p. 18). It increases the catalogue to **112 games, 315 authored game-lesson objectives, 147 separate Year 5 practice objectives (462 combined)**. There are now **29 native source-linked Award identifier subsets, including 13 of the 44 specifically Year 6 content identifiers**; the 28 earlier-year candidates remain separate. This is a subset mapping, not full curriculum or independently verified coverage. The game remains `needs_review`. See the [single-game mastery register](single-game-quality-tracker.md) and [release notes](aurora-switchworks-release.md).
+
+### Fifth incremental cycle: Slipstream Station (current locked game)
+
+Native Year 6 forces in air and water lesson for Topic 16 identifiers 16.1–16.8 (printed pp. 19–20). The generated catalogue now has **113 games, 318 authored game-lesson objectives, 147 separate Year 5 practice objectives (465 combined)**. The public Award register records 37 native source-linked subsets, including 21 of 44 explicitly Year 6 content identifiers; 20 cross-year candidates remain separately classified. Evidence is qualitative, matched apparatus conditions only, not real-world measured performance or independently signed off. See [locked tracker](single-game-quality-tracker.md) and [release notes](slipstream-station-release.md).

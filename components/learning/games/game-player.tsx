@@ -1,5 +1,13 @@
 import { agree } from '@/lib/games/words';
-import { use, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import {
+  use,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+} from 'react';
 import { Link } from '@tanstack/react-router';
 import { Award, Lightbulb, Play, Volume2, VolumeX } from 'lucide-react';
 import type { GameId } from '@/lib/games/ids';
@@ -25,7 +33,12 @@ import { GameCover } from './game-cover';
 import { GuidePicture } from './guides';
 import { loadGame, type LoadedGame } from './load';
 import { playTrial } from './sound';
-import { Exploration, Reading, ResultPicture } from './exploration';
+import {
+  Exploration,
+  focusStableResult,
+  Reading,
+  ResultPicture,
+} from './exploration';
 import { useProfile } from '@/lib/progress/account';
 import {
   ControlInput,
@@ -154,14 +167,22 @@ function LoadedPlayer({
   );
   useGuideTask(guideTask);
 
+  const stableRecap =
+    game.id === 'slipstream-station' && session.phase === 'recap';
+  useLayoutEffect(() => {
+    if (stableRecap && !workshop) focusStableResult(heading.current);
+  }, [place, stableRecap, workshop]);
   useEffect(() => {
     if (lastPlace.current === place) return;
     lastPlace.current = place;
     stop();
+    // Comparison and recap already placed their focus before the frame
+    // rendered. Do not start another smooth scroll over those new controls.
+    if (stableRecap) return;
     // Each level opens at its top, with the picture and controls in reach.
     if (card.current) reveal(card.current, 'start');
     heading.current?.focus({ preventScroll: Boolean(card.current) });
-  }, [place, stop]);
+  }, [place, stop, stableRecap]);
 
   // A reply can appear below the screen on a phone, so bring it into view.
   useEffect(() => {
@@ -354,7 +375,12 @@ function LoadedPlayer({
     ).length;
     const assessed = game.levels.filter((l) => l.stage >= 4);
     return (
-      <LearningCard className="ls-game">
+      <LearningCard
+        className="ls-game"
+        data-tomy-rail={
+          game.id === 'slipstream-station' ? 'comparison' : undefined
+        }
+      >
         <h3 className="sr-only">{game.title}</h3>
         <div className="ls-game-finish">
           <GameCover

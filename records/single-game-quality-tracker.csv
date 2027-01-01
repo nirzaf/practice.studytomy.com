@@ -110,4 +110,5 @@ carbon-tailor,Carbon Tailor,12,science,sri-lanka-national,,8,3,1,0,1,QUEUED,docs
 colour-of-ash,The Colour of Ash,12,science,sri-lanka-national,,8,3,1,0,1,QUEUED,docs/games/colour-of-ash.md; prior evidence is not sign-off under the new gate
 midnight-leaf,The Midnight Leaf,12,science,sri-lanka-national,,8,3,1,0,1,QUEUED,docs/games/midnight-leaf.md; prior evidence is not sign-off under the new gate
 meridian-relay,Meridian Relay,13,maths,sri-lanka-national,18.1;18.2;18.4,8,3,1,0,4,QUEUED,docs/games/meridian-relay.md; prior evidence is not sign-off under the new gate
-aurora-switchworks,Aurora Switchworks: Signal the City,6,science,edexcel-iprimary,14.1;14.2,8,2,1,1,8,IN PROGRESS [LOCKED],docs/single-game-quality-tracker.md; docs/games/aurora-switchworks.md
+aurora-switchworks,Aurora Switchworks: Signal the City,6,science,edexcel-iprimary,14.1;14.2,8,2,1,1,8,PUBLIC TECHNICALLY VERIFIED — EDUCATOR REVIEW PENDING,docs/single-game-quality-tracker.md; docs/games/aurora-switchworks.md
+slipstream-station,Slipstream Station: Rescue Test Range,6,science,edexcel-iprimary,16.1;16.2;16.3;16.4;16.5;16.6;16.7;16.8,8,3,1,1,8,IN PROGRESS [LOCKED],docs/single-game-quality-tracker.md; planned design locked
