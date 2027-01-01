@@ -36,6 +36,15 @@ const with3D = async (
   ]);
   return { game, Scene, Opening, Tools, model };
 };
+/** For games whose 3D model lives in its own module, beside the flat picture. */
+const withModel = async (
+  rules: Promise<GameDefinition>,
+  picture: Promise<ComponentType<SceneProps>>,
+  shape: Promise<{ model: (props: ModelProps) => Model3D }>,
+): Promise<LoadedGame> => {
+  const [game, Scene, { model }] = await Promise.all([rules, picture, shape]);
+  return { game, Scene, model };
+};
 const firstScenes = async (id: keyof typeof import('./scenes').scenes) =>
   (await import('./scenes')).scenes[id];
 
@@ -97,94 +106,112 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('./scenes/room-in-words'),
     ),
   'plank-bridge': () =>
-    from(
+    withModel(
       import('@/lib/games/plank-bridge').then((m) => m.plankBridge),
       firstScenes('plank-bridge'),
+      import('./scenes/models/plank-bridge'),
     ),
   'droplet-journey': () =>
-    from(
+    withModel(
       import('@/lib/games/droplet-journey').then((m) => m.dropletJourney),
       firstScenes('droplet-journey'),
+      import('./scenes/models/droplet-journey'),
     ),
   'beam-keeper': () =>
-    from(
+    withModel(
       import('@/lib/games/beam-keeper').then((m) => m.beamKeeper),
       import('./scenes/beam-keeper').then((m) => m.Scene),
+      import('./scenes/models/beam-keeper'),
     ),
   'greenhouse-rescue': () =>
-    from(
+    withModel(
       import('@/lib/games/greenhouse-rescue').then((m) => m.greenhouseRescue),
       firstScenes('greenhouse-rescue'),
+      import('./scenes/models/greenhouse-rescue'),
     ),
   'sliding-lab': () =>
-    from(
+    withModel(
       import('@/lib/games/sliding-lab').then((m) => m.slidingLab),
       firstScenes('sliding-lab'),
+      import('./scenes/models/sliding-lab'),
     ),
   'key-keepers': () =>
-    from(
+    withModel(
       import('@/lib/games/key-keepers').then((m) => m.keyKeepers),
       import('./scenes/key-keepers').then((m) => m.Scene),
+      import('./scenes/models/key-keepers'),
     ),
   'bone-workshop': () =>
-    from(
+    withModel(
       import('@/lib/games/bone-workshop').then((m) => m.boneWorkshop),
       import('./scenes/bone-workshop').then((m) => m.Scene),
+      import('./scenes/models/bone-workshop'),
     ),
   'sunny-patch': () =>
-    from(
+    withModel(
       import('@/lib/games/sunny-patch').then((m) => m.sunnyPatch),
       import('./scenes/sunny-patch').then((m) => m.Scene),
+      import('./scenes/models/sunny-patch'),
     ),
   'meadow-web': () =>
-    from(
+    withModel(
       import('@/lib/games/meadow-web').then((m) => m.meadowWeb),
       import('./scenes/meadow-web').then((m) => m.Scene),
+      import('./scenes/models/meadow-web'),
     ),
   'weather-workshop': () =>
-    from(
+    withModel(
       import('@/lib/games/weather-workshop').then((m) => m.weatherWorkshop),
       import('./scenes/weather-workshop').then((m) => m.Scene),
+      import('./scenes/models/weather-workshop'),
     ),
   'circuit-town': () =>
-    from(
+    withModel(
       import('@/lib/games/circuit-town').then((m) => m.circuitTown),
       import('./scenes/circuit-town').then((m) => m.Scene),
+      import('./scenes/models/circuit-town'),
     ),
   'sound-studio': () =>
-    from(
+    withModel(
       import('@/lib/games/sound-studio').then((m) => m.soundStudio),
       import('./scenes/sound-studio').then((m) => m.Scene),
+      import('./scenes/models/sound-studio'),
     ),
   'bloom-valley': () =>
-    from(
+    withModel(
       import('@/lib/games/bloom-valley').then((m) => m.bloomValley),
       import('./scenes/bloom-valley').then((m) => m.Scene),
+      import('./scenes/models/bloom-valley'),
     ),
   'life-nursery': () =>
-    from(
+    withModel(
       import('@/lib/games/life-nursery').then((m) => m.lifeNursery),
       import('./scenes/life-nursery').then((m) => m.Scene),
+      import('./scenes/models/life-nursery'),
     ),
   'salvage-lab': () =>
-    from(
+    withModel(
       import('@/lib/games/salvage-lab').then((m) => m.salvageLab),
       import('./scenes/salvage-lab').then((m) => m.Scene),
+      import('./scenes/models/salvage-lab'),
     ),
   'undo-machine': () =>
-    from(
+    withModel(
       import('@/lib/games/undo-machine').then((m) => m.undoMachine),
       import('./scenes/undo-machine').then((m) => m.Scene),
+      import('./scenes/models/undo-machine'),
     ),
   'sky-sea-rescue': () =>
-    from(
+    withModel(
       import('@/lib/games/sky-sea-rescue').then((m) => m.skySeaRescue),
       import('./scenes/sky-sea-rescue').then((m) => m.Scene),
+      import('./scenes/models/sky-sea-rescue'),
     ),
   'orbit-station': () =>
-    from(
+    withModel(
       import('@/lib/games/orbit-station').then((m) => m.orbitStation),
       import('./scenes/orbit-station').then((m) => m.Scene),
+      import('./scenes/models/orbit-station'),
     ),
   'mixture-mission': () =>
     with3D(
@@ -425,29 +452,34 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('./scenes/last-green-roof'),
     ),
   'tens-harbour': () =>
-    from(
+    withModel(
       import('@/lib/games/tens-harbour').then((m) => m.tensHarbour),
       import('./scenes/tens-harbour').then((m) => m.Scene),
+      import('./scenes/models/tens-harbour'),
     ),
   'market-change': () =>
-    from(
+    withModel(
       import('@/lib/games/market-change').then((m) => m.marketChange),
       import('./scenes/market-change').then((m) => m.Scene),
+      import('./scenes/models/market-change'),
     ),
   'array-orchard': () =>
-    from(
+    withModel(
       import('@/lib/games/array-orchard').then((m) => m.arrayOrchard),
       import('./scenes/array-orchard').then((m) => m.Scene),
+      import('./scenes/models/array-orchard'),
     ),
   'picnic-sharing': () =>
-    from(
+    withModel(
       import('@/lib/games/picnic-sharing').then((m) => m.picnicSharing),
       import('./scenes/picnic-sharing').then((m) => m.Scene),
+      import('./scenes/models/picnic-sharing'),
     ),
   'quilt-quarters': () =>
-    from(
+    withModel(
       import('@/lib/games/quilt-quarters').then((m) => m.quiltQuarters),
       import('./scenes/quilt-quarters').then((m) => m.Scene),
+      import('./scenes/models/quilt-quarters'),
     ),
   'workshop-measures': () =>
     from(
@@ -475,9 +507,10 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('./scenes/healthy-habits').then((m) => m.Scene),
     ),
   'growing-up-hollow': () =>
-    from(
+    withModel(
       import('@/lib/games/growing-up-hollow').then((m) => m.growingUpHollow),
       import('./scenes/growing-up-hollow').then((m) => m.Scene),
+      import('./scenes/models/growing-up-hollow'),
     ),
   'slipstream-station': () =>
     with3D(
@@ -490,9 +523,10 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('./scenes/aurora-switchworks'),
     ),
   'microbe-commons': () =>
-    from(
+    withModel(
       import('@/lib/games/microbe-commons').then((m) => m.microbeCommons),
       import('./scenes/microbe-commons').then((m) => m.Scene),
+      import('./scenes/models/microbe-commons'),
     ),
   'pulse-courier': () =>
     from(
