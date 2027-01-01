@@ -13,6 +13,7 @@ This release adds a new way to explore **existing games**. It does not add 25 ne
 ## What changes for learners
 
 - Start in the usual flat scene. On a WebGL2-capable device, choose **3D model**, then drag or use the arrow keys to turn the model. The learning controls and feedback remain available. Switch back to the flat view at any time.
+- In Array Orchard, the near-double sign matches each mission: the regular level shows 8 + 9 and the bonus shows 9 + 8, both totalling 17.
 - Closed opaque solids draw their outer faces only; transparent and sheet-like geometry still renders both sides. Symbols are sized for smaller screens. Devices without WebGL2 still use the flat picture.
 - The Quilt Quarters has new catalogue art: TOMY and Rosa show a red quarter in a four-part quilt. Both 480×270 and 960×540 WebP sizes use the existing byte-versioned cache URLs. The other 24 games retain their distinct TOMY illustrations.
 - The public game catalogue, signed-out play and the existing TOMY movement and contrast changes are preserved. These are visual enhancements, not new educator approvals.

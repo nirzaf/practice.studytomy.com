@@ -338,7 +338,7 @@ function doubles({ level, setup, outcome }: ModelProps): Model3D {
     tested
       ? `Your total: ${setup.total}`
       : near
-        ? `Set the total\nof ${given} + ${given + 1}`
+        ? `Set the total\nof ${given} + ${Number(level.goal.total) - given}`
         : 'Set the total',
     0.22,
     { board: tested ? '#fff3c4' : '#fff8ec' },

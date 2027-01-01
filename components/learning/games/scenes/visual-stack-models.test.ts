@@ -70,3 +70,24 @@ for (const id of games) {
     },
   );
 }
+
+test('Array Orchard shows the two actual addends for near doubles on both sides of the double', async () => {
+  const { game, model } = await loadGame('array-orchard');
+  assert.ok(model);
+  for (const [id, left, right] of [
+    ['ao-near-double', 8, 9],
+    ['ao-bonus-near', 9, 8],
+  ] as const) {
+    const level = [...game.levels, game.bonus].find((entry) => entry.id === id);
+    assert.ok(level);
+    assert.equal(level.solution.total, left + right);
+    const scene = model({ level, setup: level.start, outcome: 'none' });
+    assert.ok(
+      scene.solids.some(
+        (solid) =>
+          solid.print?.text === 'Set the total\nof ' + left + ' + ' + right,
+      ),
+      id,
+    );
+  }
+});
