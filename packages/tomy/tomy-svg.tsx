@@ -41,9 +41,9 @@ export function TomySvg({
           <stop offset="1" stopColor="#160f39" stopOpacity=".3" />
         </radialGradient>
         <linearGradient id={id + 'tape'} x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop stopColor="#fff1c9" />
-          <stop offset=".7" stopColor="#eacb8d" />
-          <stop offset="1" stopColor="#cfae75" />
+          <stop stopColor="#e7e9eb" />
+          <stop offset=".7" stopColor="#d4d6d9" />
+          <stop offset="1" stopColor="#b9bdc2" />
         </linearGradient>
         <clipPath id={id + 'clip'}>
           <path d="M9 43 Q2 28 16 24 Q19 12 30 13 Q39 0 54 10 Q71 0 80 15 Q89 16 90 28 Q100 40 87 51 Q84 66 67 62 Q53 66 41 62 Q20 66 10 58 Q4 52 9 43Z" />
@@ -137,13 +137,13 @@ export function TomySvg({
           <path
             d="M40.5 49 L59.5 49 L58.9 51.2 L59.8 53.4 L58.9 55.6 L59.5 58 L40.5 58 L41.1 55.6 L40.2 53.4 L41.1 51.2 Z"
             fill={url('tape')}
-            stroke="#77572c"
+            stroke="#626971"
             strokeWidth=".55"
             strokeLinejoin="round"
           />
           <path
             d="M42.1 50.2 H57.9"
-            stroke="#fff9e6"
+            stroke="#f6f7f8"
             strokeWidth=".65"
             opacity=".8"
             strokeLinecap="round"

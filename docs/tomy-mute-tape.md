@@ -1,6 +1,6 @@
 # TOMY's mute tape
 
-The small warm-paper strip is a visual cue for TOMY's existing mute preference.
+The small light-grey tape strip is a visual cue for TOMY's existing mute preference.
 It adheres to his mouth in the 3D renderer and the lightweight flat picture, so
 the same art follows his turning, hopping, walking and resizing. Unmute gives
 the strip a short 360 ms peel away. With reduced motion it simply disappears.

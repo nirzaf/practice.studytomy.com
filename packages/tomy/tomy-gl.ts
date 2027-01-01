@@ -149,10 +149,10 @@ vec3 face(vec3 c, vec2 q) {
     float torn = .48 * abs(sin(tape.y*1.4));
     float paper = max(abs(tape.x)-halfWidth+torn,abs(tape.y)-4.5);
     float opacity = 1.-smoothstep(.52,1.,uTape);
-    // Warm paper, a subtle dark edge, and a lighter curled free end.
-    c = mix(c,vec3(.40,.28,.13),ink(paper-.45)*opacity);
-    vec3 cream = mix(vec3(1.,.94,.78),vec3(.79,.65,.40),smoothstep(-4.,4.5,tape.y));
-    cream = mix(cream,vec3(1.,.97,.85),uTape*smoothstep(halfWidth*.4,halfWidth,tape.x));
+    // Light-grey paper, a subtle dark edge, and a lighter curled free end.
+    c = mix(c,vec3(.38,.40,.43),ink(paper-.45)*opacity);
+    vec3 cream = mix(vec3(.91,.92,.93),vec3(.72,.74,.76),smoothstep(-4.,4.5,tape.y));
+    cream = mix(cream,vec3(.96,.97,.98),uTape*smoothstep(halfWidth*.4,halfWidth,tape.x));
     c = mix(c,cream,ink(paper)*opacity);
   }
   return c;

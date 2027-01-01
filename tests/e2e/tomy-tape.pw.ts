@@ -22,6 +22,9 @@ test('the flat mute tape covers the mouth, stays on after reload and removes wit
   await toggle(page, false).click();
   await expect(figure(page)).toHaveAttribute('data-muted', 'true');
   await expect(tape(page)).toHaveCSS('opacity', '1');
+  await expect(
+    figure(page).locator('linearGradient[id$=tape] stop').nth(1),
+  ).toHaveAttribute('stop-color', '#d4d6d9');
   await expect(page.locator('.tg-dock')).toHaveAttribute(
     'data-speaking',
     'false',
