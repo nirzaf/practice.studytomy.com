@@ -452,29 +452,34 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('./scenes/last-green-roof'),
     ),
   'tens-harbour': () =>
-    from(
+    withModel(
       import('@/lib/games/tens-harbour').then((m) => m.tensHarbour),
       import('./scenes/tens-harbour').then((m) => m.Scene),
+      import('./scenes/models/tens-harbour'),
     ),
   'market-change': () =>
-    from(
+    withModel(
       import('@/lib/games/market-change').then((m) => m.marketChange),
       import('./scenes/market-change').then((m) => m.Scene),
+      import('./scenes/models/market-change'),
     ),
   'array-orchard': () =>
-    from(
+    withModel(
       import('@/lib/games/array-orchard').then((m) => m.arrayOrchard),
       import('./scenes/array-orchard').then((m) => m.Scene),
+      import('./scenes/models/array-orchard'),
     ),
   'picnic-sharing': () =>
-    from(
+    withModel(
       import('@/lib/games/picnic-sharing').then((m) => m.picnicSharing),
       import('./scenes/picnic-sharing').then((m) => m.Scene),
+      import('./scenes/models/picnic-sharing'),
     ),
   'quilt-quarters': () =>
-    from(
+    withModel(
       import('@/lib/games/quilt-quarters').then((m) => m.quiltQuarters),
       import('./scenes/quilt-quarters').then((m) => m.Scene),
+      import('./scenes/models/quilt-quarters'),
     ),
   'workshop-measures': () =>
     from(
