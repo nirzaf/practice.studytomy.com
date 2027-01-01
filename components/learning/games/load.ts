@@ -166,9 +166,10 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('./scenes/models/weather-workshop'),
     ),
   'circuit-town': () =>
-    from(
+    withModel(
       import('@/lib/games/circuit-town').then((m) => m.circuitTown),
       import('./scenes/circuit-town').then((m) => m.Scene),
+      import('./scenes/models/circuit-town'),
     ),
   'sound-studio': () =>
     withModel(
@@ -201,14 +202,16 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('./scenes/models/undo-machine'),
     ),
   'sky-sea-rescue': () =>
-    from(
+    withModel(
       import('@/lib/games/sky-sea-rescue').then((m) => m.skySeaRescue),
       import('./scenes/sky-sea-rescue').then((m) => m.Scene),
+      import('./scenes/models/sky-sea-rescue'),
     ),
   'orbit-station': () =>
-    from(
+    withModel(
       import('@/lib/games/orbit-station').then((m) => m.orbitStation),
       import('./scenes/orbit-station').then((m) => m.Scene),
+      import('./scenes/models/orbit-station'),
     ),
   'mixture-mission': () =>
     with3D(
@@ -449,29 +452,34 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('./scenes/last-green-roof'),
     ),
   'tens-harbour': () =>
-    from(
+    withModel(
       import('@/lib/games/tens-harbour').then((m) => m.tensHarbour),
       import('./scenes/tens-harbour').then((m) => m.Scene),
+      import('./scenes/models/tens-harbour'),
     ),
   'market-change': () =>
-    from(
+    withModel(
       import('@/lib/games/market-change').then((m) => m.marketChange),
       import('./scenes/market-change').then((m) => m.Scene),
+      import('./scenes/models/market-change'),
     ),
   'array-orchard': () =>
-    from(
+    withModel(
       import('@/lib/games/array-orchard').then((m) => m.arrayOrchard),
       import('./scenes/array-orchard').then((m) => m.Scene),
+      import('./scenes/models/array-orchard'),
     ),
   'picnic-sharing': () =>
-    from(
+    withModel(
       import('@/lib/games/picnic-sharing').then((m) => m.picnicSharing),
       import('./scenes/picnic-sharing').then((m) => m.Scene),
+      import('./scenes/models/picnic-sharing'),
     ),
   'quilt-quarters': () =>
-    from(
+    withModel(
       import('@/lib/games/quilt-quarters').then((m) => m.quiltQuarters),
       import('./scenes/quilt-quarters').then((m) => m.Scene),
+      import('./scenes/models/quilt-quarters'),
     ),
   'workshop-measures': () =>
     from(
@@ -499,14 +507,16 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('./scenes/healthy-habits').then((m) => m.Scene),
     ),
   'growing-up-hollow': () =>
-    from(
+    withModel(
       import('@/lib/games/growing-up-hollow').then((m) => m.growingUpHollow),
       import('./scenes/growing-up-hollow').then((m) => m.Scene),
+      import('./scenes/models/growing-up-hollow'),
     ),
   'microbe-commons': () =>
-    from(
+    withModel(
       import('@/lib/games/microbe-commons').then((m) => m.microbeCommons),
       import('./scenes/microbe-commons').then((m) => m.Scene),
+      import('./scenes/models/microbe-commons'),
     ),
   'pulse-courier': () =>
     from(
