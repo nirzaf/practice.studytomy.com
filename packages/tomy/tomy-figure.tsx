@@ -5,6 +5,7 @@ import type { TomyRenderer } from './tomy-gl';
 import type { TravelClock } from './tomy-travel';
 import { travelPose } from './travel';
 import { TomySvg } from './tomy-svg';
+import { tapeMotion } from './tape';
 import { anticPose, gazePose, napPose, type AnticClock } from './antics';
 
 /** Calm moods are drawn at 30 frames a second to save battery. */
@@ -23,6 +24,7 @@ export const TomyFigure = memo(function TomyFigure({
   still,
   mouth,
   speaking,
+  muted = false,
   reaction,
   travel = null,
   antic = null,
@@ -35,6 +37,8 @@ export const TomyFigure = memo(function TomyFigure({
   still: boolean;
   mouth: () => number | null;
   speaking: boolean;
+  /** The learner's mute preference, including when they choose to replay. */
+  muted?: boolean;
   reaction: Reaction | null;
   /** A journey in progress: legs, arms and face follow its clock. */
   travel?: TravelClock | null;
@@ -54,6 +58,7 @@ export const TomyFigure = memo(function TomyFigure({
     still,
     mouth,
     speaking,
+    muted,
     reaction,
     travel,
     antic,
@@ -68,6 +73,7 @@ export const TomyFigure = memo(function TomyFigure({
       still,
       mouth,
       speaking,
+      muted,
       reaction,
       travel,
       antic,
@@ -81,6 +87,7 @@ export const TomyFigure = memo(function TomyFigure({
     still,
     mouth,
     speaking,
+    muted,
     reaction,
     travel,
     antic,
@@ -105,6 +112,8 @@ export const TomyFigure = memo(function TomyFigure({
         let entered = performance.now();
         let pose = responsePose(priorMood, 0, 0, wanted.current);
         let painted = pose;
+        const tape = tapeMotion(wanted.current.muted);
+        let paintedTape = wanted.current.muted ? 0 : 1;
         let frame = 0;
         let last = entered;
         let lastDraw = entered;
@@ -126,6 +135,7 @@ export const TomyFigure = memo(function TomyFigure({
             still,
             mouth,
             speaking,
+            muted,
             reaction,
             travel,
             antic,
@@ -167,7 +177,9 @@ export const TomyFigure = memo(function TomyFigure({
           if (!still && antic && !travel && !napping)
             pose = anticPose(pose, antic, now);
           painted = !still && reaction ? trickPose(pose, reaction, now) : pose;
-          renderer.draw(painted);
+          paintedTape = tape(muted, still, now);
+          if (muted) painted = { ...painted, mouth: 0 };
+          renderer.draw(painted, paintedTape);
           lastDraw = now;
         };
         const loop = (now: number) => {
@@ -217,7 +229,8 @@ export const TomyFigure = memo(function TomyFigure({
           if (disposed || failed || document.hidden) return;
           // Changing canvas dimensions clears its buffer. Restore the same
           // pose before paint, even if the next animation frame is skipped.
-          if (renderer.resize(entry.contentRect)) renderer.draw(painted);
+          if (renderer.resize(entry.contentRect))
+            renderer.draw(painted, paintedTape);
         });
         release = () => {
           stop();
@@ -246,12 +259,15 @@ export const TomyFigure = memo(function TomyFigure({
     <span
       className="tg-figure"
       data-mood={mood}
+      data-muted={muted}
       data-ready={active && ready && !flat}
     >
       {active && !flat && (
         <canvas ref={canvas} className="tg-canvas" aria-hidden="true" />
       )}
-      {(!active || flat || !ready) && <TomySvg mood={mood} dir={dir} />}
+      {(!active || flat || !ready) && (
+        <TomySvg mood={mood} dir={dir} muted={muted} />
+      )}
     </span>
   );
 });

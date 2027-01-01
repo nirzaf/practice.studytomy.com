@@ -3,7 +3,15 @@ import type { GuideMood } from './pose';
 import { berry, circuits, citrus, nodes, orangeLobe } from './tomy-art';
 
 /** The same markings and proportions while WebGL loads or is unavailable. */
-export function TomySvg({ mood, dir }: { mood: GuideMood; dir: -1 | 1 }) {
+export function TomySvg({
+  mood,
+  dir,
+  muted = false,
+}: {
+  mood: GuideMood;
+  dir: -1 | 1;
+  muted?: boolean;
+}) {
   const id = useId().replace(/:/g, '');
   const url = (name: string) => 'url(#' + id + name + ')';
   return (
@@ -12,6 +20,7 @@ export function TomySvg({ mood, dir }: { mood: GuideMood; dir: -1 | 1 }) {
       className="tg-svg"
       data-mood={mood}
       data-dir={dir}
+      data-muted={muted}
       aria-hidden="true"
       focusable="false"
     >
@@ -31,6 +40,11 @@ export function TomySvg({ mood, dir }: { mood: GuideMood; dir: -1 | 1 }) {
           <stop offset=".57" stopColor="white" stopOpacity="0" />
           <stop offset="1" stopColor="#160f39" stopOpacity=".3" />
         </radialGradient>
+        <linearGradient id={id + 'tape'} x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop stopColor="#fff1c9" />
+          <stop offset=".7" stopColor="#eacb8d" />
+          <stop offset="1" stopColor="#cfae75" />
+        </linearGradient>
         <clipPath id={id + 'clip'}>
           <path d="M9 43 Q2 28 16 24 Q19 12 30 13 Q39 0 54 10 Q71 0 80 15 Q89 16 90 28 Q100 40 87 51 Q84 66 67 62 Q53 66 41 62 Q20 66 10 58 Q4 52 9 43Z" />
         </clipPath>
@@ -117,6 +131,23 @@ export function TomySvg({ mood, dir }: { mood: GuideMood; dir: -1 | 1 }) {
           <path d="M42 49 Q50 51 58 49 Q50 63 42 49" fill="#07091d" />
           <path d="M44 50 Q50 51 56 50 Q50 54 44 50" fill="white" />
           <path d="M46 54 Q50 52 54 54 Q50 57 46 54" fill="#fc636c" />
+        </g>
+        {/* A tiny torn strip, inside the same bobbing face group. */}
+        <g className="tg-svg-tape" opacity={muted ? 1 : 0}>
+          <path
+            d="M40.5 49 L59.5 49 L58.9 51.2 L59.8 53.4 L58.9 55.6 L59.5 58 L40.5 58 L41.1 55.6 L40.2 53.4 L41.1 51.2 Z"
+            fill={url('tape')}
+            stroke="#77572c"
+            strokeWidth=".55"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M42.1 50.2 H57.9"
+            stroke="#fff9e6"
+            strokeWidth=".65"
+            opacity=".8"
+            strokeLinecap="round"
+          />
         </g>
       </g>
     </svg>

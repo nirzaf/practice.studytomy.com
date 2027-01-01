@@ -517,6 +517,24 @@
   transform-origin: 50px 50px;
   animation: tg-speak 0.28s ease-in-out infinite alternate;
 }
+/* A short peel away on unmute, with no extra DOM or floating overlay.
+   Applying the tape (including a quick re-mute) is immediate. */
+.tg-svg-tape {
+  transform-origin: 50px 53.5px;
+  transform: translate(9.5px, -4px) rotate(-14deg) scaleX(0.32);
+  opacity: 0;
+  transition:
+    transform 360ms ease-out,
+    opacity 200ms 160ms ease-out;
+}
+.tg-svg[data-muted='true'] .tg-svg-tape {
+  transform: none;
+  opacity: 1;
+  transition: none;
+}
+.tg-svg[data-muted='true'] .tg-svg-mouth {
+  animation: none;
+}
 .tg-svg[data-mood='point'] .tg-svg-arm-l {
   transform: rotate(80deg);
 }
@@ -608,7 +626,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tg-avatar {
+  .tg-avatar,
+  .tg-svg-tape {
     transition: none;
   }
   .tg-bubble,

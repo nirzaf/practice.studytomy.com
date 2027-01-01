@@ -14,7 +14,7 @@ precision highp float;
 precision mediump float;
 #endif
 uniform vec2 uRes;
-uniform float uYaw, uLean, uBob, uSquash, uArmL, uArmR, uBlink, uWink, uMouth, uGlow;
+uniform float uYaw, uLean, uBob, uSquash, uArmL, uArmR, uBlink, uWink, uMouth, uGlow, uTape;
 uniform vec2 uLook, uFeet;
 
 uniform sampler2D uPaint;
@@ -141,6 +141,20 @@ vec3 face(vec3 c, vec2 q) {
   c = mix(c,vec3(.016,.032,.085),ink(lip-.8));
   c = mix(c,vec3(1.,.34,.4),ink(max(lip+.55,length(m-vec2(.65,6.8+uMouth*2.7))-4.3)));
   c = mix(c,vec3(1.,.985,.93),ink(max(lip-.2,m.y-2.25+smile)));
+  // The strip is painted in the same local head space as the lips. It
+  // follows every turn and squash without drifting over the eyes or body.
+  if (uTape < 1.) {
+    vec2 tape = rot(-.25*uTape) * (q - vec2(50.+9.5*uTape,53.5-4.*uTape));
+    float halfWidth = 9.6 * (1.-.68*uTape);
+    float torn = .48 * abs(sin(tape.y*1.4));
+    float paper = max(abs(tape.x)-halfWidth+torn,abs(tape.y)-4.5);
+    float opacity = 1.-smoothstep(.52,1.,uTape);
+    // Warm paper, a subtle dark edge, and a lighter curled free end.
+    c = mix(c,vec3(.40,.28,.13),ink(paper-.45)*opacity);
+    vec3 cream = mix(vec3(1.,.94,.78),vec3(.79,.65,.40),smoothstep(-4.,4.5,tape.y));
+    cream = mix(cream,vec3(1.,.97,.85),uTape*smoothstep(halfWidth*.4,halfWidth,tape.x));
+    c = mix(c,cream,ink(paper)*opacity);
+  }
   return c;
 }
 
@@ -197,13 +211,14 @@ const UNIFORMS = [
   'uBlink',
   'uWink',
   'uMouth',
+  'uTape',
   'uGlow',
   'uLook',
   'uFeet',
 ] as const;
 
 export interface TomyRenderer {
-  draw(_pose: Pose): void;
+  draw(_pose: Pose, _tape?: number): void;
   /** True if resizing cleared the drawing buffer and it needs repainting. */
   resize(_box?: DOMRectReadOnly): boolean;
   destroy(): void;
@@ -313,7 +328,7 @@ export function createTomyRenderer(
   return {
     resize,
     destroy,
-    draw(pose) {
+    draw(pose, tape = 1) {
       if (context.isContextLost()) return;
       if (!sized) resize();
       context.uniform1f(at.uYaw, pose.yaw);
@@ -325,6 +340,7 @@ export function createTomyRenderer(
       context.uniform1f(at.uBlink, pose.blink);
       context.uniform1f(at.uWink, pose.wink);
       context.uniform1f(at.uMouth, pose.mouth);
+      context.uniform1f(at.uTape, tape);
       context.uniform1f(at.uGlow, pose.glow);
       context.uniform2f(at.uLook, pose.lookX, pose.lookY);
       context.uniform2f(at.uFeet, pose.footL, pose.footR);
