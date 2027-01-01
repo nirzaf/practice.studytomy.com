@@ -166,9 +166,10 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('./scenes/models/weather-workshop'),
     ),
   'circuit-town': () =>
-    from(
+    withModel(
       import('@/lib/games/circuit-town').then((m) => m.circuitTown),
       import('./scenes/circuit-town').then((m) => m.Scene),
+      import('./scenes/models/circuit-town'),
     ),
   'sound-studio': () =>
     withModel(
@@ -201,14 +202,16 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('./scenes/models/undo-machine'),
     ),
   'sky-sea-rescue': () =>
-    from(
+    withModel(
       import('@/lib/games/sky-sea-rescue').then((m) => m.skySeaRescue),
       import('./scenes/sky-sea-rescue').then((m) => m.Scene),
+      import('./scenes/models/sky-sea-rescue'),
     ),
   'orbit-station': () =>
-    from(
+    withModel(
       import('@/lib/games/orbit-station').then((m) => m.orbitStation),
       import('./scenes/orbit-station').then((m) => m.Scene),
+      import('./scenes/models/orbit-station'),
     ),
   'mixture-mission': () =>
     with3D(
@@ -499,14 +502,16 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('./scenes/healthy-habits').then((m) => m.Scene),
     ),
   'growing-up-hollow': () =>
-    from(
+    withModel(
       import('@/lib/games/growing-up-hollow').then((m) => m.growingUpHollow),
       import('./scenes/growing-up-hollow').then((m) => m.Scene),
+      import('./scenes/models/growing-up-hollow'),
     ),
   'microbe-commons': () =>
-    from(
+    withModel(
       import('@/lib/games/microbe-commons').then((m) => m.microbeCommons),
       import('./scenes/microbe-commons').then((m) => m.Scene),
+      import('./scenes/models/microbe-commons'),
     ),
   'pulse-courier': () =>
     from(

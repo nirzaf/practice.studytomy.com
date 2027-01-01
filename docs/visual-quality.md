@@ -90,10 +90,21 @@ Measured on one build, with Enthalpy Hotel as the reference:
 | Salvage Lab    |  7.0 s | 2.9 s |         140 |
 | Undo Machine   |  7.9 s | 3.2 s |         158 |
 
+### Batch 5 measurements
+
+| Game              |  Drag | Ready | Most solids |
+| ----------------- | ----: | ----: | ----------: |
+| Enthalpy Hotel    | 9.9 s | 3.1 s |         208 |
+| Sky Sea Rescue    | 4.6 s | 2.4 s |          83 |
+| Orbit Station     | 7.7 s | 3.4 s |         122 |
+| Circuit Town      | 6.9 s | 3.0 s |         165 |
+| Growing-Up Hollow | 8.4 s | 2.9 s |         203 |
+| Microbe Commons   | 7.7 s | 3.3 s |         123 |
+
 ## Order of work
 
 1. **Shared renderer (batch 1).** Every one of the 73 3D views gets the opening build-up, gliding and popping changes, idle motion where a model asks for it, a short shower of sparks on a solve, a cool rim light, soft reflections in every preset, haze toward the horizon, a shadow-catching floor and the lighter tier.
-2. **3D views and new flat art for the games without one** (37 at the audit, plus Microbe Commons, added on 31 December), about five games a batch, each with its own setting. Batch 2: Plank Bridge, Droplet Journey, Beam Keeper, Greenhouse Rescue and Sliding Lab. Batch 3: Key Keepers, Bone Workshop, Sunny Patch, Meadow Web and Weather Workshop. Batch 4: Sound Studio, Bloom Valley, Life Nursery, Salvage Lab and Undo Machine.
+2. **3D views and new flat art for the games without one** (37 at the audit, plus Microbe Commons, added on 31 December), about five games a batch, each with its own setting. Batch 2: Plank Bridge, Droplet Journey, Beam Keeper, Greenhouse Rescue and Sliding Lab. Batch 3: Key Keepers, Bone Workshop, Sunny Patch, Meadow Web and Weather Workshop. Batch 4: Sound Studio, Bloom Valley, Life Nursery, Salvage Lab and Undo Machine. Batch 5: Sky Sea Rescue, Orbit Station, Circuit Town, Growing-Up Hollow and Microbe Commons.
 3. **Thin 3D views** from the list above.
 4. **Tomy's in-game moments,** alongside each batch.
 
