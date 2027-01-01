@@ -65,3 +65,26 @@ test('planner keeps different projects and rejects ambiguous selectors', () => {
     planShards([...many, { ...one, id: 'other' }], new Set()),
   ).toThrow();
 });
+
+test('long browser work is not queued behind a full shard of earlier tests', () => {
+  const short = (prefix: string) =>
+    Array.from({ length: 24 }, (_, i) =>
+      entry(prefix + i, 'independent.pw.ts', 10),
+    );
+  const entries = [
+    ...short('early-'),
+    entry('long', 'independent.pw.ts', 90),
+    ...short('late-'),
+  ];
+  const shards = planShards(entries, new Set(['independent.pw.ts']));
+  assertIdenticalIds(
+    entries,
+    shards.flatMap(({ entries }) => entries),
+  );
+  const heavy = shards.find(({ entries }) =>
+    entries.some(({ id }) => id === 'long'),
+  );
+  expect(
+    heavy?.entries.filter(({ id }) => id.startsWith('early-')).length,
+  ).toBeLessThan(3);
+});

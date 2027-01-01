@@ -11,7 +11,8 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import process from 'node:process';
 
-// Mean duration per test, from all 305 passes in Actions run 53076997739.
+// Mean duration per test from all 305 passes in run 53076997739;
+// expensive outliers below also use measured PR runs 53034915337 and 53111269174.
 // These are scheduling hints only; the live Playwright inventory is authoritative.
 const milliseconds: Record<string, number> = {
   'accessibility.pw.ts': 2989,
@@ -23,7 +24,7 @@ const milliseconds: Record<string, number> = {
   'digit-lift-depot.pw.ts': 2240,
   'export.pw.ts': 10100,
   'failures.pw.ts': 1400,
-  'games-index.pw.ts': 5235,
+  'games-index.pw.ts': 3500,
   'games.pw.ts': 7737,
   'grade12.pw.ts': 3875,
   'grade13.pw.ts': 10900,
@@ -43,9 +44,14 @@ const milliseconds: Record<string, number> = {
   'twin-sample-studio.pw.ts': 1820,
   'undo-machine-evidence.pw.ts': 1650,
 };
-const splitFiles = new Set(['games.pw.ts', 'manipulatives.pw.ts']);
+const splitFiles = new Set([
+  'games.pw.ts',
+  'games-index.pw.ts',
+  'manipulatives.pw.ts',
+]);
 const fallbackMs = 8000;
 const shardCount = 4;
+const workerCount = 3;
 
 type Spec = {
   id: string;
@@ -75,6 +81,20 @@ export type Entry = {
 export type Shard = { entries: Entry[]; weight: number };
 
 function duration(file: string, titles: string[]): number {
+  if (file === 'games-index.pw.ts') {
+    const width = /^games page layout and axe at (\d+)px$/.exec(
+      titles.at(-1) ?? '',
+    )?.[1];
+    // These independent accessibility audits contended for Chromium on the first pilot.
+    const estimated: Record<string, number> = {
+      '320': 35000,
+      '390': 35000,
+      '768': 45000,
+      '1024': 45000,
+      '1440': 52000,
+    };
+    if (width && estimated[width]) return estimated[width];
+  }
   if (file === 'manipulatives.pw.ts') {
     const title = titles.at(-1) ?? '';
     if (
@@ -82,12 +102,12 @@ function duration(file: string, titles: string[]): number {
         title,
       )
     )
-      return 180000;
+      return 312000;
     if (
       title ===
       'every registered manipulative changes its mathematical SVG model in a real browser'
     )
-      return 55000;
+      return 67000;
   }
   return milliseconds[file] ?? fallbackMs;
 }
@@ -156,6 +176,23 @@ export function planShards(
     group.weight += entry.weight;
     groups.set(key, group);
   }
+  const positions = new Map(
+    entries.map((entry, position) => [entry.id, position]),
+  );
+  // Approximate Playwright's file/declaration order and three available worker slots.
+  // Prefer starting very long tests early, but penalize excessive work on one host.
+  // This is merely a scheduling estimate; actual runners remain authoritative.
+  function score(shard: Shard, group: Shard): number {
+    const workers = Array.from({ length: workerCount }, () => 0);
+    const order = [...shard.entries, ...group.entries].sort(
+      (a, b) => positions.get(a.id)! - positions.get(b.id)!,
+    );
+    for (const entry of order) {
+      const next = workers.indexOf(Math.min(...workers));
+      workers[next] += entry.weight;
+    }
+    return Math.max(...workers) + (shard.weight + group.weight) / 2;
+  }
   const shards: Shard[] = Array.from({ length: shardCount }, () => ({
     entries: [],
     weight: 0,
@@ -165,7 +202,7 @@ export function planShards(
       b.weight - a.weight || (aKey < bKey ? -1 : aKey > bKey ? 1 : 0),
   )) {
     const shard = shards.reduce((least, current) =>
-      current.weight < least.weight ? current : least,
+      score(current, group) < score(least, group) ? current : least,
     );
     shard.entries.push(...group.entries);
     shard.weight += group.weight;
@@ -258,7 +295,7 @@ function main(): void {
       'test',
       '--test-list',
       listPath,
-      '--workers=3',
+      `--workers=${workerCount}`,
       '--reporter=list,github,json',
     ],
     {
