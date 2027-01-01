@@ -171,29 +171,34 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('./scenes/circuit-town').then((m) => m.Scene),
     ),
   'sound-studio': () =>
-    from(
+    withModel(
       import('@/lib/games/sound-studio').then((m) => m.soundStudio),
       import('./scenes/sound-studio').then((m) => m.Scene),
+      import('./scenes/models/sound-studio'),
     ),
   'bloom-valley': () =>
-    from(
+    withModel(
       import('@/lib/games/bloom-valley').then((m) => m.bloomValley),
       import('./scenes/bloom-valley').then((m) => m.Scene),
+      import('./scenes/models/bloom-valley'),
     ),
   'life-nursery': () =>
-    from(
+    withModel(
       import('@/lib/games/life-nursery').then((m) => m.lifeNursery),
       import('./scenes/life-nursery').then((m) => m.Scene),
+      import('./scenes/models/life-nursery'),
     ),
   'salvage-lab': () =>
-    from(
+    withModel(
       import('@/lib/games/salvage-lab').then((m) => m.salvageLab),
       import('./scenes/salvage-lab').then((m) => m.Scene),
+      import('./scenes/models/salvage-lab'),
     ),
   'undo-machine': () =>
-    from(
+    withModel(
       import('@/lib/games/undo-machine').then((m) => m.undoMachine),
       import('./scenes/undo-machine').then((m) => m.Scene),
+      import('./scenes/models/undo-machine'),
     ),
   'sky-sea-rescue': () =>
     from(
