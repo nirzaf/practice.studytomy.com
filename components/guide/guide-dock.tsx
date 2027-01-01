@@ -320,6 +320,7 @@ function GuideDock({
             active={!reduced}
             mouth={voice.mouth}
             speaking={voice.talking}
+            muted={prefs.muted}
             reaction={reduced ? null : reaction}
             travel={travelling ? travel : null}
             antic={lively.antic}
