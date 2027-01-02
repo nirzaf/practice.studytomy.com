@@ -1,3 +1,13 @@
+# ARCHIVED REPOSITORY: use the monorepo
+
+**Coding agents and contributors: do not work in this repository.** It is archived and read-only.
+
+- The practice site lives in **[nirzaf/studytomyportal](https://github.com/nirzaf/studytomyportal)** under `apps/practice`. Always clone and change that monorepo instead.
+- CI/CD for the practice site is `.github/workflows/practice.yml` in the monorepo. This repository's CI/CD is off on purpose; do not re-enable it.
+- The rules below are kept for history. The current rules are in the monorepo's own `AGENTS.md` files.
+
+---
+
 <!-- intent-skills:start -->
 ## Skill Loading
 

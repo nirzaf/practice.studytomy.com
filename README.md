@@ -1,3 +1,10 @@
+> [!WARNING]
+> **This repository is archived and read-only.** Do not open issues, pull requests or branches here.
+>
+> All Studytomy practice site work now happens in the monorepo **[nirzaf/studytomyportal](https://github.com/nirzaf/studytomyportal)**, under [`apps/practice`](https://github.com/nirzaf/studytomyportal/tree/main/apps/practice). Its CI/CD is `.github/workflows/practice.yml` in that repo. Always use the monorepo.
+>
+> This copy is kept only for history. Its CI/CD is switched off and nothing here deploys to practice.studytomy.com.
+
 # Studytomy Practice
 
 The open-access Maths, Science and English practice project serves Pearson Years 1–6, a native Cambridge Stage 4 maths game, and Sri Lanka Grades 6–13. The production site is [practice.studytomy.com](https://practice.studytomy.com). Children learn by doing: they play a game, work with a model, or answer questions that explain mistakes. No account is needed.
