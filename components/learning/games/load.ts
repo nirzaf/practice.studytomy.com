@@ -513,9 +513,10 @@ const loaders: Readonly<Record<GameId, () => Promise<LoadedGame>>> = {
       import('./scenes/models/growing-up-hollow'),
     ),
   'slipstream-station': () =>
-    with3D(
+    withModel(
       import('@/lib/games/slipstream-station').then((m) => m.slipstreamStation),
-      import('./scenes/slipstream-station'),
+      import('./scenes/slipstream-station').then((m) => m.Scene),
+      import('./scenes/models/slipstream-station'),
     ),
   'aurora-switchworks': () =>
     with3D(
